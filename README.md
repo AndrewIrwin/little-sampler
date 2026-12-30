@@ -10,7 +10,7 @@ The text was drafted with Claude, an AI model made by Anthropic.
 
 ## Building the book
 
-You need [Quarto](https://quarto.org), and R with the packages `knitr` and `rmarkdown`. The examples themselves use only base R.
+You need [Quarto](https://quarto.org), and R with the packages `knitr`, `rmarkdown`, and `tidyverse`. The examples use base R and the tidyverse.
 
 ```
 quarto preview             # read it while you edit

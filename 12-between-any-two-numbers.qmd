@@ -431,14 +431,21 @@ Let us build a street with buses, and arrive at random times. What do you see?
 ```{r}
 #| label: r12-5
 #| eval: false
+library(tidyverse)
 set.seed(7)
-buses <- cumsum(rexp(100000, rate = 1/10))
-gaps  <- diff(buses)
-me    <- runif(5000, buses[1], max(buses))
-nxt   <- findInterval(me, buses) + 1
-c(mean_gap = mean(gaps),
-  my_wait = mean(buses[nxt] - me),
-  my_gap = mean(buses[nxt] - buses[nxt - 1]))
+buses <- tibble(
+  bus = cumsum(rexp(100000, rate = 1/10)),
+  gap = bus - lag(bus))
+me <- tibble(
+  arrive = runif(5000, min(buses$bus),
+                 max(buses$bus)))
+buses |>
+  summarise(mean_gap = mean(gap, na.rm = TRUE))
+me |>
+  left_join(buses,
+    join_by(closest(arrive < bus))) |>
+  summarise(my_wait = mean(bus - arrive),
+            my_gap = mean(gap))
 ```
 
 ---
@@ -448,7 +455,7 @@ c(mean_gap = mean(gaps),
 #| echo: false
 ```
 
-The gaps are about 10 minutes long on average, and I wait about 10. But the gap I land in is about 20 minutes long! I do keep arriving in the long ones.
+`lag` looks one bus back, and the join finds the next bus after each of my arrivals. The first bus has no gap before it, so `na.rm` leaves that one out. The gaps are about 10 minutes long on average, and I wait about 10. But the gap I land in is about 20 minutes long! I do keep arriving in the long ones.
 :::
 
 ::: {.closing}

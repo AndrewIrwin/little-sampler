@@ -68,9 +68,14 @@ Can R list all ten thousand codes and look?
 ```{r}
 #| label: r09-1
 #| eval: false
-codes <- expand.grid(0:9, 0:9, 0:9, 0:9)
+library(tidyverse)
+codes <- expand_grid(a = 0:9, b = 0:9,
+                     c = 0:9, d = 0:9)
 nrow(codes)
-mean(apply(codes, 1, anyDuplicated) == 0)
+codes |>
+  filter(a != b, a != c, a != d,
+         b != c, b != d, c != d) |>
+  nrow()
 ```
 
 ---
@@ -80,7 +85,7 @@ mean(apply(codes, 1, anyDuplicated) == 0)
 #| echo: false
 ```
 
-Yes, and it does not get tired. `apply` looks at each row, and 0.504 of the codes have no digit twice.
+Yes, and it does not get tired. Read `!=` as "is not equal to". When `filter` is given several conditions, it keeps the rows that meet them all. 5040 of the 10,000 codes have no digit twice.
 :::
 
 ::: {.frame}

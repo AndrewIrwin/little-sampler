@@ -65,15 +65,17 @@ You suppose correctly. Draw one for (3 5 4 8 5).
 :::
 
 ::: {.frame .computing}
-Can R make a dot plot?
+Can R make a dot plot? `ggplot` starts the picture, `aes` puts raisins across the bottom, and each `+` adds something.
 
 ```{r}
 #| label: r04-1
 #| eval: false
-stripchart(c(4, 4, 4, 8, 8, 8),
-           method = "stack", pch = 19,
-           at = 0, offset = 1,
-           col = "#d81e5b", xlab = "raisins")
+library(tidyverse)
+tibble(raisins = c(4, 4, 4, 8, 8, 8)) |>
+  ggplot(aes(x = raisins)) +
+  geom_dotplot(binwidth = 0.25,
+               fill = "#d81e5b") +
+  scale_y_continuous(NULL, breaks = NULL)
 ```
 
 ---
@@ -84,7 +86,7 @@ stripchart(c(4, 4, 4, 8, 8, 8),
 #| fig-alt: "Dot plot with three dots stacked at 4 and three at 8."
 ```
 
-Yes, and there are the two heaps, with nothing at the mean of 6.
+Yes, and there are the two heaps, with nothing at the mean of 6. The last line only takes away the numbers up the side, which a dot plot does not need.
 :::
 
 ::: {.frame}
@@ -160,9 +162,14 @@ We have no 200 muffins, so let us have R invent some. What does this say?
 #| label: r04-2
 #| eval: false
 set.seed(4)
-w <- rnorm(200, mean = 100, sd = 7)
-hist(w, col = "#d81e5b", border = "white",
-     main = "", xlab = "weight (g)")
+muffins <- tibble(
+  weight = rnorm(200, mean = 100, sd = 7))
+muffins |>
+  ggplot(aes(x = weight)) +
+  geom_histogram(binwidth = 5, boundary = 100,
+                 fill = "#d81e5b",
+                 colour = "white") +
+  labs(x = "weight (g)")
 ```
 
 ---
@@ -173,7 +180,7 @@ hist(w, col = "#d81e5b", border = "white",
 #| fig-alt: "Histogram of 200 simulated muffin weights, highest near 100 grams."
 ```
 
-Two hundred invented weights near 100 grams. `set.seed` makes sure that you and I invent the same ones.
+Two hundred invented weights near 100 grams, in bins 5 grams wide. `set.seed` makes sure that you and I invent the same ones.
 :::
 
 ::: {.frame .computing}
@@ -182,12 +189,11 @@ What if we ask for 3 bins, or for 80?
 ```{r}
 #| label: r04-3
 #| eval: false
-par(mfrow = c(1, 2))
-hist(w, breaks = 3, main = "too few",
-     col = "#d81e5b", xlab = "g")
-hist(w, breaks = 80, main = "too many",
-     col = "#d81e5b", border = "#d81e5b",
-     xlab = "g")
+picture <- ggplot(muffins, aes(x = weight))
+picture +
+  geom_histogram(bins = 3, fill = "#d81e5b")
+picture +
+  geom_histogram(bins = 80, fill = "#d81e5b")
 ```
 
 ---
@@ -198,7 +204,7 @@ hist(w, breaks = 80, main = "too many",
 #| fig-alt: "The same weights in a histogram with a few wide bins and in one with many narrow bins."
 ```
 
-One is a block and the other is a lawn. R takes `breaks` as a hint and chooses round numbers near it.
+One is a block and the other is a lawn. We may give the start of a picture a name, and then add different things to it.
 :::
 
 ::: {.frame}
@@ -292,10 +298,12 @@ Make a right-skewed heap, and compare its mean with its median.
 #| label: r04-4
 #| eval: false
 set.seed(4)
-income <- rlnorm(1000, meanlog = 3.7,
-                 sdlog = 0.8)
-c(mean = mean(income),
-  median = median(income))
+people <- tibble(
+  income = rlnorm(1000, meanlog = 3.7,
+                  sdlog = 0.8))
+people |>
+  summarise(mean = mean(income),
+            median = median(income))
 ```
 
 ---
@@ -305,7 +313,7 @@ c(mean = mean(income),
 #| echo: false
 ```
 
-The tail pulls the mean above the median, just as we said.
+`summarise` boils the whole table down to one row. The tail pulls the mean above the median, just as we said.
 :::
 
 ::: {.frame}
@@ -411,14 +419,18 @@ Yes. If all the data lie between 0 and 0.5, the bars need a height of about 2 to
 :::
 
 ::: {.frame .computing}
-With `freq = FALSE` the histogram shows density. How can we check that the total area is 1?
+Make the density yourself, for bins 5 grams wide. How can we check that the total area is 1?
 
 ```{r}
 #| label: r04-5
 #| eval: false
-h <- hist(w, plot = FALSE)
-h$density
-sum(h$density * diff(h$breaks))
+bars <- muffins |>
+  count(bin = cut_width(weight, 5,
+                        boundary = 100)) |>
+  mutate(proportion = n / sum(n),
+         density = proportion / 5)
+bars
+bars |> summarise(area = sum(density * 5))
 ```
 
 ---
@@ -428,7 +440,7 @@ sum(h$density * diff(h$breaks))
 #| echo: false
 ```
 
-Multiply each height by its width, which is what `diff` finds, and add. It is 1.
+`cut_width` puts each muffin into its bin. The density is the proportion divided by the width. Multiply each height by its width again, and add. It is 1.
 :::
 
 ::: {.frame}
@@ -521,14 +533,15 @@ How do we draw boxes side by side?
 #| label: r04-6
 #| eval: false
 set.seed(4)
-d <- data.frame(
+batch <- tibble(
   flavour = rep(c("bran", "carrot", "lemon"),
                 each = 30),
   weight = rnorm(90, mean = rep(
              c(90, 107, 96), each = 30),
              sd = 6))
-boxplot(weight ~ flavour, data = d,
-        col = "#f6b3c8")
+batch |>
+  ggplot(aes(x = flavour, y = weight)) +
+  geom_boxplot(fill = "#f6b3c8")
 ```
 
 ---
@@ -539,7 +552,7 @@ boxplot(weight ~ flavour, data = d,
 #| fig-alt: "Three side-by-side box plots of simulated weights, with carrot the heaviest."
 ```
 
-Read the `~` as "by": weight by flavour. We shall meet it again when we draw lines.
+Flavour goes across, weight goes up, and `geom_boxplot` draws one box for each flavour.
 :::
 
 ::: {.frame}

@@ -299,11 +299,16 @@ Follow one long sample of dice. Draw the running mean.
 ```{r}
 #| label: r14-3
 #| eval: false
+library(tidyverse)
 set.seed(10)
-x <- sample(1:6, 2000, replace = TRUE)
-plot(cumsum(x) / seq_along(x), type = "l",
-     xlab = "rolls", ylab = "mean so far")
-abline(h = 3.5, col = "#d81e5b", lwd = 2)
+tibble(roll = 1:2000,
+       die = sample(1:6, 2000, replace = TRUE),
+       so_far = cumsum(die) / roll) |>
+  ggplot(aes(x = roll, y = so_far)) +
+  geom_hline(yintercept = 3.5, linewidth = 1,
+             colour = "#d81e5b") +
+  geom_line() +
+  labs(x = "rolls", y = "mean so far")
 ```
 
 ---
@@ -378,14 +383,16 @@ Make the bell grow out of the skewed waits.
 #| label: r14-4
 #| eval: false
 set.seed(10)
-par(mfrow = c(1, 2))
-for (n in c(2, 40)) {
-  m <- replicate(5000,
-         mean(rexp(n, rate = 1/10)))
-  hist(m, breaks = 40, main = paste("n =", n),
-       col = "#d81e5b", border = "white",
-       xlab = "mean wait")
-}
+mean_wait <- function(n)
+  mean(rexp(n, rate = 1/10))
+expand_grid(n = c(2, 40), sample = 1:5000) |>
+  mutate(wait = map_dbl(n, mean_wait)) |>
+  ggplot(aes(x = wait)) +
+  geom_histogram(bins = 40,
+                 fill = "#d81e5b") +
+  facet_wrap(~n, scales = "free",
+             labeller = label_both) +
+  labs(x = "mean wait")
 ```
 
 ---

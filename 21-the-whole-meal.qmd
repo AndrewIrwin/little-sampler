@@ -145,15 +145,16 @@ You have the R names for your tools as well. Can you match them to the errands?
 ```{r}
 #| label: r21-1
 #| eval: false
-tools <- c(
-  "one mean"          = "t.test(x, mu = 25)",
-  "two means"         = "t.test(y ~ group)",
-  "pairs"             = "t.test(new - old)",
-  "one proportion"    = "prop.test(k, n)",
-  "counts or a table" = "chisq.test(counts)",
-  "several means"     = "aov(y ~ group)",
-  "a line"            = "lm(y ~ x)")
-as.matrix(tools)
+library(tidyverse)
+tribble(
+  ~errand,             ~tool,
+  "one mean",          "t.test(x, mu = 25)",
+  "two means",         "t.test(y ~ group)",
+  "pairs",             "t.test(new - old)",
+  "one proportion",    "prop.test(k, n)",
+  "counts or a table", "chisq.test(counts)",
+  "several means",     "aov(y ~ group)",
+  "a line",            "lm(y ~ x)")
 ```
 
 ---
@@ -332,6 +333,7 @@ How would you be honest about your computing?
 #| label: r21-4
 #| eval: false
 R.version.string
+packageVersion("tidyverse")
 ```
 
 ---
@@ -341,7 +343,7 @@ R.version.string
 #| echo: false
 ```
 
-I would keep the program that did the work, write down the version, set the seed, and give all of it to anybody who asks. Then they can cook the same dish.
+I would keep the program that did the work, write down the versions of R and of its packages, set the seed, and give all of it to anybody who asks. Then they can cook the same dish.
 :::
 
 ::: {.frame}

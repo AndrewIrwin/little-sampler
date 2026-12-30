@@ -161,11 +161,16 @@ Will you flip a coin a million times?
 ```{r}
 #| label: r06-1
 #| eval: false
+library(tidyverse)
 set.seed(1)
-flips <- sample(c("H", "T"), 1e6,
-                replace = TRUE)
-for (n in c(10, 100, 1000, 1e6))
-  cat(n, mean(flips[1:n] == "H"), "\n")
+coin <- tibble(
+  flip = 1:1e6,
+  side = sample(c("H", "T"), 1e6,
+                replace = TRUE),
+  heads = cumsum(side == "H"),
+  proportion = heads / flip)
+coin |>
+  filter(flip %in% c(10, 100, 1000, 1e6))
 ```
 
 ---
@@ -175,7 +180,7 @@ for (n in c(10, 100, 1000, 1e6))
 #| echo: false
 ```
 
-Gladly, if R does it. The proportion of heads wanders at first and then settles close to a half. The mean of true-or-false answers is the proportion that are true.
+Gladly, if R does it. `cumsum` keeps a running count of the heads, and `filter` keeps only the rows we ask for. The proportion of heads wanders at first and then settles close to a half.
 :::
 
 ::: {.frame .computing}
@@ -184,9 +189,10 @@ How far is the *number* of heads from exactly half?
 ```{r}
 #| label: r06-2
 #| eval: false
-for (n in c(10, 100, 1000, 1e6))
-  cat(n, sum(flips[1:n] == "H") - n / 2,
-      "\n")
+coin |>
+  mutate(extra = heads - flip / 2) |>
+  filter(flip %in% c(10, 100, 1000, 1e6)) |>
+  select(flip, extra)
 ```
 
 ---
@@ -315,9 +321,10 @@ Who will write down all 36 outcomes?
 ```{r}
 #| label: r06-3
 #| eval: false
-rolls <- expand.grid(red = 1:6, blue = 1:6)
+rolls <- expand_grid(red = 1:6, blue = 1:6) |>
+  mutate(total = red + blue)
 nrow(rolls)
-table(rolls$red + rolls$blue)
+rolls |> count(total)
 ```
 
 ---
@@ -327,7 +334,7 @@ table(rolls$red + rolls$blue)
 #| echo: false
 ```
 
-`expand.grid` makes every pair. The second row counts the ways to make each sum, and 7 has six ways.
+`expand_grid` makes every pair. Then `count` finds the ways to make each total, and 7 has six ways.
 :::
 
 ::: {.frame .computing}
@@ -336,7 +343,7 @@ Then what is this?
 ```{r}
 #| label: r06-4
 #| eval: false
-mean(rolls$red + rolls$blue == 7)
+mean(rolls$total == 7)
 ```
 
 ---
@@ -346,7 +353,7 @@ mean(rolls$red + rolls$blue == 7)
 #| echo: false
 ```
 
-The proportion of the 36 outcomes with a sum of 7, which is $1/6$.
+The proportion of the 36 outcomes with a total of 7, which is $1/6$. The mean of true-or-false answers is the proportion that are true.
 :::
 
 ## Not, or, and {.unnumbered}

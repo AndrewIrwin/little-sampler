@@ -563,13 +563,15 @@ Neither gives our quartiles, 3 and 10. R includes the median in both halves, and
 :::
 
 ::: {.frame .computing}
-Will R draw the box?
+Will R draw the box? `aes` says which variable goes where, and `geom` says what to draw.
 
 ```{r}
 #| label: r03-5
 #| eval: false
-boxplot(m, horizontal = TRUE,
-        col = "#f6b3c8", xlab = "raisins")
+library(tidyverse)
+tibble(raisins = m) |>
+  ggplot(aes(x = raisins)) +
+  geom_boxplot(fill = "#f6b3c8")
 ```
 
 ---
@@ -580,7 +582,7 @@ boxplot(m, horizontal = TRUE,
 #| fig-alt: "Box plot of eleven muffins with one dot far to the right at 30."
 ```
 
-Yes, and it sets the 30 apart, because even with R's quartiles it is past the fence.
+Yes, and it sets the 30 apart, because even with R's quartiles it is past the fence. The numbers up the side mean nothing here, since there is only one box.
 :::
 
 ## How strange are you? {.unnumbered}

@@ -473,11 +473,15 @@ Give 200 students a keenness score that nobody has measured. Then let the coin m
 ```{r}
 #| label: r05-4
 #| eval: false
+library(tidyverse)
 set.seed(8)
-keen <- rnorm(200, mean = 50, sd = 10)
-group <- sample(rep(c("breakfast", "none"),
-                    each = 100))
-tapply(keen, group, mean)
+students <- tibble(
+  keen = rnorm(200, mean = 50, sd = 10),
+  group = sample(rep(c("breakfast", "none"),
+                     each = 100)))
+students |>
+  group_by(group) |>
+  summarise(mean_keen = mean(keen))
 ```
 
 ---
@@ -487,7 +491,7 @@ tapply(keen, group, mean)
 #| echo: false
 ```
 
-The two groups have nearly the same mean keenness, although the coin knew nothing about it. `tapply` finds the mean in each group.
+The two groups have nearly the same mean keenness, although the coin knew nothing about it. `group_by` splits the table, and then `summarise` finds the mean in each group.
 :::
 
 ::: {.frame .computing}
@@ -496,9 +500,12 @@ What if there had been only four students?
 ```{r}
 #| label: r05-5
 #| eval: false
-tapply(keen[1:4],
-       c("breakfast", "breakfast",
-         "none", "none"), mean)
+tibble(
+  keen = students$keen[1:4],
+  group = c("breakfast", "breakfast",
+            "none", "none")) |>
+  group_by(group) |>
+  summarise(mean_keen = mean(keen))
 ```
 
 ---

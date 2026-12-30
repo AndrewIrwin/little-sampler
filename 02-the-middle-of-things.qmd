@@ -382,9 +382,12 @@ Is there an R command for the mode?
 ```{r}
 #| label: r02-4
 #| eval: false
-flavour <- c("bran", "carrot", "bran",
-             "bran", "lemon")
-sort(table(flavour), decreasing = TRUE)
+library(tidyverse)
+muffins <- tibble(
+  flavour = c("bran", "carrot", "bran",
+              "bran", "lemon"))
+muffins |>
+  count(flavour, sort = TRUE)
 ```
 
 ---

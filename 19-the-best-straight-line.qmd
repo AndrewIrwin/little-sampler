@@ -44,10 +44,14 @@ Draw the five students.
 ```{r}
 #| label: r19-1
 #| eval: false
-hours <- c(1, 2, 3, 4, 5)
-mark  <- c(2, 4, 5, 4, 5)
-plot(hours, mark, pch = 19, cex = 1.5,
-     col = "#d81e5b", ylim = c(0, 6))
+library(tidyverse)
+students <- tibble(
+  hours = c(1, 2, 3, 4, 5),
+  mark  = c(2, 4, 5, 4, 5))
+students |>
+  ggplot(aes(x = hours, y = mark)) +
+  geom_point(size = 3, colour = "#d81e5b") +
+  ylim(0, 6)
 ```
 
 ---
@@ -171,8 +175,11 @@ What does R call the correlation?
 ```{r}
 #| label: r19-2
 #| eval: false
-cor(hours, mark)
-sum(scale(hours) * scale(mark)) / 4
+z <- function(x) (x - mean(x)) / sd(x)
+students |>
+  summarise(
+    r = cor(hours, mark),
+    by_hand = sum(z(hours) * z(mark)) / 4)
 ```
 
 ---
@@ -182,7 +189,7 @@ sum(scale(hours) * scale(mark)) / 4
 #| echo: false
 ```
 
-`cor`. The second line is the definition: `scale` makes z-scores, and we divide the sum of products by $n - 1$.
+`cor`. The second one is the definition: we make the z-scores, multiply them in pairs, add, and divide by $n - 1$.
 :::
 
 ::: {.frame}
@@ -241,14 +248,20 @@ R keeps Anscombe's data in a cupboard, under the name `anscombe`. Follow his adv
 ```{r}
 #| label: r19-3
 #| eval: false
-par(mfrow = c(2, 2), mar = c(2, 2, 2, 1))
-for (i in 1:4) {
-  x <- anscombe[[i]]
-  y <- anscombe[[i + 4]]
-  plot(x, y, pch = 19, col = "#d81e5b",
-       main = paste("r =", round(cor(x, y), 2)))
-  abline(lm(y ~ x))
-}
+four <- anscombe |>
+  pivot_longer(everything(),
+    names_to = c(".value", "set"),
+    names_pattern = "(.)(.)")
+four |>
+  group_by(set) |>
+  summarise(r = cor(x, y),
+            slope = coef(lm(y ~ x))[2])
+four |>
+  ggplot(aes(x, y)) +
+  geom_point(colour = "#d81e5b") +
+  geom_smooth(method = "lm", se = FALSE,
+              colour = "black") +
+  facet_wrap(~set)
 ```
 
 ---
@@ -260,7 +273,7 @@ for (i in 1:4) {
 #| fig-height: 5
 ```
 
-A cloud, a curve, a stray dot, and a column. All have the same $r$ and the same line. I would never have known.
+A cloud, a curve, a stray dot, and a column. All have the same $r$ and the same line. I would never have known. (The columns are called `x1`, `y1`, `x2`, and so on. `pivot_longer` splits each name into a letter and the number of its set.)
 :::
 
 ::: {.frame}
@@ -401,7 +414,7 @@ How do we ask for the best line?
 ```{r}
 #| label: r19-4
 #| eval: false
-fit <- lm(mark ~ hours)
+fit <- lm(mark ~ hours, data = students)
 coef(fit)
 residuals(fit)
 sum(residuals(fit)^2)
@@ -495,7 +508,7 @@ Must we multiply it out ourselves?
 ```{r}
 #| label: r19-5
 #| eval: false
-predict(fit, data.frame(hours = c(4, 100)))
+predict(fit, tibble(hours = c(4, 100)))
 ```
 
 ---
@@ -592,11 +605,14 @@ Look at a line that is wrong.
 ```{r}
 #| label: r19-6
 #| eval: false
-x <- 1:20
-y <- x^2
-plot(x, residuals(lm(y ~ x)), pch = 19,
-     col = "#d81e5b", ylab = "residual")
-abline(h = 0, lty = 2)
+curve <- tibble(x = 1:20, y = x^2)
+curve |>
+  mutate(residual =
+           residuals(lm(y ~ x))) |>
+  ggplot(aes(x = x, y = residual)) +
+  geom_point(colour = "#d81e5b") +
+  geom_hline(yintercept = 0,
+             linetype = "dashed")
 ```
 
 ---
@@ -707,12 +723,14 @@ Give 1000 drivers the *same* true risk. Take the ten worst of this year, and loo
 #| label: r19-7
 #| eval: false
 set.seed(15)
-this_year <- rpois(1000, 2)
-next_year <- rpois(1000, 2)
-worst <- order(this_year,
-               decreasing = TRUE)[1:10]
-mean(this_year[worst])
-mean(next_year[worst])
+drivers <- tibble(
+  this_year = rpois(1000, 2),
+  next_year = rpois(1000, 2))
+drivers |>
+  slice_max(this_year, n = 10,
+            with_ties = FALSE) |>
+  summarise(this_year = mean(this_year),
+            next_year = mean(next_year))
 ```
 
 ---
@@ -722,7 +740,7 @@ mean(next_year[worst])
 #| echo: false
 ```
 
-They improved greatly, with no soup at all. They had only been unlucky.
+`slice_max` picks out the ten worst. They improved greatly, with no soup at all. They had only been unlucky.
 :::
 
 ::: {.closing}

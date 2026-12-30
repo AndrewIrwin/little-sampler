@@ -446,14 +446,15 @@ Draw quantile plots of 200 normal numbers and of 200 waits for the forgetful bus
 ```{r}
 #| label: r13-4
 #| eval: false
+library(tidyverse)
 set.seed(9)
-par(mfrow = c(1, 2))
-a <- rnorm(200)
-b <- rexp(200)
-qqnorm(a, main = "normal", col = "#d81e5b")
-qqline(a)
-qqnorm(b, main = "waits", col = "#d81e5b")
-qqline(b)
+tibble(normal = rnorm(200),
+       waits = rexp(200)) |>
+  pivot_longer(everything()) |>
+  ggplot(aes(sample = value)) +
+  geom_qq(colour = "#d81e5b") +
+  geom_qq_line() +
+  facet_wrap(~name, scales = "free")
 ```
 
 ---
@@ -464,7 +465,7 @@ qqline(b)
 #| fig-alt: "Two quantile plots: normal data along a straight line, and waiting times bending upward at the right."
 ```
 
-The first follows its line, except for a little trembling at the ends. The second bends upward at the right, because of the long tail.
+The first follows its line, except for a little trembling at the ends. The second bends upward at the right, because of the long tail. `pivot_longer` stacks the two columns into one, and `facet_wrap` then draws a picture for each.
 :::
 
 ::: {.frame}

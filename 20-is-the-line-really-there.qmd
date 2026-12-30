@@ -148,9 +148,11 @@ Can we have the slope, its standard error, $t$, and the p-value together?
 ```{r}
 #| label: r20-1
 #| eval: false
-hours <- c(1, 2, 3, 4, 5)
-mark  <- c(2, 4, 5, 4, 5)
-fit <- lm(mark ~ hours)
+library(tidyverse)
+students <- tibble(
+  hours = c(1, 2, 3, 4, 5),
+  mark  = c(2, 4, 5, 4, 5))
+fit <- lm(mark ~ hours, data = students)
 summary(fit)
 ```
 
@@ -213,10 +215,11 @@ Copy each student twenty times, and look at the slope again.
 ```{r}
 #| label: r20-3
 #| eval: false
-big <- data.frame(hours = rep(hours, 20),
-                  mark = rep(mark, 20))
-round(
-  coef(summary(lm(mark ~ hours, big))), 3)
+hundred <- students |>
+  slice(rep(1:5, times = 20))
+nrow(hundred)
+fit100 <- lm(mark ~ hours, data = hundred)
+round(coef(summary(fit100)), 3)
 ```
 
 ---
@@ -269,7 +272,7 @@ How does R tell the two guesses apart?
 ```{r}
 #| label: r20-4
 #| eval: false
-zoe <- data.frame(hours = 3)
+zoe <- tibble(hours = 3)
 predict(fit, zoe, interval = "confidence")
 predict(fit, zoe, interval = "prediction")
 ```
@@ -355,11 +358,14 @@ Let sleep raise marks, and let sleepy students study less. Studying itself does 
 #| label: r20-5
 #| eval: false
 set.seed(16)
-sleep <- rnorm(200, 7, 1)
-study <- sleep + rnorm(200)
-mark2 <- 5 * sleep + rnorm(200, sd = 3)
-round(coef(lm(mark2 ~ study)), 2)
-round(coef(lm(mark2 ~ study + sleep)), 2)
+sleepers <- tibble(
+  sleep = rnorm(200, 7, 1),
+  study = sleep + rnorm(200),
+  mark = 5 * sleep + rnorm(200, sd = 3))
+round(coef(lm(mark ~ study,
+              data = sleepers)), 2)
+round(coef(lm(mark ~ study + sleep,
+              data = sleepers)), 2)
 ```
 
 ---

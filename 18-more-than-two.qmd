@@ -528,10 +528,11 @@ How do we give R three bakeries?
 ```{r}
 #| label: r18-5
 #| eval: false
-d <- data.frame(
+library(tidyverse)
+batch <- tibble(
   bakery  = rep(c("A", "B", "C"), each = 3),
   raisins = c(3, 4, 5, 6, 7, 8, 3, 4, 5))
-summary(aov(raisins ~ bakery, data = d))
+summary(aov(raisins ~ bakery, data = batch))
 ```
 
 ---
@@ -541,7 +542,7 @@ summary(aov(raisins ~ bakery, data = d))
 #| echo: false
 ```
 
-There is the `~` again: raisins by bakery. The first row is between and the second is within. I see 18, 6, 9, 1, and $F = 9$.
+Read the `~` as "by": raisins by bakery. We shall meet it again when we fit lines. The first row is between and the second is within. I see 18, 6, 9, 1, and $F = 9$.
 :::
 
 ::: {.frame}
@@ -575,10 +576,10 @@ Could we shuffle here too?
 #| label: r18-6
 #| eval: false
 set.seed(14)
-Fstat <- function(g)
-  anova(lm(d$raisins ~ g))$F[1]
+Fstat <- function(label)
+  anova(lm(batch$raisins ~ label))$F[1]
 mean(replicate(2000,
-  Fstat(sample(d$bakery))) >= 8.99)
+  Fstat(sample(batch$bakery))) >= 8.99)
 ```
 
 ---

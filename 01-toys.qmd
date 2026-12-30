@@ -222,12 +222,13 @@ Three: raisins, flavour, and weight.
 :::
 
 ::: {.frame .computing}
-A table of data is called a *data frame* in R. What is each argument here?
+For tables of data we fetch the *tidyverse*, a set of tools that work well together. It calls a table a *tibble*. What is each argument here?
 
 ```{r}
 #| label: r01-3
 #| eval: false
-muffins <- data.frame(
+library(tidyverse)
+muffins <- tibble(
   raisins = c(3, 5, 4, 8, 5),
   flavour = c("bran", "carrot", "bran",
               "carrot", "lemon"),
@@ -243,7 +244,7 @@ muffins
 #| echo: false
 ```
 
-One variable, which becomes one column. R numbers the rows by itself, so the name tags are free.
+One variable, which becomes one column. Under each name R tells us what lives there: `<dbl>` for numbers, and `<chr>` for words. It numbers the rows by itself, so the name tags are free.
 :::
 
 ::: {.frame .computing}
@@ -507,12 +508,13 @@ It is always 1, because that is all the muffins there are.
 :::
 
 ::: {.frame .computing}
-Who will count the flavours for us?
+Who will count the flavours for us? Read `|>` as "and then".
 
 ```{r}
 #| label: r01-6
 #| eval: false
-table(muffins$flavour)
+muffins |>
+  count(flavour)
 ```
 
 ---
@@ -522,7 +524,7 @@ table(muffins$flavour)
 #| echo: false
 ```
 
-`table` will.
+`count` will. Take the muffins, *and then* count them by flavour. The counts arrive in a column called `n`.
 :::
 
 ::: {.frame .computing}
@@ -531,7 +533,9 @@ And the proportions?
 ```{r}
 #| label: r01-7
 #| eval: false
-table(muffins$flavour) / nrow(muffins)
+muffins |>
+  count(flavour) |>
+  mutate(proportion = n / sum(n))
 ```
 
 ---
@@ -541,7 +545,7 @@ table(muffins$flavour) / nrow(muffins)
 #| echo: false
 ```
 
-`nrow` counts the rows, which is $n$ for a table. R divided every count by it at once.
+`mutate` adds a new column to the table. Here it is each count, divided by the sum of all the counts.
 :::
 
 ::: {.frame}

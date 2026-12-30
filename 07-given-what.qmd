@@ -87,15 +87,21 @@ No. They have the same top and different bottoms.
 :::
 
 ::: {.frame .computing}
-Put the 200 students in R. What does `margin = 1` do?
+Put the 200 students in R. `tribble` lets us type a table row by row. What does `group_by(dog)` do?
 
 ```{r}
 #| label: r07-1
 #| eval: false
-pets <- matrix(c(20, 40, 60, 80), nrow = 2,
-  dimnames = list(c("dog", "no dog"),
-                  c("cat", "no cat")))
-prop.table(pets, margin = 1)
+library(tidyverse)
+pets <- tribble(
+  ~dog,  ~cat,  ~n,
+  "yes", "yes", 20,
+  "yes", "no",  60,
+  "no",  "yes", 40,
+  "no",  "no",  80)
+pets |>
+  group_by(dog) |>
+  mutate(p = n / sum(n))
 ```
 
 ---
@@ -105,16 +111,18 @@ prop.table(pets, margin = 1)
 #| echo: false
 ```
 
-It makes each *row* add up to 1. So 0.25 is $P(\text{cat} \mid \text{dog})$.
+It makes `sum(n)` add up only the students in the same dog group. So the 0.25 in the first row is $P(\text{cat} \mid \text{dog})$. We group by what stands after the bar.
 :::
 
 ::: {.frame .computing}
-And `margin = 2`?
+And `group_by(cat)`?
 
 ```{r}
 #| label: r07-2
 #| eval: false
-round(prop.table(pets, margin = 2), 2)
+pets |>
+  group_by(cat) |>
+  mutate(p = n / sum(n))
 ```
 
 ---
@@ -124,7 +132,7 @@ round(prop.table(pets, margin = 2), 2)
 #| echo: false
 ```
 
-Now each *column* adds up to 1, and 0.33 is $P(\text{dog} \mid \text{cat})$. One number tells R which way the bar points.
+Now cat stands after the bar, and the 0.333 in the first row is $P(\text{dog} \mid \text{cat})$. One word tells R which way the bar points.
 :::
 
 ::: {.frame}
@@ -463,11 +471,13 @@ Draw it.
 ```{r}
 #| label: r07-5
 #| eval: false
-n <- 1:60
-plot(n, sapply(n, shared), type = "l",
-     lwd = 2, xlab = "people",
-     ylab = "P(shared birthday)")
-abline(h = 0.5, lty = 2)
+tibble(n = 1:60,
+       p = map_dbl(n, shared)) |>
+  ggplot(aes(x = n, y = p)) +
+  geom_line(linewidth = 1) +
+  geom_hline(yintercept = 0.5,
+             linetype = "dashed") +
+  labs(x = "people", y = "P(shared birthday)")
 ```
 
 ---
@@ -478,7 +488,7 @@ abline(h = 0.5, lty = 2)
 #| fig-alt: "A curve that rises from 0 to nearly 1 and crosses one half at 23 people."
 ```
 
-The curve crosses the half at 23. `sapply` asks the same question for each $n$.
+The curve crosses the half at 23. `map_dbl` asks the same question for each $n$, and collects the answers in a column.
 :::
 
 ## The kidney stones {.unnumbered}
@@ -536,13 +546,17 @@ Can the computer be fooled by the kidney stones?
 ```{r}
 #| label: r07-6
 #| eval: false
-cured <- c(A = 81, B = 234)
-small <- c(A = 87, B = 270)
-cured2 <- c(A = 192, B = 55)
-large <- c(A = 263, B = 80)
-round(cured / small, 2)
-round(cured2 / large, 2)
-round((cured + cured2) / (small + large), 2)
+stones <- tribble(
+  ~treatment, ~size,   ~cured, ~total,
+  "A",        "small",     81,     87,
+  "B",        "small",    234,    270,
+  "A",        "large",    192,    263,
+  "B",        "large",     55,     80)
+stones |>
+  mutate(rate = cured / total)
+stones |>
+  group_by(treatment) |>
+  summarise(rate = sum(cured) / sum(total))
 ```
 
 ---

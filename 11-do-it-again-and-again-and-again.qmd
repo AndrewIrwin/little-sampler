@@ -602,10 +602,10 @@ Compare the thousand crumbs with the Poisson.
 ```{r}
 #| label: r11-6
 #| eval: false
-k <- 0:6
-round(rbind(
-  crumbs  = dbinom(k, 1000, 0.003),
-  poisson = dpois(k, 3)), 4)
+library(tidyverse)
+tibble(k = 0:6,
+       crumbs = dbinom(k, 1000, 0.003),
+       poisson = dpois(k, 3))
 ```
 
 ---
