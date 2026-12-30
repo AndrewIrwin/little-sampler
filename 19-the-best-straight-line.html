@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>19&nbsp; The Best Straight Line – The Little Sampler</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./20-is-the-line-really-there.html" rel="next">
+<link href="./18-more-than-two.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-a1ef8fd9ef70a4cd54b3c2b00e6e5e30.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<script>
+// Apply the reader's saved choices before the page is drawn.
+for (const k of ["answers", "calculus", "computing"]) {
+  try { if (localStorage.getItem("sampler-hide-" + k) === "1") document.documentElement.classList.add("hide-" + k); } catch {}
+}
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./19-the-best-straight-line.html"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">The Best Straight Line</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">The Little Sampler</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/AndrewIrwin/little-sampler" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to read this book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-toys.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Toys</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-the-middle-of-things.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Middle of Things</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-how-far-from-home.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">How Far From Home?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-draw-it-first.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Draw It First</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-whom-did-you-ask.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Whom Did You Ask?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-shake-the-bag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Shake the Bag</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-given-what.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Given What?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-turning-it-around.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Turning It Around</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-counting-without-fingers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Counting Without Fingers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-numbers-from-chance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Numbers from Chance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-do-it-again-and-again-and-again.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Do It Again, and Again, and Again</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-between-any-two-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Between Any Two Numbers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-the-bell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">The Bell</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-the-average-of-averages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">The Average of Averages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-how-sure-are-you.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">How Sure Are You?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-suppose-nothing-is-going-on.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Suppose Nothing Is Going On</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-two-bowls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Two Bowls</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-more-than-two.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">More Than Two</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-the-best-straight-line.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">The Best Straight Line</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-is-the-line-really-there.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Is the Line Really There?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-the-whole-meal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">The Whole Meal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The laws, all together</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Three small tables</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">The Best Straight Line</span></h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="before-you-begin" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="before-you-begin">Before you begin</h2>
+<p>You need means, standard deviations, and z-scores from chapters 2 and 3, and the scatterplot from the end of chapter 4. You should know that the line <span class="math inline">y = a + bx</span> has slope <span class="math inline">b</span> and crosses the <span class="math inline">y</span>-axis at <span class="math inline">a</span>. The shaded questions find the best line with derivatives, one letter at a time.</p>
+</section>
+<section id="let-us-begin" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="let-us-begin">Let us begin</h2>
+<div id="q-19-1" class="frame">
+<div class="num">
+<a href="#q-19-1">19.1</a>
+</div>
+<div class="question">
+<p>Here are five students, with the hours that each one studied and the mark that each one got on a small quiz.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>hours <span class="math inline">x</span></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>mark <span class="math inline">y</span></td>
+<td>2</td>
+<td>4</td>
+<td>5</td>
+<td>4</td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<p>What should we do first?</p>
+</div>
+<div class="answer">
+<p>Draw it.</p>
+</div>
+</div>
+<div id="q-19-2" class="frame">
+<div class="num">
+<a href="#q-19-2">19.2</a>
+</div>
+<div class="question">
+<p>What do you see?</p>
+<p><img src="figures/scatter.svg" class="img-fluid" alt="Five dots: hours 1 to 5 against marks 2, 4, 5, 4, 5."></p>
+</div>
+<div class="answer">
+<p>The dots climb to the right. Those who studied more tended to do better.</p>
+</div>
+</div>
+<div id="q-19-3" class="frame">
+<div class="num">
+<a href="#q-19-3">19.3</a>
+</div>
+<div class="question">
+<p>What are four things to say about a scatterplot?</p>
+</div>
+<div class="answer">
+<p>Its direction, its shape, how tightly the dots hang together, and anything odd.</p>
+</div>
+</div>
+<div id="q-19-4" class="frame computing">
+<div class="num">
+<a href="#q-19-4">19.4 R</a>
+</div>
+<div class="question">
+<p>Draw the five students.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>hours <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>, <span class="dv">3</span>, <span class="dv">4</span>, <span class="dv">5</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>mark  <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">4</span>, <span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">5</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(hours, mark, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">cex =</span> <span class="fl">1.5</span>,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"#d81e5b"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">6</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="answer">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="19-the-best-straight-line_files/figure-html/unnamed-chunk-1-1.svg" class="img-fluid figure-img" alt="Scatterplot of five marks against hours studied, rising to the right." width="480"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>First across, and then up. The dots climb.</p>
+</div>
+</div>
+<div id="q-19-5" class="frame">
+<div class="num">
+<a href="#q-19-5">19.5</a>
+</div>
+<div class="question">
+<p>What are the means?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">\bar{x} = 3</span> and <span class="math inline">\bar{y} = 4</span>.</p>
+</div>
+</div>
+<div id="q-19-6" class="frame">
+<div class="num">
+<a href="#q-19-6">19.6</a>
+</div>
+<div class="question">
+<p>What are the deviations of <span class="math inline">x</span>, and of <span class="math inline">y</span>?</p>
+</div>
+<div class="answer">
+<p><span class="data">(−2 −1 0 1 2)</span> and <span class="data">(−2 0 1 0 1).</span></p>
+</div>
+</div>
+<div id="q-19-7" class="frame">
+<div class="num">
+<a href="#q-19-7">19.7</a>
+</div>
+<div class="question">
+<p>The first student is below the mean in both. Multiply the two deviations.</p>
+</div>
+<div class="answer">
+<p><span class="math inline">(-2) \times (-2) = 4</span>. It is positive.</p>
+</div>
+</div>
+<div id="q-19-8" class="frame">
+<div class="num">
+<a href="#q-19-8">19.8</a>
+</div>
+<div class="question">
+<p>What if someone is above in both?</p>
+</div>
+<div class="answer">
+<p>Positive again.</p>
+</div>
+</div>
+<div id="q-19-9" class="frame">
+<div class="num">
+<a href="#q-19-9">19.9</a>
+</div>
+<div class="question">
+<p>And above in one but below in the other?</p>
+</div>
+<div class="answer">
+<p>Negative.</p>
+</div>
+</div>
+<div id="q-19-10" class="frame">
+<div class="num">
+<a href="#q-19-10">19.10</a>
+</div>
+<div class="question">
+<p>So what does the sum of the products tell us?</p>
+</div>
+<div class="answer">
+<p>Whether the two variables tend to move together or against each other.</p>
+</div>
+</div>
+<div id="q-19-11" class="frame">
+<div class="num">
+<a href="#q-19-11">19.11</a>
+</div>
+<div class="question">
+<p>What is it here?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">4 + 0 + 0 + 0 + 2 = 6</span>. Together.</p>
+</div>
+</div>
+<div id="q-19-12" class="frame">
+<div class="num">
+<a href="#q-19-12">19.12</a>
+</div>
+<div class="question">
+<p>If we measured the hours in minutes, what would become of the 6?</p>
+</div>
+<div class="answer">
+<p>It would be 360, and nobody would have studied any more.</p>
+</div>
+</div>
+<div id="q-19-13" class="frame">
+<div class="num">
+<a href="#q-19-13">19.13</a>
+</div>
+<div class="question">
+<p>How do we get rid of units?</p>
+</div>
+<div class="answer">
+<p>With z-scores!</p>
+</div>
+</div>
+<div id="q-19-14" class="frame">
+<div class="num">
+<a href="#q-19-14">19.14</a>
+</div>
+<div class="question">
+<p>Multiply the z-scores, add, and divide by <span class="math inline">n - 1</span>. That is the <em>correlation</em>, <span class="math inline">r</span>. Write it.</p>
+</div>
+<div class="answer">
+<p><span class="math inline">r = \dfrac{1}{n - 1} \sum \left(\dfrac{x - \bar{x}}{s_x}\right)\left(\dfrac{y - \bar{y}}{s_y}\right)</span></p>
+</div>
+</div>
+<div id="q-19-15" class="frame">
+<div class="num">
+<a href="#q-19-15">19.15</a>
+</div>
+<div class="question">
+<p><span class="math inline">\sum (x - \bar{x})^2 = 10</span> and <span class="math inline">\sum (y - \bar{y})^2 = 6</span>. There is a shorter way: <span class="math inline">r = \dfrac{6}{\sqrt{10 \times 6}}</span>.</p>
+</div>
+<div class="answer">
+<p>That is about 0.77.</p>
+</div>
+</div>
+<div id="q-19-16" class="frame">
+<div class="num">
+<a href="#q-19-16">19.16</a>
+</div>
+<div class="question">
+<p>What is the greatest that <span class="math inline">r</span> can be?</p>
+</div>
+<div class="answer">
+<p>1, when the dots lie exactly on a rising line.</p>
+</div>
+</div>
+<div id="q-19-17" class="frame">
+<div class="num">
+<a href="#q-19-17">19.17</a>
+</div>
+<div class="question">
+<p>And the least?</p>
+</div>
+<div class="answer">
+<p>−1, on a falling line.</p>
+</div>
+</div>
+<div id="q-19-18" class="frame computing">
+<div class="num">
+<a href="#q-19-18">19.18 R</a>
+</div>
+<div class="question">
+<p>What does R call the correlation?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cor</span>(hours, mark)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">scale</span>(hours) <span class="sc">*</span> <span class="fu">scale</span>(mark)) <span class="sc">/</span> <span class="dv">4</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="answer">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 0.7745967
+#&gt; [1] 0.7745967</code></pre>
+</div>
+</div>
+<p><code>cor</code>. The second line is the definition: <code>scale</code> makes z-scores, and we divide the sum of products by <span class="math inline">n - 1</span>.</p>
+</div>
+</div>
+<div id="q-19-19" class="frame">
+<div class="num">
+<a href="#q-19-19">19.19</a>
+</div>
+<div class="question">
+<p>Match these pictures with −0.9, 0, 0.5, and 0.95.</p>
+<p><img src="figures/four-correlations.svg" class="img-fluid" alt="Four scatterplots: a tight rising cloud, a loose rising cloud, a shapeless cloud, and a tight falling cloud."></p>
+</div>
+<div class="answer">
+<p>From left to right: 0.95, 0.5, 0, and −0.9.</p>
+</div>
+</div>
+<div id="q-19-20" class="frame">
+<div class="num">
+<a href="#q-19-20">19.20</a>
+</div>
+<div class="question">
+<p>Does <span class="math inline">r</span> change if we swap <span class="math inline">x</span> and <span class="math inline">y</span>?</p>
+</div>
+<div class="answer">
+<p>No.&nbsp;The products are the same.</p>
+</div>
+</div>
+<div id="q-19-21" class="frame">
+<div class="num">
+<a href="#q-19-21">19.21</a>
+</div>
+<div class="question">
+<p>Does <span class="math inline">r = 0</span> mean that the variables are not related?</p>
+</div>
+<div class="answer">
+<p>Let me think of <span class="data">(−2 4),</span> <span class="data">(−1 1),</span> <span class="data">(0 0),</span> <span class="data">(1 1),</span> <span class="data">(2 4).</span></p>
+</div>
+</div>
+<div id="q-19-22" class="frame">
+<div class="num">
+<a href="#q-19-22">19.22</a>
+</div>
+<div class="question">
+<p>Those are the points of <span class="math inline">y = x^2</span>. What is <span class="math inline">r</span>?</p>
+</div>
+<div class="answer">
+<p>The products cancel, so <span class="math inline">r = 0</span>. And yet <span class="math inline">x</span> tells me <span class="math inline">y</span> exactly!</p>
+</div>
+</div>
+<div id="q-19-23" class="frame">
+<div class="num">
+<a href="#q-19-23">19.23</a>
+</div>
+<div class="question">
+<p>So what does <span class="math inline">r</span> measure?</p>
+</div>
+<div class="answer">
+<p>How nearly the dots lie along a <em>straight</em> line, and nothing else.</p>
+</div>
+</div>
+<div id="q-19-24" class="frame">
+<div class="num">
+<a href="#q-19-24">19.24</a>
+</div>
+<div class="question">
+<p>Four famous data sets by Francis Anscombe all have the same means, the same spreads, and <span class="math inline">r = 0.82</span>. One is a cloud, one is a curve, one is a line with one stray dot, and one is a column with one stray dot. What is his advice?</p>
+</div>
+<div class="answer">
+<p>Draw the picture.</p>
+</div>
+</div>
+<div id="q-19-25" class="frame computing">
+<div class="num">
+<a href="#q-19-25">19.25 R</a>
+</div>
+<div class="question">
+<p>R keeps Anscombe’s data in a cupboard, under the name <code>anscombe</code>. Follow his advice.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">2</span>, <span class="dv">1</span>))</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>) {</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> anscombe[[i]]</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  y <span class="ot">&lt;-</span> anscombe[[i <span class="sc">+</span> <span class="dv">4</span>]]</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>(x, y, <span class="at">pch =</span> <span class="dv">19</span>, <span class="at">col =</span> <span class="st">"#d81e5b"</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>       <span class="at">main =</span> <span class="fu">paste</span>(<span class="st">"r ="</span>, <span class="fu">round</span>(<span class="fu">cor</span>(x, y), <span class="dv">2</span>)))</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">abline</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x))</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="answer">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="19-the-best-straight-line_files/figure-html/unnamed-chunk-3-1.svg" class="img-fluid figure-img" alt="The four Anscombe data sets, each with the same fitted line." width="480"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>A cloud, a curve, a stray dot, and a column. All have the same <span class="math inline">r</span> and the same line. I would never have known.</p>
+</div>
+</div>
+<div id="q-19-26" class="frame">
+<div class="num">
+<a href="#q-19-26">19.26</a>
+</div>
+<div class="question">
+<p>In a hundred cities, the number of churches and the number of robberies have a high correlation. Does prayer lead to robbery?</p>
+</div>
+<div class="answer">
+<p>No.&nbsp;Big cities have more of everything.</p>
+</div>
+</div>
+<div class="law">
+<p><strong>The Law of the Third Thing</strong></p>
+<p>Correlation is not causation. <span class="math inline">x</span> may move <span class="math inline">y</span>, <span class="math inline">y</span> may move <span class="math inline">x</span>, or something else may move them both.</p>
+</div>
+</section>
+<section id="which-line" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="which-line">Which line?</h2>
+<div id="q-19-27" class="frame">
+<div class="num">
+<a href="#q-19-27">19.27</a>
+</div>
+<div class="question">
+<p>Draw a line through the five dots. Is your line the same as mine?</p>
+</div>
+<div class="answer">
+<p>Probably not. Which one is better?</p>
+</div>
+</div>
+<div id="q-19-28" class="frame">
+<div class="num">
+<a href="#q-19-28">19.28</a>
+</div>
+<div class="question">
+<p>What would you use a line for?</p>
+</div>
+<div class="answer">
+<p>To predict <span class="math inline">y</span> when I know <span class="math inline">x</span>.</p>
+</div>
+</div>
+<div id="q-19-29" class="frame">
+<div class="num">
+<a href="#q-19-29">19.29</a>
+</div>
+<div class="question">
+<p>Then a good line is one with?</p>
+</div>
+<div class="answer">
+<p>Small mistakes.</p>
+</div>
+</div>
+<div id="q-19-30" class="frame">
+<div class="num">
+<a href="#q-19-30">19.30</a>
+</div>
+<div class="question">
+<p>We write the line as <span class="math inline">\hat{y} = a + bx</span>. What is the hat for?</p>
+</div>
+<div class="answer">
+<p>It marks a guess. <span class="math inline">\hat{y}</span> is what the line says, and <span class="math inline">y</span> is what happened.</p>
+</div>
+</div>
+<div id="q-19-31" class="frame">
+<div class="num">
+<a href="#q-19-31">19.31</a>
+</div>
+<div class="question">
+<p>Try <span class="math inline">\hat{y} = 1 + x</span>. What does it guess for the five students?</p>
+</div>
+<div class="answer">
+<p><span class="data">(2 3 4 5 6).</span></p>
+</div>
+</div>
+<div id="q-19-32" class="frame">
+<div class="num">
+<a href="#q-19-32">19.32</a>
+</div>
+<div class="question">
+<p>What are its mistakes, <span class="math inline">y - \hat{y}</span>?</p>
+</div>
+<div class="answer">
+<p><span class="data">(0 1 1 −1 −1).</span></p>
+</div>
+</div>
+<div id="q-19-33" class="frame">
+<div class="num">
+<a href="#q-19-33">19.33</a>
+</div>
+<div class="question">
+<p>Those are the <em>residuals</em>. They add up to 0. Is the line perfect?</p>
+</div>
+<div class="answer">
+<p>No.&nbsp;The minus signs have fooled us before.</p>
+</div>
+</div>
+<div id="q-19-34" class="frame">
+<div class="num">
+<a href="#q-19-34">19.34</a>
+</div>
+<div class="question">
+<p>So?</p>
+</div>
+<div class="answer">
+<p>We square them. <span class="math inline">0 + 1 + 1 + 1 + 1 = 4</span>.</p>
+</div>
+</div>
+<div id="q-19-35" class="frame">
+<div class="num">
+<a href="#q-19-35">19.35</a>
+</div>
+<div class="question">
+<p>The <em>least squares</em> line is the one with the smallest such sum. Its slope is</p>
+<p><span class="math display">b = \frac{\sum (x - \bar{x})(y - \bar{y})}{\sum (x - \bar{x})^2}</span></p>
+<p>Find it.</p>
+</div>
+<div class="answer">
+<p><span class="math inline">6/10 = 0.6</span>.</p>
+</div>
+</div>
+<div id="q-19-36" class="frame">
+<div class="num">
+<a href="#q-19-36">19.36</a>
+</div>
+<div class="question">
+<p>The line goes through the point of means, <span class="math inline">(\bar{x}, \bar{y})</span>. So what is <span class="math inline">a</span>?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">4 = a + 0.6 \times 3</span>, so <span class="math inline">a = 2.2</span>.</p>
+</div>
+</div>
+<div id="q-19-37" class="frame">
+<div class="num">
+<a href="#q-19-37">19.37</a>
+</div>
+<div class="question">
+<p>What is the line?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">\hat{y} = 2.2 + 0.6x</span></p>
+<p><img src="figures/least-squares.svg" class="img-fluid" alt="The same five dots with the line 2.2 + 0.6 x, and dashed residuals from each dot to the line."></p>
+</div>
+</div>
+<div id="q-19-38" class="frame">
+<div class="num">
+<a href="#q-19-38">19.38</a>
+</div>
+<div class="question">
+<p>What does it guess for the five students, and what are the residuals?</p>
+</div>
+<div class="answer">
+<p>The guesses are <span class="data">(2.8 3.4 4 4.6 5.2),</span> and the residuals are <span class="data">(−0.8 0.6 1 −0.6 −0.2).</span></p>
+</div>
+</div>
+<div id="q-19-39" class="frame">
+<div class="num">
+<a href="#q-19-39">19.39</a>
+</div>
+<div class="question">
+<p>What is the sum of the squared residuals?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">0.64 + 0.36 + 1 + 0.36 + 0.04 = 2.4</span>. That is better than 4.</p>
+</div>
+</div>
+<div id="q-19-40" class="frame">
+<div class="num">
+<a href="#q-19-40">19.40</a>
+</div>
+<div class="question">
+<p>Could any other line beat 2.4?</p>
+</div>
+<div class="answer">
+<p>No.&nbsp;That is what “least” means.</p>
+</div>
+</div>
+<div id="q-19-41" class="frame computing">
+<div class="num">
+<a href="#q-19-41">19.41 R</a>
+</div>
+<div class="question">
+<p>How do we ask for the best line?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">lm</span>(mark <span class="sc">~</span> hours)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">coef</span>(fit)</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">residuals</span>(fit)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">residuals</span>(fit)<span class="sc">^</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="answer">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; (Intercept)       hours 
+#&gt;         2.2         0.6 
+#&gt;    1    2    3    4    5 
+#&gt; -0.8  0.6  1.0 -0.6 -0.2 
+#&gt; [1] 2.4</code></pre>
+</div>
+</div>
+<p><code>lm</code> stands for “linear model”. Read it as mark by hours. The intercept is 2.2, the slope is 0.6, and the squared mistakes add up to 2.4.</p>
+</div>
+</div>
+<div id="q-19-42" class="frame calculus">
+<div class="num">
+<a href="#q-19-42">19.42 ∫</a>
+</div>
+<div class="question">
+<p>Let <span class="math inline">S(a, b) = \sum (y - a - bx)^2</span>. Set the derivative with respect to <span class="math inline">a</span> equal to 0.</p>
+</div>
+<div class="answer">
+<p><span class="math inline">-2\sum (y - a - bx) = 0</span>, so <span class="math inline">\bar{y} = a + b\bar{x}</span>. The line must pass through the point of means.</p>
+</div>
+</div>
+<div id="q-19-43" class="frame calculus">
+<div class="num">
+<a href="#q-19-43">19.43 ∫</a>
+</div>
+<div class="question">
+<p>Put <span class="math inline">a = \bar{y} - b\bar{x}</span> back in. What is <span class="math inline">S</span> now?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">S(b) = \sum \left[(y - \bar{y}) - b(x - \bar{x})\right]^2</span></p>
+</div>
+</div>
+<div id="q-19-44" class="frame calculus">
+<div class="num">
+<a href="#q-19-44">19.44 ∫</a>
+</div>
+<div class="question">
+<p>Take the derivative with respect to <span class="math inline">b</span>, and set it equal to 0.</p>
+</div>
+<div class="answer">
+<p><span class="math inline">\sum (x - \bar{x})\left[(y - \bar{y}) - b(x - \bar{x})\right] = 0</span>, so <span class="math inline">b = \dfrac{\sum (x - \bar{x})(y - \bar{y})}{\sum (x - \bar{x})^2}</span>.</p>
+</div>
+</div>
+<div id="q-19-45" class="frame calculus">
+<div class="num">
+<a href="#q-19-45">19.45 ∫</a>
+</div>
+<div class="question">
+<p>If there were no <span class="math inline">x</span> at all, only <span class="math inline">\hat{y} = a</span>, what would least squares choose?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">\bar{y}</span>. We found that at the seesaw. The mean is the simplest regression line of all.</p>
+</div>
+</div>
+<div id="q-19-46" class="frame">
+<div class="num">
+<a href="#q-19-46">19.46</a>
+</div>
+<div class="question">
+<p>What does the slope 0.6 mean?</p>
+</div>
+<div class="answer">
+<p>Students who studied one hour more got, on average, 0.6 marks more.</p>
+</div>
+</div>
+<div id="q-19-47" class="frame">
+<div class="num">
+<a href="#q-19-47">19.47</a>
+</div>
+<div class="question">
+<p>May I say, “If you study one hour more, your mark will go up by 0.6”?</p>
+</div>
+<div class="answer">
+<p>Not from these data. Nobody assigned the hours.</p>
+</div>
+</div>
+<div id="q-19-48" class="frame">
+<div class="num">
+<a href="#q-19-48">19.48</a>
+</div>
+<div class="question">
+<p>What does the intercept 2.2 mean?</p>
+</div>
+<div class="answer">
+<p>It is the mark predicted for 0 hours.</p>
+</div>
+</div>
+<div id="q-19-49" class="frame">
+<div class="num">
+<a href="#q-19-49">19.49</a>
+</div>
+<div class="question">
+<p>What does the line predict for 4 hours?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">2.2 + 0.6 \times 4 = 4.6</span>.</p>
+</div>
+</div>
+<div id="q-19-50" class="frame">
+<div class="num">
+<a href="#q-19-50">19.50</a>
+</div>
+<div class="question">
+<p>What does it predict for 100 hours?</p>
+</div>
+<div class="answer">
+<p>62.2, on a quiz with 6 marks. And the student would be asleep.</p>
+</div>
+</div>
+<div id="q-19-51" class="frame computing">
+<div class="num">
+<a href="#q-19-51">19.51 R</a>
+</div>
+<div class="question">
+<p>Must we multiply it out ourselves?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">predict</span>(fit, <span class="fu">data.frame</span>(<span class="at">hours =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">100</span>)))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="answer">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;    1    2 
+#&gt;  4.6 62.2</code></pre>
+</div>
+</div>
+<p>No.&nbsp;But notice that R predicts for 100 hours without a word of warning. The Law of the Known Road is for us to keep.</p>
+</div>
+</div>
+<div class="law">
+<p><strong>The Law of the Known Road</strong></p>
+<p>A line is good only where the data were. Do not follow it into the woods.</p>
+</div>
+</section>
+<section id="how-good-is-the-line" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="how-good-is-the-line">How good is the line?</h2>
+<div id="q-19-52" class="frame">
+<div class="num">
+<a href="#q-19-52">19.52</a>
+</div>
+<div class="question">
+<p>If you did not know <span class="math inline">x</span>, what would you guess for each <span class="math inline">y</span>?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">\bar{y} = 4</span>, every time.</p>
+</div>
+</div>
+<div id="q-19-53" class="frame">
+<div class="num">
+<a href="#q-19-53">19.53</a>
+</div>
+<div class="question">
+<p>What is the sum of the squared mistakes then?</p>
+</div>
+<div class="answer">
+<p>6.</p>
+</div>
+</div>
+<div id="q-19-54" class="frame">
+<div class="num">
+<a href="#q-19-54">19.54</a>
+</div>
+<div class="question">
+<p>And with the line?</p>
+</div>
+<div class="answer">
+<p>2.4.</p>
+</div>
+</div>
+<div id="q-19-55" class="frame">
+<div class="num">
+<a href="#q-19-55">19.55</a>
+</div>
+<div class="question">
+<p>By what proportion did the line reduce the mistakes?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">(6 - 2.4)/6 = 0.6</span>.</p>
+</div>
+</div>
+<div id="q-19-56" class="frame">
+<div class="num">
+<a href="#q-19-56">19.56</a>
+</div>
+<div class="question">
+<p>That is <span class="math inline">r^2</span>. Check it.</p>
+</div>
+<div class="answer">
+<p><span class="math inline">0.77^2</span> is about 0.6. It is!</p>
+</div>
+</div>
+<div id="q-19-57" class="frame">
+<div class="num">
+<a href="#q-19-57">19.57</a>
+</div>
+<div class="question">
+<p>People say, “<span class="math inline">x</span> explains 60% of the variation in <span class="math inline">y</span>.” Is “explains” a good word?</p>
+</div>
+<div class="answer">
+<p>It is too proud. “Goes along with” would be more modest.</p>
+</div>
+</div>
+<div id="q-19-58" class="frame">
+<div class="num">
+<a href="#q-19-58">19.58</a>
+</div>
+<div class="question">
+<p>How would you check whether a straight line was the right idea?</p>
+</div>
+<div class="answer">
+<p>Plot the residuals against <span class="math inline">x</span>, and look for a pattern.</p>
+</div>
+</div>
+<div id="q-19-59" class="frame">
+<div class="num">
+<a href="#q-19-59">19.59</a>
+</div>
+<div class="question">
+<p>What pattern do we hope for?</p>
+</div>
+<div class="answer">
+<p>None. A dull cloud.</p>
+</div>
+</div>
+<div id="q-19-60" class="frame">
+<div class="num">
+<a href="#q-19-60">19.60</a>
+</div>
+<div class="question">
+<p>And if the residuals make a smile?</p>
+</div>
+<div class="answer">
+<p>Then the truth is curved, and the line has missed it.</p>
+</div>
+</div>
+<div id="q-19-61" class="frame computing">
+<div class="num">
+<a href="#q-19-61">19.61 R</a>
+</div>
+<div class="question">
+<p>Look at a line that is wrong.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">20</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> x<span class="sc">^</span><span class="dv">2</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(x, <span class="fu">residuals</span>(<span class="fu">lm</span>(y <span class="sc">~</span> x)), <span class="at">pch =</span> <span class="dv">19</span>,</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"#d81e5b"</span>, <span class="at">ylab =</span> <span class="st">"residual"</span>)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="dv">0</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="answer">
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="19-the-best-straight-line_files/figure-html/unnamed-chunk-6-1.svg" class="img-fluid figure-img" alt="Residuals that form a U shape around a dashed line at zero." width="480"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>The residuals make a smile. <span class="math inline">r</span> is 0.97 for these data, and still the line is the wrong idea.</p>
+</div>
+</div>
+<div id="q-19-62" class="frame">
+<div class="num">
+<a href="#q-19-62">19.62</a>
+</div>
+<div class="question">
+<p>And if they fan out like a trumpet?</p>
+</div>
+<div class="answer">
+<p>Then the line guesses well at one end and badly at the other.</p>
+</div>
+</div>
+<div id="q-19-63" class="frame">
+<div class="num">
+<a href="#q-19-63">19.63</a>
+</div>
+<div class="question">
+<p>One student studied 20 hours and got a mark of 0. What will that dot do to the line?</p>
+</div>
+<div class="answer">
+<p>It is far out to the right, so it pulls hard. The line may even turn downward.</p>
+</div>
+</div>
+<div id="q-19-64" class="frame">
+<div class="num">
+<a href="#q-19-64">19.64</a>
+</div>
+<div class="question">
+<p>Such a dot is <em>influential</em>. How can we find out how much it matters?</p>
+</div>
+<div class="answer">
+<p>Fit the line with it and without it, and show both.</p>
+</div>
+</div>
+</section>
+<section id="tall-fathers" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="tall-fathers">Tall fathers</h2>
+<div id="q-19-65" class="frame">
+<div class="num">
+<a href="#q-19-65">19.65</a>
+</div>
+<div class="question">
+<p>Write the slope with <span class="math inline">r</span> in it.</p>
+</div>
+<div class="answer">
+<p><span class="math inline">b = r\,\dfrac{s_y}{s_x}</span></p>
+</div>
+</div>
+<div id="q-19-66" class="frame">
+<div class="num">
+<a href="#q-19-66">19.66</a>
+</div>
+<div class="question">
+<p>Father and son have heights with the same mean and the same <span class="math inline">s</span>, and <span class="math inline">r = 0.5</span>. A father is 10 cm above the mean. What do we predict for his son?</p>
+</div>
+<div class="answer">
+<p>The slope is 0.5, so 5 cm above the mean.</p>
+</div>
+</div>
+<div id="q-19-67" class="frame">
+<div class="num">
+<a href="#q-19-67">19.67</a>
+</div>
+<div class="question">
+<p>So the sons of tall fathers are, on average, shorter than their fathers?</p>
+</div>
+<div class="answer">
+<p>Yes, though they are still taller than most.</p>
+</div>
+</div>
+<div id="q-19-68" class="frame">
+<div class="num">
+<a href="#q-19-68">19.68</a>
+</div>
+<div class="question">
+<p>Then after many generations everyone will be the same height.</p>
+</div>
+<div class="answer">
+<p>But that has not happened!</p>
+</div>
+</div>
+<div id="q-19-69" class="frame">
+<div class="num">
+<a href="#q-19-69">19.69</a>
+</div>
+<div class="question">
+<p>Look the other way. A son is 10 cm above the mean. What do we predict for his father?</p>
+</div>
+<div class="answer">
+<p>5 cm above the mean. The <em>fathers</em> of tall sons are shorter too!</p>
+</div>
+</div>
+<div id="q-19-70" class="frame">
+<div class="num">
+<a href="#q-19-70">19.70</a>
+</div>
+<div class="question">
+<p>So does anything shrink?</p>
+</div>
+<div class="answer">
+<p>No.&nbsp;To be very tall one needs tall parents <em>and</em> good luck, and the luck does not pass down.</p>
+</div>
+</div>
+<div id="q-19-71" class="frame">
+<div class="num">
+<a href="#q-19-71">19.71</a>
+</div>
+<div class="question">
+<p>This is <em>regression to the mean</em>, and it is how regression got its name. The ten worst drivers in town are given soup, and next year they have fewer accidents. Does soup improve driving?</p>
+</div>
+<div class="answer">
+<p>They were chosen in an unlucky year. They would have had fewer accidents anyway.</p>
+</div>
+</div>
+<div id="q-19-72" class="frame">
+<div class="num">
+<a href="#q-19-72">19.72</a>
+</div>
+<div class="question">
+<p>How could we find out about the soup?</p>
+</div>
+<div class="answer">
+<p>Take the twenty worst drivers, and flip a coin.</p>
+</div>
+</div>
+<div id="q-19-73" class="frame computing">
+<div class="num">
+<a href="#q-19-73">19.73 R</a>
+</div>
+<div class="question">
+<p>Give 1000 drivers the <em>same</em> true risk. Take the ten worst of this year, and look at them next year.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">15</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>this_year <span class="ot">&lt;-</span> <span class="fu">rpois</span>(<span class="dv">1000</span>, <span class="dv">2</span>)</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>next_year <span class="ot">&lt;-</span> <span class="fu">rpois</span>(<span class="dv">1000</span>, <span class="dv">2</span>)</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>worst <span class="ot">&lt;-</span> <span class="fu">order</span>(this_year,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>               <span class="at">decreasing =</span> <span class="cn">TRUE</span>)[<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>]</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(this_year[worst])</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(next_year[worst])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="answer">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 6.3
+#&gt; [1] 1.6</code></pre>
+</div>
+</div>
+<p>They improved greatly, with no soup at all. They had only been unlucky.</p>
+</div>
+</div>
+<div class="closing">
+<p>Measure two things about five friends. Draw the dots. Eat the leftover soup.</p>
+</div>
+</section>
+<section id="what-you-have-learned" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="what-you-have-learned">What you have learned</h2>
+<p>Draw the dots first. <em>Correlation</em> <span class="math inline">r</span>, between −1 and 1, says how closely the dots follow a straight line, and nothing about curves or causes. The <em>least squares</em> line <span class="math inline">\hat{y} = a + bx</span> makes the sum of squared residuals as small as possible, passes through the point of means, and has slope <span class="math inline">b = r\,s_y/s_x</span>. The number <span class="math inline">r^2</span> is the proportion by which the line reduces the squared mistakes. Look at the residuals for patterns, do not follow the line beyond the data, and expect extreme cases to be followed by more ordinary ones.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+{
+  const root = document.documentElement;
+  const main = document.querySelector("main.content");
+  const kinds = { answers: ".frame", calculus: ".calculus", computing: ".computing" };
+  const answers = [...document.querySelectorAll(".frame > .answer")];
+
+  // With answers hidden, each one becomes a button that shows itself.
+  const armAnswers = on => answers.forEach(a => {
+    a.classList.remove("shown");
+    if (on) { a.tabIndex = 0; a.setAttribute("role", "button"); a.setAttribute("aria-label", "Show the answer"); }
+    else ["tabindex", "role", "aria-label"].forEach(k => a.removeAttribute(k));
+  });
+  const reveal = a => {
+    if (!a || !root.classList.contains("hide-answers") || a.classList.contains("shown")) return false;
+    a.classList.add("shown");
+    ["role", "aria-label"].forEach(k => a.removeAttribute(k));
+    return true;
+  };
+
+  if (main && answers.length) {
+    const bar = document.createElement("div");
+    bar.className = "show-hide";
+    for (const [kind, sel] of Object.entries(kinds)) {
+      if (!document.querySelector(sel)) continue;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.id = "toggle-" + kind;
+      const label = () => { b.textContent = (root.classList.contains("hide-" + kind) ? "Show " : "Hide ") + kind; };
+      label();
+      b.onclick = () => {
+        // Keep the reader's place when things above it appear or vanish.
+        const top = bar.getBoundingClientRect().bottom;
+        const here = [...document.querySelectorAll(".frame:not(.calculus, .computing)")]
+          .find(f => f.getBoundingClientRect().bottom > top);
+        const y = here && here.getBoundingClientRect().top;
+        const off = root.classList.toggle("hide-" + kind);
+        if (kind === "answers") armAnswers(off);
+        label();
+        try { localStorage.setItem("sampler-hide-" + kind, off ? "1" : "0"); } catch {}
+        if (here && window.scrollY > 200) window.scrollBy({ top: here.getBoundingClientRect().top - y, behavior: "instant" });
+      };
+      bar.append(b);
+    }
+    const header = document.getElementById("title-block-header");
+    header ? header.after(bar) : main.prepend(bar);
+    armAnswers(root.classList.contains("hide-answers"));
+    main.addEventListener("click", e => reveal(e.target.closest(".answer")));
+    main.addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches(".answer") && reveal(e.target)) e.preventDefault();
+    });
+  }
+}
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/andrewirwin\.github\.io\/little-sampler\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./18-more-than-two.html" class="pagination-link" aria-label="More Than Two">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">More Than Two</span></span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./20-is-the-line-really-there.html" class="pagination-link" aria-label="Is the Line Really There?">
+        <span class="nav-page-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Is the Line Really There?</span></span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+
+
+
+
+<footer class="footer"><div class="nav-footer"><div class="nav-footer-center"><div class="toc-actions"><ul><li><a href="https://github.com/AndrewIrwin/little-sampler/blob/main/19-the-best-straight-line.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/AndrewIrwin/little-sampler/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div></div></footer></body></html>
