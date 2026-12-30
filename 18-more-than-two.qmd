@@ -199,7 +199,7 @@ No. They can be whatever $H_0$ claims.
 :::
 
 ::: {.frame}
-A theory says that peas are round, wrinkled, and green in the proportions 0.5, 0.3, and 0.2. We have 200 peas. What do we expect?
+A theory says that pea pods are green, yellow, and purple in the proportions 0.5, 0.3, and 0.2. We have 200 pods. What do we expect?
 
 ---
 
@@ -207,7 +207,7 @@ A theory says that peas are round, wrinkled, and green in the proportions 0.5, 0
 :::
 
 ::: {.frame .computing}
-Suppose that we count 110 round, 50 wrinkled, and 40 green peas. How do we tell R about the theory?
+Suppose that we count 110 green, 50 yellow, and 40 purple pods. How do we tell R about the theory?
 
 ```{r}
 #| label: r18-3
@@ -223,7 +223,7 @@ chisq.test(c(110, 50, 40),
 #| echo: false
 ```
 
-With `p`. The p-value is large, so the peas do not quarrel with the theory.
+With `p`. The p-value is large, so the pods do not quarrel with the theory.
 :::
 
 ::: {.frame}

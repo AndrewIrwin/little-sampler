@@ -138,6 +138,14 @@ $2 \times 0.023 = 0.046$.
 :::
 
 ::: {.frame}
+Now go back to my six heads in a row. You said $1/64$.
+
+---
+
+Six tails would have made me just as suspicious. So I should count both sides: $2/64$, about 0.031.
+:::
+
+::: {.frame}
 That number is the *p-value*. Say what it is.
 
 ---
@@ -282,7 +290,7 @@ No. Two flips could hardly prove anything.
 :::
 
 ::: {.law title="The Law of Silence"}
-Absence of evidence is not evidence of absence, least of all when you barely looked.
+Silence means little when you barely looked. Ask how likely you were to find something, if it was there.
 :::
 
 ::: {.frame}
@@ -543,7 +551,7 @@ So what does "statistically significant" mean?
 
 ---
 
-That the effect is probably not nothing. It does not mean that it is something you would notice.
+That data this far out would be unusual if nothing were going on. It does not mean that the effect is something you would notice.
 :::
 
 ::: {.law title="The Law of Two Significances"}
@@ -644,6 +652,14 @@ And if $\mu$ is really 499?
 ---
 
 Then $z = (496.08 - 499)/2 = -1.46$, and the area is about 0.07. We would nearly always miss it.
+:::
+
+::: {.frame}
+Suppose that we weigh the 25 loaves and do not reject. Does that silence tell us anything?
+
+---
+
+It tells us almost nothing about a baker who is 1 gram short, because we would nearly always miss that. But we would have caught 6 grams 85% of the time, so it is some evidence against 6 grams.
 :::
 
 ::: {.frame .computing}

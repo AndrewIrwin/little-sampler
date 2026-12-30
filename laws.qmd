@@ -22,7 +22,7 @@
 20. **The Law of the Bell.** The data need not be normal. The mean of many data nearly is.
 21. **The Law of the Net.** 95% describes how often the method catches the truth. It does not describe the one interval in your hand.
 22. **The Law of the Skeptic.** Suppose that nothing is going on. Then ask how surprising the data would be.
-23. **The Law of Silence.** Absence of evidence is not evidence of absence, least of all when you barely looked.
+23. **The Law of Silence.** Silence means little when you barely looked. Ask how likely you were to find something, if it was there.
 24. **The Law of Two Significances.** Significant does not mean important. Always say how large the effect is.
 25. **The Law of Many Tries.** If you look in twenty places, you will find something. Say how many places you looked.
 26. **The Law of the Shuffle.** If the labels mean nothing, shuffling them changes nothing. Shuffle, and see whether your result still looks special.

@@ -59,7 +59,7 @@ The sum of the squared residuals was 2.4. To estimate $\sigma^2$, shall we divid
 
 ---
 
-We never divide by $n$. By 4?
+We do not divide by $n$ when we have estimated something. By 4?
 :::
 
 ::: {.frame}

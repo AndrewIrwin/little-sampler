@@ -211,6 +211,14 @@ It is what we saw, minus nothing, divided by the usual wobble.
 :::
 
 ::: {.frame}
+What must be true for it to work?
+
+---
+
+The groups must be random samples, or made by a coin. The cases must be independent, within each group and between the two. And both means must be nearly normal, so small groups need populations that are nearly normal. The two spreads need not be equal.
+:::
+
+::: {.frame}
 Two bakeries. The first has $n = 50$, $\bar{x} = 104$, and $s = 10$. The second has $n = 50$, $\bar{x} = 100$, and $s = 10$. What is the standard error?
 
 ---
@@ -321,6 +329,30 @@ t.test(c(10, 12, 13, 13), c(8, 9, 10, 9))
 ```
 
 Welch's test gives a smaller p-value than the shuffle did. It leans on the bell, and with four loaves on each side that is a great deal of leaning.
+:::
+
+::: {.frame}
+For the loaves that heard music, the shuffle gave a p-value of 0.057, and Welch's test gives 0.015. With $\alpha = 0.05$, do they agree?
+
+---
+
+No! One rejects $H_0$ and the other does not. And they are the same eight loaves.
+:::
+
+::: {.frame}
+Which one should you report?
+
+---
+
+The one I chose before I saw the heights. With only four loaves of each I would choose the shuffle, because I cannot tell whether the bell will hold me up.
+:::
+
+::: {.frame}
+And if you did not choose beforehand?
+
+---
+
+Then I must report both. To keep only the smaller one is to paint the target around the arrow.
 :::
 
 ## The same bowl twice {.unnumbered}
@@ -485,6 +517,14 @@ $0.10/0.0497$, about 2.01.
 :::
 
 ::: {.frame}
+Before we use the bell, what must be true?
+
+---
+
+The people must be random samples, or given their recipes by a coin. Their answers must be independent. And each group needs enough people who liked it and enough who did not, by custom at least 10 of each. Our smallest count is 80.
+:::
+
+::: {.frame}
 What is the p-value?
 
 ---
@@ -533,7 +573,7 @@ How would you say it to the cook?
 
 ---
 
-"The new recipe pleased more people. The gain is probably somewhere between almost nothing and 20 points in a hundred."
+"The new recipe pleased more people. The data are consistent with a gain of anything from almost nothing to 20 points in a hundred."
 :::
 
 ::: {.frame}
