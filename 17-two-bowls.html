@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8ae359ec5f6a36eee835bcc2c42083fe.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-79d98c521963fce5f4e2acfe233d307e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -114,9 +114,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
 <script>
-// Apply the reader's saved choices before the page is drawn.
+// Apply the reader's saved choices before the page is drawn. Answers start hidden.
+document.documentElement.classList.add("hide-answers");
 for (const k of ["answers", "calculus", "computing"]) {
-  try { if (localStorage.getItem("sampler-hide-" + k) === "1") document.documentElement.classList.add("hide-" + k); } catch {}
+  try {
+    const saved = localStorage.getItem("sampler-hide-" + k);
+    if (saved) document.documentElement.classList.toggle("hide-" + k, saved === "1");
+  } catch {}
 }
 </script>
 
@@ -1209,17 +1213,19 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
   const kinds = { answers: ".frame", calculus: ".calculus", computing: ".computing" };
   const answers = [...document.querySelectorAll(".frame > .answer")];
 
-  // With answers hidden, each one becomes a button that shows itself.
-  const armAnswers = on => answers.forEach(a => {
-    a.classList.remove("shown");
-    if (on) { a.tabIndex = 0; a.setAttribute("role", "button"); a.setAttribute("aria-label", "Show the answer"); }
-    else ["tabindex", "role", "aria-label"].forEach(k => a.removeAttribute(k));
-  });
-  const reveal = a => {
-    if (!a || !root.classList.contains("hide-answers") || a.classList.contains("shown")) return false;
-    a.classList.add("shown");
-    ["role", "aria-label"].forEach(k => a.removeAttribute(k));
-    return true;
+  // Each answer gets a small button that shows it. The style sheet puts the
+  // button away when the answer is showing.
+  const eye = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const reveal = a => a.classList.add("shown");
+  const addReveal = a => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "reveal";
+    b.title = "Show the answer";
+    b.setAttribute("aria-label", "Show the answer to " + a.parentElement.id.replace("q-", "").replace("-", "."));
+    b.innerHTML = eye;
+    b.onclick = () => { reveal(a); a.tabIndex = -1; a.focus({ preventScroll: true }); };
+    a.prepend(b);
   };
 
   if (main && answers.length) {
@@ -1230,7 +1236,7 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
       const b = document.createElement("button");
       b.type = "button";
       b.id = "toggle-" + kind;
-      const label = () => { b.textContent = (root.classList.contains("hide-" + kind) ? "Show " : "Hide ") + kind; };
+      const label = () => { b.textContent = (root.classList.contains("hide-" + kind) ? "Show " : "Hide ") + (kind === "answers" ? "all answers" : kind); };
       label();
       b.onclick = () => {
         // Keep the reader's place when things above it appear or vanish.
@@ -1239,7 +1245,7 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
           .find(f => f.getBoundingClientRect().bottom > top);
         const y = here && here.getBoundingClientRect().top;
         const off = root.classList.toggle("hide-" + kind);
-        if (kind === "answers") armAnswers(off);
+        if (kind === "answers") answers.forEach(a => a.classList.remove("shown"));
         label();
         try { localStorage.setItem("sampler-hide-" + kind, off ? "1" : "0"); } catch {}
         if (here && window.scrollY > 200) window.scrollBy({ top: here.getBoundingClientRect().top - y, behavior: "instant" });
@@ -1248,11 +1254,10 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
     }
     const header = document.getElementById("title-block-header");
     header ? header.after(bar) : main.prepend(bar);
-    armAnswers(root.classList.contains("hide-answers"));
-    main.addEventListener("click", e => reveal(e.target.closest(".answer")));
-    main.addEventListener("keydown", e => {
-      if ((e.key === "Enter" || e.key === " ") && e.target.matches(".answer") && reveal(e.target)) e.preventDefault();
-    });
+    answers.forEach(addReveal);
+    // Coming from the search box, show the answers that hold the words searched for.
+    if (new URLSearchParams(location.search).has("q")) addEventListener("load", () => setTimeout(() =>
+      document.querySelectorAll(".answer mark").forEach(m => reveal(m.closest(".answer"))), 300));
   }
 }
 </script>

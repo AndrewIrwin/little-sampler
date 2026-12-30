@@ -4,7 +4,7 @@
     "href": "index.html",
     "title": "The Little Sampler",
     "section": "",
-    "text": "How to read this book\nThis is a conversation. The left side asks and the right side answers. Read the question, answer aloud, and then look. If you were wrong, find out why before you go on. If you were right, go on.\nThe manner is borrowed, with affection, from Daniel P. Friedman’s The Little LISPer, which taught a generation to program by asking them small questions and offering them food. In its honour, lists of data are written the way a Lisper would write them: (3 5 4 8 5).",
+    "text": "How to read this book\nThis is a conversation. The left side asks and the right side answers. Read the question, answer aloud, and then press the eye to look. If you were wrong, find out why before you go on. If you were right, go on.\nThe manner is borrowed, with affection, from Daniel P. Friedman’s The Little LISPer, which taught a generation to program by asking them small questions and offering them food. In its honour, lists of data are written the way a Lisper would write them: (3 5 4 8 5).",
     "crumbs": [
       "How to read this book"
     ]
@@ -24,7 +24,7 @@
     "href": "index.html#three-buttons",
     "title": "The Little Sampler",
     "section": "Three buttons",
-    "text": "Three buttons\nAt the top of every chapter there are three buttons, and your choices are remembered from one chapter to the next.\n\nHide answers covers the right side. Click a covered answer to see it.\nHide calculus puts away the questions marked ∫ and shaded yellow. They are for readers who know derivatives and integrals, and they show where some of the results come from. Skip every one of them and you will lose nothing that the other questions need.\nHide computing puts away the questions marked R and shaded blue. They show how to do the same work with the language R, and how to test an idea by simulating it. The other questions do not depend on them.",
+    "text": "Three buttons\nAt the top of every chapter there are three buttons, and your choices are remembered from one chapter to the next.\n\nShow all answers uncovers the right side. The answers start hidden, and each has a small button with an eye on it. Answer aloud first, and then press the eye to see that one answer.\nHide calculus puts away the questions marked ∫ and shaded yellow. They are for readers who know derivatives and integrals, and they show where some of the results come from. Skip every one of them and you will lose nothing that the other questions need.\nHide computing puts away the questions marked R and shaded blue. They show how to do the same work with the language R, and how to test an idea by simulating it. The other questions do not depend on them.",
     "crumbs": [
       "How to read this book"
     ]
