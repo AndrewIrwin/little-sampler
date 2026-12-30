@@ -222,7 +222,7 @@ Three: raisins, flavour, and weight.
 :::
 
 ::: {.frame .computing}
-For tables of data we fetch the *tidyverse*, a set of tools that work well together. It calls a table a *tibble*. What is each argument here?
+How do we type our table of muffins into R? The first line fetches the *tidyverse*, a set of tools for working with data. The tidyverse calls a table a *tibble*.
 
 ```{r}
 #| label: r01-3
@@ -244,7 +244,7 @@ muffins
 #| echo: false
 ```
 
-One variable, which becomes one column. Under each name R tells us what lives there: `<dbl>` for numbers, and `<chr>` for words. It numbers the rows by itself, so the name tags are free.
+One column at a time. We write the name of a variable, then `=`, and then its five values, in the same order as the muffins. R puts the columns side by side and numbers the rows for us. Under each name, `<dbl>` marks a column of numbers and `<chr>` a column of words.
 :::
 
 ::: {.frame .computing}
