@@ -37,3 +37,7 @@ What is the mean of (2 4 9)?
 Use `::: {.frame .calculus}` or `::: {.frame .computing}` for the optional questions. The numbers are added by `theme/frames.lua`, so questions can be added, moved, or removed freely. A boxed law is written `::: {.law title="The Law of the Spoon"}`, and is also listed in `laws.qmd`.
 
 `theme/sampler.scss` holds the colours and layout, and `theme/buttons.html` the buttons. [KaTeX](https://katex.org) is included in `katex/` under its own MIT license.
+
+## License
+
+© 2026 Andrew Irwin. The book is licensed under the [Creative Commons Attribution-NonCommercial 4.0 International License](https://creativecommons.org/licenses/by-nc/4.0/) (CC BY-NC 4.0): you may share and adapt it for noncommercial purposes if you give credit. The full text is in `LICENSE`. KaTeX, in `katex/`, keeps its own MIT license.

@@ -13,6 +13,8 @@ book:
   repo-url: https://github.com/AndrewIrwin/little-sampler
   repo-actions: [source, issue]
   page-navigation: true
+  page-footer:
+    center: "© 2026 Andrew Irwin. Licensed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)."
   sidebar:
     style: docked
   chapters:
@@ -40,6 +42,8 @@ book:
     - 21-the-whole-meal.qmd
     - laws.qmd
     - tables.qmd
+
+license: "CC BY-NC"
 
 number-sections: true
 number-depth: 1

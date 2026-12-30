@@ -29,3 +29,7 @@ R is free, from [r-project.org](https://www.r-project.org), and many people use 
 The muffins, loaves, students, and runners are made up, and so are their numbers. The kidney stones, the tea, and Aristotle are real. The text was drafted with Claude, an AI model made by Anthropic.
 
 Do not read more than one chapter at a sitting. When the book tells you to eat something, use your judgment.
+
+## License {.unnumbered}
+
+This book is licensed under [Creative Commons Attribution-NonCommercial 4.0 International](https://creativecommons.org/licenses/by-nc/4.0/) (CC BY-NC 4.0). You may share it and adapt it for noncommercial purposes, as long as you give credit.
