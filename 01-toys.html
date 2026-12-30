@@ -683,7 +683,7 @@ The first column is only a name tag, so that we can tell the muffins apart.</p>
 <a href="#q-1-21">1.21 R</a>
 </div>
 <div class="question">
-<p>For tables of data we fetch the <em>tidyverse</em>, a set of tools that work well together. It calls a table a <em>tibble</em>. What is each argument here?</p>
+<p>How do we type our table of muffins into R? The first line fetches the <em>tidyverse</em>, a set of tools for working with data. The tidyverse calls a table a <em>tibble</em>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>muffins <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
@@ -708,7 +708,7 @@ The first column is only a name tag, so that we can tell the muffins apart.</p>
 #&gt; 5       5 lemon       96</code></pre>
 </div>
 </div>
-<p>One variable, which becomes one column. Under each name R tells us what lives there: <code>&lt;dbl&gt;</code> for numbers, and <code>&lt;chr&gt;</code> for words. It numbers the rows by itself, so the name tags are free.</p>
+<p>One column at a time. We write the name of a variable, then <code>=</code>, and then its five values, in the same order as the muffins. R puts the columns side by side and numbers the rows for us. Under each name, <code>&lt;dbl&gt;</code> marks a column of numbers and <code>&lt;chr&gt;</code> a column of words.</p>
 </div>
 </div>
 <div id="q-1-22" class="frame computing">
