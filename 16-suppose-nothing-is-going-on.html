@@ -562,15 +562,26 @@ window.Quarto = {
 <a href="#q-16-16">16.16</a>
 </div>
 <div class="question">
+<p>Now go back to my six heads in a row. You said <span class="math inline">1/64</span>.</p>
+</div>
+<div class="answer">
+<p>Six tails would have made me just as suspicious. So I should count both sides: <span class="math inline">2/64</span>, about 0.031.</p>
+</div>
+</div>
+<div id="q-16-17" class="frame">
+<div class="num">
+<a href="#q-16-17">16.17</a>
+</div>
+<div class="question">
 <p>That number is the <em>p-value</em>. Say what it is.</p>
 </div>
 <div class="answer">
 <p>The probability, if <span class="math inline">H_0</span> is true, of data at least as surprising as what we saw.</p>
 </div>
 </div>
-<div id="q-16-17" class="frame">
+<div id="q-16-18" class="frame">
 <div class="num">
-<a href="#q-16-17">16.17</a>
+<a href="#q-16-18">16.18</a>
 </div>
 <div class="question">
 <p>Why “at least as surprising”, and not just “exactly 60 heads”?</p>
@@ -579,9 +590,9 @@ window.Quarto = {
 <p>Exactly 60 has a small probability, but so does exactly 50. It is only about 0.08.</p>
 </div>
 </div>
-<div id="q-16-18" class="frame">
+<div id="q-16-19" class="frame">
 <div class="num">
-<a href="#q-16-18">16.18</a>
+<a href="#q-16-19">16.19</a>
 </div>
 <div class="question">
 <p>And yet 50 heads is no surprise.</p>
@@ -590,9 +601,9 @@ window.Quarto = {
 <p>No.&nbsp;When there are many outcomes, each one is rare. What counts is how far out we are.</p>
 </div>
 </div>
-<div id="q-16-19" class="frame">
+<div id="q-16-20" class="frame">
 <div class="num">
-<a href="#q-16-19">16.19</a>
+<a href="#q-16-20">16.20</a>
 </div>
 <div class="question">
 <p>A computer counts the coin exactly and says 0.057. Who is right?</p>
@@ -601,9 +612,9 @@ window.Quarto = {
 <p>The computer. The smooth bell only approximates a staircase of coins.</p>
 </div>
 </div>
-<div id="q-16-20" class="frame computing">
+<div id="q-16-21" class="frame computing">
 <div class="num">
-<a href="#q-16-20">16.20 R</a>
+<a href="#q-16-21">16.21 R</a>
 </div>
 <div class="question">
 <p>Which computer?</p>
@@ -620,9 +631,9 @@ window.Quarto = {
 <p>This one. <code>binom.test</code> adds up the steps of the staircase, on both sides.</p>
 </div>
 </div>
-<div id="q-16-21" class="frame computing">
+<div id="q-16-22" class="frame computing">
 <div class="num">
-<a href="#q-16-21">16.21 R</a>
+<a href="#q-16-22">16.22 R</a>
 </div>
 <div class="question">
 <p>Could we find it with no formula at all?</p>
@@ -641,9 +652,9 @@ window.Quarto = {
 <p>Suppose that nothing is going on, flip a fair coin 100 times, do it 100,000 times, and count how often we are as surprised as we were. It is about 0.057. That is what a p-value <em>means</em>.</p>
 </div>
 </div>
-<div id="q-16-22" class="frame">
+<div id="q-16-23" class="frame">
 <div class="num">
-<a href="#q-16-22">16.22</a>
+<a href="#q-16-23">16.23</a>
 </div>
 <div class="question">
 <p>Is a small p-value surprising, or a large one?</p>
@@ -652,9 +663,9 @@ window.Quarto = {
 <p>A small one. It means that the data and <span class="math inline">H_0</span> do not get along.</p>
 </div>
 </div>
-<div id="q-16-23" class="frame">
+<div id="q-16-24" class="frame">
 <div class="num">
-<a href="#q-16-23">16.23</a>
+<a href="#q-16-24">16.24</a>
 </div>
 <div class="question">
 <p>How small is small enough?</p>
@@ -663,9 +674,9 @@ window.Quarto = {
 <p>Is there a rule?</p>
 </div>
 </div>
-<div id="q-16-24" class="frame">
+<div id="q-16-25" class="frame">
 <div class="num">
-<a href="#q-16-24">16.24</a>
+<a href="#q-16-25">16.25</a>
 </div>
 <div class="question">
 <p>People choose a line beforehand and call it <span class="math inline">\alpha</span>. Often it is 0.05. What do you do if the p-value is 0.03?</p>
@@ -674,9 +685,9 @@ window.Quarto = {
 <p>It is below <span class="math inline">\alpha</span>, so I reject <span class="math inline">H_0</span>.</p>
 </div>
 </div>
-<div id="q-16-25" class="frame">
+<div id="q-16-26" class="frame">
 <div class="num">
-<a href="#q-16-25">16.25</a>
+<a href="#q-16-26">16.26</a>
 </div>
 <div class="question">
 <p>And if it is 0.4?</p>
@@ -685,9 +696,9 @@ window.Quarto = {
 <p>I do not reject <span class="math inline">H_0</span>.</p>
 </div>
 </div>
-<div id="q-16-26" class="frame">
+<div id="q-16-27" class="frame">
 <div class="num">
-<a href="#q-16-26">16.26</a>
+<a href="#q-16-27">16.27</a>
 </div>
 <div class="question">
 <p>So you accept <span class="math inline">H_0</span>?</p>
@@ -696,9 +707,9 @@ window.Quarto = {
 <p>I have been given no reason to doubt it. Is that the same?</p>
 </div>
 </div>
-<div id="q-16-27" class="frame">
+<div id="q-16-28" class="frame">
 <div class="num">
-<a href="#q-16-27">16.27</a>
+<a href="#q-16-28">16.28</a>
 </div>
 <div class="question">
 <p>A court finds that there is not enough evidence against the cook. Has the court proved that the cook did not eat the cake?</p>
@@ -707,9 +718,9 @@ window.Quarto = {
 <p>No.&nbsp;“Not guilty” does not mean “innocent”.</p>
 </div>
 </div>
-<div id="q-16-28" class="frame">
+<div id="q-16-29" class="frame">
 <div class="num">
-<a href="#q-16-28">16.28</a>
+<a href="#q-16-29">16.29</a>
 </div>
 <div class="question">
 <p>So what do we say when the p-value is large?</p>
@@ -718,9 +729,9 @@ window.Quarto = {
 <p>“We fail to reject <span class="math inline">H_0</span>.” It sounds clumsy, but it is honest.</p>
 </div>
 </div>
-<div id="q-16-29" class="frame">
+<div id="q-16-30" class="frame">
 <div class="num">
-<a href="#q-16-29">16.29</a>
+<a href="#q-16-30">16.30</a>
 </div>
 <div class="question">
 <p>Flip a coin twice and get one head. What is the p-value?</p>
@@ -729,9 +740,9 @@ window.Quarto = {
 <p>It is 1. Nothing is less surprising.</p>
 </div>
 </div>
-<div id="q-16-30" class="frame">
+<div id="q-16-31" class="frame">
 <div class="num">
-<a href="#q-16-30">16.30</a>
+<a href="#q-16-31">16.31</a>
 </div>
 <div class="question">
 <p>Does that prove that the coin is fair?</p>
@@ -742,11 +753,11 @@ window.Quarto = {
 </div>
 <div class="law">
 <p><strong>The Law of Silence</strong></p>
-<p>Absence of evidence is not evidence of absence, least of all when you barely looked.</p>
+<p>Silence means little when you barely looked. Ask how likely you were to find something, if it was there.</p>
 </div>
-<div id="q-16-31" class="frame">
+<div id="q-16-32" class="frame">
 <div class="num">
-<a href="#q-16-31">16.31</a>
+<a href="#q-16-32">16.32</a>
 </div>
 <div class="question">
 <p>Is there anything holy about 0.05?</p>
@@ -758,9 +769,9 @@ window.Quarto = {
 </section>
 <section id="a-test-for-loaves" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="a-test-for-loaves">A test for loaves</h2>
-<div id="q-16-32" class="frame">
+<div id="q-16-33" class="frame">
 <div class="num">
-<a href="#q-16-32">16.32</a>
+<a href="#q-16-33">16.33</a>
 </div>
 <div class="question">
 <p>A baker claims that <span class="math inline">\mu = 500</span> grams. We weigh 16 loaves and find <span class="math inline">\bar{x} = 495</span> and <span class="math inline">s = 8</span>. What is <span class="math inline">H_0</span>?</p>
@@ -769,9 +780,9 @@ window.Quarto = {
 <p><span class="math inline">H_0</span>: <span class="math inline">\mu = 500</span>.</p>
 </div>
 </div>
-<div id="q-16-33" class="frame">
+<div id="q-16-34" class="frame">
 <div class="num">
-<a href="#q-16-33">16.33</a>
+<a href="#q-16-34">16.34</a>
 </div>
 <div class="question">
 <p>And <span class="math inline">H_a</span>?</p>
@@ -780,9 +791,9 @@ window.Quarto = {
 <p><span class="math inline">H_a</span>: <span class="math inline">\mu \ne 500</span>, if we care about both sides.</p>
 </div>
 </div>
-<div id="q-16-34" class="frame">
+<div id="q-16-35" class="frame">
 <div class="num">
-<a href="#q-16-34">16.34</a>
+<a href="#q-16-35">16.35</a>
 </div>
 <div class="question">
 <p>Is it wrong to write <span class="math inline">H_0</span>: <span class="math inline">\bar{x} = 500</span>?</p>
@@ -791,9 +802,9 @@ window.Quarto = {
 <p>Very. We know <span class="math inline">\bar{x}</span>, and it is 495. Hypotheses are about the population.</p>
 </div>
 </div>
-<div id="q-16-35" class="frame">
+<div id="q-16-36" class="frame">
 <div class="num">
-<a href="#q-16-35">16.35</a>
+<a href="#q-16-36">16.36</a>
 </div>
 <div class="question">
 <p>What is the standard error?</p>
@@ -802,9 +813,9 @@ window.Quarto = {
 <p><span class="math inline">8/\sqrt{16} = 2</span>.</p>
 </div>
 </div>
-<div id="q-16-36" class="frame">
+<div id="q-16-37" class="frame">
 <div class="num">
-<a href="#q-16-36">16.36</a>
+<a href="#q-16-37">16.37</a>
 </div>
 <div class="question">
 <p>How many standard errors is <span class="math inline">\bar{x}</span> from 500?</p>
@@ -813,9 +824,9 @@ window.Quarto = {
 <p><span class="math inline">(495 - 500)/2 = -2.5</span>.</p>
 </div>
 </div>
-<div id="q-16-37" class="frame">
+<div id="q-16-38" class="frame">
 <div class="num">
-<a href="#q-16-37">16.37</a>
+<a href="#q-16-38">16.38</a>
 </div>
 <div class="question">
 <p>That is the <em>test statistic</em>, <span class="math inline">t</span>. Write it for any data.</p>
@@ -824,9 +835,9 @@ window.Quarto = {
 <p><span class="math inline">t = \dfrac{\bar{x} - \mu_0}{s/\sqrt{n}}</span>, where <span class="math inline">\mu_0</span> is what <span class="math inline">H_0</span> claims.</p>
 </div>
 </div>
-<div id="q-16-38" class="frame">
+<div id="q-16-39" class="frame">
 <div class="num">
-<a href="#q-16-38">16.38</a>
+<a href="#q-16-39">16.39</a>
 </div>
 <div class="question">
 <p>Say it in words.</p>
@@ -835,9 +846,9 @@ window.Quarto = {
 <p>What we saw, minus what we supposed, divided by how much it usually wobbles.</p>
 </div>
 </div>
-<div id="q-16-39" class="frame">
+<div id="q-16-40" class="frame">
 <div class="num">
-<a href="#q-16-39">16.39</a>
+<a href="#q-16-40">16.40</a>
 </div>
 <div class="question">
 <p>Which curve tells us how surprising −2.5 is?</p>
@@ -846,9 +857,9 @@ window.Quarto = {
 <p>Student’s <span class="math inline">t</span>, with 15 degrees of freedom, because we used <span class="math inline">s</span>.</p>
 </div>
 </div>
-<div id="q-16-40" class="frame">
+<div id="q-16-41" class="frame">
 <div class="num">
-<a href="#q-16-40">16.40</a>
+<a href="#q-16-41">16.41</a>
 </div>
 <div class="question">
 <p>The two tails beyond 2.5 have an area of 0.025. What do you decide, with <span class="math inline">\alpha = 0.05</span>?</p>
@@ -857,9 +868,9 @@ window.Quarto = {
 <p>I reject <span class="math inline">H_0</span>. These loaves do not look like loaves from a 500 gram baker.</p>
 </div>
 </div>
-<div id="q-16-41" class="frame computing">
+<div id="q-16-42" class="frame computing">
 <div class="num">
-<a href="#q-16-41">16.41 R</a>
+<a href="#q-16-42">16.42 R</a>
 </div>
 <div class="question">
 <p>How would you find the 0.025?</p>
@@ -876,9 +887,9 @@ window.Quarto = {
 <p>The left tail of Student’s <span class="math inline">t</span>, twice.</p>
 </div>
 </div>
-<div id="q-16-42" class="frame computing">
+<div id="q-16-43" class="frame computing">
 <div class="num">
-<a href="#q-16-42">16.42 R</a>
+<a href="#q-16-43">16.43 R</a>
 </div>
 <div class="question">
 <p>If we had the sixteen loaves themselves, what would we type? Here are sixteen with the same mean and the same <span class="math inline">s</span>.</p>
@@ -908,9 +919,9 @@ window.Quarto = {
 <p><code>mu</code> is what the baker claims. R prints <span class="math inline">t</span>, the degrees of freedom, the p-value, and the interval, all in one basket.</p>
 </div>
 </div>
-<div id="q-16-43" class="frame">
+<div id="q-16-44" class="frame">
 <div class="num">
-<a href="#q-16-43">16.43</a>
+<a href="#q-16-44">16.44</a>
 </div>
 <div class="question">
 <p>Find the 95% interval for <span class="math inline">\mu</span>. Remember that <span class="math inline">t^* = 2.131</span>.</p>
@@ -919,9 +930,9 @@ window.Quarto = {
 <p><span class="math inline">495 \pm 4.26</span>, from 490.74 to 499.26.</p>
 </div>
 </div>
-<div id="q-16-44" class="frame">
+<div id="q-16-45" class="frame">
 <div class="num">
-<a href="#q-16-44">16.44</a>
+<a href="#q-16-45">16.45</a>
 </div>
 <div class="question">
 <p>Is 500 in it?</p>
@@ -930,9 +941,9 @@ window.Quarto = {
 <p>No!</p>
 </div>
 </div>
-<div id="q-16-45" class="frame">
+<div id="q-16-46" class="frame">
 <div class="num">
-<a href="#q-16-45">16.45</a>
+<a href="#q-16-46">16.46</a>
 </div>
 <div class="question">
 <p>Is that a coincidence?</p>
@@ -941,9 +952,9 @@ window.Quarto = {
 <p>I think not. The interval holds every <span class="math inline">\mu_0</span> that we would not reject.</p>
 </div>
 </div>
-<div id="q-16-46" class="frame">
+<div id="q-16-47" class="frame">
 <div class="num">
-<a href="#q-16-46">16.46</a>
+<a href="#q-16-47">16.47</a>
 </div>
 <div class="question">
 <p>Which tells you more, the test or the interval?</p>
@@ -952,9 +963,9 @@ window.Quarto = {
 <p>The interval. The test says “not 500”, and the interval says where <span class="math inline">\mu</span> might be instead.</p>
 </div>
 </div>
-<div id="q-16-47" class="frame">
+<div id="q-16-48" class="frame">
 <div class="num">
-<a href="#q-16-47">16.47</a>
+<a href="#q-16-48">16.48</a>
 </div>
 <div class="question">
 <p>The baker says, “I only promised at least 500 grams.” What would <span class="math inline">H_a</span> be for an angry customer?</p>
@@ -963,9 +974,9 @@ window.Quarto = {
 <p><span class="math inline">H_a</span>: <span class="math inline">\mu &lt; 500</span>. Nobody complains about heavy loaves.</p>
 </div>
 </div>
-<div id="q-16-48" class="frame">
+<div id="q-16-49" class="frame">
 <div class="num">
-<a href="#q-16-48">16.48</a>
+<a href="#q-16-49">16.49</a>
 </div>
 <div class="question">
 <p>That is a <em>one-sided</em> test. What happens to the p-value here?</p>
@@ -974,9 +985,9 @@ window.Quarto = {
 <p>Only the left tail counts, so it is half as large, about 0.012.</p>
 </div>
 </div>
-<div id="q-16-49" class="frame">
+<div id="q-16-50" class="frame">
 <div class="num">
-<a href="#q-16-49">16.49</a>
+<a href="#q-16-50">16.50</a>
 </div>
 <div class="question">
 <p>May we look at the data first, and then choose the side that gives the smaller p-value?</p>
@@ -988,9 +999,9 @@ window.Quarto = {
 </section>
 <section id="what-a-p-value-is-not" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-a-p-value-is-not">What a p-value is not</h2>
-<div id="q-16-50" class="frame">
+<div id="q-16-51" class="frame">
 <div class="num">
-<a href="#q-16-50">16.50</a>
+<a href="#q-16-51">16.51</a>
 </div>
 <div class="question">
 <p>The p-value is 0.025. Is the probability 0.025 that <span class="math inline">H_0</span> is true?</p>
@@ -999,9 +1010,9 @@ window.Quarto = {
 <p>No.&nbsp;We <em>supposed</em> that <span class="math inline">H_0</span> was true in order to compute it.</p>
 </div>
 </div>
-<div id="q-16-51" class="frame">
+<div id="q-16-52" class="frame">
 <div class="num">
-<a href="#q-16-51">16.51</a>
+<a href="#q-16-52">16.52</a>
 </div>
 <div class="question">
 <p>What does the p-value look like, with a bar?</p>
@@ -1010,9 +1021,9 @@ window.Quarto = {
 <p><span class="math inline">P(\text{such data} \mid H_0)</span>. And that person is asking for <span class="math inline">P(H_0 \mid \text{data})</span>.</p>
 </div>
 </div>
-<div id="q-16-52" class="frame">
+<div id="q-16-53" class="frame">
 <div class="num">
-<a href="#q-16-52">16.52</a>
+<a href="#q-16-53">16.53</a>
 </div>
 <div class="question">
 <p>Which law did they break?</p>
@@ -1021,9 +1032,9 @@ window.Quarto = {
 <p>The Law of the Bar. They turned it around.</p>
 </div>
 </div>
-<div id="q-16-53" class="frame">
+<div id="q-16-54" class="frame">
 <div class="num">
-<a href="#q-16-53">16.53</a>
+<a href="#q-16-54">16.54</a>
 </div>
 <div class="question">
 <p>What would they need, to turn it around properly?</p>
@@ -1032,9 +1043,9 @@ window.Quarto = {
 <p>A base rate. How often are such null hypotheses true to begin with?</p>
 </div>
 </div>
-<div id="q-16-54" class="frame">
+<div id="q-16-55" class="frame">
 <div class="num">
-<a href="#q-16-54">16.54</a>
+<a href="#q-16-55">16.55</a>
 </div>
 <div class="question">
 <p>Of 1000 ideas that a laboratory tests, suppose 100 are true. The tests catch 80% of the true ones, and give a false alarm for 5% of the others. How many discoveries are announced?</p>
@@ -1043,9 +1054,9 @@ window.Quarto = {
 <p>80 true ones and <span class="math inline">0.05 \times 900 = 45</span> false ones. 125 in all.</p>
 </div>
 </div>
-<div id="q-16-55" class="frame">
+<div id="q-16-56" class="frame">
 <div class="num">
-<a href="#q-16-55">16.55</a>
+<a href="#q-16-56">16.56</a>
 </div>
 <div class="question">
 <p>What proportion of the discoveries are false?</p>
@@ -1054,9 +1065,9 @@ window.Quarto = {
 <p><span class="math inline">45/125 = 0.36</span>. That is much more than 5%!</p>
 </div>
 </div>
-<div id="q-16-56" class="frame">
+<div id="q-16-57" class="frame">
 <div class="num">
-<a href="#q-16-56">16.56</a>
+<a href="#q-16-57">16.57</a>
 </div>
 <div class="question">
 <p>It is the disease test again. Does a small p-value mean that the effect is large?</p>
@@ -1065,9 +1076,9 @@ window.Quarto = {
 <p>I do not know.</p>
 </div>
 </div>
-<div id="q-16-57" class="frame">
+<div id="q-16-58" class="frame">
 <div class="num">
-<a href="#q-16-57">16.57</a>
+<a href="#q-16-58">16.58</a>
 </div>
 <div class="question">
 <p>A million loaves have a mean of 499.9 grams, with <span class="math inline">s = 10</span>. What is <span class="math inline">t</span>?</p>
@@ -1076,9 +1087,9 @@ window.Quarto = {
 <p>The standard error is <span class="math inline">10/1000 = 0.01</span>, so <span class="math inline">t = -0.1/0.01 = -10</span>. The p-value is as good as zero.</p>
 </div>
 </div>
-<div id="q-16-58" class="frame">
+<div id="q-16-59" class="frame">
 <div class="num">
-<a href="#q-16-58">16.58</a>
+<a href="#q-16-59">16.59</a>
 </div>
 <div class="question">
 <p>Do you care about a tenth of a gram?</p>
@@ -1087,15 +1098,15 @@ window.Quarto = {
 <p>Not at all.</p>
 </div>
 </div>
-<div id="q-16-59" class="frame">
+<div id="q-16-60" class="frame">
 <div class="num">
-<a href="#q-16-59">16.59</a>
+<a href="#q-16-60">16.60</a>
 </div>
 <div class="question">
 <p>So what does “statistically significant” mean?</p>
 </div>
 <div class="answer">
-<p>That the effect is probably not nothing. It does not mean that it is something you would notice.</p>
+<p>That data this far out would be unusual if nothing were going on. It does not mean that the effect is something you would notice.</p>
 </div>
 </div>
 <div class="law">
@@ -1105,9 +1116,9 @@ window.Quarto = {
 </section>
 <section id="two-ways-to-be-wrong" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="two-ways-to-be-wrong">Two ways to be wrong</h2>
-<div id="q-16-60" class="frame">
+<div id="q-16-61" class="frame">
 <div class="num">
-<a href="#q-16-60">16.60</a>
+<a href="#q-16-61">16.61</a>
 </div>
 <div class="question">
 <p>The coin was fair, but we rejected <span class="math inline">H_0</span>. What sort of mistake is that?</p>
@@ -1116,9 +1127,9 @@ window.Quarto = {
 <p>A false alarm.</p>
 </div>
 </div>
-<div id="q-16-61" class="frame">
+<div id="q-16-62" class="frame">
 <div class="num">
-<a href="#q-16-61">16.61</a>
+<a href="#q-16-62">16.62</a>
 </div>
 <div class="question">
 <p>That is a <em>Type I error</em>. The coin was crooked, but we did not reject <span class="math inline">H_0</span>?</p>
@@ -1127,9 +1138,9 @@ window.Quarto = {
 <p>A missed discovery.</p>
 </div>
 </div>
-<div id="q-16-62" class="frame">
+<div id="q-16-63" class="frame">
 <div class="num">
-<a href="#q-16-62">16.62</a>
+<a href="#q-16-63">16.63</a>
 </div>
 <div class="question">
 <p>That is a <em>Type II error</em>. If <span class="math inline">H_0</span> is true, how often shall we make a Type I error?</p>
@@ -1138,9 +1149,9 @@ window.Quarto = {
 <p>As often as the p-value falls below <span class="math inline">\alpha</span>. That is <span class="math inline">\alpha</span> itself, or 5% of the time.</p>
 </div>
 </div>
-<div id="q-16-63" class="frame computing">
+<div id="q-16-64" class="frame computing">
 <div class="num">
-<a href="#q-16-63">16.63 R</a>
+<a href="#q-16-64">16.64 R</a>
 </div>
 <div class="question">
 <p>Test 10,000 honest bakers, for whom <span class="math inline">H_0</span> is true. How often do we accuse one?</p>
@@ -1160,9 +1171,9 @@ window.Quarto = {
 <p>About 5% of the time. That is <span class="math inline">\alpha</span>, doing just what it promised.</p>
 </div>
 </div>
-<div id="q-16-64" class="frame">
+<div id="q-16-65" class="frame">
 <div class="num">
-<a href="#q-16-64">16.64</a>
+<a href="#q-16-65">16.65</a>
 </div>
 <div class="question">
 <p>How can we never make a Type I error?</p>
@@ -1171,9 +1182,9 @@ window.Quarto = {
 <p>By never rejecting anything.</p>
 </div>
 </div>
-<div id="q-16-65" class="frame">
+<div id="q-16-66" class="frame">
 <div class="num">
-<a href="#q-16-65">16.65</a>
+<a href="#q-16-66">16.66</a>
 </div>
 <div class="question">
 <p>What is the price?</p>
@@ -1182,9 +1193,9 @@ window.Quarto = {
 <p>We would miss every discovery there is.</p>
 </div>
 </div>
-<div id="q-16-66" class="frame">
+<div id="q-16-67" class="frame">
 <div class="num">
-<a href="#q-16-66">16.66</a>
+<a href="#q-16-67">16.67</a>
 </div>
 <div class="question">
 <p>A smoke alarm shrieks at toast. Another one sleeps through fires. Which error does each make?</p>
@@ -1193,9 +1204,9 @@ window.Quarto = {
 <p>The first makes Type I errors, and the second makes Type II errors. I would rather have the first in my house.</p>
 </div>
 </div>
-<div id="q-16-67" class="frame">
+<div id="q-16-68" class="frame">
 <div class="num">
-<a href="#q-16-67">16.67</a>
+<a href="#q-16-68">16.68</a>
 </div>
 <div class="question">
 <p>The probability of catching something that is really there is the <em>power</em> of the test. How can we have more power?</p>
@@ -1204,9 +1215,9 @@ window.Quarto = {
 <p>Take more data. Reduce the noise. Look for larger effects. Or raise <span class="math inline">\alpha</span>, and suffer more false alarms.</p>
 </div>
 </div>
-<div id="q-16-68" class="frame">
+<div id="q-16-69" class="frame">
 <div class="num">
-<a href="#q-16-68">16.68</a>
+<a href="#q-16-69">16.69</a>
 </div>
 <div class="question">
 <p>Loaves have <span class="math inline">\sigma = 10</span>, and we weigh 25. We reject <span class="math inline">\mu = 500</span> when <span class="math inline">\bar{x}</span> is more than 3.92 away. If <span class="math inline">\mu</span> is really 494, how often do we reject?</p>
@@ -1215,9 +1226,9 @@ window.Quarto = {
 <p>We reject when <span class="math inline">\bar{x} &lt; 496.08</span>. That is <span class="math inline">z = (496.08 - 494)/2 = 1.04</span>, and the area to the left is about 0.85. The power is 85%.</p>
 </div>
 </div>
-<div id="q-16-69" class="frame">
+<div id="q-16-70" class="frame">
 <div class="num">
-<a href="#q-16-69">16.69</a>
+<a href="#q-16-70">16.70</a>
 </div>
 <div class="question">
 <p>And if <span class="math inline">\mu</span> is really 499?</p>
@@ -1226,9 +1237,20 @@ window.Quarto = {
 <p>Then <span class="math inline">z = (496.08 - 499)/2 = -1.46</span>, and the area is about 0.07. We would nearly always miss it.</p>
 </div>
 </div>
-<div id="q-16-70" class="frame computing">
+<div id="q-16-71" class="frame">
 <div class="num">
-<a href="#q-16-70">16.70 R</a>
+<a href="#q-16-71">16.71</a>
+</div>
+<div class="question">
+<p>Suppose that we weigh the 25 loaves and do not reject. Does that silence tell us anything?</p>
+</div>
+<div class="answer">
+<p>It tells us almost nothing about a baker who is 1 gram short, because we would nearly always miss that. But we would have caught 6 grams 85% of the time, so it is some evidence against 6 grams.</p>
+</div>
+</div>
+<div id="q-16-72" class="frame computing">
+<div class="num">
+<a href="#q-16-72">16.72 R</a>
 </div>
 <div class="question">
 <p>Who can tell us the power, or the number of loaves we need?</p>
@@ -1249,9 +1271,9 @@ window.Quarto = {
 <p><code>power.t.test</code> can. It says about 0.82 and not 0.85, because it knows that we shall have to use <span class="math inline">s</span>. For 90% power we need about 32 loaves.</p>
 </div>
 </div>
-<div id="q-16-71" class="frame">
+<div id="q-16-73" class="frame">
 <div class="num">
-<a href="#q-16-71">16.71</a>
+<a href="#q-16-73">16.73</a>
 </div>
 <div class="question">
 <p>When should one think about power?</p>
@@ -1260,9 +1282,9 @@ window.Quarto = {
 <p>Before baking.</p>
 </div>
 </div>
-<div id="q-16-72" class="frame">
+<div id="q-16-74" class="frame">
 <div class="num">
-<a href="#q-16-72">16.72</a>
+<a href="#q-16-74">16.74</a>
 </div>
 <div class="question">
 <p>We test 20 flavours of tea to see whether they improve memory. None of them does. What is the probability that at least one p-value is below 0.05?</p>
@@ -1271,9 +1293,9 @@ window.Quarto = {
 <p><span class="math inline">1 - 0.95^{20}</span>, about 0.64.</p>
 </div>
 </div>
-<div id="q-16-73" class="frame">
+<div id="q-16-75" class="frame">
 <div class="num">
-<a href="#q-16-73">16.73</a>
+<a href="#q-16-75">16.75</a>
 </div>
 <div class="question">
 <p>The newspaper reports, “Raspberry tea improves memory.”</p>
@@ -1282,9 +1304,9 @@ window.Quarto = {
 <p>And what of the other 19?</p>
 </div>
 </div>
-<div id="q-16-74" class="frame">
+<div id="q-16-76" class="frame">
 <div class="num">
-<a href="#q-16-74">16.74</a>
+<a href="#q-16-76">16.76</a>
 </div>
 <div class="question">
 <p>What can we do about it?</p>
@@ -1293,9 +1315,9 @@ window.Quarto = {
 <p>We can say how many tests we did. We can demand smaller p-values when we do many. And we can test raspberry again, by itself, with new data.</p>
 </div>
 </div>
-<div id="q-16-75" class="frame computing">
+<div id="q-16-77" class="frame computing">
 <div class="num">
-<a href="#q-16-75">16.75 R</a>
+<a href="#q-16-77">16.77 R</a>
 </div>
 <div class="question">
 <p>Test 20 useless teas, and look at the smallest p-value.</p>
@@ -1315,9 +1337,9 @@ window.Quarto = {
 <p>In about 64% of such studies, some useless tea looks like a discovery.</p>
 </div>
 </div>
-<div id="q-16-76" class="frame">
+<div id="q-16-78" class="frame">
 <div class="num">
-<a href="#q-16-76">16.76</a>
+<a href="#q-16-78">16.78</a>
 </div>
 <div class="question">
 <p>Dividing <span class="math inline">\alpha</span> by the number of tests is the <em>Bonferroni</em> correction. What would the line be for 20 teas?</p>
@@ -1330,9 +1352,9 @@ window.Quarto = {
 <p><strong>The Law of Many Tries</strong></p>
 <p>If you look in twenty places, you will find something. Say how many places you looked.</p>
 </div>
-<div id="q-16-77" class="frame">
+<div id="q-16-79" class="frame">
 <div class="num">
-<a href="#q-16-77">16.77</a>
+<a href="#q-16-79">16.79</a>
 </div>
 <div class="question">
 <p>Do you remember the lady with the tea?</p>

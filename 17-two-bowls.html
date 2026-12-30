@@ -643,15 +643,26 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <a href="#q-17-21">17.21</a>
 </div>
 <div class="question">
+<p>What must be true for it to work?</p>
+</div>
+<div class="answer">
+<p>The groups must be random samples, or made by a coin. The cases must be independent, within each group and between the two. And both means must be nearly normal, so small groups need populations that are nearly normal. The two spreads need not be equal.</p>
+</div>
+</div>
+<div id="q-17-22" class="frame">
+<div class="num">
+<a href="#q-17-22">17.22</a>
+</div>
+<div class="question">
 <p>Two bakeries. The first has <span class="math inline">n = 50</span>, <span class="math inline">\bar{x} = 104</span>, and <span class="math inline">s = 10</span>. The second has <span class="math inline">n = 50</span>, <span class="math inline">\bar{x} = 100</span>, and <span class="math inline">s = 10</span>. What is the standard error?</p>
 </div>
 <div class="answer">
 <p><span class="math inline">\sqrt{100/50 + 100/50} = \sqrt{4} = 2</span>.</p>
 </div>
 </div>
-<div id="q-17-22" class="frame">
+<div id="q-17-23" class="frame">
 <div class="num">
-<a href="#q-17-22">17.22</a>
+<a href="#q-17-23">17.23</a>
 </div>
 <div class="question">
 <p>And <span class="math inline">t</span>?</p>
@@ -660,9 +671,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p><span class="math inline">4/2 = 2</span>.</p>
 </div>
 </div>
-<div id="q-17-23" class="frame">
+<div id="q-17-24" class="frame">
 <div class="num">
-<a href="#q-17-23">17.23</a>
+<a href="#q-17-24">17.24</a>
 </div>
 <div class="question">
 <p>The degrees of freedom are messy here, and a computer finds them. They are 98 for these data. The p-value is about 0.048. What do you say?</p>
@@ -671,9 +682,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>There is some evidence of a difference. A 95% interval would tell us more.</p>
 </div>
 </div>
-<div id="q-17-24" class="frame">
+<div id="q-17-25" class="frame">
 <div class="num">
-<a href="#q-17-24">17.24</a>
+<a href="#q-17-25">17.25</a>
 </div>
 <div class="question">
 <p><span class="math inline">t^*</span> is 1.984.</p>
@@ -682,9 +693,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p><span class="math inline">4 \pm 3.97</span>, from 0.03 to 7.97 grams.</p>
 </div>
 </div>
-<div id="q-17-25" class="frame">
+<div id="q-17-26" class="frame">
 <div class="num">
-<a href="#q-17-25">17.25</a>
+<a href="#q-17-26">17.26</a>
 </div>
 <div class="question">
 <p>Is zero in it?</p>
@@ -693,9 +704,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>No, but only just. The difference could be almost nothing, or it could be 8 grams.</p>
 </div>
 </div>
-<div id="q-17-26" class="frame">
+<div id="q-17-27" class="frame">
 <div class="num">
-<a href="#q-17-26">17.26</a>
+<a href="#q-17-27">17.27</a>
 </div>
 <div class="question">
 <p>Each bakery’s own 95% interval is about <span class="math inline">\pm 2.84</span>. They are (101.16, 106.84) and (97.16, 102.84). Do they overlap?</p>
@@ -704,9 +715,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>Yes, from 101.16 to 102.84.</p>
 </div>
 </div>
-<div id="q-17-27" class="frame">
+<div id="q-17-28" class="frame">
 <div class="num">
-<a href="#q-17-27">17.27</a>
+<a href="#q-17-28">17.28</a>
 </div>
 <div class="question">
 <p>So the bakeries do not differ?</p>
@@ -715,9 +726,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>But we just found that they did!</p>
 </div>
 </div>
-<div id="q-17-28" class="frame">
+<div id="q-17-29" class="frame">
 <div class="num">
-<a href="#q-17-28">17.28</a>
+<a href="#q-17-29">17.29</a>
 </div>
 <div class="question">
 <p>Which should you trust?</p>
@@ -726,9 +737,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>The interval for the <em>difference</em>. Two intervals may overlap a little even when the difference is significant.</p>
 </div>
 </div>
-<div id="q-17-29" class="frame computing">
+<div id="q-17-30" class="frame computing">
 <div class="num">
-<a href="#q-17-29">17.29 R</a>
+<a href="#q-17-30">17.30 R</a>
 </div>
 <div class="question">
 <p>How do we ask for Welch’s test? We need not have the loaves, since we know the means and the spreads.</p>
@@ -749,9 +760,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>The p-value is 0.048, and the interval for the difference runs from 0.03 to 7.97.</p>
 </div>
 </div>
-<div id="q-17-30" class="frame">
+<div id="q-17-31" class="frame">
 <div class="num">
-<a href="#q-17-30">17.30</a>
+<a href="#q-17-31">17.31</a>
 </div>
 <div class="question">
 <p>If someone calls your method <em>Welch’s t test</em>, what should you say?</p>
@@ -760,9 +771,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>“Yes, it is”, because we did not pretend that the two <span class="math inline">\sigma</span>’s were equal.</p>
 </div>
 </div>
-<div id="q-17-31" class="frame computing">
+<div id="q-17-32" class="frame computing">
 <div class="num">
-<a href="#q-17-31">17.31 R</a>
+<a href="#q-17-32">17.32 R</a>
 </div>
 <div class="question">
 <p>And with the loaves that heard music?</p>
@@ -789,12 +800,45 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>Welch’s test gives a smaller p-value than the shuffle did. It leans on the bell, and with four loaves on each side that is a great deal of leaning.</p>
 </div>
 </div>
+<div id="q-17-33" class="frame">
+<div class="num">
+<a href="#q-17-33">17.33</a>
+</div>
+<div class="question">
+<p>For the loaves that heard music, the shuffle gave a p-value of 0.057, and Welch’s test gives 0.015. With <span class="math inline">\alpha = 0.05</span>, do they agree?</p>
+</div>
+<div class="answer">
+<p>No! One rejects <span class="math inline">H_0</span> and the other does not. And they are the same eight loaves.</p>
+</div>
+</div>
+<div id="q-17-34" class="frame">
+<div class="num">
+<a href="#q-17-34">17.34</a>
+</div>
+<div class="question">
+<p>Which one should you report?</p>
+</div>
+<div class="answer">
+<p>The one I chose before I saw the heights. With only four loaves of each I would choose the shuffle, because I cannot tell whether the bell will hold me up.</p>
+</div>
+</div>
+<div id="q-17-35" class="frame">
+<div class="num">
+<a href="#q-17-35">17.35</a>
+</div>
+<div class="question">
+<p>And if you did not choose beforehand?</p>
+</div>
+<div class="answer">
+<p>Then I must report both. To keep only the smaller one is to paint the target around the arrow.</p>
+</div>
+</div>
 </section>
 <section id="the-same-bowl-twice" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="the-same-bowl-twice">The same bowl twice</h2>
-<div id="q-17-32" class="frame">
+<div id="q-17-36" class="frame">
 <div class="num">
-<a href="#q-17-32">17.32</a>
+<a href="#q-17-36">17.36</a>
 </div>
 <div class="question">
 <p>Five people run a mile, first without soup and a week later with soup. A coin decided whose soup week came first. Here are the minutes.</p>
@@ -840,9 +884,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>9 and 8.</p>
 </div>
 </div>
-<div id="q-17-33" class="frame">
+<div id="q-17-37" class="frame">
 <div class="num">
-<a href="#q-17-33">17.33</a>
+<a href="#q-17-37">17.37</a>
 </div>
 <div class="question">
 <p>The runners differ from one another by many minutes. Will the difference of 1 be lost in that noise?</p>
@@ -851,9 +895,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>If we treat them as ten strangers, yes. But they are the same five people!</p>
 </div>
 </div>
-<div id="q-17-34" class="frame">
+<div id="q-17-38" class="frame">
 <div class="num">
-<a href="#q-17-34">17.34</a>
+<a href="#q-17-38">17.38</a>
 </div>
 <div class="question">
 <p>So what should we look at?</p>
@@ -862,9 +906,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>What the soup did for each runner. The differences are <span class="data">(1 2 1 1 0).</span></p>
 </div>
 </div>
-<div id="q-17-35" class="frame">
+<div id="q-17-39" class="frame">
 <div class="num">
-<a href="#q-17-35">17.35</a>
+<a href="#q-17-39">17.39</a>
 </div>
 <div class="question">
 <p>Now how many samples do you have?</p>
@@ -873,9 +917,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>One. It is a sample of five differences.</p>
 </div>
 </div>
-<div id="q-17-36" class="frame">
+<div id="q-17-40" class="frame">
 <div class="num">
-<a href="#q-17-36">17.36</a>
+<a href="#q-17-40">17.40</a>
 </div>
 <div class="question">
 <p>What are their mean and standard deviation?</p>
@@ -884,9 +928,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>The mean is 1. The squared deviations are <span class="data">(0 1 0 0 1),</span> so <span class="math inline">s = \sqrt{2/4}</span>, about 0.707.</p>
 </div>
 </div>
-<div id="q-17-37" class="frame">
+<div id="q-17-41" class="frame">
 <div class="num">
-<a href="#q-17-37">17.37</a>
+<a href="#q-17-41">17.41</a>
 </div>
 <div class="question">
 <p>What is <span class="math inline">t</span> for “the mean difference is zero”?</p>
@@ -895,9 +939,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p><span class="math inline">\dfrac{1}{0.707/\sqrt{5}}</span>, about 3.16, with 4 degrees of freedom.</p>
 </div>
 </div>
-<div id="q-17-38" class="frame">
+<div id="q-17-42" class="frame">
 <div class="num">
-<a href="#q-17-38">17.38</a>
+<a href="#q-17-42">17.42</a>
 </div>
 <div class="question">
 <p>The p-value is 0.034. If we had pretended that they were ten strangers, it would have been 0.52. What made the difference?</p>
@@ -906,9 +950,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>Each runner was compared with themselves, so the differences between runners went away.</p>
 </div>
 </div>
-<div id="q-17-39" class="frame">
+<div id="q-17-43" class="frame">
 <div class="num">
-<a href="#q-17-39">17.39</a>
+<a href="#q-17-43">17.43</a>
 </div>
 <div class="question">
 <p>This is a <em>paired</em> test. When should we use it?</p>
@@ -917,9 +961,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>When each number in one bowl has a natural partner in the other: the same person, the same field, two twins.</p>
 </div>
 </div>
-<div id="q-17-40" class="frame computing">
+<div id="q-17-44" class="frame computing">
 <div class="num">
-<a href="#q-17-40">17.40 R</a>
+<a href="#q-17-44">17.44 R</a>
 </div>
 <div class="question">
 <p>What does <code>paired = TRUE</code> change?</p>
@@ -942,9 +986,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>It tells R that the runners are the same people. The last line shows that a paired test is only a one-sample test on the differences.</p>
 </div>
 </div>
-<div id="q-17-41" class="frame">
+<div id="q-17-45" class="frame">
 <div class="num">
-<a href="#q-17-41">17.41</a>
+<a href="#q-17-45">17.45</a>
 </div>
 <div class="question">
 <p>May we pair Ann’s time with a stranger’s, just to get a smaller p-value?</p>
@@ -953,9 +997,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>No.&nbsp;The pairs must be real, and made before we look.</p>
 </div>
 </div>
-<div id="q-17-42" class="frame">
+<div id="q-17-46" class="frame">
 <div class="num">
-<a href="#q-17-42">17.42</a>
+<a href="#q-17-46">17.46</a>
 </div>
 <div class="question">
 <p>Why did a coin decide who had soup first?</p>
@@ -971,9 +1015,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 </section>
 <section id="two-proportions" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="two-proportions">Two proportions</h2>
-<div id="q-17-43" class="frame">
+<div id="q-17-47" class="frame">
 <div class="num">
-<a href="#q-17-43">17.43</a>
+<a href="#q-17-47">17.47</a>
 </div>
 <div class="question">
 <p>200 people got a new recipe, and 120 liked it. 200 others got the old recipe, and 100 liked it. What are the proportions?</p>
@@ -982,9 +1026,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>0.60 and 0.50.</p>
 </div>
 </div>
-<div id="q-17-44" class="frame">
+<div id="q-17-48" class="frame">
 <div class="num">
-<a href="#q-17-44">17.44</a>
+<a href="#q-17-48">17.48</a>
 </div>
 <div class="question">
 <p>What is <span class="math inline">H_0</span>?</p>
@@ -993,9 +1037,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p><span class="math inline">H_0</span>: <span class="math inline">p_1 = p_2</span>. The recipes are equally liked.</p>
 </div>
 </div>
-<div id="q-17-45" class="frame">
+<div id="q-17-49" class="frame">
 <div class="num">
-<a href="#q-17-45">17.45</a>
+<a href="#q-17-49">17.49</a>
 </div>
 <div class="question">
 <p>If <span class="math inline">H_0</span> is true, there is only one <span class="math inline">p</span>. What is your best estimate of it?</p>
@@ -1004,9 +1048,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>Everybody together: <span class="math inline">220/400 = 0.55</span>.</p>
 </div>
 </div>
-<div id="q-17-46" class="frame">
+<div id="q-17-50" class="frame">
 <div class="num">
-<a href="#q-17-46">17.46</a>
+<a href="#q-17-50">17.50</a>
 </div>
 <div class="question">
 <p>Use it to find the standard error of the difference.</p>
@@ -1015,9 +1059,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p><span class="math inline">\sqrt{0.55 \times 0.45 \times \left(\frac{1}{200} + \frac{1}{200}\right)}</span>, about 0.0497.</p>
 </div>
 </div>
-<div id="q-17-47" class="frame">
+<div id="q-17-51" class="frame">
 <div class="num">
-<a href="#q-17-47">17.47</a>
+<a href="#q-17-51">17.51</a>
 </div>
 <div class="question">
 <p>And <span class="math inline">z</span>?</p>
@@ -1026,9 +1070,20 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p><span class="math inline">0.10/0.0497</span>, about 2.01.</p>
 </div>
 </div>
-<div id="q-17-48" class="frame">
+<div id="q-17-52" class="frame">
 <div class="num">
-<a href="#q-17-48">17.48</a>
+<a href="#q-17-52">17.52</a>
+</div>
+<div class="question">
+<p>Before we use the bell, what must be true?</p>
+</div>
+<div class="answer">
+<p>The people must be random samples, or given their recipes by a coin. Their answers must be independent. And each group needs enough people who liked it and enough who did not, by custom at least 10 of each. Our smallest count is 80.</p>
+</div>
+</div>
+<div id="q-17-53" class="frame">
+<div class="num">
+<a href="#q-17-53">17.53</a>
 </div>
 <div class="question">
 <p>What is the p-value?</p>
@@ -1037,9 +1092,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>A little under 0.05. The machine says 0.044.</p>
 </div>
 </div>
-<div id="q-17-49" class="frame">
+<div id="q-17-54" class="frame">
 <div class="num">
-<a href="#q-17-49">17.49</a>
+<a href="#q-17-54">17.54</a>
 </div>
 <div class="question">
 <p>For an interval we no longer suppose that <span class="math inline">p_1 = p_2</span>. What is the standard error then?</p>
@@ -1048,9 +1103,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>Each keeps its own: <span class="math inline">\sqrt{\frac{0.6 \times 0.4}{200} + \frac{0.5 \times 0.5}{200}}</span>, about 0.0495.</p>
 </div>
 </div>
-<div id="q-17-50" class="frame">
+<div id="q-17-55" class="frame">
 <div class="num">
-<a href="#q-17-50">17.50</a>
+<a href="#q-17-55">17.55</a>
 </div>
 <div class="question">
 <p>And the 95% interval?</p>
@@ -1059,9 +1114,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p><span class="math inline">0.10 \pm 0.097</span>, from about 0.003 to 0.197.</p>
 </div>
 </div>
-<div id="q-17-51" class="frame computing">
+<div id="q-17-56" class="frame computing">
 <div class="num">
-<a href="#q-17-51">17.51 R</a>
+<a href="#q-17-56">17.56 R</a>
 </div>
 <div class="question">
 <p>Is there one command for two proportions?</p>
@@ -1091,20 +1146,20 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p><code>prop.test</code> gives the same p-value of 0.044 and the same interval. It reports <span class="math inline">z^2</span> where we had <span class="math inline">z</span>, and calls it X-squared. We shall see why in the next chapter.</p>
 </div>
 </div>
-<div id="q-17-52" class="frame">
+<div id="q-17-57" class="frame">
 <div class="num">
-<a href="#q-17-52">17.52</a>
+<a href="#q-17-57">17.57</a>
 </div>
 <div class="question">
 <p>How would you say it to the cook?</p>
 </div>
 <div class="answer">
-<p>“The new recipe pleased more people. The gain is probably somewhere between almost nothing and 20 points in a hundred.”</p>
+<p>“The new recipe pleased more people. The data are consistent with a gain of anything from almost nothing to 20 points in a hundred.”</p>
 </div>
 </div>
-<div id="q-17-53" class="frame">
+<div id="q-17-58" class="frame">
 <div class="num">
-<a href="#q-17-53">17.53</a>
+<a href="#q-17-58">17.58</a>
 </div>
 <div class="question">
 <p>An advertisement says that a pill doubles your risk of hiccups. What do you ask?</p>
@@ -1113,9 +1168,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>“Doubles it from what?”</p>
 </div>
 </div>
-<div id="q-17-54" class="frame">
+<div id="q-17-59" class="frame">
 <div class="num">
-<a href="#q-17-54">17.54</a>
+<a href="#q-17-59">17.59</a>
 </div>
 <div class="question">
 <p>From 1 in a million to 2 in a million.</p>
@@ -1124,9 +1179,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>Then I shall risk it. That is the Law of the Bottom Number again.</p>
 </div>
 </div>
-<div id="q-17-55" class="frame">
+<div id="q-17-60" class="frame">
 <div class="num">
-<a href="#q-17-55">17.55</a>
+<a href="#q-17-60">17.60</a>
 </div>
 <div class="question">
 <p>You have two bowls. What are the three questions?</p>
