@@ -1,0 +1,628 @@
+# More Than Two
+
+## Before you begin {.unnumbered}
+
+You need hypothesis tests from chapter 16, independence from chapter 7, and the idea of comparing groups from chapter 17. You will square many small numbers. One shaded question uses the integral of an exponential.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+A bag of 60 candies should have equal numbers of red, green, and yellow. How many of each do you expect?
+
+---
+
+20, 20, and 20.
+:::
+
+::: {.frame}
+I count 28, 17, and 15. Is the bag unfair?
+
+---
+
+It might be only luck. We need a measure of surprise.
+:::
+
+::: {.frame}
+What are the differences, observed minus expected?
+
+---
+
+(8 −3 −5).
+:::
+
+::: {.frame}
+What do they add up to?
+
+---
+
+0, of course. What one colour gains, the others lose.
+:::
+
+::: {.frame}
+So what must we do?
+
+---
+
+Square them: (64 9 25). We always square.
+:::
+
+::: {.frame}
+If we expected 20 and saw 28, that is a large difference. If we expected 2000 and saw 2008?
+
+---
+
+That is hardly a difference at all.
+:::
+
+::: {.frame}
+So we divide each square by what?
+
+---
+
+By what we expected.
+:::
+
+::: {.frame}
+Do it, and add.
+
+---
+
+$\frac{64}{20} + \frac{9}{20} + \frac{25}{20} = \frac{98}{20} = 4.9$
+:::
+
+::: {.frame}
+This is $\chi^2$, said "kye squared". Write it.
+
+---
+
+$\displaystyle\chi^2 = \sum \frac{(\text{observed} - \text{expected})^2}{\text{expected}}$
+:::
+
+::: {.frame}
+When is $\chi^2 = 0$?
+
+---
+
+When we see exactly what we expected.
+:::
+
+::: {.frame}
+Can it be negative?
+
+---
+
+No. Squares are not, and neither are the expected counts.
+:::
+
+::: {.frame}
+So which values are surprising?
+
+---
+
+Only the large ones. This test has one tail, but it looks in every direction at once.
+:::
+
+::: {.frame}
+If you know that there are 60 candies, with 28 red and 17 green, need you count the yellow ones?
+
+---
+
+No. There are 15.
+:::
+
+::: {.frame}
+So how many degrees of freedom are there?
+
+---
+
+2\. One less than the number of colours.
+:::
+
+::: {.frame}
+Here is the $\chi^2$ curve with 2 degrees of freedom.
+
+![](figures/chi-squared.svg){fig-alt="The chi-squared curve with 2 degrees of freedom, falling from the left, shaded beyond 4.9."}
+
+What is the shaded area?
+
+---
+
+The p-value, which is 0.086. The bag might well be fair.
+:::
+
+::: {.frame .computing}
+What does R make of the bag of 60 candies?
+
+```{r}
+#| label: r18-1
+#| eval: false
+candy <- c(red = 28, green = 17, yellow = 15)
+chisq.test(candy)
+```
+
+---
+
+```{r}
+#| ref-label: r18-1
+#| echo: false
+```
+
+It supposes equal numbers unless we say otherwise. $\chi^2 = 4.9$, with 2 degrees of freedom and a p-value of 0.086.
+:::
+
+::: {.frame .computing}
+Can we do it by shaking bags?
+
+```{r}
+#| label: r18-2
+#| eval: false
+set.seed(14)
+fair <- replicate(10000, {
+  o <- table(factor(sample(1:3, 60, TRUE), 1:3))
+  sum((o - 20)^2)
+})
+mean(fair >= 98)
+```
+
+---
+
+```{r}
+#| ref-label: r18-2
+#| echo: false
+```
+
+We fill 10,000 fair bags, and count how many are as uneven as ours, whose squares added up to 98. It is close to 0.086. A step more or less in the staircase makes the small difference.
+:::
+
+::: {.frame .calculus}
+With 2 degrees of freedom, the density is $\frac12 e^{-x/2}$. Find that p-value by hand.
+
+---
+
+$\displaystyle\int_{4.9}^{\infty} \tfrac12 e^{-x/2}\,dx = e^{-2.45}$, about 0.086. It was the exponential distribution, in disguise.
+:::
+
+::: {.frame}
+Suppose I count 280, 170, and 150 out of 600.
+
+---
+
+The proportions are the same as before, but $\chi^2$ is ten times as large. Now it is 49, and I do not believe in the bag.
+:::
+
+::: {.frame}
+Must the expected counts be equal?
+
+---
+
+No. They can be whatever $H_0$ claims.
+:::
+
+::: {.frame}
+A theory says that peas are round, wrinkled, and green in the proportions 0.5, 0.3, and 0.2. We have 200 peas. What do we expect?
+
+---
+
+(100 60 40).
+:::
+
+::: {.frame .computing}
+Suppose that we count 110 round, 50 wrinkled, and 40 green peas. How do we tell R about the theory?
+
+```{r}
+#| label: r18-3
+#| eval: false
+chisq.test(c(110, 50, 40),
+           p = c(0.5, 0.3, 0.2))$p.value
+```
+
+---
+
+```{r}
+#| ref-label: r18-3
+#| echo: false
+```
+
+With `p`. The p-value is large, so the peas do not quarrel with the theory.
+:::
+
+::: {.frame}
+May we use $\chi^2$ on percentages instead of counts?
+
+---
+
+No. The percentages have forgotten how many there were.
+:::
+
+::: {.frame}
+The $\chi^2$ curve is only an approximation. When does it work?
+
+---
+
+When the numbers are not too small, as with the bell.
+:::
+
+::: {.frame}
+The usual custom is that every expected count should be at least 5. Observed, or expected?
+
+---
+
+Expected. The observed counts may be whatever they like.
+:::
+
+## Rows and columns {.unnumbered}
+
+::: {.frame}
+We ask 200 people two questions: tea or coffee, and morning or evening.
+
+| | tea | coffee | total |
+|---|---|---|---|
+| morning | 30 | 70 | 100 |
+| evening | 50 | 50 | 100 |
+| total | 80 | 120 | 200 |
+
+What does "nothing is going on" mean here?
+
+---
+
+That the two answers are independent. Knowing one tells us nothing about the other.
+:::
+
+::: {.frame}
+Altogether, what proportion likes tea?
+
+---
+
+$80/200 = 0.4$.
+:::
+
+::: {.frame}
+If the answers are independent, how many of the 100 morning people should like tea?
+
+---
+
+0.4 of them, which is 40.
+:::
+
+::: {.frame}
+What did you do with the totals?
+
+---
+
+Row total times column total, divided by the grand total: $\dfrac{100 \times 80}{200} = 40$.
+:::
+
+::: {.frame}
+Fill in the rest of the expected counts.
+
+---
+
+| | tea | coffee |
+|---|---|---|
+| morning | 40 | 60 |
+| evening | 40 | 60 |
+:::
+
+::: {.frame}
+How many of those did you really need to compute?
+
+---
+
+One. The totals gave me the others.
+:::
+
+::: {.frame}
+So how many degrees of freedom are there?
+
+---
+
+1\.
+:::
+
+::: {.frame}
+And for a table with $r$ rows and $c$ columns?
+
+---
+
+$(r - 1)(c - 1)$. The last row and the last column are never free.
+:::
+
+::: {.frame}
+Find $\chi^2$.
+
+---
+
+Every difference is 10 or −10, so it is $\frac{100}{40} + \frac{100}{60} + \frac{100}{40} + \frac{100}{60}$, about 8.33.
+:::
+
+::: {.frame}
+The p-value is 0.004. What do you say?
+
+---
+
+Morning people and evening people do not have the same taste.
+:::
+
+::: {.frame .computing}
+Now tea and coffee.
+
+```{r}
+#| label: r18-4
+#| eval: false
+drinks <- matrix(c(30, 50, 70, 50), nrow = 2,
+  dimnames = list(c("morning", "evening"),
+                  c("tea", "coffee")))
+test <- chisq.test(drinks, correct = FALSE)
+test$expected
+test$statistic
+test$p.value
+```
+
+---
+
+```{r}
+#| ref-label: r18-4
+#| echo: false
+```
+
+The expected counts are 40 and 60, $\chi^2$ is 8.33, and the p-value is 0.004. With `correct = FALSE` R does it our way. Otherwise it makes a small adjustment for 2 by 2 tables.
+:::
+
+::: {.frame}
+Compare the two proportions with a z test instead. The $z$ is −2.89. What is $z^2$?
+
+---
+
+About 8.33! It was the same test all along.
+:::
+
+::: {.frame}
+Does drinking coffee make you a morning person?
+
+---
+
+The table cannot say. Nobody flipped a coin.
+:::
+
+::: {.frame}
+What does a small p-value fail to tell us here?
+
+---
+
+Which cells were odd, and by how much. I would look at the proportions: 30% tea in the morning, and 50% in the evening.
+:::
+
+## Three bakeries {.unnumbered}
+
+::: {.frame}
+Now three bakeries, and the mean number of raisins in their muffins. May we do a $t$ test on each pair?
+
+---
+
+That is 3 tests. I remember the raspberry tea.
+:::
+
+::: {.frame}
+What do we want instead?
+
+---
+
+One test, for whether anything at all is going on.
+:::
+
+::: {.frame}
+Here are the data.
+
+| bakery | raisins |
+|---|---|
+| A | (3 4 5) |
+| B | (6 7 8) |
+| C | (3 4 5) |
+
+What are the means?
+
+---
+
+4, 7, and 4. The mean of everybody is 5.
+:::
+
+::: {.frame}
+How much do the numbers vary *within* each bakery?
+
+---
+
+Not much. The deviations are (−1 0 1) in each one.
+:::
+
+::: {.frame}
+Square all of those and add.
+
+---
+
+$2 + 2 + 2 = 6$.
+:::
+
+::: {.frame}
+How many degrees of freedom is that?
+
+---
+
+2 from each bakery, so 6.
+:::
+
+::: {.frame}
+The *mean square within* is $6/6 = 1$. What does it estimate?
+
+---
+
+$\sigma^2$, the ordinary unevenness of muffins.
+:::
+
+::: {.frame}
+How much do the bakery means vary *between* each other? Take each mean minus 5, squared, and count it 3 times, because there are 3 muffins in each.
+
+---
+
+$3 \times (-1)^2 + 3 \times 2^2 + 3 \times (-1)^2 = 3 + 12 + 3 = 18$.
+:::
+
+::: {.frame}
+How many degrees of freedom do 3 means have?
+
+---
+
+2\.
+:::
+
+::: {.frame}
+So the *mean square between* is?
+
+---
+
+$18/2 = 9$.
+:::
+
+::: {.frame}
+If nothing is going on, what does the mean square between estimate?
+
+---
+
+The means would differ only by luck, so it would estimate $\sigma^2$ too. That is why we multiplied by 3.
+:::
+
+::: {.frame}
+So what should the ratio of between to within be, if nothing is going on?
+
+---
+
+About 1.
+:::
+
+::: {.frame}
+What is it?
+
+---
+
+$F = 9/1 = 9$.
+:::
+
+::: {.frame}
+The p-value is 0.016. What do you conclude?
+
+---
+
+The bakeries do not all have the same mean.
+:::
+
+::: {.frame}
+Do they all differ?
+
+---
+
+Not necessarily. A and C look alike. $F$ says only that something is going on somewhere.
+:::
+
+::: {.frame .computing}
+How do we give R three bakeries?
+
+```{r}
+#| label: r18-5
+#| eval: false
+d <- data.frame(
+  bakery  = rep(c("A", "B", "C"), each = 3),
+  raisins = c(3, 4, 5, 6, 7, 8, 3, 4, 5))
+summary(aov(raisins ~ bakery, data = d))
+```
+
+---
+
+```{r}
+#| ref-label: r18-5
+#| echo: false
+```
+
+There is the `~` again: raisins by bakery. The first row is between and the second is within. I see 18, 6, 9, 1, and $F = 9$.
+:::
+
+::: {.frame}
+This is called the *analysis of variance*. Why is it named for variance, when it is about means?
+
+---
+
+Because it asks whether the means vary more than the variance within can explain.
+:::
+
+::: {.frame}
+Add up all the squared deviations of the nine muffins from 5.
+
+---
+
+(4 1 0 1 4 9 4 1 0) adds up to 24.
+:::
+
+::: {.frame}
+And between plus within?
+
+---
+
+$18 + 6 = 24$. Nothing was lost!
+:::
+
+::: {.frame .computing}
+Could we shuffle here too?
+
+```{r}
+#| label: r18-6
+#| eval: false
+set.seed(14)
+Fstat <- function(g)
+  anova(lm(d$raisins ~ g))$F[1]
+mean(replicate(2000,
+  Fstat(sample(d$bakery))) >= 8.99)
+```
+
+---
+
+```{r}
+#| ref-label: r18-6
+#| echo: false
+```
+
+Of course. If the labels mean nothing, shuffling them changes nothing. Few shuffles do as well as the real labels.
+:::
+
+::: {.law title="The Law of Between and Within"}
+A difference between groups is large or small only when compared with the differences within them.
+:::
+
+::: {.frame}
+What does $F$ assume?
+
+---
+
+Independent cases, spreads that are roughly equal, and samples that are roughly normal or large.
+:::
+
+::: {.frame}
+If there are only two groups, what is $F$?
+
+---
+
+I would bet on $t^2$.
+:::
+
+::: {.frame}
+You would win, if the $t$ test supposes that the two spreads are equal. What do we do after $F$ says "something"?
+
+---
+
+We look at the means, and we compare the pairs carefully, remembering how many places we looked.
+:::
+
+::: {.closing}
+Three bakeries, nine muffins. You know what to do.
+:::
+
+## What you have learned {.unnumbered}
+
+With counts in several categories, $\chi^2$ adds up the squared differences between observed and expected, each divided by what was expected. It can test whether counts fit a claim, or whether the rows and columns of a table are independent. With several means, *analysis of variance* compares the variation between the groups with the variation within them, and their ratio $F$ is near 1 when nothing is going on. Both tests ask one question about many things at once, so neither says which of them is odd. For that, look at the data again.

@@ -1,0 +1,627 @@
+# Shake the Bag
+
+::: epigraph
+A Probability is a thing that usually happens.\
+[Aristotle, Rhetoric, Book I]{.source}
+:::
+
+## Before you begin {.unnumbered}
+
+You need fractions, and proportions from chapter 1. If you can add $1/6$ and $2/6$ you are ready. There is no calculus here, and none of the statistics from chapters 2 to 5 is needed except the idea of a random sample.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+A bag has 3 red candies, 2 green candies, and 5 yellow candies. How many candies are there?
+
+---
+
+10\.
+:::
+
+::: {.frame}
+Shake the bag. Take one without looking. How many different candies might it be?
+
+---
+
+10, and none of them has an advantage.
+:::
+
+::: {.frame}
+How many of them are red?
+
+---
+
+3\.
+:::
+
+::: {.frame}
+What is the probability that you take a red one?
+
+---
+
+$3/10$.
+:::
+
+::: {.frame}
+How do you know?
+
+---
+
+3 of the 10 equally likely candies are red.
+:::
+
+::: {.frame}
+We write $P(\text{red}) = 3/10$. What is $P(\text{yellow})$?
+
+---
+
+$5/10 = 1/2$.
+:::
+
+::: {.frame}
+What is $P(\text{blue})$?
+
+---
+
+0\. There are no blue ones.
+:::
+
+::: {.frame}
+What is $P(\text{candy})$?
+
+---
+
+1\. There is nothing else in the bag.
+:::
+
+::: {.frame}
+Can a probability be 1.4?
+
+---
+
+No. That would be more candies than there are.
+:::
+
+::: {.frame}
+Can a probability be −0.2?
+
+---
+
+No. That would be fewer candies than none.
+:::
+
+::: {.frame}
+So where do probabilities live?
+
+---
+
+From 0 to 1, with both ends included.
+:::
+
+::: {.frame}
+You compute a probability and get 1.7. What do you do?
+
+---
+
+I look for my mistake.
+:::
+
+::: {.frame}
+I say that the probability of heads is $1/2$. Does that mean that 2 flips give exactly 1 head?
+
+---
+
+No. I might get two heads, or none.
+:::
+
+::: {.frame}
+Does it mean that 1000 flips give exactly 500 heads?
+
+---
+
+No, but they will give nearly half heads.
+:::
+
+::: {.frame}
+What about a million flips?
+
+---
+
+Even more nearly half.
+:::
+
+::: {.frame}
+So one way to understand $P(A)$ is as a *long-run proportion*. What does it say about the next flip?
+
+---
+
+Almost nothing. That is why it is still fun to flip.
+:::
+
+::: {.frame}
+A coin has come up heads five times in a row. Is tails now due?
+
+---
+
+The coin does not remember.
+:::
+
+::: {.frame}
+But must the proportion not return to a half?
+
+---
+
+It does, because the first five flips are drowned by the next five thousand. They are not repaid.
+:::
+
+::: {.frame .computing}
+Will you flip a coin a million times?
+
+```{r}
+#| label: r06-1
+#| eval: false
+set.seed(1)
+flips <- sample(c("H", "T"), 1e6,
+                replace = TRUE)
+for (n in c(10, 100, 1000, 1e6))
+  cat(n, mean(flips[1:n] == "H"), "\n")
+```
+
+---
+
+```{r}
+#| ref-label: r06-1
+#| echo: false
+```
+
+Gladly, if R does it. The proportion of heads wanders at first and then settles close to a half. The mean of true-or-false answers is the proportion that are true.
+:::
+
+::: {.frame .computing}
+How far is the *number* of heads from exactly half?
+
+```{r}
+#| label: r06-2
+#| eval: false
+for (n in c(10, 100, 1000, 1e6))
+  cat(n, sum(flips[1:n] == "H") - n / 2,
+      "\n")
+```
+
+---
+
+```{r}
+#| ref-label: r06-2
+#| echo: false
+```
+
+By a million flips it is hundreds away. The debt was never repaid. It only became small beside a million.
+:::
+
+::: {.law title="The Law of the Forgetful Coin"}
+Chance does not pay its debts. It only buries them.
+:::
+
+## Making a list {.unnumbered}
+
+::: {.frame}
+Flip a coin twice. What can happen?
+
+---
+
+(HH HT TH TT).
+:::
+
+::: {.frame}
+That list is the *sample space*. How many outcomes are in it?
+
+---
+
+4\.
+:::
+
+::: {.frame}
+Are HT and TH the same?
+
+---
+
+No. Paint one coin red and the other blue, and you will see the difference.
+:::
+
+::: {.frame}
+What is the probability of exactly one head?
+
+---
+
+$2/4 = 1/2$, because HT and TH both have one.
+:::
+
+::: {.frame}
+"Exactly one head" is an *event*. What is an event?
+
+---
+
+Some of the outcomes on the list.
+:::
+
+::: {.frame}
+There may be 0, 1, or 2 heads. That is three things. So is each probability $1/3$?
+
+---
+
+No. The three things are not equally likely. One head can happen in two ways.
+:::
+
+::: {.frame}
+When may we count outcomes and divide?
+
+---
+
+Only when the outcomes are equally likely.
+:::
+
+::: {.frame}
+It will rain tomorrow, or it will not. Is the probability of rain $1/2$?
+
+---
+
+No! Two outcomes need not be equal outcomes.
+:::
+
+::: {.frame}
+Roll a red die and a blue die. How many outcomes are there?
+
+---
+
+36, because each of the 6 red faces can go with each of the 6 blue faces.
+:::
+
+::: {.frame}
+How many of them add up to 7?
+
+---
+
+6\. They are (1,6), (2,5), (3,4), (4,3), (5,2), and (6,1).
+:::
+
+::: {.frame}
+What is $P(\text{sum is } 7)$?
+
+---
+
+$6/36 = 1/6$.
+:::
+
+::: {.frame}
+What is $P(\text{sum is } 12)$?
+
+---
+
+$1/36$. Only (6,6) will do.
+:::
+
+::: {.frame}
+Which sum is the most likely?
+
+---
+
+7\. There are more ways to make it than any other.
+:::
+
+::: {.frame .computing}
+Who will write down all 36 outcomes?
+
+```{r}
+#| label: r06-3
+#| eval: false
+rolls <- expand.grid(red = 1:6, blue = 1:6)
+nrow(rolls)
+table(rolls$red + rolls$blue)
+```
+
+---
+
+```{r}
+#| ref-label: r06-3
+#| echo: false
+```
+
+`expand.grid` makes every pair. The second row counts the ways to make each sum, and 7 has six ways.
+:::
+
+::: {.frame .computing}
+Then what is this?
+
+```{r}
+#| label: r06-4
+#| eval: false
+mean(rolls$red + rolls$blue == 7)
+```
+
+---
+
+```{r}
+#| ref-label: r06-4
+#| echo: false
+```
+
+The proportion of the 36 outcomes with a sum of 7, which is $1/6$.
+:::
+
+## Not, or, and {.unnumbered}
+
+::: {.frame}
+In the candy bag, what is the probability of *not* red?
+
+---
+
+$7/10$. I counted 2 green and 5 yellow.
+:::
+
+::: {.frame}
+Do it without counting again.
+
+---
+
+$1 - 3/10 = 7/10$. Whatever is not red is all the rest.
+:::
+
+::: {.frame}
+"Not $A$" is the *complement* of $A$, and we write it $A^c$. What is $P(A^c)$?
+
+---
+
+$P(A^c) = 1 - P(A)$
+:::
+
+::: {.frame}
+Flip a coin 3 times. What is the probability of at least one head?
+
+---
+
+There are 8 outcomes. Shall I list all those with one head, and with two, and with three?
+:::
+
+::: {.frame}
+What is the complement of at least one head?
+
+---
+
+No heads. That is only TTT!
+:::
+
+::: {.frame}
+And so?
+
+---
+
+$P(\text{at least one}) = 1 - 1/8 = 7/8$.
+:::
+
+::: {.frame .computing}
+Check it by flipping 3 coins ten thousand times.
+
+```{r}
+#| label: r06-5
+#| eval: false
+set.seed(1)
+heads <- replicate(10000,
+  sum(sample(0:1, 3, replace = TRUE)))
+mean(heads >= 1)
+```
+
+---
+
+```{r}
+#| ref-label: r06-5
+#| echo: false
+```
+
+It is close to $7/8 = 0.875$. When I doubt my reasoning, I can ask the coins.
+:::
+
+::: {.law title="The Law of At Least One"}
+When you are asked for at least one, find the probability of none and take it away from 1.
+:::
+
+::: {.frame}
+What is the probability that a candy is red or green?
+
+---
+
+$3/10 + 2/10 = 5/10$.
+:::
+
+::: {.frame}
+Why could you add?
+
+---
+
+Because no candy is both, so I counted nobody twice.
+:::
+
+::: {.frame}
+Events that cannot happen together are *disjoint*. Roll one die. Are "even" and "greater than 4" disjoint?
+
+---
+
+No. 6 is both.
+:::
+
+::: {.frame}
+What is $P(\text{even})$?
+
+---
+
+$3/6$, from (2 4 6).
+:::
+
+::: {.frame}
+What is $P(\text{greater than } 4)$?
+
+---
+
+$2/6$, from (5 6).
+:::
+
+::: {.frame}
+What is $P(\text{even or greater than } 4)$? Is it $5/6$?
+
+---
+
+Let me count. (2 4 5 6) has four, so it is $4/6$ and not $5/6$.
+:::
+
+::: {.frame}
+What went wrong with $3/6 + 2/6$?
+
+---
+
+The 6 was counted twice.
+:::
+
+::: {.frame}
+So what must we do after adding?
+
+---
+
+Take away what was counted twice.\
+$P(A \text{ or } B) = P(A) + P(B) - P(A \text{ and } B)$
+:::
+
+::: {.frame}
+Check it.
+
+---
+
+$3/6 + 2/6 - 1/6 = 4/6$. Yes.
+:::
+
+::: {.frame}
+What does "or" mean here? If I offer you soup or salad, may you have both?
+
+---
+
+At your restaurant, yes. In mathematics "$A$ or $B$" includes both.
+:::
+
+::: {.frame .computing}
+How does R say "or"?
+
+```{r}
+#| label: r06-6
+#| eval: false
+die <- 1:6
+even <- die %% 2 == 0
+big  <- die > 4
+die[even | big]
+mean(even | big)
+mean(even) + mean(big) - mean(even & big)
+```
+
+---
+
+```{r}
+#| ref-label: r06-6
+#| echo: false
+```
+
+`|` is "or", and it includes both. `&` is "and". The rule and the counting agree on $4/6$.
+:::
+
+::: {.frame}
+What happens to the rule if $A$ and $B$ are disjoint?
+
+---
+
+$P(A \text{ and } B) = 0$, so we just add. It was the same rule all along.
+:::
+
+::: {.frame}
+Of 100 students, 60 drink coffee, 45 drink tea, and 25 drink both. How many drink coffee or tea?
+
+---
+
+$60 + 45 - 25 = 80$.
+:::
+
+::: {.frame}
+How many drink neither?
+
+---
+
+20\. The rest.
+:::
+
+::: {.frame}
+How many drink coffee but not tea?
+
+---
+
+35, because 25 of the 60 also drink tea.
+:::
+
+::: {.frame}
+Draw it.
+
+![](figures/venn.svg){fig-alt="Two overlapping circles, coffee and tea: 35 in coffee only, 25 in both, 20 in tea only, and 20 outside."}
+
+---
+
+There they are: 35, 25, 20, and 20 standing outside.
+:::
+
+::: {.frame}
+The probabilities of the faces of a crooked die are:
+
+| 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| 0.1 | 0.1 | 0.1 | 0.1 | 0.1 | ? |
+
+What goes in the last box?
+
+---
+
+0.5. They must add up to 1.
+:::
+
+::: {.frame}
+What is $P(\text{even})$ for this die?
+
+---
+
+$0.1 + 0.1 + 0.5 = 0.7$. Outcomes that are not equally likely must be added, not counted.
+:::
+
+::: {.frame}
+Linda is thoughtful and marched for many causes as a student. Which is more probable: that Linda is a bank teller, or that Linda is a bank teller and an activist?
+
+---
+
+The second sounds much more like Linda.
+:::
+
+::: {.frame}
+How many bank tellers who are activists are not bank tellers?
+
+---
+
+None. Oh. So the second can never be more probable than the first.
+:::
+
+::: {.frame}
+What can we say about $P(A \text{ and } B)$?
+
+---
+
+It is never greater than $P(A)$, and never greater than $P(B)$, however good the story is.
+:::
+
+::: {.closing}
+Put the candies back in the bag. We shall need them.
+:::
+
+## What you have learned {.unnumbered}
+
+A *probability* is a number from 0 to 1 that says how often something happens in the long run. When outcomes are equally likely we may count them and divide, and only then. The probability of "not $A$" is $1 - P(A)$, which makes "at least one" easy. For "$A$ or $B$" we add, and then take away what was counted twice. "$A$ and $B$" can never be more probable than $A$ alone. And chance has no memory: a run of heads is drowned by later flips and never repaid.

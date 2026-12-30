@@ -1,0 +1,44 @@
+# Three small tables {.unnumbered}
+
+R made these tables, and it can make larger ones.
+
+## The bell: area to the left of $z$ {.unnumbered}
+
+For a negative $z$, find the area for the positive one and take it away from 1.
+
+::: normal-table
+```{r}
+#| echo: false
+z <- outer(seq(0, 3, 0.1), seq(0, 0.09, 0.01), "+")
+tab <- cbind(sprintf("%.1f", z[, 1]),
+             matrix(sprintf("%.3f", pnorm(z)), nrow(z)))
+knitr::kable(tab, col.names = c("z", sprintf(".%02d", 0:9)),
+             align = "r")
+```
+:::
+
+## Student's t: how far to reach on both sides {.unnumbered}
+
+::: normal-table
+```{r}
+#| echo: false
+df <- c(1:10, 12, 15, 20, 24, 30, 40, 60, 99, Inf)
+tab <- cbind(ifelse(is.finite(df), df, "infinite"),
+             sapply(c(0.95, 0.975, 0.995),
+                    \(p) sprintf("%.3f", qt(p, df))))
+knitr::kable(tab, col.names = c("df", "90%", "95%", "99%"),
+             align = "r")
+```
+:::
+
+## Chi-squared: the value with this much area to its right {.unnumbered}
+
+::: normal-table
+```{r}
+#| echo: false
+tab <- cbind(1:10, sapply(c(0.10, 0.05, 0.01),
+             \(a) sprintf("%.2f", qchisq(1 - a, 1:10))))
+knitr::kable(tab, col.names = c("df", "0.10", "0.05", "0.01"),
+             align = "r")
+```
+:::

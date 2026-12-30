@@ -1,0 +1,54 @@
+<script>
+{
+  const root = document.documentElement;
+  const main = document.querySelector("main.content");
+  const kinds = { answers: ".frame", calculus: ".calculus", computing: ".computing" };
+  const answers = [...document.querySelectorAll(".frame > .answer")];
+
+  // With answers hidden, each one becomes a button that shows itself.
+  const armAnswers = on => answers.forEach(a => {
+    a.classList.remove("shown");
+    if (on) { a.tabIndex = 0; a.setAttribute("role", "button"); a.setAttribute("aria-label", "Show the answer"); }
+    else ["tabindex", "role", "aria-label"].forEach(k => a.removeAttribute(k));
+  });
+  const reveal = a => {
+    if (!a || !root.classList.contains("hide-answers") || a.classList.contains("shown")) return false;
+    a.classList.add("shown");
+    ["role", "aria-label"].forEach(k => a.removeAttribute(k));
+    return true;
+  };
+
+  if (main && answers.length) {
+    const bar = document.createElement("div");
+    bar.className = "show-hide";
+    for (const [kind, sel] of Object.entries(kinds)) {
+      if (!document.querySelector(sel)) continue;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.id = "toggle-" + kind;
+      const label = () => { b.textContent = (root.classList.contains("hide-" + kind) ? "Show " : "Hide ") + kind; };
+      label();
+      b.onclick = () => {
+        // Keep the reader's place when things above it appear or vanish.
+        const top = bar.getBoundingClientRect().bottom;
+        const here = [...document.querySelectorAll(".frame:not(.calculus, .computing)")]
+          .find(f => f.getBoundingClientRect().bottom > top);
+        const y = here && here.getBoundingClientRect().top;
+        const off = root.classList.toggle("hide-" + kind);
+        if (kind === "answers") armAnswers(off);
+        label();
+        try { localStorage.setItem("sampler-hide-" + kind, off ? "1" : "0"); } catch {}
+        if (here && window.scrollY > 200) window.scrollBy({ top: here.getBoundingClientRect().top - y, behavior: "instant" });
+      };
+      bar.append(b);
+    }
+    const header = document.getElementById("title-block-header");
+    header ? header.after(bar) : main.prepend(bar);
+    armAnswers(root.classList.contains("hide-answers"));
+    main.addEventListener("click", e => reveal(e.target.closest(".answer")));
+    main.addEventListener("keydown", e => {
+      if ((e.key === "Enter" || e.key === " ") && e.target.matches(".answer") && reveal(e.target)) e.preventDefault();
+    });
+  }
+}
+</script>

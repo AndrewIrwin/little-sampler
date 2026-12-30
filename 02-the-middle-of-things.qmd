@@ -1,0 +1,616 @@
+# The Middle of Things
+
+::: epigraph
+If ten is many and two is few, six is the intermediate, taken in terms of the object.\
+[Aristotle, Nicomachean Ethics, Book II]{.source}
+:::
+
+## Before you begin {.unnumbered}
+
+You need the idea of a case and of $n$ from chapter 1, and you need to add, divide, and put numbers in order. Negative numbers appear near the end. The symbol $\sum$ is explained when it arrives. The shaded calculus questions use the derivative of a square and the idea that a minimum has slope zero.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+Five friends have (3 5 4 8 5) raisins. They put all the raisins in one bowl. How many raisins are in the bowl?
+
+---
+
+25\.
+:::
+
+::: {.frame}
+They share the bowl equally. How many raisins does each friend get?
+
+---
+
+5, because $25/5 = 5$.
+:::
+
+::: {.frame}
+That number is called the *mean*. What did we do to find it?
+
+---
+
+We put everything together, then shared it out fairly.
+:::
+
+::: {.frame}
+What is the mean of (2 4 9)?
+
+---
+
+5, because $2 + 4 + 9 = 15$ and $15/3 = 5$.
+:::
+
+::: {.frame}
+Is 5 in (2 4 9)?
+
+---
+
+No. The mean need not be one of the data.
+:::
+
+::: {.frame}
+The mean number of children in some families is 1.8. Is that a mistake?
+
+---
+
+No, but do not go looking for the 0.8.
+:::
+
+::: {.frame}
+What is the mean of (6 6 6 6)?
+
+---
+
+6\. Sharing changes nothing when everyone already has the same.
+:::
+
+::: {.frame}
+What is the mean of (0 0 0 20)?
+
+---
+
+5\.
+:::
+
+::: {.frame}
+Does 5 describe any of those four people well?
+
+---
+
+No. Three have nothing and one has everything.
+:::
+
+::: {.frame}
+If the data are called $x_1, x_2, \ldots, x_n$, what is $x_2$ for (3 5 4 8 5)?
+
+---
+
+5, because it is second.
+:::
+
+::: {.frame}
+What does $\sum x$ mean?
+
+---
+
+Add up all the $x$'s.\
+$\sum$ is a Greek S, and it stands for sum.
+:::
+
+::: {.frame}
+What is $\sum x$ for (3 5 4 8 5)?
+
+---
+
+25\.
+:::
+
+::: {.frame}
+We write the mean as $\bar{x}$, and we say "x bar". How do we find it?
+
+---
+
+$\bar{x} = \dfrac{\sum x}{n}$.\
+Everything together, shared fairly.
+:::
+
+::: {.frame .computing}
+How would you ask R for the mean, in the long way and in the short way?
+
+```{r}
+#| label: r02-1
+#| eval: false
+raisins <- c(3, 5, 4, 8, 5)
+sum(raisins) / length(raisins)
+mean(raisins)
+```
+
+---
+
+```{r}
+#| ref-label: r02-1
+#| echo: false
+```
+
+The long way is what the formula says. The short way is what we shall type.
+:::
+
+::: {.frame}
+The mean of four numbers is 7. What is their sum?
+
+---
+
+28, because $4 \times 7 = 28$. We un-shared them.
+:::
+
+::: {.frame}
+The mean of (5 9 $x$) is 6. What is $x$?
+
+---
+
+4\. The sum must be 18, and 14 of it is already there.
+:::
+
+::: {.frame}
+Four friends have a mean of 5 raisins. A fifth friend arrives with 10. What is the new mean?
+
+---
+
+6\. The four have 20 together, so now there are 30 raisins for 5 friends.
+:::
+
+::: {.frame}
+Do it without going back to the total.
+
+---
+
+The newcomer has 5 more than the mean. Share those 5 extra among 5 friends. Each gets 1 more, so $5 + 1 = 6$.
+:::
+
+::: {.frame}
+So the new mean is
+
+$$\text{old mean} + \frac{\text{newcomer} - \text{old mean}}{\text{new } n}$$
+
+Try it. The mean of (2 4 9) is 5. What happens when 1 arrives?
+
+---
+
+$5 + (1 - 5)/4 = 5 - 1 = 4$.\
+And the mean of (2 4 9 1) is $16/4 = 4$.
+:::
+
+::: {.frame}
+What must a newcomer have if the mean is to stay the same?
+
+---
+
+Exactly the mean.
+:::
+
+::: {.frame}
+Class A has 10 students with mean 60. Class B has 30 students with mean 80. Is the mean of all 40 students 70?
+
+---
+
+No. There are more students pulling toward 80.
+:::
+
+::: {.frame}
+Then what is it?
+
+---
+
+75, because $(10 \times 60 + 30 \times 80)/40 = 3000/40$.
+:::
+
+::: {.frame}
+What is that kind of mean called?
+
+---
+
+A *weighted* mean. Each number counts as many times as it has people.
+:::
+
+::: {.frame .computing}
+How do we ask for the weighted mean of the two classes?
+
+```{r}
+#| label: r02-2
+#| eval: false
+weighted.mean(c(60, 80), w = c(10, 30))
+```
+
+---
+
+```{r}
+#| ref-label: r02-2
+#| echo: false
+```
+
+We give the means, and then `w` says how many students stand behind each one.
+:::
+
+## Too much for one friend {.unnumbered}
+
+::: {.frame}
+Here are the raisins again, but a baker's hand slipped:
+
+(3 5 4 80 5)
+
+What is the mean?
+
+---
+
+$97/5 = 19.4$.
+:::
+
+::: {.frame}
+How many of the five muffins have more than 19.4 raisins?
+
+---
+
+One.
+:::
+
+::: {.frame}
+Is 19.4 a typical muffin?
+
+---
+
+No. It is a muffin nobody baked.
+:::
+
+::: {.frame}
+What is (3 5 4 80 5) in order from least to greatest?
+
+---
+
+(3 4 5 5 80).
+:::
+
+::: {.frame}
+Which number is in the middle?
+
+---
+
+5\. There are two on each side.
+:::
+
+::: {.frame}
+The middle of the ordered data is the *median*. What is the median of (3 5 4 8 5)?
+
+---
+
+5, because in order it is (3 4 5 5 8).\
+Changing 8 to 80 did not move the median at all.
+:::
+
+::: {.frame}
+What is the median of (9 1 2)?
+
+---
+
+2\.\
+It is not 1. We must put them in order first.
+:::
+
+::: {.frame}
+What is the median of (1 3 7 20)?
+
+---
+
+There are two in the middle, 3 and 7.
+:::
+
+::: {.frame}
+What shall we do with two middles?
+
+---
+
+Take their mean. The median is $(3 + 7)/2 = 5$.
+:::
+
+::: {.frame}
+Which place is the middle place when $n = 101$?
+
+---
+
+The 51st. There are 50 before it and 50 after it.
+:::
+
+::: {.frame}
+And when $n = 100$?
+
+---
+
+Halfway between the 50th and the 51st.
+:::
+
+::: {.frame .computing}
+What happens to the mean and the median when the baker's hand slips?
+
+```{r}
+#| label: r02-3
+#| eval: false
+slipped <- c(3, 5, 4, 80, 5)
+mean(slipped)
+median(slipped)
+```
+
+---
+
+```{r}
+#| ref-label: r02-3
+#| echo: false
+```
+
+The mean runs after the 80, and the median stays at home. `median` put the data in order by itself.
+:::
+
+::: {.frame}
+The value that turns up most often is the *mode*. What is the mode of (3 5 4 8 5)?
+
+---
+
+5\.
+:::
+
+::: {.frame}
+What is the mode of (bran carrot bran bran lemon)?
+
+---
+
+Bran.
+:::
+
+::: {.frame}
+What is the mean of (bran carrot bran bran lemon)?
+
+---
+
+No answer.\
+A category has a mode, but nothing to share out.
+:::
+
+::: {.frame .computing}
+Is there an R command for the mode?
+
+```{r}
+#| label: r02-4
+#| eval: false
+flavour <- c("bran", "carrot", "bran",
+             "bran", "lemon")
+sort(table(flavour), decreasing = TRUE)
+```
+
+---
+
+```{r}
+#| ref-label: r02-4
+#| echo: false
+```
+
+Not for this kind of mode. But we can count, sort, and read off the first one. Beware: R has a command called `mode`, and it does something else.
+:::
+
+::: {.frame}
+Nine people in a room each earn 40 thousand a year. What are the mean and the median?
+
+---
+
+Both are 40 thousand.
+:::
+
+::: {.frame}
+In walks somebody who earns 10 million, which is 10,000 thousand. What is the median now?
+
+---
+
+Still 40 thousand.
+:::
+
+::: {.frame}
+And the mean?
+
+---
+
+$(9 \times 40 + 10000)/10 = 1036$ thousand. Everyone in the room is a millionaire, on average.
+:::
+
+::: {.frame}
+Who feels richer?
+
+---
+
+Only the mean.
+:::
+
+::: {.frame}
+Incomes have a few very large values. Would you report the mean or the median?
+
+---
+
+The median, if I want to describe a typical person.
+:::
+
+::: {.frame}
+You must buy flour for 300 muffins, and you know how much a sample of muffins used. Mean or median?
+
+---
+
+The mean, because $300 \times \text{mean}$ estimates the total. The median does not know about totals.
+:::
+
+::: {.law title="The Law of the Middle"}
+The mean shares the total. The median splits the line. Decide which one your question needs.
+:::
+
+## The seesaw {.unnumbered}
+
+::: {.frame}
+What are the distances from the mean, 5, to each of (2 4 9)? Keep the signs.
+
+---
+
+(−3 −1 4).
+:::
+
+::: {.frame}
+These are called *deviations*. What do they add up to?
+
+---
+
+$-3 - 1 + 4 = 0$.
+:::
+
+::: {.frame}
+What are the deviations of (3 5 4 8 5) from its mean?
+
+---
+
+(−2 0 −1 3 0).
+:::
+
+::: {.frame}
+What do they add up to?
+
+---
+
+0 again.
+:::
+
+::: {.frame}
+Will it always be 0?
+
+---
+
+Yes. $\sum (x - \bar{x}) = \sum x - n\bar{x}$, and $n\bar{x}$ is exactly $\sum x$.
+:::
+
+::: {.frame .computing}
+Will you check it?
+
+```{r}
+#| label: r02-5
+#| eval: false
+x <- c(2, 4, 9)
+x - mean(x)
+sum(x - mean(x))
+```
+
+---
+
+```{r}
+#| ref-label: r02-5
+#| echo: false
+```
+
+R subtracted the mean from every number at once, and the deviations add up to 0.
+:::
+
+::: {.frame .computing}
+Then what is this?
+
+```{r}
+#| label: r02-6
+#| eval: false
+y <- c(0.1, 0.2, 0.4)
+sum(y - mean(y))
+```
+
+---
+
+```{r}
+#| ref-label: r02-6
+#| echo: false
+```
+
+Something so near to 0 that it is only rounding. A computer keeps about 16 digits and drops the rest, so the last crumb is sometimes left on the table.
+:::
+
+::: {.frame}
+Put the data on a seesaw, one raisin of weight at each number. Where does the seesaw balance?
+
+---
+
+At the mean, because the deviations on the left cancel the deviations on the right.
+:::
+
+::: {.frame}
+Aristotle said that six is intermediate between two and ten. Is that the mean of (2 10) or the median?
+
+---
+
+Both. With only two numbers they cannot disagree.
+:::
+
+::: {.frame}
+Now for three numbers. What are the mean and the median of (2 3 10)?
+
+---
+
+The mean is 5 and the median is 3.\
+The philosopher should have asked for a third number.
+:::
+
+::: {.frame .calculus}
+Let $f(c) = \sum (x - c)^2$. It adds the squared distances from the data to a point $c$. What is $f'(c)$?
+
+---
+
+$f'(c) = -2\sum (x - c)$.
+:::
+
+::: {.frame .calculus}
+Where is $f'(c) = 0$?
+
+---
+
+Where $\sum (x - c) = 0$, which happens at $c = \bar{x}$.
+:::
+
+::: {.frame .calculus}
+Is it a minimum or a maximum?
+
+---
+
+A minimum, because $f''(c) = 2n > 0$.\
+So the mean is the point with the smallest sum of squared distances.
+:::
+
+::: {.frame .calculus}
+Now let $g(c) = \sum |x - c|$. What is the slope of $|x - c|$ as $c$ moves to the right?
+
+---
+
+It is $+1$ if $c$ has already passed $x$, and $-1$ if it has not.
+:::
+
+::: {.frame .calculus}
+So what is $g'(c)$, when $c$ is not on top of a datum?
+
+---
+
+The number of data to the left of $c$, minus the number to the right.
+:::
+
+::: {.frame .calculus}
+Where does that change from negative to positive?
+
+---
+
+Where there are as many on the left as on the right. That is the median.\
+Squares choose the mean, and distances choose the median.
+:::
+
+::: {.closing .calculus}
+Was that last part strange? If you have not met derivatives, the seesaw is all you need.
+:::
+
+## What you have learned {.unnumbered}
+
+The *mean* is the total shared equally, $\bar{x} = \sum x / n$, and it is where the data balance, because the deviations from it always add up to 0. The *median* is the middle of the ordered data, and it hardly notices one wild value. The *mode* is the most common value, and the only one of the three that works for categories without an order. Use the mean when totals matter and the median when you want to describe a typical case in lopsided data.

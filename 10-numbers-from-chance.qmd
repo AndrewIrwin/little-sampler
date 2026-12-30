@@ -1,0 +1,612 @@
+# Numbers from Chance
+
+## Before you begin {.unnumbered}
+
+You need the probability rules of chapter 6, independence from chapter 7, and the mean and standard deviation from chapters 2 and 3. The weighted mean is worth reviewing, because an expected value is one. There is no calculus here.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+Flip 3 coins and count the heads. What number do you get?
+
+---
+
+I cannot tell until I flip.
+:::
+
+::: {.frame}
+What numbers might you get?
+
+---
+
+(0 1 2 3).
+:::
+
+::: {.frame}
+A number that waits for chance to decide it is a *random variable*. Let us call this one $X$. What is $P(X = 3)$?
+
+---
+
+$1/8$, from HHH.
+:::
+
+::: {.frame}
+Fill in the rest.
+
+---
+
+| $x$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $P(X = x)$ | 1/8 | 3/8 | 3/8 | 1/8 |
+:::
+
+::: {.frame}
+That table is the *distribution* of $X$. Is there anything else to know about $X$?
+
+---
+
+No. It tells what can happen and how often.
+:::
+
+::: {.frame}
+What is the difference between $X$ and $x$?
+
+---
+
+$X$ is the question, and $x$ is a possible answer.
+:::
+
+::: {.frame}
+What do the probabilities add up to?
+
+---
+
+1, as always.
+:::
+
+::: {.frame}
+What is $P(X \ge 2)$?
+
+---
+
+$3/8 + 1/8 = 1/2$.
+:::
+
+::: {.frame}
+What is $P(X > 2)$?
+
+---
+
+$1/8$. This time 2 is not invited.
+:::
+
+::: {.frame}
+Is this the distribution of a random variable?
+
+| $x$ | 1 | 5 | 9 |
+|---|---|---|---|
+| $P(X = x)$ | 0.5 | 0.3 | 0.3 |
+
+---
+
+No. The probabilities add up to 1.1.
+:::
+
+## What to expect {.unnumbered}
+
+::: {.frame}
+A game pays 10 coins with probability 0.2 and nothing otherwise. Play it 100 times. About how many times will you win?
+
+---
+
+About 20 times.
+:::
+
+::: {.frame}
+About how many coins will you have?
+
+---
+
+About 200.
+:::
+
+::: {.frame}
+How many is that per game?
+
+---
+
+2 coins.
+:::
+
+::: {.frame}
+That is the *expected value*. Will any game ever pay you 2 coins?
+
+---
+
+No. Each one pays 0 or 10.
+:::
+
+::: {.frame}
+So we do not expect the expected value?
+
+---
+
+Not on any one day. It is the mean in the long run.
+:::
+
+::: {.frame}
+Find it without playing 100 times.
+
+---
+
+$10 \times 0.2 + 0 \times 0.8 = 2$.\
+Each value counts as much as its probability.
+:::
+
+::: {.frame}
+Write it for any $X$.
+
+---
+
+$E(X) = \sum x \, P(X = x)$
+:::
+
+::: {.frame}
+Have we seen anything like it?
+
+---
+
+Yes, the weighted mean. Probabilities make fine weights.
+:::
+
+::: {.frame}
+We also call it $\mu$. What is $\mu$ for one roll of a fair die?
+
+---
+
+$(1 + 2 + 3 + 4 + 5 + 6)/6 = 3.5$.
+:::
+
+::: {.frame .computing}
+How would you find $E(X)$ for the game in R?
+
+```{r}
+#| label: r10-1
+#| eval: false
+x <- c(10, 0)
+p <- c(0.2, 0.8)
+sum(x * p)
+```
+
+---
+
+```{r}
+#| ref-label: r10-1
+#| echo: false
+```
+
+Multiply each value by its probability, and add. It reads just like the formula.
+:::
+
+::: {.frame .computing}
+Now play it 100 times, and then 100,000 times.
+
+```{r}
+#| label: r10-2
+#| eval: false
+set.seed(5)
+play <- function(n)
+  mean(sample(x, n, replace = TRUE, prob = p))
+play(100)
+play(100000)
+```
+
+---
+
+```{r}
+#| ref-label: r10-2
+#| echo: false
+```
+
+A hundred games still wobble. A hundred thousand games are very near to 2.
+:::
+
+::: {.frame}
+Where would you put your finger to balance the picture of a distribution?
+
+---
+
+Under $\mu$. It is the same seesaw.
+:::
+
+::: {.frame}
+What is $E(X)$ for the number of heads in 3 flips?
+
+---
+
+$0 \times \frac18 + 1 \times \frac38 + 2 \times \frac38 + 3 \times \frac18 = \frac{12}{8} = 1.5$.
+:::
+
+::: {.frame}
+Is there a quicker way?
+
+---
+
+Each flip gives half a head on average, and there are three flips. Is that allowed?
+:::
+
+::: {.frame}
+It is always allowed. $E(X + Y) = E(X) + E(Y)$. What is the expected sum of two dice?
+
+---
+
+$3.5 + 3.5 = 7$.
+:::
+
+::: {.frame}
+Does it matter whether $X$ and $Y$ are independent?
+
+---
+
+You did say always.
+:::
+
+::: {.frame}
+I did. The game costs 3 coins to play. What is the expected profit?
+
+---
+
+$2 - 3 = -1$. I lose a coin per game in the long run, and I should have soup instead.
+:::
+
+::: {.frame}
+What are $E(X + 10)$ and $E(4X)$?
+
+---
+
+$E(X) + 10$ and $4E(X)$. Shifting shifts the mean, and stretching stretches it.
+:::
+
+::: {.frame}
+Ten hats are tossed in the air and land on ten heads at random. What is the expected number of people who get their own hat?
+
+---
+
+That sounds terrible. There are $10!$ ways for the hats to land.
+:::
+
+::: {.frame}
+What is the probability that Ann gets her own hat?
+
+---
+
+$1/10$. So she contributes $1/10$ of a match on average.
+:::
+
+::: {.frame}
+And there are ten people.
+
+---
+
+$10 \times \frac{1}{10} = 1$. One match! It would be 1 for a thousand people too.
+:::
+
+::: {.frame}
+The hats are not independent. Did it matter?
+
+---
+
+No. Expected values add, whatever happens.
+:::
+
+::: {.frame .computing}
+Ten hats, ten heads, ten thousand times. Shall we see?
+
+```{r}
+#| label: r10-3
+#| eval: false
+set.seed(5)
+matches <- replicate(10000,
+  sum(sample(1:10) == 1:10))
+mean(matches)
+```
+
+---
+
+```{r}
+#| ref-label: r10-3
+#| echo: false
+```
+
+Close to 1. `sample(1:10)` with nothing else simply shuffles.
+:::
+
+## How far from expected? {.unnumbered}
+
+::: {.frame}
+Game 1 always pays 2 coins. Game 2 pays 10 with probability 0.2, or else 0. Which has the larger expected value?
+
+---
+
+They are the same: 2.
+:::
+
+::: {.frame}
+Are they the same game?
+
+---
+
+No. Game 1 is wages, and game 2 is excitement.
+:::
+
+::: {.frame}
+How shall we measure excitement?
+
+---
+
+By the typical distance from $\mu$. Square the deviations, and take their expected value.
+:::
+
+::: {.frame}
+That is the *variance* of $X$. Write it.
+
+---
+
+$\operatorname{Var}(X) = \sigma^2 = \sum (x - \mu)^2 \, P(X = x)$
+:::
+
+::: {.frame}
+Find it for game 2.
+
+---
+
+$(10 - 2)^2 \times 0.2 + (0 - 2)^2 \times 0.8 = 12.8 + 3.2 = 16$.
+:::
+
+::: {.frame}
+And the standard deviation $\sigma$?
+
+---
+
+4 coins, the square root of 16.
+:::
+
+::: {.frame}
+Why do we not divide by $n - 1$ here?
+
+---
+
+There is no $n$. We have the whole distribution, and $\mu$ is known rather than estimated.
+:::
+
+::: {.frame}
+What is the variance of game 1?
+
+---
+
+0\. Wages are dull.
+:::
+
+::: {.frame}
+What is the variance of one fair die?
+
+---
+
+The squared deviations from 3.5 are (6.25 2.25 0.25 0.25 2.25 6.25). Their mean is $17.5/6$, about 2.92.
+:::
+
+::: {.frame}
+There is a shortcut: $\operatorname{Var}(X) = E(X^2) - \mu^2$. Try it on game 2.
+
+---
+
+$E(X^2) = 100 \times 0.2 = 20$, and $20 - 2^2 = 16$. It works.
+:::
+
+::: {.frame .computing}
+And $\sigma$?
+
+```{r}
+#| label: r10-4
+#| eval: false
+mu <- sum(x * p)
+sum((x - mu)^2 * p)
+sqrt(sum((x - mu)^2 * p))
+sum(x^2 * p) - mu^2
+```
+
+---
+
+```{r}
+#| ref-label: r10-4
+#| echo: false
+```
+
+The variance is 16, $\sigma$ is 4, and the shortcut gives 16 as well.
+:::
+
+::: {.frame}
+Add 10 to $X$. What happens to the variance?
+
+---
+
+Nothing. Everybody moved together.
+:::
+
+::: {.frame}
+Multiply $X$ by 3. What happens to the variance?
+
+---
+
+It is multiplied by 9, because the deviations are squared.
+:::
+
+::: {.frame}
+And the standard deviation?
+
+---
+
+It is multiplied by 3.
+:::
+
+::: {.frame}
+If $X$ and $Y$ are independent, then $\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$. Why must they be independent?
+
+---
+
+If $Y$ moves along with $X$, the sum swings more widely. If $Y$ moves against $X$, the sum swings less.
+:::
+
+::: {.frame}
+Give an extreme example.
+
+---
+
+Let $Y = -X$. Then $X + Y$ is always 0, and its variance is 0, however wild $X$ is.
+:::
+
+::: {.frame}
+$X$ has $\sigma = 3$, and $Y$ has $\sigma = 4$. They are independent. What is $\sigma$ for $X + Y$?
+
+---
+
+$3 + 4 = 7$?
+:::
+
+::: {.frame}
+Which things add, standard deviations or variances?
+
+---
+
+Variances! $9 + 16 = 25$, so $\sigma = 5$.
+:::
+
+::: {.frame}
+3, 4, and 5. Have you seen those numbers before?
+
+---
+
+On a right triangle.
+:::
+
+::: {.frame}
+What is $\sigma$ for $X - Y$?
+
+---
+
+The variance of $-Y$ is the same as that of $Y$, so the variances still add. $\sigma = 5$ again.
+:::
+
+::: {.frame}
+So subtracting two noisy things does not cancel the noise?
+
+---
+
+No. It makes more noise than either had alone.
+:::
+
+::: {.frame .computing}
+Make some noise. $X$ has $\sigma = 3$, and $Y$ has $\sigma = 4$.
+
+```{r}
+#| label: r10-5
+#| eval: false
+set.seed(5)
+X <- rnorm(100000, sd = 3)
+Y <- rnorm(100000, sd = 4)
+round(c(sd(X + Y), sd(X - Y)), 2)
+```
+
+---
+
+```{r}
+#| ref-label: r10-5
+#| echo: false
+```
+
+Both are close to 5, and neither is 7 or 1.
+:::
+
+::: {.law title="The Law of Added Noise"}
+For independent things, variances add. Standard deviations do not. This is so even when you subtract.
+:::
+
+::: {.frame}
+We play game 2 one hundred times, independently. What is the expected total?
+
+---
+
+$100 \times 2 = 200$ coins.
+:::
+
+::: {.frame}
+What is the variance of the total?
+
+---
+
+$100 \times 16 = 1600$.
+:::
+
+::: {.frame}
+And the standard deviation?
+
+---
+
+40 coins.
+:::
+
+::: {.frame}
+One game had $\sigma = 4$. A hundred games have 40, and not 400. Why?
+
+---
+
+Good luck and bad luck partly cancel.
+:::
+
+::: {.frame}
+By how much did $\sigma$ grow when $n$ grew by 100?
+
+---
+
+By 10, which is $\sqrt{100}$.
+:::
+
+::: {.frame .computing}
+Shall we check the 40? Play a hundred games, find the total, and do that 10,000 times.
+
+```{r}
+#| label: r10-6
+#| eval: false
+set.seed(5)
+total <- replicate(10000,
+  sum(sample(c(10, 0), 100, replace = TRUE,
+             prob = c(0.2, 0.8))))
+round(c(mean = mean(total),
+        sd = sd(total)), 1)
+```
+
+---
+
+```{r}
+#| ref-label: r10-6
+#| echo: false
+```
+
+The mean total is about 200 coins, and the spread is about 40. The square root holds.
+:::
+
+::: {.frame}
+Remember that square root. It will return, and it will be very important.
+
+---
+
+I have written it on the tablecloth.
+:::
+
+::: {.closing}
+Three coins in the pocket are enough to check the first page of this chapter.
+:::
+
+## What you have learned {.unnumbered}
+
+A *random variable* is a number that waits for chance to decide it, and its *distribution* lists the possible values with their probabilities. The *expected value* is the weighted mean of the values, with probabilities as weights, and it is the long-run average rather than a forecast of the next result. The *variance* is the expected squared distance from it, and its square root is $\sigma$. Expected values always add. Variances add when the variables are independent, even when we subtract, and standard deviations do not add. So a total of $n$ independent results spreads only like $\sqrt{n}$.

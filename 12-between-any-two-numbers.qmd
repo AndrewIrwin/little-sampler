@@ -1,0 +1,460 @@
+# Between Any Two Numbers
+
+## Before you begin {.unnumbered}
+
+You need random variables and expected values from chapter 10, and density from chapter 4, where the area of a bar was a proportion. You need the areas of rectangles and triangles, and a calculator key for $e^x$ and $\ln x$. The shaded questions do the same work with integrals, including one integration by parts.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+A bus comes every 10 minutes. You arrive without looking at the timetable. How long will you wait?
+
+---
+
+Somewhere between 0 and 10 minutes, and no wait is favoured.
+:::
+
+::: {.frame}
+Call the wait $X$. What is $P(X < 5)$?
+
+---
+
+$1/2$.
+:::
+
+::: {.frame}
+What is $P(2 < X < 5)$?
+
+---
+
+$3/10$, because it is 3 of the 10 minutes.
+:::
+
+::: {.frame}
+What is the probability that you wait between 4 and 4.1 minutes?
+
+---
+
+$0.1/10 = 0.01$.
+:::
+
+::: {.frame}
+Between 4 and 4.001 minutes?
+
+---
+
+0.0001.
+:::
+
+::: {.frame}
+Exactly 4 minutes, with zeros forever after the point?
+
+---
+
+It must be smaller than every one of those. It is 0.
+:::
+
+::: {.frame}
+Then how can you wait at all, if every exact time has probability 0?
+
+---
+
+That is very strange. I do always wait *some* time.
+:::
+
+::: {.frame}
+How wide is a line?
+
+---
+
+It has no width. And yet a page is full of them.
+:::
+
+::: {.frame}
+So for a continuous random variable, where do the probabilities live?
+
+---
+
+In intervals, and not at points.
+:::
+
+::: {.frame}
+What is the difference between $P(X < 4)$ and $P(X \le 4)$?
+
+---
+
+None, here. The point 4 weighs nothing.
+:::
+
+::: {.frame}
+Was there a difference for coins?
+
+---
+
+Yes. For three coins, $P(X < 2)$ is $1/2$ and $P(X \le 2)$ is $7/8$.
+:::
+
+## The area under the line {.unnumbered}
+
+::: {.frame}
+In our histograms, what stood for proportion?
+
+---
+
+Area.
+:::
+
+::: {.frame}
+Let probability be area too. What shape has all its area spread evenly from 0 to 10?
+
+---
+
+A rectangle.
+:::
+
+::: {.frame}
+How wide is it, and how tall?
+
+---
+
+It is 10 wide. The area must be 1, so it is $1/10$ tall.
+:::
+
+::: {.frame}
+The top edge is the *density* $f(x) = 0.1$. This is the *uniform distribution*. What is $P(2 < X < 5)$ as an area?
+
+![](figures/uniform.svg){fig-alt="A rectangle of height 0.1 from 0 to 10, shaded between 2 and 5."}
+
+---
+
+$3 \times 0.1 = 0.3$. It is a small rectangle.
+:::
+
+::: {.frame}
+Is $f(4) = 0.1$ the probability of waiting 4 minutes?
+
+---
+
+No. That probability is 0. The density says how thickly probability is spread at 4, like butter.
+:::
+
+::: {.frame .computing}
+The uniform distribution is called `unif` in R. How do we find $P(2 < X < 5)$?
+
+```{r}
+#| label: r12-1
+#| eval: false
+punif(5, min = 0, max = 10) -
+  punif(2, min = 0, max = 10)
+```
+
+---
+
+```{r}
+#| ref-label: r12-1
+#| echo: false
+```
+
+All the area up to 5, less the area up to 2. It is 0.3.
+:::
+
+::: {.frame .computing}
+Is the density at 4 a probability?
+
+```{r}
+#| label: r12-2
+#| eval: false
+dunif(4, min = 0, max = 10)
+dunif(4, min = 3.9, max = 4.1)
+```
+
+---
+
+```{r}
+#| ref-label: r12-2
+#| echo: false
+```
+
+It cannot be. The second one is 5. The butter is spread very thickly when the bread is short.
+:::
+
+::: {.law title="The Law of Butter"}
+Density is not probability. Probability is the area under the density.
+:::
+
+::: {.frame}
+What two things must be true of every density?
+
+---
+
+It is never below 0, and its total area is 1.
+:::
+
+::: {.frame}
+A density is a straight line rising from height 0 at $x = 0$ to height 1 at $x = 2$. Is it allowed?
+
+---
+
+The triangle has area $\frac12 \times 2 \times 1 = 1$. Yes.
+:::
+
+::: {.frame}
+Then what is $P(X < 1)$?
+
+---
+
+A smaller triangle, 1 wide and $1/2$ tall. Its area is $1/4$.
+:::
+
+::: {.frame}
+And $P(X > 1)$?
+
+---
+
+$3/4$. It is all the rest.
+:::
+
+::: {.frame}
+What is the median of this $X$?
+
+---
+
+The place with half the area on each side. The triangle up to $m$ has area $\frac12 \times m \times \frac{m}{2} = \frac{m^2}{4}$, so $m^2 = 2$ and $m$ is about 1.41.
+:::
+
+::: {.frame .computing}
+Can R find the area under the triangle's line, $f(x) = x/2$?
+
+```{r}
+#| label: r12-3
+#| eval: false
+f <- function(x) x / 2
+integrate(f, lower = 0, upper = 2)
+integrate(f, lower = 0, upper = 1)
+```
+
+---
+
+```{r}
+#| ref-label: r12-3
+#| echo: false
+```
+
+`integrate` adds up very many thin strips for us. The whole area is 1, and the part up to 1 is $1/4$.
+:::
+
+::: {.frame}
+What is the mean of the bus wait?
+
+---
+
+5 minutes. A rectangle balances in the middle.
+:::
+
+::: {.frame .calculus}
+How shall we write $P(a < X < b)$ for any density?
+
+---
+
+$\displaystyle\int_a^b f(x)\,dx$
+:::
+
+::: {.frame .calculus}
+A sum became an integral. What becomes of $E(X) = \sum x\,P(X = x)$?
+
+---
+
+$\displaystyle E(X) = \int x\,f(x)\,dx$, where $f(x)\,dx$ has taken the place of $P(X = x)$.
+:::
+
+::: {.frame .calculus}
+Find the mean of the triangle, where $f(x) = x/2$ on $(0, 2)$.
+
+---
+
+$\displaystyle\int_0^2 x \cdot \frac{x}{2}\,dx = \left[\frac{x^3}{6}\right]_0^2 = \frac{8}{6} = \frac43$
+:::
+
+::: {.frame .calculus}
+And its variance?
+
+---
+
+$\displaystyle E(X^2) = \int_0^2 \frac{x^3}{2}\,dx = 2$, and $2 - \left(\frac43\right)^2 = \frac29$.
+:::
+
+::: {.frame .calculus}
+What is the variance of the bus wait?
+
+---
+
+$\displaystyle\int_0^{10} \frac{x^2}{10}\,dx - 5^2 = \frac{100}{3} - 25 = \frac{25}{3}$, so $\sigma$ is about 2.89 minutes.
+:::
+
+::: {.frame .calculus}
+Let $F(x) = P(X \le x)$. How do we get from $F$ back to $f$?
+
+---
+
+$F'(x) = f(x)$. That is the fundamental theorem of calculus, wearing an apron.
+:::
+
+## The other bus {.unnumbered}
+
+::: {.frame}
+On another street the buses keep no timetable. They come at any moment, whatever happened before, one every 10 minutes on average. Is the wait uniform?
+
+---
+
+No. It could be longer than 10 minutes.
+:::
+
+::: {.frame}
+The probability of waiting more than $t$ minutes is $e^{-t/10}$. What is $P(X > 10)$?
+
+---
+
+$e^{-1}$, about 0.37.
+:::
+
+::: {.frame}
+What is $P(X < 10)$?
+
+---
+
+About 0.63, the complement.
+:::
+
+::: {.frame}
+But 10 minutes is the mean. Should $P(X < 10)$ not be a half?
+
+---
+
+Only the median must have half on each side. This distribution is skewed to the right.
+:::
+
+::: {.frame}
+This is the *exponential distribution*. What would the median be?
+
+---
+
+The $t$ for which $e^{-t/10} = 0.5$. It is $10 \ln 2$, about 6.9 minutes.
+:::
+
+::: {.frame .computing}
+And the exponential? R asks for the *rate*, which is one bus in 10 minutes.
+
+```{r}
+#| label: r12-4
+#| eval: false
+pexp(10, rate = 1/10)
+qexp(0.5, rate = 1/10)
+```
+
+---
+
+```{r}
+#| ref-label: r12-4
+#| echo: false
+```
+
+`p` gives the area up to 10, and `q` goes backwards, from an area to a time. The median wait is 6.9 minutes.
+:::
+
+::: {.frame}
+You have already waited 10 minutes. What is the probability that you wait at least 10 more?
+
+---
+
+$\dfrac{P(X > 20)}{P(X > 10)} = \dfrac{e^{-2}}{e^{-1}} = e^{-1}$. It is the same as when I arrived!
+:::
+
+::: {.frame}
+What does this bus remind you of?
+
+---
+
+The forgetful die. The exponential is the geometric distribution for people who do not count in steps.
+:::
+
+::: {.frame}
+How long do human beings live? Is that exponential?
+
+---
+
+No. A person of 90 is not as good as new.
+:::
+
+::: {.frame .calculus}
+If $P(X > t) = e^{-t/10}$, what is the density?
+
+---
+
+$F(t) = 1 - e^{-t/10}$, so $f(t) = F'(t) = \frac{1}{10} e^{-t/10}$.
+:::
+
+::: {.frame .calculus}
+Show that the mean is 10.
+
+---
+
+Integrate by parts: $\displaystyle\int_0^\infty t \cdot \tfrac{1}{10} e^{-t/10}\,dt = \int_0^\infty e^{-t/10}\,dt = 10$.
+:::
+
+::: {.frame}
+On the first street, buses came every 10 minutes and the mean wait was 5. On the second they come every 10 minutes on average. What is the mean wait?
+
+---
+
+10 minutes, because the bus does not remember when the last one came.
+:::
+
+::: {.frame}
+Is that not odd? You arrive in the middle of some gap between buses.
+
+---
+
+Yes, and I am more likely to arrive in a long gap than in a short one. There is more of it to arrive in.
+:::
+
+::: {.frame}
+Which law does that remind you of?
+
+---
+
+The Law of the Spoon. My arrival did not choose the gaps fairly.
+:::
+
+::: {.frame .computing}
+Let us build a street with buses, and arrive at random times. What do you see?
+
+```{r}
+#| label: r12-5
+#| eval: false
+set.seed(7)
+buses <- cumsum(rexp(100000, rate = 1/10))
+gaps  <- diff(buses)
+me    <- runif(5000, buses[1], max(buses))
+nxt   <- findInterval(me, buses) + 1
+c(mean_gap = mean(gaps),
+  my_wait = mean(buses[nxt] - me),
+  my_gap = mean(buses[nxt] - buses[nxt - 1]))
+```
+
+---
+
+```{r}
+#| ref-label: r12-5
+#| echo: false
+```
+
+The gaps are about 10 minutes long on average, and I wait about 10. But the gap I land in is about 20 minutes long! I do keep arriving in the long ones.
+:::
+
+::: {.closing}
+The bus is here.
+:::
+
+## What you have learned {.unnumbered}
+
+A continuous random variable can fall anywhere in an interval, so any single exact value has probability 0 and only intervals have probability. We describe it by a *density*, a curve that is never negative and has total area 1, and probability is the area under it. The *uniform* distribution spreads probability evenly. The *exponential* describes waits that have no memory, and because it is skewed its mean is larger than its median. With calculus the areas are integrals, and without it many of them are rectangles and triangles.

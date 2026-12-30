@@ -1,0 +1,575 @@
+# Draw It First
+
+::: epigraph
+The soul never thinks without an image.\
+[Aristotle, On the Soul, Book III]{.source}
+:::
+
+## Before you begin {.unnumbered}
+
+You need proportions from chapter 1, and the mean, the median, the standard deviation, and the box plot from chapters 2 and 3. You also need the area of a rectangle. The three shaded questions use the idea of an integral as an area.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+What are the mean and the standard deviation of (4 4 4 8 8 8)?
+
+---
+
+The mean is 6 and $s$ is about 2.19.
+:::
+
+::: {.frame}
+Is there a muffin near 6?
+
+---
+
+No. How would we have noticed?
+:::
+
+::: {.frame}
+By looking. Put one dot above the line for each datum.
+
+---
+
+```
+ o           o
+ o           o
+ o           o
+-+--+--+--+--+-
+ 4  5  6  7  8
+```
+
+There are two heaps, and nothing in the middle.
+:::
+
+::: {.frame}
+What is this picture called?
+
+---
+
+A dot plot, I suppose.
+:::
+
+::: {.frame}
+You suppose correctly. Draw one for (3 5 4 8 5).
+
+---
+
+```
+       o
+ o  o  o        o
+-+--+--+--+--+--+-
+ 3  4  5  6  7  8
+```
+:::
+
+::: {.frame .computing}
+Can R make a dot plot?
+
+```{r}
+#| label: r04-1
+#| eval: false
+stripchart(c(4, 4, 4, 8, 8, 8),
+           method = "stack", pch = 19,
+           at = 0, offset = 1,
+           col = "#d81e5b", xlab = "raisins")
+```
+
+---
+
+```{r}
+#| ref-label: r04-1
+#| echo: false
+#| fig-alt: "Dot plot with three dots stacked at 4 and three at 8."
+```
+
+Yes, and there are the two heaps, with nothing at the mean of 6.
+:::
+
+::: {.frame}
+Now there are 200 muffins, weighed to the nearest hundredth of a gram. Will a dot plot help?
+
+---
+
+Hardly. Almost every muffin would sit alone on its own spot.
+:::
+
+::: {.frame}
+What could we do?
+
+---
+
+Put neighbours together.
+:::
+
+::: {.frame}
+How?
+
+---
+
+Chop the line into pieces of equal width, and count the muffins in each piece.
+:::
+
+::: {.frame}
+The pieces are *bins*, and the picture is a *histogram*. What does this one say?
+
+![](figures/histogram.svg){fig-alt="A histogram of 200 muffin weights from 80 to 120 grams, with the tallest bars near 100."}
+
+---
+
+Most muffins weigh about 100 grams, and few weigh less than 85 or more than 115.
+:::
+
+::: {.frame}
+A muffin weighs exactly 100 grams. Is it in the bin from 95 to 100 or the bin from 100 to 105?
+
+---
+
+We must choose a rule and keep to it. Let us say the left end belongs and the right end does not.
+:::
+
+::: {.frame}
+Then it goes in the bin from 100 to 105. What if we use only one bin?
+
+---
+
+Then we get one fat block, and we learn only $n$.
+:::
+
+::: {.frame}
+And if we use ten thousand bins?
+
+---
+
+Then we get a lawn of single blades of grass.
+:::
+
+::: {.frame}
+So how many bins are correct?
+
+---
+
+No number is correct. We try a few and keep one that shows the shape.
+:::
+
+::: {.frame .computing}
+We have no 200 muffins, so let us have R invent some. What does this say?
+
+```{r}
+#| label: r04-2
+#| eval: false
+set.seed(4)
+w <- rnorm(200, mean = 100, sd = 7)
+hist(w, col = "#d81e5b", border = "white",
+     main = "", xlab = "weight (g)")
+```
+
+---
+
+```{r}
+#| ref-label: r04-2
+#| echo: false
+#| fig-alt: "Histogram of 200 simulated muffin weights, highest near 100 grams."
+```
+
+Two hundred invented weights near 100 grams. `set.seed` makes sure that you and I invent the same ones.
+:::
+
+::: {.frame .computing}
+What if we ask for 3 bins, or for 80?
+
+```{r}
+#| label: r04-3
+#| eval: false
+par(mfrow = c(1, 2))
+hist(w, breaks = 3, main = "too few",
+     col = "#d81e5b", xlab = "g")
+hist(w, breaks = 80, main = "too many",
+     col = "#d81e5b", border = "#d81e5b",
+     xlab = "g")
+```
+
+---
+
+```{r}
+#| ref-label: r04-3
+#| echo: false
+#| fig-alt: "The same weights in a histogram with a few wide bins and in one with many narrow bins."
+```
+
+One is a block and the other is a lawn. R takes `breaks` as a hint and chooses round numbers near it.
+:::
+
+::: {.frame}
+Is a histogram the same as a bar chart?
+
+---
+
+No. A histogram has a number line underneath, and a bar chart has categories.
+:::
+
+::: {.frame}
+May we rearrange the bars of a flavour chart from tallest to shortest?
+
+---
+
+Yes, and it is often kinder to the reader.
+:::
+
+::: {.frame}
+May we rearrange the bars of a histogram from tallest to shortest?
+
+---
+
+No! The number line would be scrambled.
+:::
+
+## Shapes {.unnumbered}
+
+::: {.frame}
+Look at these three shapes. What do you see?
+
+![](figures/three-shapes.svg){fig-alt="Three histograms: one symmetric, one with a long right tail, one with two humps."}
+
+---
+
+The first is the same on both sides. The second has a long tail on the right. The third has two humps.
+:::
+
+::: {.frame}
+The first is *symmetric*. Where are its mean and its median?
+
+---
+
+Together, in the middle.
+:::
+
+::: {.frame}
+The second is *skewed to the right*. Why "right", when most of the data are on the left?
+
+---
+
+Because skew is named for the tail and not for the heap.
+:::
+
+::: {.frame}
+Which way is income skewed?
+
+---
+
+To the right. A few people earn very much, and nobody has a tail below zero to balance them.
+:::
+
+::: {.frame}
+In a right-skewed shape, which is usually larger, the mean or the median?
+
+---
+
+The mean. The tail pulls the seesaw.
+:::
+
+::: {.frame}
+An easy test has many scores near 100 and a few near 20. Which way is it skewed?
+
+---
+
+To the left.
+:::
+
+::: {.frame}
+The mean of that test is 82. Is the median more likely to be 76 or 88?
+
+---
+
+88\. The low scores pull the mean down, but they do not pull the median.
+:::
+
+::: {.frame .computing}
+Make a right-skewed heap, and compare its mean with its median.
+
+```{r}
+#| label: r04-4
+#| eval: false
+set.seed(4)
+income <- rlnorm(1000, meanlog = 3.7,
+                 sdlog = 0.8)
+c(mean = mean(income),
+  median = median(income))
+```
+
+---
+
+```{r}
+#| ref-label: r04-4
+#| echo: false
+```
+
+The tail pulls the mean above the median, just as we said.
+:::
+
+::: {.frame}
+The third shape is *bimodal*. What would you suspect if muffin weights looked like that?
+
+---
+
+That two kinds of muffins were mixed together, such as small ones and large ones.
+:::
+
+::: {.frame}
+What would you do about it?
+
+---
+
+Separate them, and draw two pictures.
+:::
+
+::: {.frame}
+Here are three words to say about every picture of quantitative data: *shape*, *centre*, *spread*. What is a fourth thing to look for?
+
+---
+
+Anything odd.
+:::
+
+::: {.law title="The Law of the Picture"}
+Draw the data before you summarize them. A number cannot tell you that it is the wrong number.
+:::
+
+## Area, not height {.unnumbered}
+
+::: {.frame}
+A histogram has 200 muffins, and 50 of them are in the bin from 100 to 105. What proportion is that?
+
+---
+
+$50/200 = 0.25$.
+:::
+
+::: {.frame}
+Suppose we want the *area* of each bar to be the proportion. The bin is 5 wide. How tall is the bar?
+
+---
+
+$0.25/5 = 0.05$, because height times width must be 0.25.
+:::
+
+::: {.frame}
+That height is called *density*. What are its units?
+
+---
+
+Proportion per gram.
+:::
+
+::: {.frame}
+What is the total area of all the bars?
+
+---
+
+1, because that is all the muffins there are.
+:::
+
+::: {.frame}
+Why bother with area?
+
+---
+
+I was going to ask you.
+:::
+
+::: {.frame}
+Suppose one bin is twice as wide as the others. Which bar would lie if we drew counts?
+
+---
+
+The wide one. It catches more muffins only because its mouth is bigger.
+:::
+
+::: {.frame}
+And with density?
+
+---
+
+The extra width is divided away, so the wide bar tells the truth.
+:::
+
+::: {.frame}
+A bar goes from 20 to 30 and has density 0.03. What proportion of the data is in it?
+
+---
+
+$10 \times 0.03 = 0.3$.
+:::
+
+::: {.frame}
+Can a density be greater than 1?
+
+---
+
+Yes. If all the data lie between 0 and 0.5, the bars need a height of about 2 to make an area of 1.
+:::
+
+::: {.frame .computing}
+With `freq = FALSE` the histogram shows density. How can we check that the total area is 1?
+
+```{r}
+#| label: r04-5
+#| eval: false
+h <- hist(w, plot = FALSE)
+h$density
+sum(h$density * diff(h$breaks))
+```
+
+---
+
+```{r}
+#| ref-label: r04-5
+#| echo: false
+```
+
+Multiply each height by its width, which is what `diff` finds, and add. It is 1.
+:::
+
+::: {.frame}
+Can an area be greater than 1?
+
+---
+
+No, for the same reason that a proportion cannot.
+:::
+
+::: {.frame .calculus}
+Let the bins become narrower and narrower while the number of data becomes larger and larger. What happens to the tops of the bars?
+
+---
+
+They settle down to a smooth curve $f(x)$.
+:::
+
+::: {.frame .calculus}
+What becomes of the area of the bars between $a$ and $b$?
+
+---
+
+It becomes $\int_a^b f(x)\,dx$.\
+The sum of thin bars turned into an integral, as sums of thin bars do.
+:::
+
+::: {.frame .calculus}
+And what is $\int_{-\infty}^{\infty} f(x)\,dx$?
+
+---
+
+1\. That is still all the muffins there are.
+:::
+
+## Pictures that lie {.unnumbered}
+
+::: {.frame}
+Bakery A sold 98 muffins and bakery B sold 100. A chart starts its vertical axis at 97. How do the bars look?
+
+---
+
+B looks three times as tall as A.
+:::
+
+::: {.frame}
+Did B sell three times as many?
+
+---
+
+No. It sold two more muffins, which is about 2% more.
+:::
+
+::: {.frame}
+Where should the axis of a bar chart begin?
+
+---
+
+At 0, because we compare bars by their lengths.
+:::
+
+::: {.frame}
+A picture shows a doubled price as a coin twice as wide and twice as tall. What is wrong?
+
+---
+
+The coin has four times the area, so the price seems to have grown fourfold.
+:::
+
+::: {.frame}
+A pie chart has slices of 40%, 35%, and 45%. What do you say?
+
+---
+
+That is too much pie.
+:::
+
+::: {.frame}
+How would you compare the weights of bran, carrot, and lemon muffins in one picture?
+
+---
+
+Draw three box plots side by side on the same axis.
+:::
+
+::: {.frame .computing}
+How do we draw boxes side by side?
+
+```{r}
+#| label: r04-6
+#| eval: false
+set.seed(4)
+d <- data.frame(
+  flavour = rep(c("bran", "carrot", "lemon"),
+                each = 30),
+  weight = rnorm(90, mean = rep(
+             c(90, 107, 96), each = 30),
+             sd = 6))
+boxplot(weight ~ flavour, data = d,
+        col = "#f6b3c8")
+```
+
+---
+
+```{r}
+#| ref-label: r04-6
+#| echo: false
+#| fig-alt: "Three side-by-side box plots of simulated weights, with carrot the heaviest."
+```
+
+Read the `~` as "by": weight by flavour. We shall meet it again when we draw lines.
+:::
+
+::: {.frame}
+Two variables are both quantitative. What picture shows them together?
+
+---
+
+One dot for each case, with one variable across and the other up.
+:::
+
+::: {.frame}
+That is a *scatterplot*. We shall spend a whole chapter with it later. Can you wait?
+
+---
+
+I have soup.
+:::
+
+::: {.frame}
+Before we go, what should every picture have?
+
+---
+
+Names on its axes, with units, and the number of cases.
+:::
+
+::: {.closing}
+Find a chart in today's news. Where does its axis begin?
+:::
+
+## What you have learned {.unnumbered}
+
+Always draw the data before summarizing them. A *histogram* counts cases in bins along a number line, and shows shape, centre, spread, and oddities that no single number shows. Shapes may be symmetric, skewed toward a tail, or have two humps. When bars show *density*, the area of a bar is a proportion and the total area is 1, an idea that will carry us from data to probability. Bars must start at zero, axes need names and units, and a picture can mislead as easily as a number.

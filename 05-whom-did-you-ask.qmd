@@ -1,0 +1,636 @@
+# Whom Did You Ask?
+
+::: epigraph
+Males have more teeth than females in the case of men, sheep, goats, and swine; in the case of other animals observations have not yet been made.\
+[Aristotle, History of Animals, Book II]{.source}
+:::
+
+## Before you begin {.unnumbered}
+
+You need the mean, the standard deviation, and proportions from the first three chapters. There is almost no arithmetic here and no calculus. What you need most is suspicion.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+Do men have more teeth than women?
+
+---
+
+No.
+:::
+
+::: {.frame}
+How could Aristotle have found out?
+
+---
+
+He could have looked in some mouths.
+:::
+
+::: {.frame}
+Whose mouths?
+
+---
+
+Now that is a good question.
+:::
+
+::: {.frame}
+You want to know whether the soup is salty. Must you drink the whole pot?
+
+---
+
+No. One spoonful will do.
+:::
+
+::: {.frame}
+Must you do anything before you take the spoonful?
+
+---
+
+Stir!
+:::
+
+::: {.frame}
+The pot is the *population*. What is the spoonful?
+
+---
+
+The *sample*.
+:::
+
+::: {.frame}
+We want to know the mean number of hours that the 20,000 students of a university sleep. What is the population?
+
+---
+
+All 20,000 students.
+:::
+
+::: {.frame}
+We ask 100 of them. What is the sample?
+
+---
+
+Those 100 students. And $n = 100$.
+:::
+
+::: {.frame}
+Suppose the mean of all 20,000 is 6.8 hours. Does anyone know that number?
+
+---
+
+No, unless somebody asked everyone.
+:::
+
+::: {.frame}
+A number that describes the population is a *parameter*. What do we call a number computed from the sample?
+
+---
+
+A *statistic*.
+:::
+
+::: {.frame}
+How will you remember which is which?
+
+---
+
+**P**opulation has a **p**arameter. **S**ample has a **s**tatistic.
+:::
+
+::: {.frame}
+Parameters often wear Greek letters. What do we call the mean of the population?
+
+---
+
+$\mu$, which is said "mew".
+:::
+
+::: {.frame}
+And the mean of the sample?
+
+---
+
+$\bar{x}$.
+:::
+
+::: {.frame}
+The standard deviation of the population is $\sigma$. What is it for the sample?
+
+---
+
+$s$.
+:::
+
+::: {.frame}
+Which do we have, $\mu$ or $\bar{x}$?
+
+---
+
+$\bar{x}$.
+:::
+
+::: {.frame}
+Which do we want?
+
+---
+
+$\mu$.
+:::
+
+::: {.frame}
+That is the whole trouble with statistics. Which one changes if we take a new sample?
+
+---
+
+$\bar{x}$ changes. $\mu$ stays where it is, whether we know it or not.
+:::
+
+::: {.law title="The Law of the Two Means"}
+We have the statistic. We want the parameter. Never mistake one for the other.
+:::
+
+## Stir the pot {.unnumbered}
+
+::: {.frame}
+To learn how students sleep, we ask the first 100 who come to an 8 o'clock lecture. What is wrong?
+
+---
+
+The people who are still asleep are not there.
+:::
+
+::: {.frame}
+We ask 100 people in the library at midnight.
+
+---
+
+That is wrong in the other direction.
+:::
+
+::: {.frame}
+A method of sampling that tends to miss in one direction is *biased*. Will asking 10,000 people at the 8 o'clock lecture cure it?
+
+---
+
+No. We would have a very precise wrong answer.
+:::
+
+::: {.frame}
+Which is better, 100 students chosen fairly or 10,000 chosen badly?
+
+---
+
+The 100.
+:::
+
+::: {.frame}
+How do you choose fairly?
+
+---
+
+Put all the names in a hat, shake it, and draw 100 without looking.
+:::
+
+::: {.frame}
+That is a *simple random sample*. What is special about it?
+
+---
+
+Every group of 100 students has the same chance of being chosen.
+:::
+
+::: {.frame .computing}
+What is the hat in this program?
+
+```{r}
+#| label: r05-1
+#| eval: false
+set.seed(8)
+sample(1:20000, size = 10)
+```
+
+---
+
+```{r}
+#| ref-label: r05-1
+#| echo: false
+```
+
+The numbers from 1 to 20000 are the names in the hat, and `sample` draws 10 of them without looking.
+:::
+
+::: {.frame}
+May I choose them "at random" by walking about and picking whoever I like?
+
+---
+
+No. You would pick people who look friendly.
+:::
+
+::: {.frame}
+Is a random sample always exactly like the population?
+
+---
+
+No. It can miss, but it has no favourite direction to miss in, and we shall learn how big its misses tend to be.
+:::
+
+::: {.frame .computing}
+Let us invent the sleep of all 20,000 students, so that for once we know $\mu$. Then we take five samples of 100. What do you see?
+
+```{r}
+#| label: r05-2
+#| eval: false
+set.seed(8)
+sleep <- rnorm(20000, mean = 6.8, sd = 1.2)
+round(mean(sleep), 2)
+round(replicate(5,
+  mean(sample(sleep, 100))), 2)
+```
+
+---
+
+```{r}
+#| ref-label: r05-2
+#| echo: false
+```
+
+`replicate` does it again and again. Each $\bar{x}$ misses $\mu$ a little, some above and some below.
+:::
+
+::: {.frame .computing}
+Now suppose that only people who sleep less than 7 hours come to the 8 o'clock lecture. We ask 100 of them, and then 10,000.
+
+```{r}
+#| label: r05-3
+#| eval: false
+early <- sleep[sleep < 7]
+round(mean(sample(early, 100)), 2)
+round(mean(sample(early, 10000)), 2)
+```
+
+---
+
+```{r}
+#| ref-label: r05-3
+#| echo: false
+```
+
+Both are far below $\mu$. The larger sample is only more certain of the wrong answer.
+:::
+
+::: {.law title="The Law of the Spoon"}
+Stir before you taste. Chance must choose the sample, because you cannot.
+:::
+
+::: {.frame}
+A radio host asks listeners to call in about a new tax. 92% of the callers hate it. What do we know?
+
+---
+
+That people who hate a tax will pick up a telephone.
+:::
+
+::: {.frame}
+What is this kind of sample called?
+
+---
+
+*Voluntary response*. The sample chose itself.
+:::
+
+::: {.frame}
+We send a survey to 1000 random students, and 80 reply. Is that a random sample of 80?
+
+---
+
+No. It was random until the 920 stayed silent.
+:::
+
+::: {.frame}
+Suppose the survey asked, "Are you too busy to answer surveys?"
+
+---
+
+Then nearly everyone who answered would say no.
+:::
+
+::: {.frame}
+That is *nonresponse bias*. Now compare these two questions:
+
+*Should we help hungry children?*
+
+*Should we raise your taxes to buy lunches?*
+
+---
+
+They might be about the same law, but they will not get the same answers.
+:::
+
+::: {.frame}
+We want 50 first-year students and 50 fourth-year students. We put each year in its own hat and draw 50 from each. What is that?
+
+---
+
+Two small random samples, one from each layer.
+:::
+
+::: {.frame}
+The layers are *strata*, and this is a *stratified* sample. When is it useful?
+
+---
+
+When the layers differ from each other, and we want to be sure to hear from all of them.
+:::
+
+::: {.frame}
+A university has 200 residence floors. We draw 10 floors at random and ask everyone on those floors. What did we draw from the hat?
+
+---
+
+Floors, not students.
+:::
+
+::: {.frame}
+That is a *cluster* sample. Why would anyone do it?
+
+---
+
+Because it is less walking.
+:::
+
+::: {.frame}
+During a war, engineers looked at the bullet holes in the airplanes that came back. The wings were full of holes and the engines had few. Where should they add armour?
+
+---
+
+On the wings, where the holes are.
+:::
+
+::: {.frame}
+Think again. Which airplanes did they not see?
+
+---
+
+The ones that did not come back. Oh! Those were the ones hit in the engine. Put the armour on the engines.
+:::
+
+::: {.frame}
+That is *survivorship bias*. The statistician Abraham Wald worked on this problem. What question did he ask of the data?
+
+---
+
+Who is missing?
+:::
+
+## Did the soup do it? {.unnumbered}
+
+::: {.frame}
+Students who eat breakfast get higher marks. Does breakfast raise marks?
+
+---
+
+Perhaps. Or perhaps students who go to bed early do both.
+:::
+
+::: {.frame}
+Early bedtime might explain both the breakfast and the marks. What do we call such a variable?
+
+---
+
+A *confounder*. It is mixed up in both, and we cannot tell its work from breakfast's.
+:::
+
+::: {.frame}
+Towns with more ice cream sales on a day have more drownings on that day. Shall we ban ice cream?
+
+---
+
+No. What was the weather?
+:::
+
+::: {.frame}
+Hot.
+
+---
+
+Then the heat sells ice cream, and the heat fills the lakes.
+:::
+
+::: {.frame}
+When we only watch what people do, it is an *observational study*. What must we do to find out whether breakfast causes higher marks?
+
+---
+
+Decide who eats breakfast.
+:::
+
+::: {.frame}
+Then it is an *experiment*. Shall we give breakfast to the keen students and none to the others?
+
+---
+
+No! Then keenness would be mixed with breakfast.
+:::
+
+::: {.frame}
+How shall we decide?
+
+---
+
+Flip a coin for each student.
+:::
+
+::: {.frame}
+What does the coin do about keenness?
+
+---
+
+It spreads the keen ones over both groups, more or less evenly.
+:::
+
+::: {.frame}
+What does the coin do about bedtime?
+
+---
+
+The same.
+:::
+
+::: {.frame}
+What does the coin do about things we have not even thought of?
+
+---
+
+The same! What a useful coin.
+:::
+
+::: {.frame .computing}
+Give 200 students a keenness score that nobody has measured. Then let the coin make two groups. What happens to keenness?
+
+```{r}
+#| label: r05-4
+#| eval: false
+set.seed(8)
+keen <- rnorm(200, mean = 50, sd = 10)
+group <- sample(rep(c("breakfast", "none"),
+                    each = 100))
+tapply(keen, group, mean)
+```
+
+---
+
+```{r}
+#| ref-label: r05-4
+#| echo: false
+```
+
+The two groups have nearly the same mean keenness, although the coin knew nothing about it. `tapply` finds the mean in each group.
+:::
+
+::: {.frame .computing}
+What if there had been only four students?
+
+```{r}
+#| label: r05-5
+#| eval: false
+tapply(keen[1:4],
+       c("breakfast", "breakfast",
+         "none", "none"), mean)
+```
+
+---
+
+```{r}
+#| ref-label: r05-5
+#| echo: false
+```
+
+Then luck might make the groups quite unlike each other. The coin needs many people.
+:::
+
+::: {.frame}
+The group that gets breakfast is the *treatment* group. What is the other group for?
+
+---
+
+For comparison. It is the *control* group.
+:::
+
+::: {.frame}
+60 people with colds eat our soup, and in ten days 57 are well. Is the soup a cure?
+
+---
+
+How many people get well in ten days without soup?
+:::
+
+::: {.frame}
+Nearly all of them.
+
+---
+
+Then the soup is only soup.
+:::
+
+::: {.frame}
+People feel better when they believe they have been treated. What is that called?
+
+---
+
+The *placebo effect*.
+:::
+
+::: {.frame}
+What can we do about it?
+
+---
+
+Give the control group something that looks and tastes the same.
+:::
+
+::: {.frame}
+Should the patients know which group they are in?
+
+---
+
+No.
+:::
+
+::: {.frame}
+Should the person who decides whether they are well know it?
+
+---
+
+No. Hope can make anyone see what is not there.
+:::
+
+::: {.frame}
+If neither of them knows, the experiment is *double-blind*. What have we now used to protect ourselves?
+
+---
+
+A control group, a coin, a placebo, and two blindfolds.
+:::
+
+::: {.frame}
+And one more thing. Would you believe an experiment with two people in it?
+
+---
+
+No. The coin needs many people before it can spread them evenly.
+:::
+
+::: {.frame}
+We take volunteers and assign them by coin to coffee or to no coffee. Can we say what coffee caused in these volunteers?
+
+---
+
+Yes, because the coin chose the groups.
+:::
+
+::: {.frame}
+Can we say what it does to all human beings?
+
+---
+
+Not so easily, because no hat chose the volunteers.
+:::
+
+::: {.frame}
+So there are two kinds of randomness. What is each one good for?
+
+---
+
+The hat lets us speak about the population. The coin lets us speak about causes.
+:::
+
+::: {.law title="The Law of the Hat and the Coin"}
+Random sampling lets you speak of everyone. Random assignment lets you speak of causes.
+:::
+
+::: {.frame}
+Can we always use the coin?
+
+---
+
+No. We may not flip a coin to decide who smokes for thirty years.
+:::
+
+::: {.frame}
+Then how do we know that smoking causes cancer?
+
+---
+
+From many studies of different kinds that agree, with the other explanations ruled out one after another. It was slow work.
+:::
+
+::: {.closing}
+Aristotle was married. He could have asked.
+:::
+
+## What you have learned {.unnumbered}
+
+We have a sample and want to know about a population. A *statistic*, such as $\bar{x}$, is what we compute from the sample, and a *parameter*, such as $\mu$, is what we want to know. Random sampling gives every group the same chance and has no favourite direction to miss in, while a biased method stays wrong however large the sample. Watching people can reveal that two things go together, but confounders may be responsible. Assigning treatments by chance balances the confounders, even the ones nobody thought of. Random sampling lets us speak of everyone, and random assignment lets us speak of causes.

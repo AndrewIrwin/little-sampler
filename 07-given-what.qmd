@@ -1,0 +1,576 @@
+# Given What?
+
+## Before you begin {.unnumbered}
+
+You need the rules of chapter 6: complements, "or", and counting equally likely outcomes. You need to multiply and divide fractions, and to read a table with rows and columns. There is no calculus here.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+The bag still has 3 red, 2 green, and 5 yellow candies. I take one, peek at it, and tell you that it is not yellow. What is the probability that it is red?
+
+---
+
+$3/5$.
+:::
+
+::: {.frame}
+It used to be $3/10$. Did the bag change?
+
+---
+
+No, but I know more. The five yellow ones are out of the question.
+:::
+
+::: {.frame}
+What did you put on the bottom?
+
+---
+
+Only the candies that are still possible.
+:::
+
+::: {.frame}
+We write $P(\text{red} \mid \text{not yellow}) = 3/5$. How shall we read the bar?
+
+---
+
+"Given."
+:::
+
+::: {.frame}
+Here are 200 students.
+
+| | cat | no cat | total |
+|---|---|---|---|
+| dog | 20 | 60 | 80 |
+| no dog | 40 | 80 | 120 |
+| total | 60 | 140 | 200 |
+
+What is $P(\text{cat})$?
+
+---
+
+$60/200 = 0.3$.
+:::
+
+::: {.frame}
+What is $P(\text{cat and dog})$?
+
+---
+
+$20/200 = 0.1$.
+:::
+
+::: {.frame}
+What is $P(\text{cat} \mid \text{dog})$?
+
+---
+
+$20/80 = 0.25$. I looked only at the row of dog owners.
+:::
+
+::: {.frame}
+What is $P(\text{dog} \mid \text{cat})$?
+
+---
+
+$20/60$, which is about 0.33. I looked only at the column of cat owners.
+:::
+
+::: {.frame}
+Are $P(\text{cat} \mid \text{dog})$ and $P(\text{dog} \mid \text{cat})$ the same?
+
+---
+
+No. They have the same top and different bottoms.
+:::
+
+::: {.frame .computing}
+Put the 200 students in R. What does `margin = 1` do?
+
+```{r}
+#| label: r07-1
+#| eval: false
+pets <- matrix(c(20, 40, 60, 80), nrow = 2,
+  dimnames = list(c("dog", "no dog"),
+                  c("cat", "no cat")))
+prop.table(pets, margin = 1)
+```
+
+---
+
+```{r}
+#| ref-label: r07-1
+#| echo: false
+```
+
+It makes each *row* add up to 1. So 0.25 is $P(\text{cat} \mid \text{dog})$.
+:::
+
+::: {.frame .computing}
+And `margin = 2`?
+
+```{r}
+#| label: r07-2
+#| eval: false
+round(prop.table(pets, margin = 2), 2)
+```
+
+---
+
+```{r}
+#| ref-label: r07-2
+#| echo: false
+```
+
+Now each *column* adds up to 1, and 0.33 is $P(\text{dog} \mid \text{cat})$. One number tells R which way the bar points.
+:::
+
+::: {.frame}
+Nearly every professional basketball player is tall. Is nearly every tall person a professional basketball player?
+
+---
+
+No, and the tall people are tired of being asked.
+:::
+
+::: {.law title="The Law of the Bar"}
+What stands after the bar is the bottom of the fraction. Do not turn it around.
+:::
+
+::: {.frame}
+Write $P(\text{cat} \mid \text{dog})$ using probabilities instead of counts.
+
+---
+
+$\dfrac{P(\text{cat and dog})}{P(\text{dog})} = \dfrac{0.1}{0.4} = 0.25$. It is the same.
+:::
+
+::: {.frame}
+Then what is $P(A \mid B)$?
+
+---
+
+$P(A \mid B) = \dfrac{P(A \text{ and } B)}{P(B)}$
+:::
+
+::: {.frame}
+What if $P(B) = 0$?
+
+---
+
+Then I will not answer. We cannot be given what cannot happen.
+:::
+
+::: {.frame}
+What do you get if you multiply both sides by $P(B)$?
+
+---
+
+$P(A \text{ and } B) = P(B) \times P(A \mid B)$
+:::
+
+::: {.frame}
+Say it without letters.
+
+---
+
+For both to happen, the first must happen, and then the second must happen given the first.
+:::
+
+::: {.frame}
+Take two candies from the bag, one after the other, and eat them. What is the probability that the first is red?
+
+---
+
+$3/10$.
+:::
+
+::: {.frame}
+Given that the first was red, what is the probability that the second is red?
+
+---
+
+$2/9$. There are 9 candies left and 2 of them are red.
+:::
+
+::: {.frame}
+What is the probability that both are red?
+
+---
+
+$\dfrac{3}{10} \times \dfrac{2}{9} = \dfrac{6}{90} = \dfrac{1}{15}$
+:::
+
+::: {.frame}
+Now do not eat the first one. Put it back and shake. What is the probability of two reds?
+
+---
+
+$\dfrac{3}{10} \times \dfrac{3}{10} = 0.09$
+:::
+
+::: {.frame}
+Why did the second factor change?
+
+---
+
+Because the bag forgot what happened.
+:::
+
+::: {.frame}
+Here is a tree for the candies that were eaten.
+
+![](figures/candy-tree.svg){fig-alt="A probability tree for two candies eaten in turn, ending in 6/90, 21/90, 21/90 and 42/90."}
+
+What do we do along the branches?
+
+---
+
+Multiply.
+:::
+
+::: {.frame}
+And what do we do with the ends of different branches?
+
+---
+
+Add them, if they are both what we want.
+:::
+
+::: {.frame}
+What is the probability of exactly one red when we eat two?
+
+---
+
+Red then not red is $\frac{3}{10} \times \frac{7}{9}$, and not red then red is $\frac{7}{10} \times \frac{3}{9}$.\
+Together they are $\frac{42}{90}$, about 0.467.
+:::
+
+::: {.frame .computing}
+Eat two candies, ten thousand times. How will R know that we do not put the first one back?
+
+```{r}
+#| label: r07-3
+#| eval: false
+set.seed(3)
+bag <- rep(c("red", "green", "yellow"),
+           c(3, 2, 5))
+reds <- replicate(10000,
+  sum(sample(bag, 2) == "red"))
+table(reds) / 10000
+```
+
+---
+
+```{r}
+#| ref-label: r07-3
+#| echo: false
+```
+
+`sample` does not replace what it takes unless we ask. One red comes up close to 0.467 of the time, and two reds close to $1/15$, or 0.067.
+:::
+
+::: {.frame}
+Add up all four ends of the tree.
+
+---
+
+$\frac{6}{90} + \frac{21}{90} + \frac{21}{90} + \frac{42}{90} = 1$. Something had to happen.
+:::
+
+## Minding one's own business {.unnumbered}
+
+::: {.frame}
+$P(\text{heads}) = 1/2$. What is $P(\text{heads} \mid \text{it is Tuesday})$?
+
+---
+
+$1/2$. The coin does not own a calendar.
+:::
+
+::: {.frame}
+When $P(A \mid B) = P(A)$, we say that $A$ and $B$ are *independent*. What does it mean?
+
+---
+
+Knowing $B$ tells us nothing about $A$.
+:::
+
+::: {.frame}
+Among the 200 students, are "cat" and "dog" independent?
+
+---
+
+$P(\text{cat}) = 0.3$, but $P(\text{cat} \mid \text{dog}) = 0.25$. They are not.
+:::
+
+::: {.frame}
+What becomes of $P(A \text{ and } B) = P(B) \times P(A \mid B)$ when $A$ and $B$ are independent?
+
+---
+
+$P(A \text{ and } B) = P(A) \times P(B)$
+:::
+
+::: {.frame}
+May we always multiply $P(A)$ by $P(B)$?
+
+---
+
+No. Only when they are independent.
+:::
+
+::: {.frame}
+Half of all people are over the median height. Half are over the median weight. Is a quarter of all people over both?
+
+---
+
+It is more than a quarter, because tall people tend to be heavier.
+:::
+
+::: {.frame}
+What is the probability of six heads in six flips?
+
+---
+
+$(1/2)^6 = 1/64$.
+:::
+
+::: {.frame}
+A machine has 10 parts. Each works with probability 0.99, independently, and all of them are needed. What is the probability that the machine works?
+
+---
+
+$0.99^{10}$, which is about 0.904.
+:::
+
+::: {.frame}
+And with 100 parts?
+
+---
+
+$0.99^{100}$ is about 0.366. Buy better parts.
+:::
+
+::: {.frame}
+Are disjoint events independent?
+
+---
+
+They have nothing in common, so they must be.
+:::
+
+::: {.frame}
+Are they? If a candy is red, what is the probability that it is green?
+
+---
+
+Zero! So knowing that it is red tells me a great deal about green. Disjoint events are not independent, unless one of them is impossible.
+:::
+
+::: {.frame}
+What is the difference, then?
+
+---
+
+Disjoint means that they cannot both happen. Independent means that they do not care.
+:::
+
+::: {.frame}
+How many people must be in a room before it is more likely than not that two of them share a birthday?
+
+---
+
+There are 365 days, so perhaps 183?
+:::
+
+::: {.frame}
+Let us use the Law of At Least One. What is the complement?
+
+---
+
+That all the birthdays are different.
+:::
+
+::: {.frame}
+Two people. What is the probability that their birthdays differ?
+
+---
+
+$364/365$.
+:::
+
+::: {.frame}
+A third person arrives. What must happen?
+
+---
+
+They must miss both of the days already taken, with probability $363/365$.
+:::
+
+::: {.frame}
+Keep going to 23 people.
+
+---
+
+$\frac{364}{365} \times \frac{363}{365} \times \cdots \times \frac{343}{365}$ is about 0.493.
+:::
+
+::: {.frame}
+So what is the probability of a shared birthday among 23 people?
+
+---
+
+About 0.507. That is more than half, with only 23 people!
+:::
+
+::: {.frame}
+Why so few?
+
+---
+
+Because we asked for any two of them, and 23 people make 253 pairs.
+:::
+
+::: {.frame .computing}
+How would you find the probability of a shared birthday for any number of people?
+
+```{r}
+#| label: r07-4
+#| eval: false
+shared <- function(n)
+  1 - prod((365 - 0:(n - 1)) / 365)
+shared(22)
+shared(23)
+shared(50)
+```
+
+---
+
+```{r}
+#| ref-label: r07-4
+#| echo: false
+```
+
+`prod` multiplies the whole list. With 22 people it is just below a half, with 23 just above, and with 50 it is nearly certain.
+:::
+
+::: {.frame .computing}
+Draw it.
+
+```{r}
+#| label: r07-5
+#| eval: false
+n <- 1:60
+plot(n, sapply(n, shared), type = "l",
+     lwd = 2, xlab = "people",
+     ylab = "P(shared birthday)")
+abline(h = 0.5, lty = 2)
+```
+
+---
+
+```{r}
+#| ref-label: r07-5
+#| echo: false
+#| fig-alt: "A curve that rises from 0 to nearly 1 and crosses one half at 23 people."
+```
+
+The curve crosses the half at 23. `sapply` asks the same question for each $n$.
+:::
+
+## The kidney stones {.unnumbered}
+
+::: {.frame}
+Two treatments were tried on patients with kidney stones. Treatment A cured 273 of 350. Treatment B cured 289 of 350. Which is better?
+
+---
+
+B. It cured 83%, and A cured only 78%.
+:::
+
+::: {.frame}
+Here are the same patients again.
+
+| | small stones | large stones |
+|---|---|---|
+| A | 81 of 87 (93%) | 192 of 263 (73%) |
+| B | 234 of 270 (87%) | 55 of 80 (69%) |
+
+Which is better for small stones?
+
+---
+
+A.
+:::
+
+::: {.frame}
+Which is better for large stones?
+
+---
+
+A. But then how can B be better overall?
+:::
+
+::: {.frame}
+Who got the hard cases?
+
+---
+
+A did. It had 263 large stones, and B had only 80.
+:::
+
+::: {.frame}
+This is *Simpson's paradox*, and the numbers are real. Which variable was the confounder?
+
+---
+
+The size of the stone. It affected which treatment was chosen, and also how likely the cure was.
+:::
+
+::: {.frame .computing}
+Can the computer be fooled by the kidney stones?
+
+```{r}
+#| label: r07-6
+#| eval: false
+cured <- c(A = 81, B = 234)
+small <- c(A = 87, B = 270)
+cured2 <- c(A = 192, B = 55)
+large <- c(A = 263, B = 80)
+round(cured / small, 2)
+round(cured2 / large, 2)
+round((cured + cured2) / (small + large), 2)
+```
+
+---
+
+```{r}
+#| ref-label: r07-6
+#| echo: false
+```
+
+It reports that A wins twice, and then that B wins overall. The arithmetic is right each time. Only we can ask who got the hard cases.
+:::
+
+::: {.frame}
+Which treatment would you want?
+
+---
+
+A, whichever size of stone I had.
+:::
+
+::: {.law title="The Law of the Hidden Third"}
+A comparison can reverse when you split the cases. Ask what else is different between the groups.
+:::
+
+::: {.closing}
+If you ate the candies as we went along, the answers are now different.
+:::
+
+## What you have learned {.unnumbered}
+
+The conditional probability $P(A \mid B)$ asks about $A$ among only those cases where $B$ happened, so $B$ becomes the bottom of the fraction. It is not the same as $P(B \mid A)$. For both to happen we multiply: $P(A \text{ and } B) = P(B) \times P(A \mid B)$. When knowing $B$ tells us nothing about $A$, the two are *independent*, and only then may we multiply $P(A)$ by $P(B)$. In Simpson's paradox a comparison reverses when the cases are split by a hidden third variable, so always ask what else differs between the groups.

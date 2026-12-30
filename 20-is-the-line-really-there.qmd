@@ -1,0 +1,442 @@
+# Is the Line Really There?
+
+## Before you begin {.unnumbered}
+
+You need the least squares line from chapter 19, $t$ intervals from chapter 15, and hypothesis tests from chapter 16. The small data set of five students continues from the last chapter. There is no calculus here.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+We found $b = 0.6$ from five students. If we asked five other students, would we get 0.6 again?
+
+---
+
+No. $b$ is a statistic, and statistics wobble.
+:::
+
+::: {.frame}
+What is $b$ trying to estimate?
+
+---
+
+The slope for the whole population.
+:::
+
+::: {.frame}
+We call that $\beta$. Which do we have, and which do we want?
+
+---
+
+We have $b$. We want $\beta$. It is the Law of the Two Means with new letters.
+:::
+
+::: {.frame}
+What picture of the world do we have in mind?
+
+---
+
+$y = \alpha + \beta x + \text{noise}$. There is a true line, and each case is knocked off it by chance.
+:::
+
+::: {.frame}
+What do we suppose about the noise?
+
+---
+
+That it is independent from case to case, that it has mean 0 and the same $\sigma$ all along the line, and that it is roughly normal.
+:::
+
+::: {.frame}
+Can we see the noise?
+
+---
+
+No, but the residuals are good likenesses of it.
+:::
+
+::: {.frame}
+The sum of the squared residuals was 2.4. To estimate $\sigma^2$, shall we divide by 5?
+
+---
+
+We never divide by $n$. By 4?
+:::
+
+::: {.frame}
+We estimated two things this time, $a$ and $b$. How many of the residuals are free?
+
+---
+
+Only 3. So it is $2.4/3 = 0.8$.
+:::
+
+::: {.frame}
+Why is it $n - 2$?
+
+---
+
+Two points determine a line. The first two dots tell us nothing about the noise.
+:::
+
+::: {.frame}
+So what is the estimate of $\sigma$?
+
+---
+
+$s_e = \sqrt{0.8}$, about 0.894 marks.
+:::
+
+::: {.frame}
+The standard error of $b$ is $\dfrac{s_e}{\sqrt{\sum (x - \bar{x})^2}}$. Find it.
+
+---
+
+$0.894/\sqrt{10}$, about 0.283.
+:::
+
+::: {.frame}
+What makes that standard error small?
+
+---
+
+Little noise on the top. On the bottom, many cases and $x$'s that are far apart.
+:::
+
+::: {.frame}
+Why should it help if the $x$'s are far apart?
+
+---
+
+Hold a stick with your hands close together, and it tilts at every tremble. Hold it at the ends, and it is steady.
+:::
+
+::: {.frame}
+If nothing is going on, what is $\beta$?
+
+---
+
+0\. The line is flat, and $x$ tells us nothing about $y$.
+:::
+
+::: {.frame}
+Test it.
+
+---
+
+$t = \dfrac{0.6 - 0}{0.283}$, about 2.12, with 3 degrees of freedom.
+:::
+
+::: {.frame}
+The p-value is 0.124. What do you say?
+
+---
+
+Five students are not enough to be sure that the slope is not 0.
+:::
+
+::: {.frame}
+So studying is useless?
+
+---
+
+No! The Law of Silence. We barely looked.
+:::
+
+::: {.frame .computing}
+Can we have the slope, its standard error, $t$, and the p-value together?
+
+```{r}
+#| label: r20-1
+#| eval: false
+hours <- c(1, 2, 3, 4, 5)
+mark  <- c(2, 4, 5, 4, 5)
+fit <- lm(mark ~ hours)
+summary(fit)
+```
+
+---
+
+```{r}
+#| ref-label: r20-1
+#| echo: false
+```
+
+The row called `hours` has all four: 0.6, 0.283, 2.12, and 0.124. Farther down I see $s_e = 0.894$, with 3 degrees of freedom, and $r^2 = 0.6$.
+:::
+
+::: {.frame}
+With 3 degrees of freedom, $t^* = 3.182$. What is the interval for $\beta$?
+
+---
+
+$0.6 \pm 0.90$, from −0.30 to 1.50.
+:::
+
+::: {.frame}
+What does it say?
+
+---
+
+That studying might hurt a little, or help a great deal. In other words, ask more students.
+:::
+
+::: {.frame .computing}
+And the interval?
+
+```{r}
+#| label: r20-2
+#| eval: false
+confint(fit)
+```
+
+---
+
+```{r}
+#| ref-label: r20-2
+#| echo: false
+```
+
+The row for `hours` runs from −0.30 to 1.50.
+:::
+
+::: {.frame}
+Suppose 20 students at each number of hours gave the same pattern, so that $n = 100$. What would happen?
+
+---
+
+The standard error would shrink by more than four times, and the slope would stand out clearly.
+:::
+
+::: {.frame .computing}
+Copy each student twenty times, and look at the slope again.
+
+```{r}
+#| label: r20-3
+#| eval: false
+big <- data.frame(hours = rep(hours, 20),
+                  mark = rep(mark, 20))
+round(
+  coef(summary(lm(mark ~ hours, big))), 3)
+```
+
+---
+
+```{r}
+#| ref-label: r20-3
+#| echo: false
+```
+
+The slope is the same, and its standard error has fallen to about 0.05. But copying students is only a game. Real evidence needs 95 new people.
+:::
+
+## Two kinds of guesses {.unnumbered}
+
+::: {.frame}
+What is the mean mark of *all* students who study 3 hours? The line says 4.
+
+---
+
+4, give or take the wobble of the line.
+:::
+
+::: {.frame}
+What mark will *Zoe* get, if she studies 3 hours?
+
+---
+
+4, give or take the wobble of the line and the wobble of Zoe.
+:::
+
+::: {.frame}
+Which interval is wider?
+
+---
+
+Zoe's.
+:::
+
+::: {.frame}
+The first is a *confidence interval* for the mean, and the second is a *prediction interval*. As $n$ grows and grows, what happens to them?
+
+---
+
+The first shrinks to nothing. The second shrinks only until it is as wide as the noise. More students do not make Zoe any less surprising.
+:::
+
+::: {.frame .computing}
+How does R tell the two guesses apart?
+
+```{r}
+#| label: r20-4
+#| eval: false
+zoe <- data.frame(hours = 3)
+predict(fit, zoe, interval = "confidence")
+predict(fit, zoe, interval = "prediction")
+```
+
+---
+
+```{r}
+#| ref-label: r20-4
+#| echo: false
+```
+
+By `interval`. The middle is 4 both times, but Zoe's interval is far wider.
+:::
+
+::: {.frame}
+Here are both of them. Why do they bend outward at the ends?
+
+![](figures/bands.svg){fig-alt="The fitted line with a narrow band for the mean and a wide band for one student, both widest at the ends."}
+
+---
+
+Because the line pivots at the point of means. A small error in the slope does the most harm far from the middle.
+:::
+
+::: {.law title="The Law of Zoe"}
+It is easier to predict the average of many than the fate of one.
+:::
+
+## More than one road {.unnumbered}
+
+::: {.frame}
+Marks may depend on hours studied and on hours slept. Can a line have two $x$'s?
+
+---
+
+$\hat{y} = a + b_1 x_1 + b_2 x_2$. Why not?
+:::
+
+::: {.frame}
+It is called *multiple regression*. What does $b_1$ mean now?
+
+---
+
+The difference in marks that goes with one more hour of study, among students who slept the same.
+:::
+
+::: {.frame}
+How is that different from the old $b$?
+
+---
+
+The old one did not care how they slept, so part of what sleep did was mixed into it.
+:::
+
+::: {.frame}
+So does multiple regression get rid of confounders?
+
+---
+
+It can adjust for those that we measured.
+:::
+
+::: {.frame}
+And those that we did not measure?
+
+---
+
+They are still in the soup.
+:::
+
+::: {.frame}
+What does get rid of those?
+
+---
+
+The coin.
+:::
+
+::: {.frame .computing}
+Let sleep raise marks, and let sleepy students study less. Studying itself does nothing. What does R find?
+
+```{r}
+#| label: r20-5
+#| eval: false
+set.seed(16)
+sleep <- rnorm(200, 7, 1)
+study <- sleep + rnorm(200)
+mark2 <- 5 * sleep + rnorm(200, sd = 3)
+round(coef(lm(mark2 ~ study)), 2)
+round(coef(lm(mark2 ~ study + sleep)), 2)
+```
+
+---
+
+```{r}
+#| ref-label: r20-5
+#| echo: false
+```
+
+Without sleep in the model, studying seems to be worth more than 2 marks an hour. With sleep in it, the effect of studying nearly vanishes. If we had not measured sleep, we would never have known.
+:::
+
+::: {.frame}
+If I keep adding $x$'s, what happens to $r^2$?
+
+---
+
+It can never go down, because the computer may always set a new slope to 0.
+:::
+
+::: {.frame}
+With 5 students and 4 $x$'s, how well will it fit?
+
+---
+
+Perfectly. And it will know nothing.
+:::
+
+::: {.frame}
+How would you find out that it knows nothing?
+
+---
+
+Show it some new students.
+:::
+
+::: {.frame .computing}
+Fit five students with four useless variables, and then show the line five new ones.
+
+```{r}
+#| label: r20-6
+#| eval: false
+set.seed(16)
+old <- data.frame(matrix(rnorm(25), 5))
+new <- data.frame(matrix(rnorm(25), 5))
+names(old)[5] <- names(new)[5] <- "y"
+m <- lm(y ~ ., data = old)
+sum(residuals(m)^2)
+sum((new$y - predict(m, new))^2)
+```
+
+---
+
+```{r}
+#| ref-label: r20-6
+#| echo: false
+```
+
+On the old students its mistakes are as good as zero. On the new ones they are not. It had learned the students by heart, and nothing else.
+:::
+
+::: {.law title="The Law of New Data"}
+Anyone can predict the past. Test your line on data it has never seen.
+:::
+
+::: {.frame}
+What should you do before you trust any line?
+
+---
+
+Draw the dots, draw the residuals, and ask where the data came from.
+:::
+
+::: {.closing}
+Zoe got 5. Good for Zoe.
+:::
+
+## What you have learned {.unnumbered}
+
+The slope we compute is a statistic, so it wobbles from sample to sample, and it has a standard error, an interval, and a test like any other. We estimate the noise from the residuals with $n - 2$ degrees of freedom. The mean of many cases can be predicted closely, but one case brings its own noise, so its interval stays wide. *Multiple regression* compares cases that agree on the other variables we measured, but it cannot adjust for what we did not measure. A good fit to old data proves little until it has been tried on new data.

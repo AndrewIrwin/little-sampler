@@ -1,0 +1,103 @@
+/*-- scss:defaults --*/
+$ink: #2b1730;
+$soft: #6d5a72;
+$rule: #e6dde8;
+$raspberry: #d81e5b;
+$lemon: #ffd23f;
+$butter: #fff3c4;
+$mint: #e9f2f4;
+
+$body-color: $ink;
+$link-color: $raspberry;
+$font-family-sans-serif: "Source Serif 4", Georgia, serif;
+$headings-font-family: Besley, Georgia, serif;
+$headings-font-weight: 700;
+$headings-color: $ink;
+$sidebar-bg: $lemon;
+$sidebar-fg: $ink;
+$sidebar-hl: #a51245;
+$code-color: $ink;
+$code-bg: transparent;
+
+/*-- scss:rules --*/
+h1.title { font-size: clamp(30px, 5vw, 44px); padding-bottom: 12px; }
+h1.title:has(.chapter-number) { font-size: 0; }
+h1.title span { display: block; font-size: clamp(30px, 5vw, 44px); line-height: 1.08; }
+h1.title .chapter-number { color: $raspberry; font-size: 60px; font-weight: 500; line-height: 1; margin-bottom: 8px; }
+.quarto-title-block .quarto-title h1.title.book-title, h1.unnumbered { font-size: clamp(30px, 5vw, 44px); }
+h2 { font-size: 1.45rem; border-bottom: 0; margin-top: 2.6rem; }
+
+.epigraph { font-style: italic; max-width: 36em; margin-bottom: 1.5rem; }
+.epigraph .source { font-style: normal; color: $soft; }
+
+.show-hide {
+  position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 10px 0; margin-bottom: 1.2rem; background: $body-bg; border-bottom: 1px solid $rule;
+  button {
+    font: inherit; font-size: .95rem; min-height: 44px; padding: 0 14px; cursor: pointer;
+    color: $ink; background: $body-bg; border: 1.5px solid $ink; border-radius: 8px;
+    &:hover { background: $butter; }
+  }
+}
+
+.frame {
+  display: grid; grid-template-columns: 58px minmax(0, 1fr) minmax(0, 1fr); gap: 0 26px;
+  padding: 13px 0; border-top: 1px solid $rule; scroll-margin-top: 80px;
+  p { margin-bottom: .6em; }
+  .question > :last-child, .answer > :last-child { margin-bottom: 0; }
+  .num { font-size: .82rem; padding-top: 3px; white-space: nowrap; }
+  .num a { color: $soft; text-decoration: none; }
+  table { width: auto; margin: .3em 0; font-size: .92em; }
+  th, td { padding: 3px 9px; text-align: right; }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  table:has(th:nth-child(7)) { font-size: .74em; th, td { padding: 3px; } }
+  figure, .quarto-figure { margin: .3em 0; max-width: 380px; }
+  img { width: 100%; height: auto; }
+  pre { font-size: .8rem; margin-bottom: .5em; padding: .35em .5em; }
+  pre:not(.sourceCode) { padding-left: 0; }
+  .cell { margin-bottom: .6em; }
+  .cell-output pre { background: none; border: 0; padding: 0; overflow-x: auto; }
+  div.sourceCode { background: #fff; border: 1px solid $rule; border-radius: 6px; margin: .3em 0; }
+  .katex-display { text-align: left; margin: .4em 0; }
+  .katex-display > .katex { text-align: left; }
+}
+.data { white-space: nowrap; }
+.calculus.frame, .computing.frame { margin-inline: -12px; padding-inline: 12px; border-radius: 6px; }
+.calculus.frame { background: $butter; }
+.computing.frame { background: $mint; }
+
+.law {
+  max-width: 620px; margin: 26px auto; padding: 18px 12px; text-align: center;
+  border: solid $ink; border-width: 2px 0;
+  p { margin: 0; }
+  strong { font-family: $headings-font-family; font-size: 1.15rem; color: $raspberry; }
+}
+.closing { text-align: center; font-style: italic; color: $soft; max-width: 36em; margin: 2rem auto; }
+
+// The three buttons
+.hide-calculus .calculus, .hide-computing .computing { display: none; }
+.hide-answers .answer:not(.shown) {
+  position: relative; min-height: 44px; cursor: pointer;
+  border: 1.5px dashed $soft; border-radius: 8px;
+  > * { visibility: hidden; }
+  &::before {
+    content: "Show the answer"; position: absolute; inset: 0;
+    display: grid; place-items: center; color: $soft; font-size: .9rem;
+  }
+}
+:focus-visible { outline: 3px solid $raspberry; outline-offset: 2px; }
+
+.cover { background: $lemon; padding: 24px 24px 8px; margin-bottom: 1.5rem; img { width: 100%; } p { margin: 0; } }
+.normal-table table { font-size: .85rem; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 700px) {
+  .frame { grid-template-columns: 52px minmax(0, 1fr); gap: 8px 6px; }
+  .frame .answer { grid-column: 2; border-left: 2px solid $raspberry; padding-left: 12px; }
+  .show-hide button { flex: 1 1 auto; padding: 0 8px; }
+}
+// On small screens Quarto's own header slides in and out above the buttons
+@media (max-width: 991.98px) {
+  .show-hide { top: 44px; }
+  #quarto-header.headroom--unpinned ~ #quarto-content .show-hide { top: 0; }
+}
+@media print { .show-hide { display: none; } .frame, .law { break-inside: avoid; } }

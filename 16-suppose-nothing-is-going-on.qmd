@@ -1,0 +1,751 @@
+# Suppose Nothing Is Going On
+
+::: epigraph
+It is probable that many things should happen contrary to probability.\
+[Agathon, quoted by Aristotle, Poetics]{.source}
+:::
+
+## Before you begin {.unnumbered}
+
+You need the standard error from chapter 14, the $t$ distribution and confidence intervals from chapter 15, and the Law of the Bar from chapter 7. The lady with the tea from chapter 9 makes a second appearance. There is no calculus here.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+I have a coin. I say that it is fair. Do you believe me?
+
+---
+
+Why not?
+:::
+
+::: {.frame}
+I flip it, and it comes up heads.
+
+---
+
+That happens.
+:::
+
+::: {.frame}
+It comes up heads again. And again. And again.
+
+---
+
+Hmm.
+:::
+
+::: {.frame}
+And again. And again. Do you still believe me?
+
+---
+
+No!
+:::
+
+::: {.frame}
+Six heads are possible with a fair coin.
+
+---
+
+Possible, yes. But the probability is only $1/64$. I would sooner believe that you are teasing me.
+:::
+
+::: {.frame}
+You have just done a *hypothesis test*. What did you suppose at the beginning?
+
+---
+
+That the coin was fair.
+:::
+
+::: {.frame}
+That is the *null hypothesis*, $H_0$. It says that nothing is going on. What is the other idea?
+
+---
+
+That something is going on.
+:::
+
+::: {.frame}
+That is the *alternative hypothesis*, $H_a$. Then what did you do?
+
+---
+
+I looked at what happened, and I asked how surprising it would be if $H_0$ were true.
+:::
+
+::: {.frame}
+And then?
+
+---
+
+It was too surprising, so I stopped believing $H_0$.
+:::
+
+::: {.frame}
+When you do not believe $H_0$, we say that you *reject* it. How did you feel after two heads?
+
+---
+
+Not surprised at all. I had no reason to reject anything.
+:::
+
+::: {.law title="The Law of the Skeptic"}
+Suppose that nothing is going on. Then ask how surprising the data would be.
+:::
+
+## Measuring surprise {.unnumbered}
+
+::: {.frame}
+A coin is flipped 100 times and gives 60 heads. Is $H_0$: "$p = 0.5$" in trouble?
+
+---
+
+How many heads would we expect?
+:::
+
+::: {.frame}
+50, with standard deviation 5.
+
+---
+
+Then 60 is 2 standard deviations away.
+:::
+
+::: {.frame}
+How often is a fair coin that far away or farther, on the high side?
+
+---
+
+About 2.3% of the time. That is in our little table.
+:::
+
+::: {.frame}
+Would 40 heads have surprised you just as much?
+
+---
+
+Yes. I wanted to know whether the coin was fair, and not whether it liked heads.
+:::
+
+::: {.frame}
+So count both sides.
+
+---
+
+$2 \times 0.023 = 0.046$.
+:::
+
+::: {.frame}
+That number is the *p-value*. Say what it is.
+
+---
+
+The probability, if $H_0$ is true, of data at least as surprising as what we saw.
+:::
+
+::: {.frame}
+Why "at least as surprising", and not just "exactly 60 heads"?
+
+---
+
+Exactly 60 has a small probability, but so does exactly 50. It is only about 0.08.
+:::
+
+::: {.frame}
+And yet 50 heads is no surprise.
+
+---
+
+No. When there are many outcomes, each one is rare. What counts is how far out we are.
+:::
+
+::: {.frame}
+A computer counts the coin exactly and says 0.057. Who is right?
+
+---
+
+The computer. The smooth bell only approximates a staircase of coins.
+:::
+
+::: {.frame .computing}
+Which computer?
+
+```{r}
+#| label: r16-1
+#| eval: false
+binom.test(60, 100, p = 0.5)$p.value
+```
+
+---
+
+```{r}
+#| ref-label: r16-1
+#| echo: false
+```
+
+This one. `binom.test` adds up the steps of the staircase, on both sides.
+:::
+
+::: {.frame .computing}
+Could we find it with no formula at all?
+
+```{r}
+#| label: r16-2
+#| eval: false
+set.seed(12)
+heads <- rbinom(100000, 100, 0.5)
+mean(abs(heads - 50) >= 10)
+```
+
+---
+
+```{r}
+#| ref-label: r16-2
+#| echo: false
+```
+
+Suppose that nothing is going on, flip a fair coin 100 times, do it 100,000 times, and count how often we are as surprised as we were. It is about 0.057. That is what a p-value *means*.
+:::
+
+::: {.frame}
+Is a small p-value surprising, or a large one?
+
+---
+
+A small one. It means that the data and $H_0$ do not get along.
+:::
+
+::: {.frame}
+How small is small enough?
+
+---
+
+Is there a rule?
+:::
+
+::: {.frame}
+People choose a line beforehand and call it $\alpha$. Often it is 0.05. What do you do if the p-value is 0.03?
+
+---
+
+It is below $\alpha$, so I reject $H_0$.
+:::
+
+::: {.frame}
+And if it is 0.4?
+
+---
+
+I do not reject $H_0$.
+:::
+
+::: {.frame}
+So you accept $H_0$?
+
+---
+
+I have been given no reason to doubt it. Is that the same?
+:::
+
+::: {.frame}
+A court finds that there is not enough evidence against the cook. Has the court proved that the cook did not eat the cake?
+
+---
+
+No. "Not guilty" does not mean "innocent".
+:::
+
+::: {.frame}
+So what do we say when the p-value is large?
+
+---
+
+"We fail to reject $H_0$." It sounds clumsy, but it is honest.
+:::
+
+::: {.frame}
+Flip a coin twice and get one head. What is the p-value?
+
+---
+
+It is 1. Nothing is less surprising.
+:::
+
+::: {.frame}
+Does that prove that the coin is fair?
+
+---
+
+No. Two flips could hardly prove anything.
+:::
+
+::: {.law title="The Law of Silence"}
+Absence of evidence is not evidence of absence, least of all when you barely looked.
+:::
+
+::: {.frame}
+Is there anything holy about 0.05?
+
+---
+
+No. 0.049 and 0.051 are nearly the same evidence, and it would be silly to cheer for one and weep for the other.
+:::
+
+## A test for loaves {.unnumbered}
+
+::: {.frame}
+A baker claims that $\mu = 500$ grams. We weigh 16 loaves and find $\bar{x} = 495$ and $s = 8$. What is $H_0$?
+
+---
+
+$H_0$: $\mu = 500$.
+:::
+
+::: {.frame}
+And $H_a$?
+
+---
+
+$H_a$: $\mu \ne 500$, if we care about both sides.
+:::
+
+::: {.frame}
+Is it wrong to write $H_0$: $\bar{x} = 500$?
+
+---
+
+Very. We know $\bar{x}$, and it is 495. Hypotheses are about the population.
+:::
+
+::: {.frame}
+What is the standard error?
+
+---
+
+$8/\sqrt{16} = 2$.
+:::
+
+::: {.frame}
+How many standard errors is $\bar{x}$ from 500?
+
+---
+
+$(495 - 500)/2 = -2.5$.
+:::
+
+::: {.frame}
+That is the *test statistic*, $t$. Write it for any data.
+
+---
+
+$t = \dfrac{\bar{x} - \mu_0}{s/\sqrt{n}}$, where $\mu_0$ is what $H_0$ claims.
+:::
+
+::: {.frame}
+Say it in words.
+
+---
+
+What we saw, minus what we supposed, divided by how much it usually wobbles.
+:::
+
+::: {.frame}
+Which curve tells us how surprising −2.5 is?
+
+---
+
+Student's $t$, with 15 degrees of freedom, because we used $s$.
+:::
+
+::: {.frame}
+The two tails beyond 2.5 have an area of 0.025. What do you decide, with $\alpha = 0.05$?
+
+---
+
+I reject $H_0$. These loaves do not look like loaves from a 500 gram baker.
+:::
+
+::: {.frame .computing}
+How would you find the 0.025?
+
+```{r}
+#| label: r16-3
+#| eval: false
+2 * pt(-2.5, df = 15)
+```
+
+---
+
+```{r}
+#| ref-label: r16-3
+#| echo: false
+```
+
+The left tail of Student's $t$, twice.
+:::
+
+::: {.frame .computing}
+If we had the sixteen loaves themselves, what would we type? Here are sixteen with the same mean and the same $s$.
+
+```{r}
+#| label: r16-4
+#| eval: false
+loaf <- c(481, 485, 486, 487, 490, 492, 493,
+          494, 496, 497, 498, 500, 503,
+          504, 505, 509)
+t.test(loaf, mu = 500)
+```
+
+---
+
+```{r}
+#| ref-label: r16-4
+#| echo: false
+```
+
+`mu` is what the baker claims. R prints $t$, the degrees of freedom, the p-value, and the interval, all in one basket.
+:::
+
+::: {.frame}
+Find the 95% interval for $\mu$. Remember that $t^* = 2.131$.
+
+---
+
+$495 \pm 4.26$, from 490.74 to 499.26.
+:::
+
+::: {.frame}
+Is 500 in it?
+
+---
+
+No!
+:::
+
+::: {.frame}
+Is that a coincidence?
+
+---
+
+I think not. The interval holds every $\mu_0$ that we would not reject.
+:::
+
+::: {.frame}
+Which tells you more, the test or the interval?
+
+---
+
+The interval. The test says "not 500", and the interval says where $\mu$ might be instead.
+:::
+
+::: {.frame}
+The baker says, "I only promised at least 500 grams." What would $H_a$ be for an angry customer?
+
+---
+
+$H_a$: $\mu < 500$. Nobody complains about heavy loaves.
+:::
+
+::: {.frame}
+That is a *one-sided* test. What happens to the p-value here?
+
+---
+
+Only the left tail counts, so it is half as large, about 0.012.
+:::
+
+::: {.frame}
+May we look at the data first, and then choose the side that gives the smaller p-value?
+
+---
+
+That is painting the target around the arrow.
+:::
+
+## What a p-value is not {.unnumbered}
+
+::: {.frame}
+The p-value is 0.025. Is the probability 0.025 that $H_0$ is true?
+
+---
+
+No. We *supposed* that $H_0$ was true in order to compute it.
+:::
+
+::: {.frame}
+What does the p-value look like, with a bar?
+
+---
+
+$P(\text{such data} \mid H_0)$. And that person is asking for $P(H_0 \mid \text{data})$.
+:::
+
+::: {.frame}
+Which law did they break?
+
+---
+
+The Law of the Bar. They turned it around.
+:::
+
+::: {.frame}
+What would they need, to turn it around properly?
+
+---
+
+A base rate. How often are such null hypotheses true to begin with?
+:::
+
+::: {.frame}
+Of 1000 ideas that a laboratory tests, suppose 100 are true. The tests catch 80% of the true ones, and give a false alarm for 5% of the others. How many discoveries are announced?
+
+---
+
+80 true ones and $0.05 \times 900 = 45$ false ones. 125 in all.
+:::
+
+::: {.frame}
+What proportion of the discoveries are false?
+
+---
+
+$45/125 = 0.36$. That is much more than 5%!
+:::
+
+::: {.frame}
+It is the disease test again. Does a small p-value mean that the effect is large?
+
+---
+
+I do not know.
+:::
+
+::: {.frame}
+A million loaves have a mean of 499.9 grams, with $s = 10$. What is $t$?
+
+---
+
+The standard error is $10/1000 = 0.01$, so $t = -0.1/0.01 = -10$. The p-value is as good as zero.
+:::
+
+::: {.frame}
+Do you care about a tenth of a gram?
+
+---
+
+Not at all.
+:::
+
+::: {.frame}
+So what does "statistically significant" mean?
+
+---
+
+That the effect is probably not nothing. It does not mean that it is something you would notice.
+:::
+
+::: {.law title="The Law of Two Significances"}
+Significant does not mean important. Always say how large the effect is.
+:::
+
+## Two ways to be wrong {.unnumbered}
+
+::: {.frame}
+The coin was fair, but we rejected $H_0$. What sort of mistake is that?
+
+---
+
+A false alarm.
+:::
+
+::: {.frame}
+That is a *Type I error*. The coin was crooked, but we did not reject $H_0$?
+
+---
+
+A missed discovery.
+:::
+
+::: {.frame}
+That is a *Type II error*. If $H_0$ is true, how often shall we make a Type I error?
+
+---
+
+As often as the p-value falls below $\alpha$. That is $\alpha$ itself, or 5% of the time.
+:::
+
+::: {.frame .computing}
+Test 10,000 honest bakers, for whom $H_0$ is true. How often do we accuse one?
+
+```{r}
+#| label: r16-5
+#| eval: false
+set.seed(12)
+p <- replicate(10000,
+  t.test(rnorm(16, 500, 8), mu = 500)$p.value)
+mean(p < 0.05)
+```
+
+---
+
+```{r}
+#| ref-label: r16-5
+#| echo: false
+```
+
+About 5% of the time. That is $\alpha$, doing just what it promised.
+:::
+
+::: {.frame}
+How can we never make a Type I error?
+
+---
+
+By never rejecting anything.
+:::
+
+::: {.frame}
+What is the price?
+
+---
+
+We would miss every discovery there is.
+:::
+
+::: {.frame}
+A smoke alarm shrieks at toast. Another one sleeps through fires. Which error does each make?
+
+---
+
+The first makes Type I errors, and the second makes Type II errors. I would rather have the first in my house.
+:::
+
+::: {.frame}
+The probability of catching something that is really there is the *power* of the test. How can we have more power?
+
+---
+
+Take more data. Reduce the noise. Look for larger effects. Or raise $\alpha$, and suffer more false alarms.
+:::
+
+::: {.frame}
+Loaves have $\sigma = 10$, and we weigh 25. We reject $\mu = 500$ when $\bar{x}$ is more than 3.92 away. If $\mu$ is really 494, how often do we reject?
+
+---
+
+We reject when $\bar{x} < 496.08$. That is $z = (496.08 - 494)/2 = 1.04$, and the area to the left is about 0.85. The power is 85%.
+:::
+
+::: {.frame}
+And if $\mu$ is really 499?
+
+---
+
+Then $z = (496.08 - 499)/2 = -1.46$, and the area is about 0.07. We would nearly always miss it.
+:::
+
+::: {.frame .computing}
+Who can tell us the power, or the number of loaves we need?
+
+```{r}
+#| label: r16-6
+#| eval: false
+power.t.test(n = 25, delta = 6, sd = 10,
+             type = "one.sample")$power
+power.t.test(power = 0.9, delta = 6, sd = 10,
+             type = "one.sample")$n
+```
+
+---
+
+```{r}
+#| ref-label: r16-6
+#| echo: false
+```
+
+`power.t.test` can. It says about 0.82 and not 0.85, because it knows that we shall have to use $s$. For 90% power we need about 32 loaves.
+:::
+
+::: {.frame}
+When should one think about power?
+
+---
+
+Before baking.
+:::
+
+::: {.frame}
+We test 20 flavours of tea to see whether they improve memory. None of them does. What is the probability that at least one p-value is below 0.05?
+
+---
+
+$1 - 0.95^{20}$, about 0.64.
+:::
+
+::: {.frame}
+The newspaper reports, "Raspberry tea improves memory."
+
+---
+
+And what of the other 19?
+:::
+
+::: {.frame}
+What can we do about it?
+
+---
+
+We can say how many tests we did. We can demand smaller p-values when we do many. And we can test raspberry again, by itself, with new data.
+:::
+
+::: {.frame .computing}
+Test 20 useless teas, and look at the smallest p-value.
+
+```{r}
+#| label: r16-7
+#| eval: false
+set.seed(12)
+teas <- replicate(2000, min(replicate(20,
+  t.test(rnorm(10))$p.value)))
+mean(teas < 0.05)
+```
+
+---
+
+```{r}
+#| ref-label: r16-7
+#| echo: false
+```
+
+In about 64% of such studies, some useless tea looks like a discovery.
+:::
+
+::: {.frame}
+Dividing $\alpha$ by the number of tests is the *Bonferroni* correction. What would the line be for 20 teas?
+
+---
+
+$0.05/20 = 0.0025$.
+:::
+
+::: {.law title="The Law of Many Tries"}
+If you look in twenty places, you will find something. Say how many places you looked.
+:::
+
+::: {.frame}
+Do you remember the lady with the tea?
+
+---
+
+$H_0$: she is guessing. She got all eight cups right, and the p-value was $1/70$, about 0.014. I reject the guessing.
+:::
+
+::: {.closing}
+If your coin gave six heads in a row, please give it back.
+:::
+
+## What you have learned {.unnumbered}
+
+A *hypothesis test* supposes that nothing is going on, which is the null hypothesis $H_0$, and asks how surprising the data would then be. The *p-value* is the probability, if $H_0$ is true, of data at least as surprising as ours. It is not the probability that $H_0$ is true. A large p-value is not proof of $H_0$, and a small one says nothing about whether the effect is large enough to matter, so report an interval too. A false alarm is a Type I error, and a missed discovery is a Type II error. Think about power before collecting data, and confess how many tests you tried.

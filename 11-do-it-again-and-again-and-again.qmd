@@ -1,0 +1,651 @@
+# Do It Again, and Again, and Again
+
+::: epigraph
+We are what we repeatedly do.\
+[Not Aristotle. (Will Durant wrote it about him in 1926.)]{.source}
+:::
+
+## Before you begin {.unnumbered}
+
+You need $\binom{n}{k}$ from chapter 9, and expected values and variances from chapter 10. You need powers such as $0.8^{10}$, and later the number $e$, which is introduced here. The shaded questions use a derivative of a sum, a limit, and a Taylor series.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+A biscuit is burnt with probability 0.2. Take one biscuit. What can happen?
+
+---
+
+Burnt or not burnt.
+:::
+
+::: {.frame}
+Count the burnt biscuits, when there is only one biscuit. What is $X$?
+
+---
+
+1 with probability 0.2, and 0 with probability 0.8.
+:::
+
+::: {.frame}
+An experiment with two outcomes is a *Bernoulli trial*. We call one of them "success". Is a burnt biscuit a success?
+
+---
+
+It is if burnt biscuits are what we are counting.
+:::
+
+::: {.frame}
+If success has probability $p$, what is $E(X)$ for one trial?
+
+---
+
+$1 \times p + 0 \times (1 - p) = p$.
+:::
+
+::: {.frame}
+What is the variance? Use the shortcut.
+
+---
+
+$1^2$ is 1, so $E(X^2) = p$ too. The variance is $p - p^2 = p(1 - p)$.
+:::
+
+::: {.frame}
+What is it for $p = 0.2$?
+
+---
+
+$0.2 \times 0.8 = 0.16$.
+:::
+
+::: {.frame}
+For which $p$ is the variance 0?
+
+---
+
+For 0 and for 1. Then there is nothing to wonder about.
+:::
+
+::: {.frame .calculus}
+For which $p$ is $p(1 - p)$ the greatest?
+
+---
+
+The derivative is $1 - 2p$, which is 0 at $p = 1/2$. A fair coin is the hardest to guess.
+:::
+
+::: {.frame}
+Now bake 3 biscuits, each burnt with probability 0.2, independently. What is the probability of (burnt burnt fine), in that order?
+
+---
+
+$0.2 \times 0.2 \times 0.8 = 0.032$.
+:::
+
+::: {.frame}
+And of (burnt fine burnt)?
+
+---
+
+0.032. The same factors in another order.
+:::
+
+::: {.frame}
+In how many orders can we have 2 burnt and 1 fine?
+
+---
+
+$\binom{3}{2} = 3$.
+:::
+
+::: {.frame}
+So what is $P(X = 2)$?
+
+---
+
+$3 \times 0.032 = 0.096$.
+:::
+
+::: {.frame}
+We have $n$ biscuits and want $k$ burnt. What is the probability of any one order?
+
+---
+
+$p^k (1 - p)^{n-k}$, because $k$ are burnt and the other $n - k$ are not.
+:::
+
+::: {.frame}
+How many orders are there?
+
+---
+
+$\dbinom{n}{k}$
+:::
+
+::: {.frame}
+And so?
+
+---
+
+$P(X = k) = \dbinom{n}{k} p^k (1-p)^{n-k}$
+:::
+
+::: {.frame}
+That is the *binomial distribution*. Which part counts and which part weighs?
+
+---
+
+$\binom{n}{k}$ counts the orders. The rest is the weight of each one.
+:::
+
+::: {.frame}
+Bake 10 biscuits with $p = 0.2$. What is the probability that none is burnt?
+
+---
+
+$0.8^{10}$, about 0.107.
+:::
+
+::: {.frame}
+Exactly one?
+
+---
+
+$10 \times 0.2 \times 0.8^9$, about 0.268.
+:::
+
+::: {.frame}
+At least one?
+
+---
+
+$1 - 0.107 = 0.893$.\
+I remembered the law.
+:::
+
+::: {.frame}
+At least two?
+
+---
+
+Take away none and one: $1 - 0.107 - 0.268$, about 0.62.
+:::
+
+::: {.frame .computing}
+R knows the binomial by the name `binom`. What does the `d` in front do?
+
+```{r}
+#| label: r11-1
+#| eval: false
+dbinom(0, size = 10, prob = 0.2)
+dbinom(1, size = 10, prob = 0.2)
+```
+
+---
+
+```{r}
+#| ref-label: r11-1
+#| echo: false
+```
+
+It gives the probability of exactly that many. They are 0.107 and 0.268, as we found.
+:::
+
+::: {.frame .computing}
+Then what does `p` in front do?
+
+```{r}
+#| label: r11-2
+#| eval: false
+pbinom(1, size = 10, prob = 0.2)
+1 - pbinom(1, size = 10, prob = 0.2)
+```
+
+---
+
+```{r}
+#| ref-label: r11-2
+#| echo: false
+```
+
+It adds up everything to that point: none or one. The second line is "at least two".
+:::
+
+::: {.frame}
+Here are all of them. Where is the balance point?
+
+![](figures/binomial-10.svg){fig-alt="Bars of the binomial distribution with n = 10 and p = 0.2, tallest at 2."}
+
+---
+
+It looks like 2.
+:::
+
+::: {.frame}
+What is $E(X)$ for $n$ trials? Think of them one at a time.
+
+---
+
+Each contributes $p$, so $E(X) = np$. Here it is $10 \times 0.2 = 2$.
+:::
+
+::: {.frame}
+And the variance?
+
+---
+
+The trials are independent, so the variances add: $np(1 - p)$. Here it is 1.6.
+:::
+
+::: {.frame}
+And $\sigma$?
+
+---
+
+$\sqrt{np(1 - p)}$. Here it is about 1.26 biscuits.
+:::
+
+::: {.frame .computing}
+And `r` in front?
+
+```{r}
+#| label: r11-3
+#| eval: false
+set.seed(6)
+burnt <- rbinom(10000, size = 10, prob = 0.2)
+burnt[1:12]
+c(mean = mean(burnt), var = var(burnt))
+```
+
+---
+
+```{r}
+#| ref-label: r11-3
+#| echo: false
+```
+
+It bakes for us: ten thousand trays of ten biscuits. The mean is near 2 and the variance is near 1.6.
+:::
+
+::: {.frame}
+Flip a fair coin 100 times. What are the mean and standard deviation of the number of heads?
+
+---
+
+The mean is 50, and $\sigma = \sqrt{100 \times 0.5 \times 0.5} = 5$.
+:::
+
+::: {.frame}
+Somebody gets 53 heads. Is the coin crooked?
+
+---
+
+53 is less than one standard deviation away. That is an ordinary day for a coin.
+:::
+
+::: {.frame}
+Somebody gets 80 heads.
+
+---
+
+That is six standard deviations away. I would like to see that coin.
+:::
+
+::: {.frame .computing}
+How rare are 80 heads or more?
+
+```{r}
+#| label: r11-4
+#| eval: false
+1 - pbinom(79, size = 100, prob = 0.5)
+```
+
+---
+
+```{r}
+#| ref-label: r11-4
+#| echo: false
+```
+
+Less than one in a billion. I would certainly like to see that coin.
+:::
+
+## When is it binomial? {.unnumbered}
+
+::: {.frame}
+What did we need, to get the formula?
+
+---
+
+A fixed number of trials, two outcomes each time, the same $p$ each time, and independence.
+:::
+
+::: {.frame}
+Draw 3 candies from the bag of 10 and eat each one as you go. Is the number of reds binomial?
+
+---
+
+No. The bag changes, so $p$ changes.
+:::
+
+::: {.frame}
+Draw 3 people from a city of a million. Is the number who like lemon binomial?
+
+---
+
+Not exactly, but the city hardly notices that three people are gone. It is near enough.
+:::
+
+::: {.frame}
+How large may the sample be?
+
+---
+
+I would guess that it must be a small part of the population.
+:::
+
+::: {.frame}
+Less than about a tenth is the usual custom. Is the number of rainy days next week binomial?
+
+---
+
+No. Rain today makes rain tomorrow more likely.
+:::
+
+::: {.frame}
+Flip a coin until the first head. Is the number of flips binomial?
+
+---
+
+No. The number of trials is not fixed.
+:::
+
+::: {.law title="The Law of the Four Questions"}
+Before you say binomial, ask: is $n$ fixed, are there two outcomes, is $p$ the same, and are the trials independent?
+:::
+
+## How long must I wait? {.unnumbered}
+
+::: {.frame}
+Then what is it? Roll a die until you see a six. What is the probability that it takes exactly 1 roll?
+
+---
+
+$1/6$.
+:::
+
+::: {.frame}
+Exactly 2 rolls?
+
+---
+
+Not six, then six: $\frac56 \times \frac16$.
+:::
+
+::: {.frame}
+Exactly 3?
+
+---
+
+$\frac56 \times \frac56 \times \frac16$, about 0.116.
+:::
+
+::: {.frame}
+Exactly $k$?
+
+---
+
+$P(X = k) = (1 - p)^{k-1}\, p$. All failures, and then a success.
+:::
+
+::: {.frame}
+This is the *geometric distribution*. Where is $\binom{n}{k}$?
+
+---
+
+It is not needed. There is only one order, because the success comes last.
+:::
+
+::: {.frame}
+What is the most likely number of rolls?
+
+---
+
+1! Each longer wait is $\frac56$ as likely as the one before.
+:::
+
+::: {.frame}
+What is the mean number of rolls?
+
+---
+
+One roll in six is a six, so I would guess 6.
+:::
+
+::: {.frame}
+You guess well. Let $m$ be the mean wait. You always pay one roll. What happens next?
+
+---
+
+With probability $p$ I am done. With probability $1 - p$ I am back where I started, and I must wait $m$ more.
+:::
+
+::: {.frame}
+Write that down.
+
+---
+
+$m = 1 + (1 - p)m$
+:::
+
+::: {.frame}
+Solve it.
+
+---
+
+$pm = 1$, so $m = 1/p$. For the die, $m = 6$.\
+The answer had itself inside it!
+:::
+
+::: {.frame .calculus}
+Here is another way. For $|q| < 1$, what is $1 + q + q^2 + q^3 + \cdots$?
+
+---
+
+$\dfrac{1}{1 - q}$
+:::
+
+::: {.frame .calculus}
+Take the derivative of both sides with respect to $q$.
+
+---
+
+$1 + 2q + 3q^2 + \cdots = \dfrac{1}{(1 - q)^2}$
+:::
+
+::: {.frame .calculus}
+Put $q = 1 - p$, and multiply by $p$.
+
+---
+
+The left side is $\sum k\, q^{k-1} p = E(X)$. The right side is $p/p^2 = 1/p$.
+:::
+
+::: {.frame}
+You have rolled 20 times without a six. How many more rolls do you expect to need?
+
+---
+
+Still 6. The die is as forgetful as the coin.
+:::
+
+::: {.frame .computing}
+How do we roll until the first six, ten thousand times? Beware: R counts the *failures* before it.
+
+```{r}
+#| label: r11-5
+#| eval: false
+set.seed(6)
+rolls <- rgeom(10000, prob = 1/6) + 1
+mean(rolls)
+mean(rolls[rolls > 20] - 20)
+```
+
+---
+
+```{r}
+#| ref-label: r11-5
+#| echo: false
+```
+
+We add 1 for the success. The mean wait is about 6. And those who had already waited 20 rolls still waited about 6 more.
+:::
+
+::: {.frame}
+What is the probability that you have no six after 20 rolls?
+
+---
+
+$(5/6)^{20}$, about 0.026.
+:::
+
+## Raisins again {.unnumbered}
+
+::: {.frame}
+A great tub of dough has raisins stirred through it, 3 per muffin on average. Will each muffin have exactly 3?
+
+---
+
+No. Some will have more, and some fewer.
+:::
+
+::: {.frame}
+Cut one muffin's dough into 1000 crumbs. Each crumb has a raisin with probability $3/1000$. What is the number of raisins in the muffin?
+
+---
+
+Binomial, with $n = 1000$ and $p = 0.003$.
+:::
+
+::: {.frame}
+What is the probability of no raisins at all?
+
+---
+
+$0.997^{1000}$, about 0.0496.
+:::
+
+::: {.frame}
+Suppose we cut it into a million crumbs, each with probability $3/1000000$.
+
+---
+
+$(1 - 0.000003)^{1000000}$ is about 0.0498. It hardly changed.
+:::
+
+::: {.frame}
+The number it is settling down to is $e^{-3}$. What is $e$?
+
+---
+
+About 2.718. My calculator has a key for it.
+:::
+
+::: {.frame .calculus}
+Why is $\displaystyle\lim_{n \to \infty} \left(1 - \frac{\lambda}{n}\right)^n = e^{-\lambda}$?
+
+---
+
+Take logarithms. $n \ln(1 - \lambda/n)$ is about $n \times (-\lambda/n) = -\lambda$ when $n$ is large, since the slope of $\ln$ at 1 is 1.
+:::
+
+::: {.frame}
+With mean $\lambda$, the probability of $k$ raisins is
+
+$$P(X = k) = \frac{e^{-\lambda}\lambda^k}{k!}$$
+
+This is the *Poisson distribution*. What is $P(X = 0)$ when $\lambda = 3$?
+
+---
+
+$e^{-3}$, about 0.050, since $3^0 = 1$ and $0! = 1$.
+:::
+
+::: {.frame}
+What is $P(X = 2)$?
+
+---
+
+$e^{-3} \times 9/2$, about 0.224.
+:::
+
+::: {.frame}
+The Poisson has a pretty property: its variance equals its mean. Can you see why, from the binomial?
+
+---
+
+The variance is $np(1 - p)$. When $p$ is tiny, $1 - p$ is nearly 1, so only $np$ is left, and that is the mean.
+:::
+
+::: {.frame}
+So what is $\sigma$ for raisins, when $\lambda = 3$?
+
+---
+
+$\sqrt3$, about 1.73.
+:::
+
+::: {.frame .computing}
+Compare the thousand crumbs with the Poisson.
+
+```{r}
+#| label: r11-6
+#| eval: false
+k <- 0:6
+round(rbind(
+  crumbs  = dbinom(k, 1000, 0.003),
+  poisson = dpois(k, 3)), 4)
+```
+
+---
+
+```{r}
+#| ref-label: r11-6
+#| echo: false
+```
+
+They agree to the third decimal or nearly so. The Poisson needs only one number, the mean.
+:::
+
+::: {.frame}
+What else might be Poisson?
+
+---
+
+Typing mistakes on a page, calls to a bakery in an hour, meteors in a night. They are rare in each small moment, and there are many moments.
+:::
+
+::: {.frame .calculus}
+Show that the Poisson probabilities add up to 1.
+
+---
+
+$\sum_k e^{-\lambda} \dfrac{\lambda^k}{k!} = e^{-\lambda} \times e^{\lambda} = 1$, because the sum is the Taylor series of $e^{\lambda}$.
+:::
+
+::: {.frame}
+Biscuits, waiting, raisins. What are their three names?
+
+---
+
+Binomial for how many in $n$ tries, geometric for how long until the first, Poisson for how many when chances are many and small.
+:::
+
+::: {.closing}
+You have done it again and again. Now rest and rest.
+:::
+
+## What you have learned {.unnumbered}
+
+Three distributions describe things that happen again and again. The *binomial* counts successes in a fixed number $n$ of independent tries with the same $p$, with mean $np$ and variance $np(1-p)$. The *geometric* counts how many tries it takes until the first success, with mean $1/p$, and it does not remember how long you have waited. The *Poisson* counts events that have many chances to happen, each of them small, and its variance equals its mean. Before using the binomial, check its four conditions.

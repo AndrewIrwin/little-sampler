@@ -1,0 +1,646 @@
+# The Average of Averages
+
+::: epigraph
+One swallow does not make a summer, nor does one day.\
+[Aristotle, Nicomachean Ethics, Book I]{.source}
+:::
+
+## Before you begin {.unnumbered}
+
+This chapter gathers what came before. You need the normal curve from chapter 13, the rule that variances of independent things add from chapter 10, and the difference between a statistic and a parameter from chapter 5. The shaded questions use a Taylor series and a limit from chapter 11.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+Roll one die. What is $\mu$?
+
+---
+
+3.5.
+:::
+
+::: {.frame}
+Roll two dice, and take the mean of the two. What values might you get?
+
+---
+
+(1 1.5 2 2.5 3 3.5 4 4.5 5 5.5 6).
+:::
+
+::: {.frame}
+Are they equally likely?
+
+---
+
+No. 3.5 can happen in 6 ways, and 1 can happen in only one way.
+:::
+
+::: {.frame}
+Is the mean of two dice a random variable?
+
+---
+
+Yes. It waits for chance to decide it.
+:::
+
+::: {.frame}
+What is the mean of a sample called?
+
+---
+
+$\bar{x}$. Oh! So $\bar{x}$ is a random variable too.
+:::
+
+::: {.frame}
+Does $\bar{x}$ have a distribution?
+
+---
+
+It must, because every random variable has one.
+:::
+
+::: {.frame}
+It is called the *sampling distribution* of $\bar{x}$. Does $\bar{x}$ have a mean?
+
+---
+
+The mean of the mean? Is that allowed?
+:::
+
+::: {.frame}
+Think of the population as a pot. I take a sample and write down $\bar{x}$. You take a sample and write down $\bar{x}$. Everyone in town does the same. What do we have?
+
+---
+
+A long list of $\bar{x}$'s, and we can find the mean of any list.
+:::
+
+::: {.frame}
+Do most of us ever see that list?
+
+---
+
+No. Each of us sees one spoonful.
+:::
+
+::: {.frame .computing}
+With a computer we can see it. Here everyone in town, 10,000 of them, weighs 25 loaves. What is each number in `xbar`?
+
+```{r}
+#| label: r14-1
+#| eval: false
+set.seed(10)
+xbar <- replicate(10000,
+  mean(rnorm(25, mean = 500, sd = 10)))
+round(xbar[1:6], 1)
+```
+
+---
+
+```{r}
+#| ref-label: r14-1
+#| echo: false
+```
+
+One person's $\bar{x}$. They are all near 500, and no two are the same.
+:::
+
+::: {.frame}
+Here is a tiny population: (2 4 6). What are $\mu$ and $\sigma^2$, when we know everybody?
+
+---
+
+$\mu = 4$, and $\sigma^2 = (4 + 0 + 4)/3 = 8/3$.
+:::
+
+::: {.frame}
+Why divide by 3 and not by 2?
+
+---
+
+Because this is the whole population. $\mu$ is known and not estimated.
+:::
+
+::: {.frame}
+Draw one number, put it back, and draw again. List every sample of size 2, with its mean.
+
+---
+
+| first \ second | 2 | 4 | 6 |
+|---|---|---|---|
+| 2 | 2 | 3 | 4 |
+| 4 | 3 | 4 | 5 |
+| 6 | 4 | 5 | 6 |
+:::
+
+::: {.frame}
+What is the mean of those nine means?
+
+---
+
+$36/9 = 4$. That is $\mu$!
+:::
+
+::: {.frame}
+Is it always?
+
+---
+
+Yes. $E(\bar{x}) = \mu$, because each draw is $\mu$ on average, and sharing out $n$ of them gives $\mu$ again.
+:::
+
+::: {.frame}
+We say that $\bar{x}$ is *unbiased*. Does that mean that $\bar{x}$ equals $\mu$?
+
+---
+
+No. It means that $\bar{x}$ has no favourite side to miss on.
+:::
+
+::: {.frame}
+What is the variance of those nine means?
+
+---
+
+Their squared deviations from 4 are (4 1 0 1 0 1 0 1 4), which add up to 12. $12/9 = 4/3$.
+:::
+
+::: {.frame}
+Compare it with $\sigma^2 = 8/3$.
+
+---
+
+It is exactly half of it, and our samples were of size 2.
+:::
+
+::: {.frame}
+What do you guess for samples of size $n$?
+
+---
+
+$\sigma^2/n$.
+:::
+
+::: {.frame}
+Let us see why. What is the variance of the sum of $n$ independent draws?
+
+---
+
+$n\sigma^2$, because variances add.
+:::
+
+::: {.frame}
+To get the mean, we multiply the sum by $1/n$. What does that do to the variance?
+
+---
+
+It multiplies it by $1/n^2$. So we have $n\sigma^2/n^2 = \sigma^2/n$.
+:::
+
+::: {.frame}
+So what is the standard deviation of $\bar{x}$?
+
+---
+
+$\dfrac{\sigma}{\sqrt{n}}$\
+There is the square root I wrote on the tablecloth!
+:::
+
+::: {.frame}
+It is so important that it has its own name, the *standard error*. What does it measure?
+
+---
+
+How far $\bar{x}$ typically misses $\mu$.
+:::
+
+::: {.law title="The Law of the Square Root"}
+The standard error of the mean is $\sigma/\sqrt{n}$. To halve your error, you need four times the data.
+:::
+
+::: {.frame}
+Loaves have $\sigma = 10$ grams. What is the standard error of the mean of 25 loaves?
+
+---
+
+$10/\sqrt{25} = 2$ grams.
+:::
+
+::: {.frame}
+And of 100 loaves?
+
+---
+
+1 gram. Four times the loaves, and half the error.
+:::
+
+::: {.frame .computing}
+What should the standard deviation of those 10,000 means be?
+
+```{r}
+#| label: r14-2
+#| eval: false
+round(c(mean = mean(xbar), sd = sd(xbar)), 2)
+```
+
+---
+
+```{r}
+#| ref-label: r14-2
+#| echo: false
+```
+
+$10/\sqrt{25} = 2$. And it is, very nearly.
+:::
+
+::: {.frame}
+How many loaves for a standard error of 0.1 grams?
+
+---
+
+$\sqrt{n} = 100$, so $n = 10{,}000$. I shall settle for 1 gram.
+:::
+
+::: {.frame}
+What is the difference between $\sigma$ and $\sigma/\sqrt{n}$?
+
+---
+
+$\sigma$ is about loaves. $\sigma/\sqrt{n}$ is about means of loaves.
+:::
+
+::: {.frame}
+As $n$ grows, does $\sigma$ get smaller?
+
+---
+
+No. Loaves are as uneven as ever. Only their mean becomes steady.
+:::
+
+::: {.frame}
+As $n$ grows without end, where does $\bar{x}$ go?
+
+---
+
+To $\mu$, because its standard error goes to 0.
+:::
+
+::: {.frame}
+That is the *law of large numbers*. Is it the same as the law that says tails is due after five heads?
+
+---
+
+There is no such law!
+:::
+
+::: {.frame .computing}
+Follow one long sample of dice. Draw the running mean.
+
+```{r}
+#| label: r14-3
+#| eval: false
+set.seed(10)
+x <- sample(1:6, 2000, replace = TRUE)
+plot(cumsum(x) / seq_along(x), type = "l",
+     xlab = "rolls", ylab = "mean so far")
+abline(h = 3.5, col = "#d81e5b", lwd = 2)
+```
+
+---
+
+```{r}
+#| ref-label: r14-3
+#| echo: false
+#| fig-alt: "A running mean that swings widely at first and then settles beside a line at 3.5."
+```
+
+It staggers about, and then it settles down beside 3.5.
+:::
+
+::: {.frame}
+The standard error of a poll of 1000 people is about the same in a country of 5 million as in one of 300 million. Why?
+
+---
+
+A spoonful tells as much about a cauldron as about a pot, if both are stirred. Only $n$ is in the formula.
+:::
+
+## Where the bell comes from {.unnumbered}
+
+::: {.frame}
+One die has a flat distribution. What shape does the mean of two dice have?
+
+---
+
+A tent, with its peak at 3.5.
+:::
+
+::: {.frame}
+And three dice? And ten?
+
+![](figures/dice-means.svg){fig-alt="Distributions of the mean of 1, 2, 3 and 10 dice: flat, a tent, a rounded hill, and a bell."}
+
+---
+
+The tent grows shoulders, and then it is the bell again.
+:::
+
+::: {.frame}
+Now start with a badly skewed population, such as waiting times for that forgetful bus. Take means of 2, and of 10, and of 40.
+
+![](figures/wait-means.svg){fig-alt="Distributions of the mean of 1, 2, 10 and 40 exponential waits, losing their skew and becoming a bell."}
+
+---
+
+The skew melts away. By 40 it is almost the bell.
+:::
+
+::: {.frame}
+Say what you have seen.
+
+---
+
+Whatever the shape of the population, the mean of a large sample is nearly normal.
+:::
+
+::: {.frame}
+That is the *central limit theorem*. Is there any small print?
+
+---
+
+I expect that the draws must be independent, and that $\sigma$ must not be infinite.
+:::
+
+::: {.frame .computing}
+Make the bell grow out of the skewed waits.
+
+```{r}
+#| label: r14-4
+#| eval: false
+set.seed(10)
+par(mfrow = c(1, 2))
+for (n in c(2, 40)) {
+  m <- replicate(5000,
+         mean(rexp(n, rate = 1/10)))
+  hist(m, breaks = 40, main = paste("n =", n),
+       col = "#d81e5b", border = "white",
+       xlab = "mean wait")
+}
+```
+
+---
+
+```{r}
+#| ref-label: r14-4
+#| echo: false
+#| fig-alt: "Two histograms of mean waits: skewed for n = 2 and nearly bell-shaped for n = 40."
+```
+
+With 2 waits there is a long tail. With 40 it is almost a bell. Change the 40 to anything you like, and watch.
+:::
+
+::: {.frame}
+Very good. How large is large?
+
+---
+
+It depends on how skewed the population is.
+:::
+
+::: {.frame}
+Many books say 30. What do you say?
+
+---
+
+30 is plenty for a mild shape and too few for a wild one. I would draw a picture.
+:::
+
+::: {.frame}
+Does the central limit theorem say that large samples of incomes are normal?
+
+---
+
+No! The incomes stay as skewed as they ever were. It is the *mean* of the incomes that is nearly normal.
+:::
+
+::: {.law title="The Law of the Bell"}
+The data need not be normal. The mean of many data nearly is.
+:::
+
+::: {.frame}
+Why does it happen? How many ways can two dice have a mean of 6?
+
+---
+
+One way. Both must be sixes.
+:::
+
+::: {.frame}
+And how many ways can they have a mean of 3.5?
+
+---
+
+Six. High ones can balance low ones.
+:::
+
+::: {.frame}
+And with ten dice?
+
+---
+
+There is still one way to have a mean of 6, and there are millions of ways to be near the middle.
+:::
+
+::: {.frame}
+So the bell is a picture of what?
+
+---
+
+Of counting. There are few ways to be extreme and many ways to be ordinary.
+:::
+
+::: {.frame .calculus}
+Suppose $X$ has mean 0 and variance 1, and let $M(t) = E(e^{tX})$. Expand $e^{tX}$. How does $M(t)$ begin?
+
+---
+
+$M(t) = 1 + tE(X) + \dfrac{t^2}{2}E(X^2) + \cdots = 1 + \dfrac{t^2}{2} + \cdots$
+:::
+
+::: {.frame .calculus}
+Add $n$ independent copies, and divide by $\sqrt{n}$. What is the new $M$?
+
+---
+
+Independent factors multiply, so it is $\left[M\!\left(\dfrac{t}{\sqrt n}\right)\right]^n = \left(1 + \dfrac{t^2}{2n} + \cdots\right)^n$
+:::
+
+::: {.frame .calculus}
+And as $n \to \infty$?
+
+---
+
+$e^{t^2/2}$. It is the same limit that made the Poisson.
+:::
+
+::: {.frame .calculus}
+That is $M(t)$ for the standard normal curve. What happened to the shape of $X$?
+
+---
+
+It was hiding in the dots, and the dots went to 0. That is why every shape leads to the same bell.\
+(This works when $M(t)$ exists near 0. The theorem itself needs only a finite variance.)
+:::
+
+## Using it {.unnumbered}
+
+::: {.frame}
+Customers spend 12 coins on average, with $\sigma = 8$, and the shape is skewed. What is the distribution of the mean of 64 customers?
+
+---
+
+Nearly normal, with mean 12 and standard error $8/\sqrt{64} = 1$.
+:::
+
+::: {.frame}
+What is the probability that those 64 customers spend more than 14 coins on average?
+
+---
+
+$z = (14 - 12)/1 = 2$, so it is about 0.023.
+:::
+
+::: {.frame}
+What is the probability that *one* customer spends more than 14 coins?
+
+---
+
+I cannot say. One customer is not normal, and I was told only $\mu$ and $\sigma$.
+:::
+
+::: {.frame}
+Is a proportion a mean?
+
+---
+
+A mean of what?
+:::
+
+::: {.frame}
+Write 1 for everyone who likes lemon and 0 for everyone who does not. What is the mean of (1 0 0 1 0)?
+
+---
+
+$2/5$. That is the proportion who like lemon!
+:::
+
+::: {.frame}
+So a sample proportion, $\hat{p}$, is a kind of $\bar{x}$. What is $\sigma$ for one 0-or-1 person?
+
+---
+
+$\sqrt{p(1 - p)}$, from the burnt biscuit.
+:::
+
+::: {.frame}
+Then what is the standard error of $\hat{p}$?
+
+---
+
+$\sqrt{\dfrac{p(1 - p)}{n}}$\
+Nothing new had to be learned.
+:::
+
+::: {.frame}
+And its shape, for large $n$?
+
+---
+
+The bell, by the same theorem.
+:::
+
+::: {.frame}
+If 40% of a city likes lemon, and we ask 600 people, what is the standard error of $\hat{p}$?
+
+---
+
+$\sqrt{0.4 \times 0.6/600} = 0.02$.
+:::
+
+::: {.frame}
+So where will $\hat{p}$ be, for 95% of such samples?
+
+---
+
+Within about two standard errors, between 0.36 and 0.44.
+:::
+
+::: {.frame .computing}
+Take 10,000 polls of 600 people, when $p$ is really 0.4. How often is $\hat{p}$ between 0.36 and 0.44?
+
+```{r}
+#| label: r14-5
+#| eval: false
+set.seed(10)
+phat <- rbinom(10000, 600, 0.4) / 600
+round(sd(phat), 3)
+mean(phat >= 0.36 & phat <= 0.44)
+```
+
+---
+
+```{r}
+#| ref-label: r14-5
+#| echo: false
+```
+
+The standard error is 0.02, and about 95% or 96% of the polls land inside.
+:::
+
+::: {.frame}
+How large must $n$ be for a proportion to be nearly normal?
+
+---
+
+Large enough that there are a fair number of both ones and zeros.
+:::
+
+::: {.frame}
+At least 10 of each is a common custom. Would 50 people do, when $p = 0.02$?
+
+---
+
+No. I would expect only one success.
+:::
+
+::: {.frame}
+In all of this we knew $\mu$ or $p$. Do we usually know them?
+
+---
+
+Never. If we did, we would not take a sample.
+:::
+
+::: {.frame}
+Then what good is it?
+
+---
+
+Well, if $\bar{x}$ is usually close to $\mu$, then $\mu$ is usually close to $\bar{x}$.
+:::
+
+::: {.frame}
+Say that again.
+
+---
+
+If I am near you, then you are near me.
+:::
+
+::: {.closing}
+That sentence is the next chapter. Read it twice, and then sleep on it.
+:::
+
+## What you have learned {.unnumbered}
+
+A sample mean is itself a random variable, so it has a distribution, called the *sampling distribution*. Its centre is $\mu$, and its standard deviation, called the *standard error*, is $\sigma/\sqrt{n}$. To halve the error we need four times the data. As $n$ grows, $\bar{x}$ closes in on $\mu$, which is the *law of large numbers*. Whatever the shape of the population, the mean of a large sample is nearly normal, which is the *central limit theorem*. A proportion is a mean of 0s and 1s, so all of this holds for proportions too.

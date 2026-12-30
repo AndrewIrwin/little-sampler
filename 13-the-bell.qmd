@@ -1,0 +1,537 @@
+# The Bell
+
+::: epigraph
+Excess and defect are characteristic of vice, and the mean of virtue.\
+[Aristotle, Nicomachean Ethics, Book II]{.source}
+:::
+
+## Before you begin {.unnumbered}
+
+You need density as area from chapter 12 and z-scores from chapter 3. You should be comfortable with $\mu$ and $\sigma$ as the mean and standard deviation of a distribution. The shaded questions find the top and the bends of the curve with derivatives, and find an area with a Taylor series.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+What do you see?
+
+![](figures/bell.svg){fig-alt="A normal curve with marks at one, two and three standard deviations on both sides of the mean."}
+
+---
+
+A hill, the same on both sides.
+:::
+
+::: {.frame}
+It is the *normal* curve. Is it a density?
+
+---
+
+It must be, if its area is 1.
+:::
+
+::: {.frame}
+It is. Where is its balance point?
+
+---
+
+In the middle, at $\mu$. The median is there too.
+:::
+
+::: {.frame}
+Two numbers tell us everything about a normal curve. One is $\mu$. What is the other?
+
+---
+
+How wide the hill is. That must be $\sigma$.
+:::
+
+::: {.frame}
+What happens when $\mu$ grows?
+
+---
+
+The hill walks to the right.
+:::
+
+::: {.frame}
+What happens when $\sigma$ grows?
+
+---
+
+The hill gets wider. It must also get lower, because its area is still 1.
+:::
+
+::: {.frame}
+Where on the picture can you see $\sigma$?
+
+---
+
+Coming down from the top, the hill gets steeper and steeper, and then it begins to level off. The place where it changes is one $\sigma$ from the middle.
+:::
+
+::: {.frame .calculus}
+The curve is $f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-(x - \mu)^2/2\sigma^2}$. Take $\mu = 0$ and $\sigma = 1$. What is $f'(x)$?
+
+---
+
+$f'(x) = -x f(x)$
+:::
+
+::: {.frame .calculus}
+Where is the top?
+
+---
+
+Where $f'(x) = 0$, which is only at $x = 0$.
+:::
+
+::: {.frame .calculus}
+What is $f''(x)$?
+
+---
+
+$f''(x) = (x^2 - 1) f(x)$
+:::
+
+::: {.frame .calculus}
+And where does the curve change its bending?
+
+---
+
+Where $x^2 = 1$, at $-1$ and $1$. So $\sigma$ really is the distance to the inflection point.
+:::
+
+::: {.frame}
+How much of the area is within one $\sigma$ of the middle?
+
+---
+
+It looks like more than half.
+:::
+
+::: {.frame}
+It is about 68%. Within two $\sigma$, it is about 95%, and within three, about 99.7%. Will you remember that?
+
+---
+
+(68 95 99.7).
+:::
+
+::: {.frame}
+Loaves weigh 500 grams on average, with $\sigma = 10$, and the weights are normal. Between what weights are 95% of the loaves?
+
+---
+
+Between 480 and 520 grams.
+:::
+
+::: {.frame}
+What proportion weighs more than 520?
+
+---
+
+5% are outside, and half of those are on the heavy side. About 2.5%.
+:::
+
+::: {.frame}
+What proportion weighs more than 510?
+
+---
+
+32% are outside one $\sigma$. Half of that is 16%.
+:::
+
+::: {.frame}
+What proportion weighs between 500 and 510?
+
+---
+
+Half of 68%, which is 34%.
+:::
+
+::: {.frame}
+Between 490 and 520?
+
+---
+
+$34\%$ on the left and $47.5\%$ on the right. $81.5\%$ in all.
+:::
+
+::: {.frame}
+How did you do that without a formula?
+
+---
+
+I drew the hill and cut it into pieces.
+:::
+
+::: {.frame .computing}
+The normal distribution is called `norm`. Is 68, 95, 99.7 right?
+
+```{r}
+#| label: r13-1
+#| eval: false
+pnorm(1:3) - pnorm(-(1:3))
+```
+
+---
+
+```{r}
+#| ref-label: r13-1
+#| echo: false
+```
+
+It is, with a little rounding.
+:::
+
+::: {.law title="The Law of the Hill"}
+Draw the curve and shade the area before you touch a table or a machine.
+:::
+
+## One curve for all {.unnumbered}
+
+::: {.frame}
+What proportion of loaves weigh less than 515 grams?
+
+---
+
+515 is one and a half $\sigma$ above the middle. The three numbers do not tell me.
+:::
+
+::: {.frame}
+What do we call "one and a half $\sigma$ above the middle"?
+
+---
+
+A z-score! $z = (515 - 500)/10 = 1.5$.
+:::
+
+::: {.frame}
+What are the mean and the standard deviation of z-scores?
+
+---
+
+0 and 1.
+:::
+
+::: {.frame}
+So how many normal curves do we need a table for?
+
+---
+
+Only one, the *standard normal*, with mean 0 and standard deviation 1.
+:::
+
+::: {.frame}
+Here is a little of the table. The area is what lies to the left of $z$.
+
+| $z$ | 0 | 0.5 | 1 | 1.5 | 2 | 2.5 | 3 |
+|---|---|---|---|---|---|---|---|
+| area | 0.500 | 0.691 | 0.841 | 0.933 | 0.977 | 0.994 | 0.999 |
+
+What proportion of loaves weigh less than 515 grams?
+
+---
+
+0.933.
+:::
+
+::: {.frame}
+More than 515?
+
+---
+
+$1 - 0.933 = 0.067$.
+:::
+
+::: {.frame}
+Less than 485?
+
+---
+
+That is $z = -1.5$. The hill is the same on both sides, so it is 0.067 again.
+:::
+
+::: {.frame}
+Between 495 and 510?
+
+---
+
+That is from $z = -0.5$ to $z = 1$.\
+Left of 1 is 0.841. Left of −0.5 is $1 - 0.691 = 0.309$. The difference is 0.532.
+:::
+
+::: {.frame}
+A machine says 0.533.
+
+---
+
+The machine kept more decimals than the table did.
+:::
+
+::: {.frame .computing}
+Ask R about the loaves.
+
+```{r}
+#| label: r13-2
+#| eval: false
+pnorm(515, mean = 500, sd = 10)
+1 - pnorm(515, mean = 500, sd = 10)
+pnorm(510, 500, 10) - pnorm(495, 500, 10)
+```
+
+---
+
+```{r}
+#| ref-label: r13-2
+#| echo: false
+```
+
+Less than 515 grams, more than 515 grams, and between 495 and 510. R did not even need the z-scores.
+:::
+
+::: {.frame}
+Now go backwards. Which weight has 97.7% of loaves below it?
+
+---
+
+The table says $z = 2$, so it is $500 + 2 \times 10 = 520$ grams.
+:::
+
+::: {.frame}
+What do you do to get from $z$ to $x$?
+
+---
+
+$x = \mu + z\sigma$. Start in the middle and walk $z$ steps.
+:::
+
+::: {.frame}
+Which $z$ has exactly 97.5% below it?
+
+---
+
+A little less than 2.
+:::
+
+::: {.frame}
+It is 1.96. How much area is between −1.96 and 1.96?
+
+---
+
+Exactly 95%. So 2 was a rounded 1.96.
+:::
+
+::: {.frame .computing}
+And backwards?
+
+```{r}
+#| label: r13-3
+#| eval: false
+qnorm(0.975)
+qnorm(0.977, mean = 500, sd = 10)
+```
+
+---
+
+```{r}
+#| ref-label: r13-3
+#| echo: false
+```
+
+`q` goes from the area to the value. The first is 1.96, and the second is about 520 grams.
+:::
+
+::: {.frame}
+Keep 1.96 in your pocket. By law, no more than 2.5% of the loaves may weigh less than 500 grams. The baker cannot change $\sigma$. What should $\mu$ be?
+
+---
+
+500 must be 1.96 steps below the middle, so $\mu = 500 + 1.96 \times 10 = 519.6$ grams.
+:::
+
+::: {.frame}
+How else could the baker obey the law?
+
+---
+
+By buying a steadier machine. A smaller $\sigma$ saves dough.
+:::
+
+::: {.frame .calculus}
+Why must we use a table? Why not find $\displaystyle\int e^{-x^2/2}\,dx$ once and for all?
+
+---
+
+Because no formula made from the ordinary functions has $e^{-x^2/2}$ as its derivative. It has been proved that none exists.
+:::
+
+::: {.frame .calculus}
+Then find the area from 0 to 1 yourself. What are the first terms of $e^{-x^2/2}$?
+
+---
+
+$1 - \dfrac{x^2}{2} + \dfrac{x^4}{8} - \dfrac{x^6}{48} + \cdots$
+:::
+
+::: {.frame .calculus}
+Integrate them from 0 to 1.
+
+---
+
+$1 - \dfrac16 + \dfrac1{40} - \dfrac1{336}$, about 0.855.
+:::
+
+::: {.frame .calculus}
+Divide by $\sqrt{2\pi}$, and double it.
+
+---
+
+About 0.68. So that is where 68% comes from!
+:::
+
+## Is everything normal? {.unnumbered}
+
+::: {.frame}
+Are incomes normal?
+
+---
+
+No. They are skewed to the right.
+:::
+
+::: {.frame}
+Is the number of children in a family normal?
+
+---
+
+No. It has steps, and it stops at 0.
+:::
+
+::: {.frame}
+Is "normal" a word of praise?
+
+---
+
+No. It is only a name, and data that are not normal are not ill.
+:::
+
+::: {.frame}
+How can we tell whether data are roughly normal?
+
+---
+
+Draw a histogram, and see whether it looks like a hill.
+:::
+
+::: {.frame}
+A better picture puts the data in order and plots them against the z-scores that a normal sample would be expected to have. If the data are normal, what will it look like?
+
+---
+
+The two should agree, except for a shift and a stretch. A straight line.
+:::
+
+::: {.frame}
+That is a *normal quantile plot*. What would a long right tail do to it?
+
+---
+
+The largest data would be larger than the line expects, so the points would bend upward at the right end.
+:::
+
+::: {.frame .computing}
+Draw quantile plots of 200 normal numbers and of 200 waits for the forgetful bus.
+
+```{r}
+#| label: r13-4
+#| eval: false
+set.seed(9)
+par(mfrow = c(1, 2))
+a <- rnorm(200)
+b <- rexp(200)
+qqnorm(a, main = "normal", col = "#d81e5b")
+qqline(a)
+qqnorm(b, main = "waits", col = "#d81e5b")
+qqline(b)
+```
+
+---
+
+```{r}
+#| ref-label: r13-4
+#| echo: false
+#| fig-alt: "Two quantile plots: normal data along a straight line, and waiting times bending upward at the right."
+```
+
+The first follows its line, except for a little trembling at the ends. The second bends upward at the right, because of the long tail.
+:::
+
+::: {.frame}
+Heights of adult women in one country have $\mu = 163$ cm and $\sigma = 6$ cm. How strange is a woman of 181 cm?
+
+---
+
+$z = 18/6 = 3$. About 1 woman in 740 is taller.
+:::
+
+::: {.frame .computing}
+One woman in how many is taller than 181 cm?
+
+```{r}
+#| label: r13-5
+#| eval: false
+1 / (1 - pnorm(181, mean = 163, sd = 6))
+```
+
+---
+
+```{r}
+#| ref-label: r13-5
+#| echo: false
+```
+
+About one in 740. The real tail may be a little different, because the bell is only nearly right for heights.
+:::
+
+::: {.frame}
+Why should heights be nearly normal?
+
+---
+
+Perhaps because a height is the sum of many small things: many genes, many meals.
+:::
+
+::: {.frame}
+What do coins have to do with that?
+
+---
+
+A number of heads is a sum of many small things too.
+:::
+
+::: {.frame}
+Look back at the picture of 10 biscuits. Then look at this one, for 100 flips of a coin.
+
+![](figures/binomial-100.svg){fig-alt="Bars of the binomial distribution for 100 fair flips, shaped like a bell centred at 50."}
+
+---
+
+It is the bell! Who put it there?
+:::
+
+::: {.frame}
+That is the question for the next chapter.
+
+---
+
+Then I shall not sleep.
+:::
+
+::: {.closing}
+Sleep anyway. 6.8 hours will do.
+:::
+
+## What you have learned {.unnumbered}
+
+The *normal* curve is a symmetric hill, fixed entirely by its mean $\mu$ and its standard deviation $\sigma$. About 68% of its area lies within one $\sigma$ of the mean, 95% within two (1.96, to be exact), and 99.7% within three. A z-score turns every normal question into a question about one standard curve, and we can go from a value to an area or from an area back to a value. Draw the hill and shade it first. Many things are not normal, which is no fault of theirs, and a quantile plot helps to tell.

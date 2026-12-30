@@ -1,0 +1,563 @@
+# Counting Without Fingers
+
+## Before you begin {.unnumbered}
+
+You need multiplication, division, and the idea of equally likely outcomes from chapter 6. Factorials and the notation $\binom{n}{k}$ are built up from nothing here. There is no calculus.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+There are 3 soups and 4 sandwiches. How many lunches of one soup and one sandwich are there?
+
+---
+
+12, because each of the 3 soups goes with each of the 4 sandwiches.
+:::
+
+::: {.frame}
+There are also 2 desserts. How many lunches now?
+
+---
+
+$3 \times 4 \times 2 = 24$.
+:::
+
+::: {.frame}
+What did we do?
+
+---
+
+One choice after another, and we multiplied.
+:::
+
+::: {.frame}
+How many ways can 5 coins fall?
+
+---
+
+$2 \times 2 \times 2 \times 2 \times 2 = 32$.
+:::
+
+::: {.frame}
+How many four-digit codes are there?
+
+---
+
+$10^4 = 10{,}000$.
+:::
+
+::: {.frame}
+How many four-digit codes have no digit twice?
+
+---
+
+$10 \times 9 \times 8 \times 7 = 5040$. Each choice uses up a digit.
+:::
+
+::: {.frame}
+What is the probability that a random code has no digit twice?
+
+---
+
+$5040/10000 = 0.504$.
+:::
+
+::: {.frame .computing}
+Can R list all ten thousand codes and look?
+
+```{r}
+#| label: r09-1
+#| eval: false
+codes <- expand.grid(0:9, 0:9, 0:9, 0:9)
+nrow(codes)
+mean(apply(codes, 1, anyDuplicated) == 0)
+```
+
+---
+
+```{r}
+#| ref-label: r09-1
+#| echo: false
+```
+
+Yes, and it does not get tired. `apply` looks at each row, and 0.504 of the codes have no digit twice.
+:::
+
+::: {.frame}
+In how many orders can you eat an apple, a bun, and a carrot?
+
+---
+
+6: (ABC ACB BAC BCA CAB CBA).
+:::
+
+::: {.frame}
+Do it without a list.
+
+---
+
+3 choices for the first, 2 for the second, 1 for the last. $3 \times 2 \times 1 = 6$.
+:::
+
+::: {.frame}
+We write that as $3!$ and say "three factorial". What is $4!$?
+
+---
+
+$4 \times 3 \times 2 \times 1 = 24$.
+:::
+
+::: {.frame}
+What is $5!$? You may use the last answer.
+
+---
+
+$5 \times 4! = 5 \times 24 = 120$.
+:::
+
+::: {.frame}
+So what is $n!$?
+
+---
+
+$n \times (n-1)!$
+:::
+
+::: {.frame}
+That tells us how to find $n!$ if we know $(n-1)!$. Where does it stop?
+
+---
+
+At $1! = 1$.
+:::
+
+::: {.frame}
+We can stop even earlier. What must $0!$ be, so that $1! = 1 \times 0!$?
+
+---
+
+1\.
+:::
+
+::: {.frame}
+Does that make sense? In how many orders can you eat nothing?
+
+---
+
+In one. I just sit there.
+:::
+
+::: {.frame}
+How many orders are there for a deck of 52 cards?
+
+---
+
+$52!$, which is about 8 followed by 67 zeros. No two honest shuffles have ever matched, I should think.
+:::
+
+::: {.frame .computing}
+What does R say about $0!$ and about the deck of cards?
+
+```{r}
+#| label: r09-2
+#| eval: false
+factorial(c(0, 1, 5))
+factorial(52)
+```
+
+---
+
+```{r}
+#| ref-label: r09-2
+#| echo: false
+```
+
+$0! = 1$, as we decided. And `e+67` means that 67 places follow the point.
+:::
+
+::: {.frame .computing}
+Remember that $n! = n \times (n-1)!$. Can we say that to R?
+
+```{r}
+#| label: r09-3
+#| eval: false
+fact <- function(n)
+  if (n == 0) 1 else n * fact(n - 1)
+fact(5)
+```
+
+---
+
+```{r}
+#| ref-label: r09-3
+#| echo: false
+```
+
+Yes! `fact` asks `fact` for help with a smaller number, until it reaches 0. The Little Lisper would be pleased.
+:::
+
+## Does order matter? {.unnumbered}
+
+::: {.frame}
+Five friends run a race. How many ways are there to give out first, second, and third place?
+
+---
+
+$5 \times 4 \times 3 = 60$.
+:::
+
+::: {.frame}
+Five friends want soup, and there are only 3 bowls. How many different groups of 3 can eat?
+
+---
+
+60 again?
+:::
+
+::: {.frame}
+Is the group (Ann Bob Cy) different from (Cy Ann Bob)?
+
+---
+
+Not to the soup.
+:::
+
+::: {.frame}
+How many times did 60 count that one group?
+
+---
+
+$3! = 6$ times, once for each order.
+:::
+
+::: {.frame}
+So how many groups are there?
+
+---
+
+$60/6 = 10$.
+:::
+
+::: {.frame}
+We write $\binom{5}{3} = 10$ and say "five choose three". What is $\binom{5}{2}$?
+
+---
+
+$(5 \times 4)/(2 \times 1) = 10$.
+:::
+
+::: {.frame}
+Why is it the same as $\binom{5}{3}$?
+
+---
+
+When I choose 3 to eat, I have also chosen 2 to go hungry.
+:::
+
+::: {.frame}
+What is $\binom{5}{5}$?
+
+---
+
+1\. Everyone eats.
+:::
+
+::: {.frame}
+What is $\binom{5}{0}$?
+
+---
+
+1\. Nobody eats, and there is only one way to do that.
+:::
+
+::: {.frame}
+What is $\binom{5}{1}$?
+
+---
+
+5\.
+:::
+
+::: {.frame}
+Write $\binom{n}{k}$ with factorials.
+
+---
+
+$\dbinom{n}{k} = \dfrac{n!}{k!\,(n-k)!}$
+:::
+
+::: {.frame}
+Check it with $\binom{5}{3}$.
+
+---
+
+$\dfrac{120}{6 \times 2} = 10$. Good.
+:::
+
+::: {.frame}
+Would you compute $\binom{100}{2}$ that way?
+
+---
+
+No. $100 \times 99/2 = 4950$ is kinder.
+:::
+
+::: {.frame .computing}
+How do we say "five choose three", and who are the ten groups?
+
+```{r}
+#| label: r09-4
+#| eval: false
+choose(5, 3)
+combn(c("Ann", "Bob", "Cy", "Dee", "Eve"), 3)
+```
+
+---
+
+```{r}
+#| ref-label: r09-4
+#| echo: false
+```
+
+`choose` counts the groups, and `combn` lists them, one group in each column.
+:::
+
+## A triangle from almost nothing {.unnumbered}
+
+::: {.frame}
+Among the five friends there is one called Ann. How many groups of 3 contain Ann?
+
+---
+
+She is in, so choose 2 more from the other 4. That is $\binom{4}{2} = 6$.
+:::
+
+::: {.frame}
+How many groups of 3 do not contain Ann?
+
+---
+
+Choose all 3 from the other 4. That is $\binom{4}{3} = 4$.
+:::
+
+::: {.frame}
+And together?
+
+---
+
+$6 + 4 = 10$, which is $\binom{5}{3}$.
+:::
+
+::: {.frame}
+What have we discovered?
+
+---
+
+$\dbinom{n}{k} = \dbinom{n-1}{k-1} + \dbinom{n-1}{k}$\
+Either Ann eats or she does not.
+:::
+
+::: {.frame}
+Use it to fill in the next row.
+
+```
+        1
+       1 1
+      1 2 1
+     1 3 3 1
+    1 4 6 4 1
+```
+
+---
+
+```
+  1 5 10 10 5 1
+```
+
+Each number is the sum of the two above it.
+:::
+
+::: {.frame}
+This is *Pascal's triangle*. What do the numbers in the last row add up to?
+
+---
+
+32, which is $2^5$.
+:::
+
+::: {.frame}
+Why $2^5$?
+
+---
+
+Each of the 5 friends either eats or does not, and that is 2 choices, 5 times.
+:::
+
+::: {.frame .computing}
+Print the triangle.
+
+```{r}
+#| label: r09-5
+#| eval: false
+for (n in 0:5)
+  cat(choose(n, 0:n), "\n")
+```
+
+---
+
+```{r}
+#| ref-label: r09-5
+#| echo: false
+```
+
+There it is, leaning on its left side.
+:::
+
+::: {.frame}
+Flip 5 coins. How many of the 32 outcomes have exactly 3 heads?
+
+---
+
+Choose which 3 of the 5 flips are the heads. $\binom{5}{3} = 10$.
+:::
+
+::: {.frame}
+So what is the probability of exactly 3 heads in 5 flips?
+
+---
+
+$10/32$, or 0.3125.
+:::
+
+::: {.frame}
+Do you see where the next chapters are going?
+
+---
+
+I see a heap of coins ahead.
+:::
+
+## The lady and the tea {.unnumbered}
+
+::: {.frame}
+A lady says that she can tell whether the milk or the tea was poured into the cup first. Do you believe her?
+
+---
+
+I would like to see it.
+:::
+
+::: {.frame}
+Eight cups are made, four of each kind, and given to her in random order. She must say which four had milk first. How many ways are there to choose 4 cups out of 8?
+
+---
+
+$\binom{8}{4} = \dfrac{8 \times 7 \times 6 \times 5}{4 \times 3 \times 2 \times 1} = 70$
+:::
+
+::: {.frame}
+If she is only guessing, what is the probability that she gets all four right?
+
+---
+
+$1/70$, about 0.014.
+:::
+
+::: {.frame}
+She gets all four right.
+
+---
+
+Then either she can tell, or something rather rare has happened.
+:::
+
+::: {.frame}
+Suppose she had chosen 3 right and 1 wrong. In how many ways can that happen?
+
+---
+
+Choose 3 of the 4 right cups and 1 of the 4 wrong ones: $\binom{4}{3} \times \binom{4}{1} = 16$.
+:::
+
+::: {.frame}
+What is the probability of 3 or more right, if she is guessing?
+
+---
+
+$(16 + 1)/70$, about 0.24.
+:::
+
+::: {.frame}
+Would 3 right have persuaded you?
+
+---
+
+No. A guesser does that well about a quarter of the time.
+:::
+
+::: {.frame}
+Remember how you just decided. R. A. Fisher built a great part of statistics from this cup of tea.
+
+---
+
+I shall remember it when we get to chapter 16.
+:::
+
+::: {.frame .computing}
+Let a guesser choose 4 cups, ten thousand times. Cups 1 to 4 really had milk first.
+
+```{r}
+#| label: r09-6
+#| eval: false
+set.seed(2)
+right <- replicate(10000,
+  sum(sample(1:8, 4) <= 4))
+round(table(right) / 10000, 3)
+round(choose(4, 0:4) * choose(4, 4:0) / 70, 3)
+```
+
+---
+
+```{r}
+#| ref-label: r09-6
+#| echo: false
+```
+
+The first table is what happened, and the last line is what we count on paper. They agree closely, and all four right is rare.
+:::
+
+::: {.frame}
+A lottery draws 6 numbers from 49. How many tickets are possible?
+
+---
+
+$\binom{49}{6} = 13{,}983{,}816$.
+:::
+
+::: {.frame}
+What is the probability that your ticket wins?
+
+---
+
+About 1 in 14 million.
+:::
+
+::: {.frame}
+Somebody's ticket is (1 2 3 4 5 6). Is that a foolish choice?
+
+---
+
+No more likely to win, and no less likely. But if it wins, I may have to share the prize with everyone else who thought of it.
+:::
+
+::: {.law title="The Law of Counting"}
+First ask whether order matters. If it does not, divide by the orders you counted for nothing.
+:::
+
+::: {.closing}
+Put the kettle on.
+:::
+
+## What you have learned {.unnumbered}
+
+When one choice follows another, multiply the numbers of choices. There are $n!$ orders for $n$ things. If order does not matter, count as if it did and then divide by the orders you counted for nothing, which gives $\binom{n}{k}$, the number of ways to choose $k$ from $n$. Pascal's triangle builds these numbers by addition alone. With them we can find the probability of 3 heads in 5 flips, and the probability that a lady who is only guessing sorts eight cups of tea correctly.

@@ -1,0 +1,689 @@
+# How Sure Are You?
+
+::: epigraph
+It is the mark of an educated man to look for precision in each class of things just so far as the nature of the subject admits.\
+[Aristotle, Nicomachean Ethics, Book I]{.source}
+:::
+
+## Before you begin {.unnumbered}
+
+You need chapter 14: the standard error, the central limit theorem, and the thought that if I am near you then you are near me. You also need the number 1.96 from chapter 13 and degrees of freedom from chapter 3. The shaded questions maximize a function by setting its derivative to 0.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+How long is a piece of string?
+
+---
+
+About 20 centimetres.
+:::
+
+::: {.frame}
+How long, about?
+
+---
+
+Between 19 and 21, I would say.
+:::
+
+::: {.frame}
+Which answer was more honest?
+
+---
+
+The second. It confessed how wrong it might be.
+:::
+
+::: {.frame}
+The mean of a sample is 502. What is $\mu$?
+
+---
+
+About 502.
+:::
+
+::: {.frame}
+How about?
+
+---
+
+I need the standard error.
+:::
+
+::: {.frame}
+The sample was 25 loaves, and we know that $\sigma = 10$. What is the standard error?
+
+---
+
+2 grams.
+:::
+
+::: {.frame}
+How often does $\bar{x}$ land within 1.96 standard errors of $\mu$?
+
+---
+
+In 95% of samples.
+:::
+
+::: {.frame}
+So if we reach out 1.96 standard errors on both sides of $\bar{x}$, how often do we catch $\mu$?
+
+---
+
+In 95% of samples! If I am near you, then you are near me.
+:::
+
+::: {.frame}
+Reach out from 502.
+
+---
+
+$1.96 \times 2 = 3.92$, so I reach from 498.08 to 505.92.
+:::
+
+::: {.frame}
+That is a *95% confidence interval* for $\mu$. How is it made?
+
+---
+
+$\text{estimate} \pm 1.96 \times \text{standard error}$
+:::
+
+::: {.frame}
+What do we call the part after the $\pm$?
+
+---
+
+The *margin of error*.
+:::
+
+::: {.frame}
+Here are intervals from 20 different samples. The line is $\mu$. What do you see?
+
+![](figures/twenty-intervals.svg){fig-alt="Twenty simulated confidence intervals around a vertical line at the true mean; one does not touch the line."}
+
+---
+
+The intervals jump about, and most of them catch the line. One missed.
+:::
+
+::: {.frame}
+Does the line jump about?
+
+---
+
+No. $\mu$ stays where it is.
+:::
+
+::: {.frame}
+In real life, how many of these intervals do you get to see?
+
+---
+
+One.
+:::
+
+::: {.frame}
+And the line?
+
+---
+
+Never.
+:::
+
+::: {.frame .computing}
+On a computer we may know $\mu$. Make 10,000 intervals from samples of 25 loaves. How many catch 500?
+
+```{r}
+#| label: r15-1
+#| eval: false
+set.seed(11)
+caught <- replicate(10000, {
+  xbar <- mean(rnorm(25, 500, 10))
+  abs(xbar - 500) < 1.96 * 10 / sqrt(25)
+})
+mean(caught)
+```
+
+---
+
+```{r}
+#| ref-label: r15-1
+#| echo: false
+```
+
+About 95% of them. The net works as promised.
+:::
+
+::: {.frame}
+Then how do you know that your interval caught $\mu$?
+
+---
+
+I do not. I know only that my method catches it 95% of the time.
+:::
+
+::: {.frame}
+Is the probability 95% that $\mu$ is between 498.08 and 505.92?
+
+---
+
+It is very tempting to say so.
+:::
+
+::: {.frame}
+What is random in "$\mu$ is between 498.08 and 505.92"?
+
+---
+
+Nothing. $\mu$ is a fixed number, and so are the other two. Either it is in there or it is not.
+:::
+
+::: {.frame}
+So where does the 95% live?
+
+---
+
+In the net, and not in the fish.
+:::
+
+::: {.law title="The Law of the Net"}
+95% describes how often the method catches the truth. It does not describe the one interval in your hand.
+:::
+
+::: {.frame}
+Are 95% of the loaves between 498.08 and 505.92?
+
+---
+
+No! That is about the mean. Single loaves vary by 10 grams and more.
+:::
+
+::: {.frame}
+We want to be 99% confident. Must the interval be wider or narrower?
+
+---
+
+Wider. A bigger net catches more.
+:::
+
+::: {.frame}
+How much wider? 99% of the bell is within 2.576.
+
+---
+
+$2.576 \times 2 = 5.15$, so from 496.85 to 507.15.
+:::
+
+::: {.frame}
+How can you be 100% confident?
+
+---
+
+By saying that $\mu$ is between minus infinity and infinity.
+:::
+
+::: {.frame}
+Is that useful?
+
+---
+
+It is perfectly correct and perfectly useless.
+:::
+
+::: {.frame}
+How can we get a narrower interval and stay 95% confident?
+
+---
+
+By taking more data. Or by finding steadier loaves.
+:::
+
+::: {.frame}
+The margin of error for 25 loaves was 3.92. How many loaves would halve it?
+
+---
+
+100\. The Law of the Square Root.
+:::
+
+::: {.frame}
+We want a margin of 1 gram. How many loaves?
+
+---
+
+$1.96 \times 10/\sqrt{n} = 1$, so $\sqrt{n} = 19.6$ and $n = 384.16$. We need 385.
+:::
+
+::: {.frame}
+Why 385 and not 384?
+
+---
+
+Because 384 loaves are not quite enough, and I cannot bake 0.16 of a loaf.
+:::
+
+## When nobody knows sigma {.unnumbered}
+
+::: {.frame}
+We said that we know $\sigma = 10$. Who told us?
+
+---
+
+I was wondering about that.
+:::
+
+::: {.frame}
+If we do not know $\mu$, would we really know $\sigma$?
+
+---
+
+Hardly ever.
+:::
+
+::: {.frame}
+What have we got that is like $\sigma$?
+
+---
+
+$s$, from the sample.
+:::
+
+::: {.frame}
+Use it.
+
+---
+
+Then the standard error is estimated by $s/\sqrt{n}$. But $s$ will be a little wrong too.
+:::
+
+::: {.frame}
+If we use $s$ and still reach out 1.96, will we catch $\mu$ 95% of the time?
+
+---
+
+Less often, I think. Sometimes $s$ is too small, and then the net is too small.
+:::
+
+::: {.frame .computing}
+Try it, with samples of only 5.
+
+```{r}
+#| label: r15-2
+#| eval: false
+set.seed(11)
+catch <- function(reach)
+  mean(replicate(10000, {
+    x <- rnorm(5, 500, 10)
+    abs(mean(x) - 500) <
+      reach * sd(x) / sqrt(5)
+  }))
+catch(1.96)
+```
+
+---
+
+```{r}
+#| ref-label: r15-2
+#| echo: false
+```
+
+We catch $\mu$ only about 88% of the time. The net has shrunk.
+:::
+
+::: {.frame}
+What should we do?
+
+---
+
+Reach out farther.
+:::
+
+::: {.frame}
+How much farther was worked out by William Gosset, who worked at the Guinness brewery and signed his paper "Student". What did he find?
+
+![](figures/t-and-normal.svg){fig-alt="The normal curve, and the lower t curve with 2 degrees of freedom and fatter tails."}
+
+---
+
+Another bell, with fatter tails.
+:::
+
+::: {.frame}
+It is *Student's t distribution*. It has one number of its own, the degrees of freedom. What are they here?
+
+---
+
+$n - 1$, because that is how many deviations $s$ is made from.
+:::
+
+::: {.frame}
+Here is how far to reach for 95%.
+
+| df | 2 | 4 | 9 | 15 | 24 | 99 | ∞ |
+|---|---|---|---|---|---|---|---|
+| $t^*$ | 4.303 | 2.776 | 2.262 | 2.131 | 2.064 | 1.984 | 1.960 |
+
+What happens as $n$ grows?
+
+---
+
+$t^*$ comes down to 1.96. When $s$ is made from many data, it is nearly $\sigma$.
+:::
+
+::: {.frame .computing}
+Where do these numbers come from?
+
+```{r}
+#| label: r15-3
+#| eval: false
+round(qt(0.975, df = c(2, 4, 9, 24)), 3)
+catch(qt(0.975, df = 4))
+```
+
+---
+
+```{r}
+#| ref-label: r15-3
+#| echo: false
+```
+
+From `qt`, with 97.5% of the area below. And when we reach out 2.776 with samples of 5, the net catches 95% again.
+:::
+
+::: {.frame}
+Five muffins had (1 3 5 5 6) raisins. What were $\bar{x}$ and $s$?
+
+---
+
+4 and 2. I remember.
+:::
+
+::: {.frame}
+What is the estimated standard error?
+
+---
+
+$2/\sqrt{5}$, about 0.894.
+:::
+
+::: {.frame}
+How far shall we reach?
+
+---
+
+There are 4 degrees of freedom, so $2.776 \times 0.894$, about 2.48.
+:::
+
+::: {.frame}
+What is the interval?
+
+---
+
+From 1.52 to 6.48 raisins.
+:::
+
+::: {.frame}
+That is rather wide.
+
+---
+
+We had only five muffins. The interval is being honest.
+:::
+
+::: {.frame .computing}
+Is there one command for all of it?
+
+```{r}
+#| label: r15-4
+#| eval: false
+raisins <- c(1, 3, 5, 5, 6)
+t.test(raisins)$conf.int[1:2]
+```
+
+---
+
+```{r}
+#| ref-label: r15-4
+#| echo: false
+```
+
+`t.test` finds the mean, $s$, and $t^*$ by itself, and the interval is ours. It also does a test, but that is for the next chapter.
+:::
+
+::: {.frame}
+Write the recipe.
+
+---
+
+$\bar{x} \pm t^* \dfrac{s}{\sqrt{n}}$
+:::
+
+::: {.frame}
+What must be true for it to work?
+
+---
+
+The sample must be random, the cases independent, and $\bar{x}$ nearly normal.
+:::
+
+::: {.frame}
+When is $\bar{x}$ nearly normal, if $n$ is only 5?
+
+---
+
+When the population itself is nearly normal. With small samples I must lean on that, and with large ones the central limit theorem holds me up.
+:::
+
+::: {.frame}
+Sixteen loaves have $\bar{x} = 498$ and $s = 8$. Find a 95% interval.
+
+---
+
+$s/\sqrt{16} = 2$ and $t^* = 2.131$. So $498 \pm 4.26$, from 493.74 to 502.26.
+:::
+
+::: {.frame}
+Could $\mu$ be 500?
+
+---
+
+It could. 500 is in the net.
+:::
+
+::: {.frame}
+Could $\mu$ be 510?
+
+---
+
+Not plausibly.
+:::
+
+## Counting heads {.unnumbered}
+
+::: {.frame}
+We ask 600 random people, and 240 like lemon. What is $\hat{p}$?
+
+---
+
+$240/600 = 0.4$.
+:::
+
+::: {.frame}
+The standard error of $\hat{p}$ is $\sqrt{p(1 - p)/n}$. What is wrong with that?
+
+---
+
+We do not know $p$.
+:::
+
+::: {.frame}
+What have we got that is like $p$?
+
+---
+
+$\hat{p}$. So the estimate is $\sqrt{0.4 \times 0.6/600} = 0.02$.
+:::
+
+::: {.frame}
+Find a 95% interval for $p$.
+
+---
+
+$0.4 \pm 1.96 \times 0.02$, from 0.361 to 0.439.
+:::
+
+::: {.frame}
+Why 1.96 and not $t^*$?
+
+---
+
+There was no separate $s$ to estimate. And $n$ is large, so the bell is good enough.
+:::
+
+::: {.frame .computing}
+And for lemon lovers?
+
+```{r}
+#| label: r15-5
+#| eval: false
+phat <- 240 / 600
+se <- sqrt(phat * (1 - phat) / 600)
+phat + c(-1.96, 1.96) * se
+prop.test(240, 600)$conf.int[1:2]
+```
+
+---
+
+```{r}
+#| ref-label: r15-5
+#| echo: false
+```
+
+The first is our recipe. `prop.test` uses a better one, and with 600 people there is hardly any difference.
+:::
+
+::: {.frame}
+A newspaper says, "The poll is accurate to within 3 points, 19 times out of 20." What does it mean?
+
+---
+
+That the margin of error is 0.03, and the confidence is 95%.
+:::
+
+::: {.frame}
+How many people must we ask to have a margin of 0.03? Suppose you have no idea what $p$ is.
+
+---
+
+I will take the worst case, $p = 0.5$. Then $n = 1.96^2 \times 0.25/0.03^2$, about 1067.1, so 1068.
+:::
+
+::: {.frame}
+Why is $p = 0.5$ the worst case?
+
+---
+
+Because $p(1 - p)$ is greatest there. It is 0.25 at a half, and only 0.16 at 0.2.
+:::
+
+::: {.frame}
+Does the margin of error include people who lied, people who hung up, and people without telephones?
+
+---
+
+No. It knows only about the luck of the draw.
+:::
+
+::: {.frame}
+What does a tiny margin of error say about a biased sample?
+
+---
+
+That we are very sure of the wrong thing.
+:::
+
+::: {.frame}
+None of 30 random biscuits is burnt. So $\hat{p} = 0$. What is the interval?
+
+---
+
+$0 \pm 1.96 \times 0$. That says I am certain that no biscuit is ever burnt!
+:::
+
+::: {.frame}
+Are you?
+
+---
+
+No. We had no successes at all, and the recipe asks for about 10 of each. It broke.
+:::
+
+::: {.frame}
+How large could $p$ be, and still give no burnt biscuits out of 30 at least 5% of the time?
+
+---
+
+$(1 - p)^{30} = 0.05$ gives a $p$ of about 0.095. So up to about one in ten.
+:::
+
+::: {.frame}
+There is an old rule: after $n$ tries with no success, $p$ is likely less than $3/n$. Does it agree?
+
+---
+
+$3/30 = 0.1$. Very nearly. What a handy rule.
+:::
+
+::: {.frame .computing}
+What does the better recipe say about 0 burnt biscuits out of 30?
+
+```{r}
+#| label: r15-6
+#| eval: false
+binom.test(0, 30)$conf.int[1:2]
+```
+
+---
+
+```{r}
+#| ref-label: r15-6
+#| echo: false
+```
+
+From 0 to about 0.116. It does not break. It reaches a little beyond $3/n$ because it keeps 2.5% on each side.
+:::
+
+::: {.frame .calculus}
+Where does the 3 come from?
+
+---
+
+$n \ln(1 - p) = \ln 0.05$, which is about $-3$. For small $p$, $\ln(1 - p)$ is about $-p$. So $np$ is about 3.
+:::
+
+::: {.frame .calculus}
+We used $\hat{p} = k/n$ without asking why. If we see $k$ successes in $n$ trials, which $p$ makes that most probable? Take the logarithm first.
+
+---
+
+Maximize $k \ln p + (n - k)\ln(1 - p)$. Its derivative is $\dfrac{k}{p} - \dfrac{n - k}{1 - p}$.
+:::
+
+::: {.frame .calculus}
+Set it equal to 0.
+
+---
+
+$k(1 - p) = (n - k)p$, so $p = k/n$. That is $\hat{p}$! It is called the *maximum likelihood* estimate.
+:::
+
+::: {.closing}
+How sure are you that you are hungry? Give an interval.
+:::
+
+## What you have learned {.unnumbered}
+
+An honest estimate comes with a margin of error. A *confidence interval* is the estimate, give or take a number of standard errors: $\bar{x} \pm t^* s/\sqrt{n}$ for a mean, and $\hat{p} \pm 1.96\sqrt{\hat{p}(1-\hat{p})/n}$ for a proportion. We use Student's $t$ for means because $s$ is itself an estimate. "95%" describes how often the method catches the truth, and not the chance that one finished interval is right. More confidence means a wider interval, and more data a narrower one. No margin of error covers a biased sample.

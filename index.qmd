@@ -1,0 +1,31 @@
+# How to read this book {.unnumbered}
+
+::: cover
+![](figures/muffins.svg){fig-alt="Five muffins with 3, 5, 4, 8 and 5 raisins."}
+:::
+
+This is a conversation. The left side asks and the right side answers. Read the question, answer aloud, and then look. If you were wrong, find out why before you go on. If you were right, go on.
+
+The manner is borrowed, with affection, from Daniel P. Friedman's *The Little LISPer*, which taught a generation to program by asking them small questions and offering them food. In its honour, lists of data are written the way a Lisper would write them: (3 5 4 8 5).
+
+## What you need to know {.unnumbered}
+
+You need arithmetic with fractions, decimals, percentages, and negative numbers, a little algebra, and a calculator with a square root on it. You should be able to read a point off a graph. You do *not* need calculus, and you do not need to have met statistics or probability before. Each chapter begins with a paragraph that says what it leans on, and ends with one that says what you have learned.
+
+## Three buttons {.unnumbered}
+
+At the top of every chapter there are three buttons, and your choices are remembered from one chapter to the next.
+
+- **Hide answers** covers the right side. Click a covered answer to see it.
+- **Hide calculus** puts away the questions marked ∫ and shaded yellow. They are for readers who know derivatives and integrals, and they show where some of the results come from. Skip every one of them and you will lose nothing that the other questions need.
+- **Hide computing** puts away the questions marked R and shaded blue. They show how to do the same work with the language R, and how to test an idea by simulating it. The other questions do not depend on them.
+
+## If you want to compute {.unnumbered}
+
+R is free, from [r-project.org](https://www.r-project.org), and many people use it through [RStudio](https://posit.co/download/rstudio-desktop/). The examples use only what comes with R, so there are no packages to install. Type them yourself, in order within a chapter, because later ones may use what earlier ones made. Where there is a call to `set.seed`, your random numbers should match the ones printed here.
+
+## What is real {.unnumbered}
+
+The muffins, loaves, students, and runners are made up, and so are their numbers. The kidney stones, the tea, and Aristotle are real. The text was drafted with Claude, an AI model made by Anthropic.
+
+Do not read more than one chapter at a sitting. When the book tells you to eat something, use your judgment.

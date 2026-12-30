@@ -1,0 +1,569 @@
+# Two Bowls
+
+## Before you begin {.unnumbered}
+
+You need p-values and test statistics from chapter 16, intervals from chapter 15, and the rule that variances add from chapter 10. The number $\binom{8}{4} = 70$ from chapter 9 returns. There is no calculus here.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+What did we compare in the last chapter?
+
+---
+
+One sample with one number that somebody claimed.
+:::
+
+::: {.frame}
+How often does somebody hand you such a number?
+
+---
+
+Not often. More often I want to know which of two things is better.
+:::
+
+::: {.frame}
+Does music make dough rise? Eight loaves are baked, four with music and four without. A coin decided which. Here are their heights in centimetres.
+
+music: (10 12 13 13)
+
+quiet: (8 9 10 9)
+
+What are the two means?
+
+---
+
+12 and 9.
+:::
+
+::: {.frame}
+Does music work?
+
+---
+
+The music loaves are 3 cm taller. But some loaves are always taller than others.
+:::
+
+::: {.frame}
+What would a skeptic say?
+
+---
+
+"Suppose nothing is going on. Then the coin just happened to put the taller loaves near the music."
+:::
+
+::: {.frame}
+If the skeptic is right, how tall would the first loaf have been without music?
+
+---
+
+10 cm, just the same. The labels mean nothing.
+:::
+
+::: {.frame}
+If the labels mean nothing, what may we do with them?
+
+---
+
+Shuffle them!
+:::
+
+::: {.frame}
+In how many ways can we choose which 4 of the 8 loaves get the label "music"?
+
+---
+
+$\binom{8}{4} = 70$. I have met that number over a cup of tea.
+:::
+
+::: {.frame}
+For how many of the 70 is the difference in means 3 or more?
+
+---
+
+I need the largest heights in the music group. The real labels give 3. If I swap the two loaves of height 10, I get 3 again. Nothing does better.
+:::
+
+::: {.frame}
+And how many have a difference of −3 or less?
+
+---
+
+The same two, turned upside down.
+:::
+
+::: {.frame}
+So what is the p-value, counting both sides?
+
+---
+
+$4/70$, about 0.057.
+:::
+
+::: {.frame}
+That is a *permutation test*. What did it need?
+
+---
+
+Only shuffling. No bell and no $\sigma$.
+:::
+
+::: {.frame .computing}
+Shall we have R do all 70 shuffles?
+
+```{r}
+#| label: r17-1
+#| eval: false
+h <- c(10, 12, 13, 13, 8, 9, 10, 9)
+diffs <- combn(8, 4, function(i)
+  mean(h[i]) - mean(h[-i]))
+length(diffs)
+mean(abs(diffs) >= 3)
+```
+
+---
+
+```{r}
+#| ref-label: r17-1
+#| echo: false
+```
+
+`combn` visits every way to choose 4 loaves for the music, and `h[-i]` is everyone else. $4/70$ is 0.057.
+:::
+
+::: {.frame}
+What do you say about music?
+
+---
+
+It is suspicious, but four loaves of each are too few. I would bake more.
+:::
+
+::: {.frame}
+With 50 loaves in each group, how many shuffles are there?
+
+---
+
+About $10^{29}$. I am not going to list them.
+:::
+
+::: {.frame}
+What could you do instead?
+
+---
+
+Shuffle a few thousand times at random, and see how often the difference is as large as ours. A computer would not complain.
+:::
+
+::: {.frame .computing}
+Write the shuffle.
+
+```{r}
+#| label: r17-2
+#| eval: false
+set.seed(13)
+shuffled <- replicate(10000, {
+  i <- sample(8, 4)
+  mean(h[i]) - mean(h[-i])
+})
+mean(abs(shuffled) >= 3)
+```
+
+---
+
+```{r}
+#| ref-label: r17-2
+#| echo: false
+```
+
+Ten thousand random shuffles come close to the 0.057 that we found by trying them all.
+:::
+
+::: {.law title="The Law of the Shuffle"}
+If the labels mean nothing, shuffling them changes nothing. Shuffle, and see whether your result still looks special.
+:::
+
+## With a formula {.unnumbered}
+
+::: {.frame}
+Before there were computers, people used a bell. What is the variance of $\bar{x}_1 - \bar{x}_2$, for independent samples?
+
+---
+
+Variances add, even when we subtract: $\dfrac{\sigma_1^2}{n_1} + \dfrac{\sigma_2^2}{n_2}$
+:::
+
+::: {.frame}
+So what is the estimated standard error of the difference?
+
+---
+
+$\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}$
+:::
+
+::: {.frame}
+And the test statistic for "there is no difference"?
+
+---
+
+$t = \dfrac{\bar{x}_1 - \bar{x}_2}{\sqrt{\dfrac{s_1^2}{n_1} + \dfrac{s_2^2}{n_2}}}$\
+It is what we saw, minus nothing, divided by the usual wobble.
+:::
+
+::: {.frame}
+Two bakeries. The first has $n = 50$, $\bar{x} = 104$, and $s = 10$. The second has $n = 50$, $\bar{x} = 100$, and $s = 10$. What is the standard error?
+
+---
+
+$\sqrt{100/50 + 100/50} = \sqrt{4} = 2$.
+:::
+
+::: {.frame}
+And $t$?
+
+---
+
+$4/2 = 2$.
+:::
+
+::: {.frame}
+The degrees of freedom are messy here, and a computer finds them. They are 98 for these data. The p-value is about 0.048. What do you say?
+
+---
+
+There is some evidence of a difference. A 95% interval would tell us more.
+:::
+
+::: {.frame}
+$t^*$ is 1.984.
+
+---
+
+$4 \pm 3.97$, from 0.03 to 7.97 grams.
+:::
+
+::: {.frame}
+Is zero in it?
+
+---
+
+No, but only just. The difference could be almost nothing, or it could be 8 grams.
+:::
+
+::: {.frame}
+Each bakery's own 95% interval is about $\pm 2.84$. They are (101.16, 106.84) and (97.16, 102.84). Do they overlap?
+
+---
+
+Yes, from 101.16 to 102.84.
+:::
+
+::: {.frame}
+So the bakeries do not differ?
+
+---
+
+But we just found that they did!
+:::
+
+::: {.frame}
+Which should you trust?
+
+---
+
+The interval for the *difference*. Two intervals may overlap a little even when the difference is significant.
+:::
+
+::: {.frame .computing}
+How do we ask for Welch's test? We need not have the loaves, since we know the means and the spreads.
+
+```{r}
+#| label: r17-3
+#| eval: false
+se <- sqrt(10^2 / 50 + 10^2 / 50)
+t <- (104 - 100) / se
+2 * pt(-abs(t), df = 98)
+4 + c(-1, 1) * qt(0.975, df = 98) * se
+```
+
+---
+
+```{r}
+#| ref-label: r17-3
+#| echo: false
+```
+
+The p-value is 0.048, and the interval for the difference runs from 0.03 to 7.97.
+:::
+
+::: {.frame}
+If someone calls your method *Welch's t test*, what should you say?
+
+---
+
+"Yes, it is", because we did not pretend that the two $\sigma$'s were equal.
+:::
+
+::: {.frame .computing}
+And with the loaves that heard music?
+
+```{r}
+#| label: r17-4
+#| eval: false
+t.test(c(10, 12, 13, 13), c(8, 9, 10, 9))
+```
+
+---
+
+```{r}
+#| ref-label: r17-4
+#| echo: false
+```
+
+Welch's test gives a smaller p-value than the shuffle did. It leans on the bell, and with four loaves on each side that is a great deal of leaning.
+:::
+
+## The same bowl twice {.unnumbered}
+
+::: {.frame}
+Five people run a mile, first without soup and a week later with soup. A coin decided whose soup week came first. Here are the minutes.
+
+| runner | no soup | soup |
+|---|---|---|
+| Ann | 6 | 5 |
+| Bob | 9 | 7 |
+| Cy | 12 | 11 |
+| Dee | 8 | 7 |
+| Eve | 10 | 10 |
+
+What are the two means?
+
+---
+
+9 and 8.
+:::
+
+::: {.frame}
+The runners differ from one another by many minutes. Will the difference of 1 be lost in that noise?
+
+---
+
+If we treat them as ten strangers, yes. But they are the same five people!
+:::
+
+::: {.frame}
+So what should we look at?
+
+---
+
+What the soup did for each runner. The differences are (1 2 1 1 0).
+:::
+
+::: {.frame}
+Now how many samples do you have?
+
+---
+
+One. It is a sample of five differences.
+:::
+
+::: {.frame}
+What are their mean and standard deviation?
+
+---
+
+The mean is 1. The squared deviations are (0 1 0 0 1), so $s = \sqrt{2/4}$, about 0.707.
+:::
+
+::: {.frame}
+What is $t$ for "the mean difference is zero"?
+
+---
+
+$\dfrac{1}{0.707/\sqrt{5}}$, about 3.16, with 4 degrees of freedom.
+:::
+
+::: {.frame}
+The p-value is 0.034. If we had pretended that they were ten strangers, it would have been 0.52. What made the difference?
+
+---
+
+Each runner was compared with themselves, so the differences between runners went away.
+:::
+
+::: {.frame}
+This is a *paired* test. When should we use it?
+
+---
+
+When each number in one bowl has a natural partner in the other: the same person, the same field, two twins.
+:::
+
+::: {.frame .computing}
+What does `paired = TRUE` change?
+
+```{r}
+#| label: r17-5
+#| eval: false
+none <- c(6, 9, 12, 8, 10)
+soup <- c(5, 7, 11, 7, 10)
+t.test(none, soup)$p.value
+t.test(none, soup, paired = TRUE)$p.value
+t.test(none - soup)$p.value
+```
+
+---
+
+```{r}
+#| ref-label: r17-5
+#| echo: false
+```
+
+It tells R that the runners are the same people. The last line shows that a paired test is only a one-sample test on the differences.
+:::
+
+::: {.frame}
+May we pair Ann's time with a stranger's, just to get a smaller p-value?
+
+---
+
+No. The pairs must be real, and made before we look.
+:::
+
+::: {.frame}
+Why did a coin decide who had soup first?
+
+---
+
+Because people may run faster the second time, soup or no soup.
+:::
+
+::: {.law title="The Law of the Partner"}
+If the data come in pairs, subtract first. Then there is only one sample.
+:::
+
+## Two proportions {.unnumbered}
+
+::: {.frame}
+200 people got a new recipe, and 120 liked it. 200 others got the old recipe, and 100 liked it. What are the proportions?
+
+---
+
+0.60 and 0.50.
+:::
+
+::: {.frame}
+What is $H_0$?
+
+---
+
+$H_0$: $p_1 = p_2$. The recipes are equally liked.
+:::
+
+::: {.frame}
+If $H_0$ is true, there is only one $p$. What is your best estimate of it?
+
+---
+
+Everybody together: $220/400 = 0.55$.
+:::
+
+::: {.frame}
+Use it to find the standard error of the difference.
+
+---
+
+$\sqrt{0.55 \times 0.45 \times \left(\frac{1}{200} + \frac{1}{200}\right)}$, about 0.0497.
+:::
+
+::: {.frame}
+And $z$?
+
+---
+
+$0.10/0.0497$, about 2.01.
+:::
+
+::: {.frame}
+What is the p-value?
+
+---
+
+A little under 0.05. The machine says 0.044.
+:::
+
+::: {.frame}
+For an interval we no longer suppose that $p_1 = p_2$. What is the standard error then?
+
+---
+
+Each keeps its own: $\sqrt{\frac{0.6 \times 0.4}{200} + \frac{0.5 \times 0.5}{200}}$, about 0.0495.
+:::
+
+::: {.frame}
+And the 95% interval?
+
+---
+
+$0.10 \pm 0.097$, from about 0.003 to 0.197.
+:::
+
+::: {.frame .computing}
+Is there one command for two proportions?
+
+```{r}
+#| label: r17-6
+#| eval: false
+prop.test(c(120, 100), c(200, 200),
+          correct = FALSE)
+```
+
+---
+
+```{r}
+#| ref-label: r17-6
+#| echo: false
+```
+
+`prop.test` gives the same p-value of 0.044 and the same interval. It reports $z^2$ where we had $z$, and calls it X-squared. We shall see why in the next chapter.
+:::
+
+::: {.frame}
+How would you say it to the cook?
+
+---
+
+"The new recipe pleased more people. The gain is probably somewhere between almost nothing and 20 points in a hundred."
+:::
+
+::: {.frame}
+An advertisement says that a pill doubles your risk of hiccups. What do you ask?
+
+---
+
+"Doubles it from what?"
+:::
+
+::: {.frame}
+From 1 in a million to 2 in a million.
+
+---
+
+Then I shall risk it. That is the Law of the Bottom Number again.
+:::
+
+::: {.frame}
+You have two bowls. What are the three questions?
+
+---
+
+Are the bowls paired? Are we comparing means or proportions? Who decided what went into which bowl?
+:::
+
+::: {.closing}
+One bowl of soup now, and one later. Which was better? Did you flip a coin?
+:::
+
+## What you have learned {.unnumbered}
+
+To compare two groups, ask whether the difference between them is large beside its usual wobble. A *permutation test* shuffles the labels to see what luck alone would do. The two-sample $t$ test uses the standard error $\sqrt{s_1^2/n_1 + s_2^2/n_2}$ instead. When data come in natural pairs, subtract first, and you have a single sample of differences. For two proportions, pool the groups to test and keep them apart to make an interval. How the groups were made still decides whether the difference can be called an effect.

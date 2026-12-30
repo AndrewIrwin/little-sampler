@@ -1,0 +1,79 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - katex
+
+book:
+  title: "The Little Sampler"
+  subtitle: "Statistics and probability in small questions, each with its answer"
+  author: "Andrew Irwin"
+  date: "2026-12-30"
+  site-url: https://andrewirwin.github.io/little-sampler/
+  repo-url: https://github.com/AndrewIrwin/little-sampler
+  repo-actions: [source, issue]
+  page-navigation: true
+  sidebar:
+    style: docked
+  chapters:
+    - index.qmd
+    - 01-toys.qmd
+    - 02-the-middle-of-things.qmd
+    - 03-how-far-from-home.qmd
+    - 04-draw-it-first.qmd
+    - 05-whom-did-you-ask.qmd
+    - 06-shake-the-bag.qmd
+    - 07-given-what.qmd
+    - 08-turning-it-around.qmd
+    - 09-counting-without-fingers.qmd
+    - 10-numbers-from-chance.qmd
+    - 11-do-it-again-and-again-and-again.qmd
+    - 12-between-any-two-numbers.qmd
+    - 13-the-bell.qmd
+    - 14-the-average-of-averages.qmd
+    - 15-how-sure-are-you.qmd
+    - 16-suppose-nothing-is-going-on.qmd
+    - 17-two-bowls.qmd
+    - 18-more-than-two.qmd
+    - 19-the-best-straight-line.qmd
+    - 20-is-the-line-really-there.qmd
+    - 21-the-whole-meal.qmd
+    - laws.qmd
+    - tables.qmd
+
+number-sections: true
+number-depth: 1
+
+filters:
+  - theme/frames.lua
+
+format:
+  html:
+    theme: [cosmo, theme/sampler.scss]
+    toc: false
+    fig-width: 5
+    fig-height: 3.4
+    fig-align: left
+    html-math-method:
+      method: katex
+      url: katex/
+    code-copy: true
+    grid:
+      sidebar-width: 270px
+      body-width: 960px
+      margin-width: 60px
+    include-in-header: theme/head.html
+    include-after-body: theme/buttons.html
+
+execute:
+  freeze: auto  # Only re-run the R code in a chapter when that chapter changes
+
+knitr:
+  opts_chunk:
+    comment: "#>"
+    dev: svg
+    results: hold
+    dev.args:
+      bg: transparent
+    R.options:
+      width: 48

@@ -1,0 +1,445 @@
+# The Whole Meal
+
+::: epigraph
+All men by nature desire to know.\
+[Aristotle, Metaphysics, Book I]{.source}
+:::
+
+## Before you begin {.unnumbered}
+
+You need everything, but only a little of each. If one of the errands below puzzles you, go back to the chapter it came from: intervals in 15, tests in 16 and 17, tables and several groups in 18, and lines in 19 and 20. There is no calculus here.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+You have learned to chop, to stir, and to bake. Can you cook dinner?
+
+---
+
+If you tell me what is in the kitchen.
+:::
+
+::: {.frame}
+Someone brings you a table of data. What is your first question?
+
+---
+
+What is one row?
+:::
+
+::: {.frame}
+And your second?
+
+---
+
+How were these rows chosen, and who is missing?
+:::
+
+::: {.frame}
+And your third?
+
+---
+
+Did anyone flip a coin, or were they only watching?
+:::
+
+::: {.frame}
+Do you compute something now?
+
+---
+
+No. I draw a picture.
+:::
+
+::: {.frame}
+Here are some errands. For each one, tell me which tool to take. A mill claims that its sacks weigh 25 kg on average. We weigh 30 of them.
+
+---
+
+One quantitative sample and one claimed number: a one-sample $t$ test, and an interval for $\mu$.
+:::
+
+::: {.frame}
+Do left-handed people like lemon more often than right-handed people?
+
+---
+
+Two proportions. A $z$ test, or $\chi^2$ on a table with 2 rows and 2 columns, together with an interval for the difference.
+:::
+
+::: {.frame}
+Do 12 patients sleep longer with a new pillow than with their old one?
+
+---
+
+The same patients twice, so it is a paired $t$ test on 12 differences.
+:::
+
+::: {.frame}
+Is a die fair? We have rolled it 300 times.
+
+---
+
+$\chi^2$, with 50 expected for each face and 5 degrees of freedom.
+:::
+
+::: {.frame}
+Do four kinds of flour give the same mean height of loaf?
+
+---
+
+Analysis of variance.
+:::
+
+::: {.frame}
+Does a warmer oven go with a shorter baking time?
+
+---
+
+Both are quantitative, so I would draw a scatterplot and fit a line, if it looks straight.
+:::
+
+::: {.frame}
+What proportion of this town owns a cat?
+
+---
+
+A random sample, $\hat{p}$, and an interval. Nobody claimed anything, so there is nothing to test.
+:::
+
+::: {.frame}
+We asked everyone in the class. What is the p-value for whether the class mean is above 70?
+
+---
+
+If the class is all we care about, there is no p-value. We have the population, so we can simply look.
+:::
+
+::: {.frame}
+Will the bus come within 5 minutes? Buses are forgetful, with one every 10 minutes on average.
+
+---
+
+$1 - e^{-0.5}$, about 0.39.
+:::
+
+::: {.frame}
+How many ways can we choose 2 desserts out of 6?
+
+---
+
+$\binom{6}{2} = 15$. Dessert makes me quick.
+:::
+
+::: {.frame}
+What did you ask yourself each time?
+
+---
+
+What is one case? Is the variable quantitative or categorical? How many groups are there? Are they paired? What do I want to know?
+:::
+
+::: {.frame .computing}
+You have the R names for your tools as well. Can you match them to the errands?
+
+```{r}
+#| label: r21-1
+#| eval: false
+tools <- c(
+  "one mean"          = "t.test(x, mu = 25)",
+  "two means"         = "t.test(y ~ group)",
+  "pairs"             = "t.test(new - old)",
+  "one proportion"    = "prop.test(k, n)",
+  "counts or a table" = "chisq.test(counts)",
+  "several means"     = "aov(y ~ group)",
+  "a line"            = "lm(y ~ x)")
+as.matrix(tools)
+```
+
+---
+
+```{r}
+#| ref-label: r21-1
+#| echo: false
+```
+
+I can, and each errand takes only one line.
+:::
+
+## One pattern {.unnumbered}
+
+::: {.frame}
+Look at these three.
+
+$$z = \frac{\hat{p} - p_0}{\text{SE}}$$
+
+$$t = \frac{\bar{x} - \mu_0}{\text{SE}}$$
+
+$$t = \frac{b - 0}{\text{SE}}$$
+
+What do you see?
+
+---
+
+They are all the same. What we saw, minus what we supposed, divided by how much it usually wobbles.
+:::
+
+::: {.frame}
+And these?
+
+$$\hat{p} \pm z^*\,\text{SE}$$
+
+$$\bar{x} \pm t^*\,\text{SE}$$
+
+$$b \pm t^*\,\text{SE}$$
+
+---
+
+The estimate, give or take a few wobbles.
+:::
+
+::: {.frame}
+How many formulas did you learn, then?
+
+---
+
+Two. The rest were standard errors.
+:::
+
+::: {.frame}
+And where do standard errors come from?
+
+---
+
+From the fact that variances add, and from the square root on the tablecloth.
+:::
+
+::: {.frame}
+What if you meet a statistic that has no formula for its standard error, such as a median?
+
+---
+
+I would like to take many samples and watch it wobble.
+:::
+
+::: {.frame}
+You have only one sample.
+
+---
+
+Could the sample pretend to be the population?
+:::
+
+::: {.frame}
+Yes! Draw $n$ cases *from your sample*, with replacement, and find the median. Do it 5000 times. What have you got?
+
+---
+
+5000 medians, and I can see how much they wobble.
+:::
+
+::: {.frame}
+That is the *bootstrap*. For the sample (3 5 4 8 5), is (5 5 8 3 5) a possible resample?
+
+---
+
+Yes. I drew the 4 no times, and one of the 5's more than once.
+:::
+
+::: {.frame}
+Is (3 5 4 8 9)?
+
+---
+
+No. There is no 9 in the bowl.
+:::
+
+::: {.frame .computing}
+Watch a median wobble. Which word makes it a bootstrap?
+
+```{r}
+#| label: r21-2
+#| eval: false
+set.seed(17)
+raisins <- c(3, 5, 4, 8, 5, 6, 2, 5, 7, 4)
+med <- replicate(5000,
+  median(sample(raisins, replace = TRUE)))
+sd(med)
+quantile(med, c(0.025, 0.975))
+```
+
+---
+
+```{r}
+#| ref-label: r21-2
+#| echo: false
+```
+
+`replace`. The standard deviation of the medians is the standard error, and the middle 95% of them makes a rough interval. No formula was needed.
+:::
+
+::: {.frame}
+Can the bootstrap mend a biased sample?
+
+---
+
+No. A biased sample pretends to be a biased population.
+:::
+
+::: {.frame .computing}
+Try the bootstrap on something whose answer we know. What should the standard error of the mean be?
+
+```{r}
+#| label: r21-3
+#| eval: false
+sd(replicate(5000,
+  mean(sample(raisins, replace = TRUE))))
+sd(raisins) / sqrt(10)
+```
+
+---
+
+```{r}
+#| ref-label: r21-3
+#| echo: false
+```
+
+About $s/\sqrt{n}$. The bootstrap comes close, and a little below, as it does when the sample is small.
+:::
+
+## An honest cook {.unnumbered}
+
+::: {.frame}
+You try eight ways to analyse some data, and one of them gives a p-value of 0.04. What do you report?
+
+---
+
+All eight.
+:::
+
+::: {.frame}
+What would be better still?
+
+---
+
+To decide on one way before I see the data, and to write it down.
+:::
+
+::: {.frame .computing}
+How would you be honest about your computing?
+
+```{r}
+#| label: r21-4
+#| eval: false
+R.version.string
+```
+
+---
+
+```{r}
+#| ref-label: r21-4
+#| echo: false
+```
+
+I would keep the program that did the work, write down the version, set the seed, and give all of it to anybody who asks. Then they can cook the same dish.
+:::
+
+::: {.frame}
+A study says that chocolate makes people clever. What do you want to know?
+
+---
+
+How many people? How were they chosen? Who decided who ate chocolate? How large is the effect? What is the interval? How many other foods were tried?
+:::
+
+::: {.frame}
+And who paid for it?
+
+---
+
+I was going to say that quietly.
+:::
+
+::: {.frame}
+Suppose that all the answers are good. Do you believe it now?
+
+---
+
+I believe it a little more than I did before. If somebody else finds it again, I shall believe it more.
+:::
+
+::: {.frame}
+And if the claim is astonishing?
+
+---
+
+Then I had a low base rate for it, and I need stronger evidence.
+:::
+
+::: {.frame}
+Does statistics tell us what is true?
+
+---
+
+No. It tells us how sure we may be, and how wrong we might be.
+:::
+
+::: {.frame}
+Is that enough?
+
+---
+
+It is more than most people have.
+:::
+
+::: {.law title="The Law of the Honest Cook"}
+Say what you did, all of what you did, and how sure you are.
+:::
+
+::: {.frame}
+How many teeth do women have?
+
+---
+
+Give me a random sample of women, and a mirror.
+:::
+
+::: {.frame}
+Do you remember the first question in this book?
+
+---
+
+"Is this a datum?" And there was only a 7.
+:::
+
+::: {.frame}
+What would you say now?
+
+---
+
+Seven what? Out of how many? Chosen how? Compared with what? Give or take how much?
+:::
+
+::: {.frame}
+You do not need me any more.
+
+---
+
+Was that the last question?
+:::
+
+::: {.frame}
+It is the last one here.
+
+---
+
+Then I shall go and ask some of my own.
+:::
+
+::: {.closing}
+Now go and make some bread.
+:::
+
+## What you have learned {.unnumbered}
+
+Before choosing a tool, ask what one case is, how the cases were chosen, whether anyone flipped a coin, and what you want to know. Then draw a picture. Nearly every test in this book is what we saw, minus what we supposed, divided by its usual wobble, and nearly every interval is the estimate, give or take a few wobbles. When no formula exists, the *bootstrap* lets the sample stand in for the population. Above all, say what you did, all of what you did, and how sure you are. That is as much as statistics can promise, and it is a good deal.

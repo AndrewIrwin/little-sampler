@@ -1,0 +1,734 @@
+# The Best Straight Line
+
+## Before you begin {.unnumbered}
+
+You need means, standard deviations, and z-scores from chapters 2 and 3, and the scatterplot from the end of chapter 4. You should know that the line $y = a + bx$ has slope $b$ and crosses the $y$-axis at $a$. The shaded questions find the best line with derivatives, one letter at a time.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+Here are five students, with the hours that each one studied and the mark that each one got on a small quiz.
+
+| hours $x$ | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| mark $y$ | 2 | 4 | 5 | 4 | 5 |
+
+What should we do first?
+
+---
+
+Draw it.
+:::
+
+::: {.frame}
+What do you see?
+
+![](figures/scatter.svg){fig-alt="Five dots: hours 1 to 5 against marks 2, 4, 5, 4, 5."}
+
+---
+
+The dots climb to the right. Those who studied more tended to do better.
+:::
+
+::: {.frame}
+What are four things to say about a scatterplot?
+
+---
+
+Its direction, its shape, how tightly the dots hang together, and anything odd.
+:::
+
+::: {.frame .computing}
+Draw the five students.
+
+```{r}
+#| label: r19-1
+#| eval: false
+hours <- c(1, 2, 3, 4, 5)
+mark  <- c(2, 4, 5, 4, 5)
+plot(hours, mark, pch = 19, cex = 1.5,
+     col = "#d81e5b", ylim = c(0, 6))
+```
+
+---
+
+```{r}
+#| ref-label: r19-1
+#| echo: false
+#| fig-alt: "Scatterplot of five marks against hours studied, rising to the right."
+```
+
+First across, and then up. The dots climb.
+:::
+
+::: {.frame}
+What are the means?
+
+---
+
+$\bar{x} = 3$ and $\bar{y} = 4$.
+:::
+
+::: {.frame}
+What are the deviations of $x$, and of $y$?
+
+---
+
+(−2 −1 0 1 2) and (−2 0 1 0 1).
+:::
+
+::: {.frame}
+The first student is below the mean in both. Multiply the two deviations.
+
+---
+
+$(-2) \times (-2) = 4$. It is positive.
+:::
+
+::: {.frame}
+What if someone is above in both?
+
+---
+
+Positive again.
+:::
+
+::: {.frame}
+And above in one but below in the other?
+
+---
+
+Negative.
+:::
+
+::: {.frame}
+So what does the sum of the products tell us?
+
+---
+
+Whether the two variables tend to move together or against each other.
+:::
+
+::: {.frame}
+What is it here?
+
+---
+
+$4 + 0 + 0 + 0 + 2 = 6$. Together.
+:::
+
+::: {.frame}
+If we measured the hours in minutes, what would become of the 6?
+
+---
+
+It would be 360, and nobody would have studied any more.
+:::
+
+::: {.frame}
+How do we get rid of units?
+
+---
+
+With z-scores!
+:::
+
+::: {.frame}
+Multiply the z-scores, add, and divide by $n - 1$. That is the *correlation*, $r$. Write it.
+
+---
+
+$r = \dfrac{1}{n - 1} \sum \left(\dfrac{x - \bar{x}}{s_x}\right)\left(\dfrac{y - \bar{y}}{s_y}\right)$
+:::
+
+::: {.frame}
+$\sum (x - \bar{x})^2 = 10$ and $\sum (y - \bar{y})^2 = 6$. There is a shorter way: $r = \dfrac{6}{\sqrt{10 \times 6}}$.
+
+---
+
+That is about 0.77.
+:::
+
+::: {.frame}
+What is the greatest that $r$ can be?
+
+---
+
+1, when the dots lie exactly on a rising line.
+:::
+
+::: {.frame}
+And the least?
+
+---
+
+−1, on a falling line.
+:::
+
+::: {.frame .computing}
+What does R call the correlation?
+
+```{r}
+#| label: r19-2
+#| eval: false
+cor(hours, mark)
+sum(scale(hours) * scale(mark)) / 4
+```
+
+---
+
+```{r}
+#| ref-label: r19-2
+#| echo: false
+```
+
+`cor`. The second line is the definition: `scale` makes z-scores, and we divide the sum of products by $n - 1$.
+:::
+
+::: {.frame}
+Match these pictures with −0.9, 0, 0.5, and 0.95.
+
+![](figures/four-correlations.svg){fig-alt="Four scatterplots: a tight rising cloud, a loose rising cloud, a shapeless cloud, and a tight falling cloud."}
+
+---
+
+From left to right: 0.95, 0.5, 0, and −0.9.
+:::
+
+::: {.frame}
+Does $r$ change if we swap $x$ and $y$?
+
+---
+
+No. The products are the same.
+:::
+
+::: {.frame}
+Does $r = 0$ mean that the variables are not related?
+
+---
+
+Let me think of (−2 4), (−1 1), (0 0), (1 1), (2 4).
+:::
+
+::: {.frame}
+Those are the points of $y = x^2$. What is $r$?
+
+---
+
+The products cancel, so $r = 0$. And yet $x$ tells me $y$ exactly!
+:::
+
+::: {.frame}
+So what does $r$ measure?
+
+---
+
+How nearly the dots lie along a *straight* line, and nothing else.
+:::
+
+::: {.frame}
+Four famous data sets by Francis Anscombe all have the same means, the same spreads, and $r = 0.82$. One is a cloud, one is a curve, one is a line with one stray dot, and one is a column with one stray dot. What is his advice?
+
+---
+
+Draw the picture.
+:::
+
+::: {.frame .computing}
+R keeps Anscombe's data in a cupboard, under the name `anscombe`. Follow his advice.
+
+```{r}
+#| label: r19-3
+#| eval: false
+par(mfrow = c(2, 2), mar = c(2, 2, 2, 1))
+for (i in 1:4) {
+  x <- anscombe[[i]]
+  y <- anscombe[[i + 4]]
+  plot(x, y, pch = 19, col = "#d81e5b",
+       main = paste("r =", round(cor(x, y), 2)))
+  abline(lm(y ~ x))
+}
+```
+
+---
+
+```{r}
+#| ref-label: r19-3
+#| echo: false
+#| fig-alt: "The four Anscombe data sets, each with the same fitted line."
+#| fig-height: 5
+```
+
+A cloud, a curve, a stray dot, and a column. All have the same $r$ and the same line. I would never have known.
+:::
+
+::: {.frame}
+In a hundred cities, the number of churches and the number of robberies have a high correlation. Does prayer lead to robbery?
+
+---
+
+No. Big cities have more of everything.
+:::
+
+::: {.law title="The Law of the Third Thing"}
+Correlation is not causation. $x$ may move $y$, $y$ may move $x$, or something else may move them both.
+:::
+
+## Which line? {.unnumbered}
+
+::: {.frame}
+Draw a line through the five dots. Is your line the same as mine?
+
+---
+
+Probably not. Which one is better?
+:::
+
+::: {.frame}
+What would you use a line for?
+
+---
+
+To predict $y$ when I know $x$.
+:::
+
+::: {.frame}
+Then a good line is one with?
+
+---
+
+Small mistakes.
+:::
+
+::: {.frame}
+We write the line as $\hat{y} = a + bx$. What is the hat for?
+
+---
+
+It marks a guess. $\hat{y}$ is what the line says, and $y$ is what happened.
+:::
+
+::: {.frame}
+Try $\hat{y} = 1 + x$. What does it guess for the five students?
+
+---
+
+(2 3 4 5 6).
+:::
+
+::: {.frame}
+What are its mistakes, $y - \hat{y}$?
+
+---
+
+(0 1 1 −1 −1).
+:::
+
+::: {.frame}
+Those are the *residuals*. They add up to 0. Is the line perfect?
+
+---
+
+No. The minus signs have fooled us before.
+:::
+
+::: {.frame}
+So?
+
+---
+
+We square them. $0 + 1 + 1 + 1 + 1 = 4$.
+:::
+
+::: {.frame}
+The *least squares* line is the one with the smallest such sum. Its slope is
+
+$$b = \frac{\sum (x - \bar{x})(y - \bar{y})}{\sum (x - \bar{x})^2}$$
+
+Find it.
+
+---
+
+$6/10 = 0.6$.
+:::
+
+::: {.frame}
+The line goes through the point of means, $(\bar{x}, \bar{y})$. So what is $a$?
+
+---
+
+$4 = a + 0.6 \times 3$, so $a = 2.2$.
+:::
+
+::: {.frame}
+What is the line?
+
+---
+
+$\hat{y} = 2.2 + 0.6x$
+
+![](figures/least-squares.svg){fig-alt="The same five dots with the line 2.2 + 0.6 x, and dashed residuals from each dot to the line."}
+:::
+
+::: {.frame}
+What does it guess for the five students, and what are the residuals?
+
+---
+
+The guesses are (2.8 3.4 4 4.6 5.2), and the residuals are (−0.8 0.6 1 −0.6 −0.2).
+:::
+
+::: {.frame}
+What is the sum of the squared residuals?
+
+---
+
+$0.64 + 0.36 + 1 + 0.36 + 0.04 = 2.4$. That is better than 4.
+:::
+
+::: {.frame}
+Could any other line beat 2.4?
+
+---
+
+No. That is what "least" means.
+:::
+
+::: {.frame .computing}
+How do we ask for the best line?
+
+```{r}
+#| label: r19-4
+#| eval: false
+fit <- lm(mark ~ hours)
+coef(fit)
+residuals(fit)
+sum(residuals(fit)^2)
+```
+
+---
+
+```{r}
+#| ref-label: r19-4
+#| echo: false
+```
+
+`lm` stands for "linear model". Read it as mark by hours. The intercept is 2.2, the slope is 0.6, and the squared mistakes add up to 2.4.
+:::
+
+::: {.frame .calculus}
+Let $S(a, b) = \sum (y - a - bx)^2$. Set the derivative with respect to $a$ equal to 0.
+
+---
+
+$-2\sum (y - a - bx) = 0$, so $\bar{y} = a + b\bar{x}$. The line must pass through the point of means.
+:::
+
+::: {.frame .calculus}
+Put $a = \bar{y} - b\bar{x}$ back in. What is $S$ now?
+
+---
+
+$S(b) = \sum \left[(y - \bar{y}) - b(x - \bar{x})\right]^2$
+:::
+
+::: {.frame .calculus}
+Take the derivative with respect to $b$, and set it equal to 0.
+
+---
+
+$\sum (x - \bar{x})\left[(y - \bar{y}) - b(x - \bar{x})\right] = 0$, so $b = \dfrac{\sum (x - \bar{x})(y - \bar{y})}{\sum (x - \bar{x})^2}$.
+:::
+
+::: {.frame .calculus}
+If there were no $x$ at all, only $\hat{y} = a$, what would least squares choose?
+
+---
+
+$\bar{y}$. We found that at the seesaw. The mean is the simplest regression line of all.
+:::
+
+::: {.frame}
+What does the slope 0.6 mean?
+
+---
+
+Students who studied one hour more got, on average, 0.6 marks more.
+:::
+
+::: {.frame}
+May I say, "If you study one hour more, your mark will go up by 0.6"?
+
+---
+
+Not from these data. Nobody assigned the hours.
+:::
+
+::: {.frame}
+What does the intercept 2.2 mean?
+
+---
+
+It is the mark predicted for 0 hours.
+:::
+
+::: {.frame}
+What does the line predict for 4 hours?
+
+---
+
+$2.2 + 0.6 \times 4 = 4.6$.
+:::
+
+::: {.frame}
+What does it predict for 100 hours?
+
+---
+
+62.2, on a quiz with 6 marks. And the student would be asleep.
+:::
+
+::: {.frame .computing}
+Must we multiply it out ourselves?
+
+```{r}
+#| label: r19-5
+#| eval: false
+predict(fit, data.frame(hours = c(4, 100)))
+```
+
+---
+
+```{r}
+#| ref-label: r19-5
+#| echo: false
+```
+
+No. But notice that R predicts for 100 hours without a word of warning. The Law of the Known Road is for us to keep.
+:::
+
+::: {.law title="The Law of the Known Road"}
+A line is good only where the data were. Do not follow it into the woods.
+:::
+
+## How good is the line? {.unnumbered}
+
+::: {.frame}
+If you did not know $x$, what would you guess for each $y$?
+
+---
+
+$\bar{y} = 4$, every time.
+:::
+
+::: {.frame}
+What is the sum of the squared mistakes then?
+
+---
+
+6\.
+:::
+
+::: {.frame}
+And with the line?
+
+---
+
+2.4.
+:::
+
+::: {.frame}
+By what proportion did the line reduce the mistakes?
+
+---
+
+$(6 - 2.4)/6 = 0.6$.
+:::
+
+::: {.frame}
+That is $r^2$. Check it.
+
+---
+
+$0.77^2$ is about 0.6. It is!
+:::
+
+::: {.frame}
+People say, "$x$ explains 60% of the variation in $y$." Is "explains" a good word?
+
+---
+
+It is too proud. "Goes along with" would be more modest.
+:::
+
+::: {.frame}
+How would you check whether a straight line was the right idea?
+
+---
+
+Plot the residuals against $x$, and look for a pattern.
+:::
+
+::: {.frame}
+What pattern do we hope for?
+
+---
+
+None. A dull cloud.
+:::
+
+::: {.frame}
+And if the residuals make a smile?
+
+---
+
+Then the truth is curved, and the line has missed it.
+:::
+
+::: {.frame .computing}
+Look at a line that is wrong.
+
+```{r}
+#| label: r19-6
+#| eval: false
+x <- 1:20
+y <- x^2
+plot(x, residuals(lm(y ~ x)), pch = 19,
+     col = "#d81e5b", ylab = "residual")
+abline(h = 0, lty = 2)
+```
+
+---
+
+```{r}
+#| ref-label: r19-6
+#| echo: false
+#| fig-alt: "Residuals that form a U shape around a dashed line at zero."
+```
+
+The residuals make a smile. $r$ is 0.97 for these data, and still the line is the wrong idea.
+:::
+
+::: {.frame}
+And if they fan out like a trumpet?
+
+---
+
+Then the line guesses well at one end and badly at the other.
+:::
+
+::: {.frame}
+One student studied 20 hours and got a mark of 0. What will that dot do to the line?
+
+---
+
+It is far out to the right, so it pulls hard. The line may even turn downward.
+:::
+
+::: {.frame}
+Such a dot is *influential*. How can we find out how much it matters?
+
+---
+
+Fit the line with it and without it, and show both.
+:::
+
+## Tall fathers {.unnumbered}
+
+::: {.frame}
+Write the slope with $r$ in it.
+
+---
+
+$b = r\,\dfrac{s_y}{s_x}$
+:::
+
+::: {.frame}
+Father and son have heights with the same mean and the same $s$, and $r = 0.5$. A father is 10 cm above the mean. What do we predict for his son?
+
+---
+
+The slope is 0.5, so 5 cm above the mean.
+:::
+
+::: {.frame}
+So the sons of tall fathers are, on average, shorter than their fathers?
+
+---
+
+Yes, though they are still taller than most.
+:::
+
+::: {.frame}
+Then after many generations everyone will be the same height.
+
+---
+
+But that has not happened!
+:::
+
+::: {.frame}
+Look the other way. A son is 10 cm above the mean. What do we predict for his father?
+
+---
+
+5 cm above the mean. The *fathers* of tall sons are shorter too!
+:::
+
+::: {.frame}
+So does anything shrink?
+
+---
+
+No. To be very tall one needs tall parents *and* good luck, and the luck does not pass down.
+:::
+
+::: {.frame}
+This is *regression to the mean*, and it is how regression got its name. The ten worst drivers in town are given soup, and next year they have fewer accidents. Does soup improve driving?
+
+---
+
+They were chosen in an unlucky year. They would have had fewer accidents anyway.
+:::
+
+::: {.frame}
+How could we find out about the soup?
+
+---
+
+Take the twenty worst drivers, and flip a coin.
+:::
+
+::: {.frame .computing}
+Give 1000 drivers the *same* true risk. Take the ten worst of this year, and look at them next year.
+
+```{r}
+#| label: r19-7
+#| eval: false
+set.seed(15)
+this_year <- rpois(1000, 2)
+next_year <- rpois(1000, 2)
+worst <- order(this_year,
+               decreasing = TRUE)[1:10]
+mean(this_year[worst])
+mean(next_year[worst])
+```
+
+---
+
+```{r}
+#| ref-label: r19-7
+#| echo: false
+```
+
+They improved greatly, with no soup at all. They had only been unlucky.
+:::
+
+::: {.closing}
+Measure two things about five friends. Draw the dots. Eat the leftover soup.
+:::
+
+## What you have learned {.unnumbered}
+
+Draw the dots first. *Correlation* $r$, between −1 and 1, says how closely the dots follow a straight line, and nothing about curves or causes. The *least squares* line $\hat{y} = a + bx$ makes the sum of squared residuals as small as possible, passes through the point of means, and has slope $b = r\,s_y/s_x$. The number $r^2$ is the proportion by which the line reduces the squared mistakes. Look at the residuals for patterns, do not follow the line beyond the data, and expect extreme cases to be followed by more ordinary ones.

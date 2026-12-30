@@ -1,0 +1,35 @@
+# The laws, all together {.unnumbered}
+
+1. **The Law of the Case.** Before you compute anything, ask what one row is. Then ask how many rows there are.
+2. **The Law of the Bottom Number.** A count means little until you know what it is out of.
+3. **The Law of the Middle.** The mean shares the total. The median splits the line. Decide which one your question needs.
+4. **The Law of Spread.** Never report a middle without a spread.
+5. **The Law of the Picture.** Draw the data before you summarize them. A number cannot tell you that it is the wrong number.
+6. **The Law of the Two Means.** We have the statistic. We want the parameter. Never mistake one for the other.
+7. **The Law of the Spoon.** Stir before you taste. Chance must choose the sample, because you cannot.
+8. **The Law of the Hat and the Coin.** Random sampling lets you speak of everyone. Random assignment lets you speak of causes.
+9. **The Law of the Forgetful Coin.** Chance does not pay its debts. It only buries them.
+10. **The Law of At Least One.** When you are asked for at least one, find the probability of none and take it away from 1.
+11. **The Law of the Bar.** What stands after the bar is the bottom of the fraction. Do not turn it around.
+12. **The Law of the Hidden Third.** A comparison can reverse when you split the cases. Ask what else is different between the groups.
+13. **The Law of the Base Rate.** Before you believe the evidence, ask how common the thing was to begin with.
+14. **The Law of Counting.** First ask whether order matters. If it does not, divide by the orders you counted for nothing.
+15. **The Law of Added Noise.** For independent things, variances add. Standard deviations do not. This is so even when you subtract.
+16. **The Law of the Four Questions.** Before you say binomial, ask: is $n$ fixed, are there two outcomes, is $p$ the same, and are the trials independent?
+17. **The Law of Butter.** Density is not probability. Probability is the area under the density.
+18. **The Law of the Hill.** Draw the curve and shade the area before you touch a table or a machine.
+19. **The Law of the Square Root.** The standard error of the mean is $\sigma/\sqrt{n}$. To halve your error, you need four times the data.
+20. **The Law of the Bell.** The data need not be normal. The mean of many data nearly is.
+21. **The Law of the Net.** 95% describes how often the method catches the truth. It does not describe the one interval in your hand.
+22. **The Law of the Skeptic.** Suppose that nothing is going on. Then ask how surprising the data would be.
+23. **The Law of Silence.** Absence of evidence is not evidence of absence, least of all when you barely looked.
+24. **The Law of Two Significances.** Significant does not mean important. Always say how large the effect is.
+25. **The Law of Many Tries.** If you look in twenty places, you will find something. Say how many places you looked.
+26. **The Law of the Shuffle.** If the labels mean nothing, shuffling them changes nothing. Shuffle, and see whether your result still looks special.
+27. **The Law of the Partner.** If the data come in pairs, subtract first. Then there is only one sample.
+28. **The Law of Between and Within.** A difference between groups is large or small only when compared with the differences within them.
+29. **The Law of the Third Thing.** Correlation is not causation. $x$ may move $y$, $y$ may move $x$, or something else may move them both.
+30. **The Law of the Known Road.** A line is good only where the data were. Do not follow it into the woods.
+31. **The Law of Zoe.** It is easier to predict the average of many than the fate of one.
+32. **The Law of New Data.** Anyone can predict the past. Test your line on data it has never seen.
+33. **The Law of the Honest Cook.** Say what you did, all of what you did, and how sure you are.

@@ -1,0 +1,597 @@
+# Toys
+
+::: epigraph
+The things we have to learn before we can do them, we learn by doing them.\
+[Aristotle, Nicomachean Ethics, Book II]{.source}
+:::
+
+## Before you begin {.unnumbered}
+
+You need to be able to count, to add, and to turn a fraction into a decimal and a percentage. Nothing else. No statistics is assumed, here or anywhere in the book, and each new word is explained when it first appears.
+
+## Let us begin {.unnumbered}
+
+::: {.frame}
+Is this a datum?
+
+**7**
+
+---
+
+Not yet.\
+It is only a number.
+:::
+
+::: {.frame}
+Is this a datum?
+
+**7 raisins in this muffin**
+
+---
+
+Yes, because now the 7 is about something.
+:::
+
+::: {.frame}
+What is the something?
+
+---
+
+A muffin.\
+We can point at it, and then we can eat it.
+:::
+
+::: {.frame}
+Is **blueberry** a datum?
+
+---
+
+Not yet. It is only a word.
+:::
+
+::: {.frame}
+Is this a datum?
+
+**The flavour of this muffin is blueberry.**
+
+---
+
+Yes. A datum does not have to be a number.
+:::
+
+::: {.frame}
+What is the plural of datum?
+
+---
+
+*Data*.\
+One datum, two data, many muffins.
+:::
+
+::: {.frame}
+Here are some data:
+
+(3 5 4 8 5)
+
+What are they?
+
+---
+
+We cannot say until someone tells us what was counted.
+:::
+
+::: {.frame}
+They are the numbers of raisins in five muffins. How many muffins are there?
+
+---
+
+5, because there are five numbers and each number belongs to one muffin.
+:::
+
+::: {.frame}
+How many raisins are there?
+
+---
+
+25, because 3 + 5 + 4 + 8 + 5 = 25.
+:::
+
+::: {.frame}
+Each muffin is called a *case*. How many cases are in (3 5 4 8 5)?
+
+---
+
+5\.
+:::
+
+::: {.frame}
+The number of cases has a short name. It is $n$. What is $n$ for (3 5 4 8 5)?
+
+---
+
+$n = 5$.
+:::
+
+::: {.frame}
+What is $n$ for (0 0 0)?
+
+---
+
+$n = 3$.\
+Three muffins without raisins are still three muffins.
+:::
+
+::: {.frame}
+What is $n$ for ( )?
+
+---
+
+$n = 0$.\
+Somebody ate the data.
+:::
+
+::: {.frame .computing}
+The language R can hold our muffins too. What does `<-` do here, and what does `c` do?
+
+```{r}
+#| label: r01-1
+#| eval: false
+raisins <- c(3, 5, 4, 8, 5)
+raisins
+```
+
+---
+
+```{r}
+#| ref-label: r01-1
+#| echo: false
+```
+
+`c` combines the numbers into a list, and `<-` gives the list a name. The `[1]` only says that this line of output begins with the first number.
+:::
+
+::: {.frame .computing}
+How do we ask R for $n$ and for the total?
+
+```{r}
+#| label: r01-2
+#| eval: false
+length(raisins)
+sum(raisins)
+```
+
+---
+
+```{r}
+#| ref-label: r01-2
+#| echo: false
+```
+
+`length` counts the cases, and `sum` adds them up.
+:::
+
+::: {.frame}
+What was recorded about each muffin in (3 5 4 8 5)?
+
+---
+
+Its number of raisins.
+:::
+
+::: {.frame}
+A thing recorded about every case is called a *variable*. Why is that a good name?
+
+---
+
+Because it varies. One muffin has 3 raisins and another has 8.
+:::
+
+::: {.frame}
+Here is a table.
+
+| muffin | raisins | flavour | weight (g) |
+|---|---|---|---|
+| 1 | 3 | bran | 92 |
+| 2 | 5 | carrot | 104 |
+| 3 | 4 | bran | 88 |
+| 4 | 8 | carrot | 110 |
+| 5 | 5 | lemon | 96 |
+
+What is each row?
+
+---
+
+One muffin, which is one case.
+:::
+
+::: {.frame}
+What is each column?
+
+---
+
+One variable.\
+The first column is only a name tag, so that we can tell the muffins apart.
+:::
+
+::: {.frame}
+How many variables are there, not counting the name tag?
+
+---
+
+Three: raisins, flavour, and weight.
+:::
+
+::: {.frame .computing}
+A table of data is called a *data frame* in R. What is each argument here?
+
+```{r}
+#| label: r01-3
+#| eval: false
+muffins <- data.frame(
+  raisins = c(3, 5, 4, 8, 5),
+  flavour = c("bran", "carrot", "bran",
+              "carrot", "lemon"),
+  weight  = c(92, 104, 88, 110, 96)
+)
+muffins
+```
+
+---
+
+```{r}
+#| ref-label: r01-3
+#| echo: false
+```
+
+One variable, which becomes one column. R numbers the rows by itself, so the name tags are free.
+:::
+
+::: {.frame .computing}
+What does the `$` do, and what do the square brackets do?
+
+```{r}
+#| label: r01-4
+#| eval: false
+muffins$weight
+muffins$weight[4]
+```
+
+---
+
+```{r}
+#| ref-label: r01-4
+#| echo: false
+```
+
+`$` picks out a column, and `[4]` picks out the fourth case in it.
+:::
+
+::: {.frame}
+What is the weight of muffin 4?
+
+---
+
+110 grams.
+:::
+
+::: {.frame}
+Did you need a formula for that?
+
+---
+
+No. I found the row, I found the column, and I looked.
+:::
+
+::: {.frame}
+That is most of statistics.
+
+---
+
+Then I am most of the way there.
+:::
+
+::: {.frame}
+Not quite. Suppose instead we ask 200 students how many muffins they ate this week. What is one case?
+
+---
+
+One student. It is not one muffin.
+:::
+
+::: {.frame}
+What is $n$?
+
+---
+
+200, even if they ate 900 muffins.
+:::
+
+::: {.law title="The Law of the Case"}
+Before you compute anything, ask what one row is. Then ask how many rows there are.
+:::
+
+::: {.frame}
+May we add 3 raisins and 5 raisins?
+
+---
+
+Yes. We get 8 raisins.
+:::
+
+::: {.frame}
+May we add bran and carrot?
+
+---
+
+In a bowl, yes. In arithmetic, no.
+:::
+
+::: {.frame}
+A variable that is an amount or a count is *quantitative*. Which columns of the table are quantitative?
+
+---
+
+Raisins and weight.
+:::
+
+::: {.frame}
+A variable that sorts cases into groups is *categorical*. Which column is categorical?
+
+---
+
+Flavour.
+:::
+
+::: {.frame}
+A student's telephone number is made of digits. Is it quantitative?
+
+---
+
+No. The average of two telephone numbers is a wrong number.
+:::
+
+::: {.frame}
+What is a good test for a quantitative variable?
+
+---
+
+Ask whether arithmetic on it means anything.
+:::
+
+::: {.frame .computing}
+What happens if we ask R to add bran and carrot?
+
+```{r}
+#| label: r01-5
+#| eval: false
+try("bran" + "carrot")
+```
+
+---
+
+```{r}
+#| ref-label: r01-5
+#| echo: false
+```
+
+R refuses. It keeps the same law that we do.
+:::
+
+::: {.frame}
+Is age in years quantitative?
+
+---
+
+Yes. The difference between 19 and 22 is 3 years, and that means something.
+:::
+
+::: {.frame}
+Is postal code quantitative?
+
+---
+
+No. It says where you live. It does not say how much you live there.
+:::
+
+::: {.frame}
+A muffin is rated *poor*, *fair*, *good*, or *superb*. Quantitative or categorical?
+
+---
+
+Categorical, but the categories come in an order.
+:::
+
+::: {.frame}
+Categorical with an order is called *ordinal*. Is flavour ordinal?
+
+---
+
+No, although people who like lemon may argue.
+:::
+
+::: {.frame}
+Is superb minus good the same as fair minus poor?
+
+---
+
+Nobody knows. That is why we should be slow to subtract ordinal things.
+:::
+
+::: {.frame}
+The number of raisins can be 3 or 4. Can it be 3.72?
+
+---
+
+Not if we count whole raisins.
+:::
+
+::: {.frame}
+Can a weight be 103.72 grams?
+
+---
+
+Yes, if the scale is good enough.
+:::
+
+::: {.frame}
+Raisins are *discrete* and weight is *continuous*. What is the difference?
+
+---
+
+We count the first and measure the second.
+:::
+
+::: {.frame}
+Here are the flavours:
+
+(bran carrot bran carrot lemon)
+
+What can we do with them if we cannot add them?
+
+---
+
+We can count how many there are of each.
+:::
+
+::: {.frame}
+Do it.
+
+---
+
+| flavour | count |
+|---|---|
+| bran | 2 |
+| carrot | 2 |
+| lemon | 1 |
+:::
+
+::: {.frame}
+What should the counts add up to?
+
+---
+
+5, because every muffin was counted once.
+:::
+
+::: {.frame}
+What if they add up to 6?
+
+---
+
+Then somebody was counted twice, and we start again.
+:::
+
+::: {.frame}
+What *proportion* of the muffins are bran?
+
+---
+
+2 out of 5, which is $2/5 = 0.4$.
+:::
+
+::: {.frame}
+What percentage is that?
+
+---
+
+40%, because a percentage is a proportion wearing a tall hat.
+:::
+
+::: {.frame}
+What do the proportions of bran, carrot, and lemon add up to?
+
+---
+
+$0.4 + 0.4 + 0.2 = 1$.\
+It is always 1, because that is all the muffins there are.
+:::
+
+::: {.frame .computing}
+Who will count the flavours for us?
+
+```{r}
+#| label: r01-6
+#| eval: false
+table(muffins$flavour)
+```
+
+---
+
+```{r}
+#| ref-label: r01-6
+#| echo: false
+```
+
+`table` will.
+:::
+
+::: {.frame .computing}
+And the proportions?
+
+```{r}
+#| label: r01-7
+#| eval: false
+table(muffins$flavour) / nrow(muffins)
+```
+
+---
+
+```{r}
+#| ref-label: r01-7
+#| echo: false
+```
+
+`nrow` counts the rows, which is $n$ for a table. R divided every count by it at once.
+:::
+
+::: {.frame}
+Can a proportion be 1.3?
+
+---
+
+No. You cannot eat more of the muffins than there are.
+:::
+
+::: {.frame}
+Can a proportion be 0?
+
+---
+
+Yes. The proportion of chocolate muffins here is 0, which is sad but allowed.
+:::
+
+::: {.frame}
+Class A has 12 lemon lovers. Class B has 20 lemon lovers. Which class loves lemon more?
+
+---
+
+I cannot tell. How many students are in each class?
+:::
+
+::: {.frame}
+You are learning quickly. Class A has 24 students and Class B has 80.
+
+---
+
+Then class A does. Its proportion is $12/24 = 0.5$, and for class B it is $20/80 = 0.25$.
+:::
+
+::: {.law title="The Law of the Bottom Number"}
+A count means little until you know what it is out of.
+:::
+
+::: {.frame}
+Do you now know what a case, a variable, and a proportion are?
+
+---
+
+Yes: a row, a column, and a count divided by $n$.
+:::
+
+::: {.closing}
+Good. Now go and eat a muffin. Count the raisins first.
+:::
+
+## What you have learned {.unnumbered}
+
+Data are facts about something. Each row of a table is one *case*, the number of cases is $n$, and each column is a *variable*. Quantitative variables can be sensibly added and subtracted, while categorical variables sort cases into groups, sometimes in an order. Categories can be counted, and a count divided by $n$ is a *proportion*, always between 0 and 1. To compare groups of different sizes, compare proportions and not counts.
