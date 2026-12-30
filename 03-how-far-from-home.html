@@ -1116,10 +1116,12 @@ One odd muffin has spoiled both of them.</p>
 <a href="#q-3-61">3.61 R</a>
 </div>
 <div class="question">
-<p>Will R draw the box?</p>
+<p>Will R draw the box? <code>aes</code> says which variable goes where, and <code>geom</code> says what to draw.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(m, <span class="at">horizontal =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="st">"#f6b3c8"</span>, <span class="at">xlab =</span> <span class="st">"raisins"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">raisins =</span> m) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> raisins)) <span class="sc">+</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"#f6b3c8"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
@@ -1132,7 +1134,7 @@ One odd muffin has spoiled both of them.</p>
 </div>
 </div>
 </div>
-<p>Yes, and it sets the 30 apart, because even with R’s quartiles it is past the fence.</p>
+<p>Yes, and it sets the 30 apart, because even with R’s quartiles it is past the fence. The numbers up the side mean nothing here, since there is only one box.</p>
 </div>
 </div>
 </section>

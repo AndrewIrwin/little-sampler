@@ -516,23 +516,34 @@ window.Quarto = {
 <a href="#q-7-10">7.10 R</a>
 </div>
 <div class="question">
-<p>Put the 200 students in R. What does <code>margin = 1</code> do?</p>
+<p>Put the 200 students in R. <code>tribble</code> lets us type a table row by row. What does <code>group_by(dog)</code> do?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pets <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">40</span>, <span class="dv">60</span>, <span class="dv">80</span>), <span class="at">nrow =</span> <span class="dv">2</span>,</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">dimnames =</span> <span class="fu">list</span>(<span class="fu">c</span>(<span class="st">"dog"</span>, <span class="st">"no dog"</span>),</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                  <span class="fu">c</span>(<span class="st">"cat"</span>, <span class="st">"no cat"</span>)))</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>(pets, <span class="at">margin =</span> <span class="dv">1</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>pets <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>dog,  <span class="sc">~</span>cat,  <span class="sc">~</span>n,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"yes"</span>, <span class="st">"yes"</span>, <span class="dv">20</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"yes"</span>, <span class="st">"no"</span>,  <span class="dv">60</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"no"</span>,  <span class="st">"yes"</span>, <span class="dv">40</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"no"</span>,  <span class="st">"no"</span>,  <span class="dv">80</span>)</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>pets <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(dog) <span class="sc">|&gt;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt;              cat    no cat
-#&gt; dog    0.2500000 0.7500000
-#&gt; no dog 0.3333333 0.6666667</code></pre>
+<pre><code>#&gt; # A tibble: 4 × 4
+#&gt; # Groups:   dog [2]
+#&gt;   dog   cat       n     p
+#&gt;   &lt;chr&gt; &lt;chr&gt; &lt;dbl&gt; &lt;dbl&gt;
+#&gt; 1 yes   yes      20 0.25 
+#&gt; 2 yes   no       60 0.75 
+#&gt; 3 no    yes      40 0.333
+#&gt; 4 no    no       80 0.667</code></pre>
 </div>
 </div>
-<p>It makes each <em>row</em> add up to 1. So 0.25 is <span class="math inline">P(\text{cat} \mid \text{dog})</span>.</p>
+<p>It makes <code>sum(n)</code> add up only the students in the same dog group. So the 0.25 in the first row is <span class="math inline">P(\text{cat} \mid \text{dog})</span>. We group by what stands after the bar.</p>
 </div>
 </div>
 <div id="q-7-11" class="frame computing">
@@ -540,20 +551,27 @@ window.Quarto = {
 <a href="#q-7-11">7.11 R</a>
 </div>
 <div class="question">
-<p>And <code>margin = 2</code>?</p>
+<p>And <code>group_by(cat)</code>?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">prop.table</span>(pets, <span class="at">margin =</span> <span class="dv">2</span>), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>pets <span class="sc">|&gt;</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(cat) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">p =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt;         cat no cat
-#&gt; dog    0.33   0.43
-#&gt; no dog 0.67   0.57</code></pre>
+<pre><code>#&gt; # A tibble: 4 × 4
+#&gt; # Groups:   cat [2]
+#&gt;   dog   cat       n     p
+#&gt;   &lt;chr&gt; &lt;chr&gt; &lt;dbl&gt; &lt;dbl&gt;
+#&gt; 1 yes   yes      20 0.333
+#&gt; 2 yes   no       60 0.429
+#&gt; 3 no    yes      40 0.667
+#&gt; 4 no    no       80 0.571</code></pre>
 </div>
 </div>
-<p>Now each <em>column</em> adds up to 1, and 0.33 is <span class="math inline">P(\text{dog} \mid \text{cat})</span>. One number tells R which way the bar points.</p>
+<p>Now cat stands after the bar, and the 0.333 in the first row is <span class="math inline">P(\text{dog} \mid \text{cat})</span>. One word tells R which way the bar points.</p>
 </div>
 </div>
 <div id="q-7-12" class="frame">
@@ -998,11 +1016,13 @@ Together they are <span class="math inline">\frac{42}{90}</span>, about 0.467.</
 <div class="question">
 <p>Draw it.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>n <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">60</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(n, <span class="fu">sapply</span>(n, shared), <span class="at">type =</span> <span class="st">"l"</span>,</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">lwd =</span> <span class="dv">2</span>, <span class="at">xlab =</span> <span class="st">"people"</span>,</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"P(shared birthday)"</span>)</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">abline</span>(<span class="at">h =</span> <span class="fl">0.5</span>, <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">n =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">60</span>,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>       <span class="at">p =</span> <span class="fu">map_dbl</span>(n, shared)) <span class="sc">|&gt;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> n, <span class="at">y =</span> p)) <span class="sc">+</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="fl">0.5</span>,</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">linetype =</span> <span class="st">"dashed"</span>) <span class="sc">+</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"people"</span>, <span class="at">y =</span> <span class="st">"P(shared birthday)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
@@ -1015,7 +1035,7 @@ Together they are <span class="math inline">\frac{42}{90}</span>, about 0.467.</
 </div>
 </div>
 </div>
-<p>The curve crosses the half at 23. <code>sapply</code> asks the same question for each <span class="math inline">n</span>.</p>
+<p>The curve crosses the half at 23. <code>map_dbl</code> asks the same question for each <span class="math inline">n</span>, and collects the answers in a column.</p>
 </div>
 </div>
 </section>
@@ -1107,24 +1127,34 @@ Together they are <span class="math inline">\frac{42}{90}</span>, about 0.467.</
 <div class="question">
 <p>Can the computer be fooled by the kidney stones?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>cured <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">81</span>, <span class="at">B =</span> <span class="dv">234</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>small <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">87</span>, <span class="at">B =</span> <span class="dv">270</span>)</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>cured2 <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">192</span>, <span class="at">B =</span> <span class="dv">55</span>)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>large <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">A =</span> <span class="dv">263</span>, <span class="at">B =</span> <span class="dv">80</span>)</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(cured <span class="sc">/</span> small, <span class="dv">2</span>)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(cured2 <span class="sc">/</span> large, <span class="dv">2</span>)</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>((cured <span class="sc">+</span> cured2) <span class="sc">/</span> (small <span class="sc">+</span> large), <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>stones <span class="ot">&lt;-</span> <span class="fu">tribble</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>treatment, <span class="sc">~</span>size,   <span class="sc">~</span>cured, <span class="sc">~</span>total,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"A"</span>,        <span class="st">"small"</span>,     <span class="dv">81</span>,     <span class="dv">87</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"B"</span>,        <span class="st">"small"</span>,    <span class="dv">234</span>,    <span class="dv">270</span>,</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"A"</span>,        <span class="st">"large"</span>,    <span class="dv">192</span>,    <span class="dv">263</span>,</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"B"</span>,        <span class="st">"large"</span>,     <span class="dv">55</span>,     <span class="dv">80</span>)</span>
+<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>stones <span class="sc">|&gt;</span></span>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rate =</span> cured <span class="sc">/</span> total)</span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>stones <span class="sc">|&gt;</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(treatment) <span class="sc">|&gt;</span></span>
+<span id="cb10-11"><a href="#cb10-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">rate =</span> <span class="fu">sum</span>(cured) <span class="sc">/</span> <span class="fu">sum</span>(total))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt;    A    B 
-#&gt; 0.93 0.87 
-#&gt;    A    B 
-#&gt; 0.73 0.69 
-#&gt;    A    B 
-#&gt; 0.78 0.83</code></pre>
+<pre><code>#&gt; # A tibble: 4 × 5
+#&gt;   treatment size  cured total  rate
+#&gt;   &lt;chr&gt;     &lt;chr&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+#&gt; 1 A         small    81    87 0.931
+#&gt; 2 B         small   234   270 0.867
+#&gt; 3 A         large   192   263 0.730
+#&gt; 4 B         large    55    80 0.688
+#&gt; # A tibble: 2 × 2
+#&gt;   treatment  rate
+#&gt;   &lt;chr&gt;     &lt;dbl&gt;
+#&gt; 1 A         0.78 
+#&gt; 2 B         0.826</code></pre>
 </div>
 </div>
 <p>It reports that A wins twice, and then that B wins overall. The arithmetic is right each time. Only we can ask who got the hard cases.</p>

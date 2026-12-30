@@ -864,17 +864,23 @@ A category has a mode, but nothing to share out.</p>
 <div class="question">
 <p>Is there an R command for the mode?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>flavour <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"bran"</span>, <span class="st">"carrot"</span>, <span class="st">"bran"</span>,</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>             <span class="st">"bran"</span>, <span class="st">"lemon"</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sort</span>(<span class="fu">table</span>(flavour), <span class="at">decreasing =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>muffins <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">flavour =</span> <span class="fu">c</span>(<span class="st">"bran"</span>, <span class="st">"carrot"</span>, <span class="st">"bran"</span>,</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>              <span class="st">"bran"</span>, <span class="st">"lemon"</span>))</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>muffins <span class="sc">|&gt;</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(flavour, <span class="at">sort =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; flavour
-#&gt;   bran carrot  lemon 
-#&gt;      3      1      1</code></pre>
+<pre><code>#&gt; # A tibble: 3 × 2
+#&gt;   flavour     n
+#&gt;   &lt;chr&gt;   &lt;int&gt;
+#&gt; 1 bran        3
+#&gt; 2 carrot      1
+#&gt; 3 lemon       1</code></pre>
 </div>
 </div>
 <p>Not for this kind of mode. But we can count, sort, and read off the first one. Beware: R has a command called <code>mode</code>, and it does something else.</p>

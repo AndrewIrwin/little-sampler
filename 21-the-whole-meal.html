@@ -568,28 +568,31 @@ window.Quarto = {
 <div class="question">
 <p>You have the R names for your tools as well. Can you match them to the errands?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>tools <span class="ot">&lt;-</span> <span class="fu">c</span>(</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"one mean"</span>          <span class="ot">=</span> <span class="st">"t.test(x, mu = 25)"</span>,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"two means"</span>         <span class="ot">=</span> <span class="st">"t.test(y ~ group)"</span>,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pairs"</span>             <span class="ot">=</span> <span class="st">"t.test(new - old)"</span>,</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"one proportion"</span>    <span class="ot">=</span> <span class="st">"prop.test(k, n)"</span>,</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"counts or a table"</span> <span class="ot">=</span> <span class="st">"chisq.test(counts)"</span>,</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"several means"</span>     <span class="ot">=</span> <span class="st">"aov(y ~ group)"</span>,</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"a line"</span>            <span class="ot">=</span> <span class="st">"lm(y ~ x)"</span>)</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">as.matrix</span>(tools)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tribble</span>(</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>  <span class="sc">~</span>errand,             <span class="sc">~</span>tool,</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"one mean"</span>,          <span class="st">"t.test(x, mu = 25)"</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"two means"</span>,         <span class="st">"t.test(y ~ group)"</span>,</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"pairs"</span>,             <span class="st">"t.test(new - old)"</span>,</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"one proportion"</span>,    <span class="st">"prop.test(k, n)"</span>,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"counts or a table"</span>, <span class="st">"chisq.test(counts)"</span>,</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="st">"several means"</span>,     <span class="st">"aov(y ~ group)"</span>,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="st">"a line"</span>,            <span class="st">"lm(y ~ x)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt;                   [,1]                
-#&gt; one mean          "t.test(x, mu = 25)"
-#&gt; two means         "t.test(y ~ group)" 
-#&gt; pairs             "t.test(new - old)" 
-#&gt; one proportion    "prop.test(k, n)"   
-#&gt; counts or a table "chisq.test(counts)"
-#&gt; several means     "aov(y ~ group)"    
-#&gt; a line            "lm(y ~ x)"</code></pre>
+<pre><code>#&gt; # A tibble: 7 × 2
+#&gt;   errand            tool              
+#&gt;   &lt;chr&gt;             &lt;chr&gt;             
+#&gt; 1 one mean          t.test(x, mu = 25)
+#&gt; 2 two means         t.test(y ~ group) 
+#&gt; 3 pairs             t.test(new - old) 
+#&gt; 4 one proportion    prop.test(k, n)   
+#&gt; 5 counts or a table chisq.test(counts)
+#&gt; 6 several means     aov(y ~ group)    
+#&gt; 7 a line            lm(y ~ x)</code></pre>
 </div>
 </div>
 <p>I can, and each errand takes only one line.</p>
@@ -795,16 +798,18 @@ window.Quarto = {
 <div class="question">
 <p>How would you be honest about your computing?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>R.version.string</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>R.version.string</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">packageVersion</span>(<span class="st">"tidyverse"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] "R version 4.6.2 (2026-10-29)"</code></pre>
+<pre><code>#&gt; [1] "R version 4.6.2 (2026-10-29)"
+#&gt; [1] '2.0.0'</code></pre>
 </div>
 </div>
-<p>I would keep the program that did the work, write down the version, set the seed, and give all of it to anybody who asks. Then they can cook the same dish.</p>
+<p>I would keep the program that did the work, write down the versions of R and of its packages, set the seed, and give all of it to anybody who asks. Then they can cook the same dish.</p>
 </div>
 </div>
 <div id="q-21-33" class="frame">

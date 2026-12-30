@@ -453,12 +453,14 @@ window.Quarto = {
 <a href="#q-4-6">4.6 R</a>
 </div>
 <div class="question">
-<p>Can R make a dot plot?</p>
+<p>Can R make a dot plot? <code>ggplot</code> starts the picture, <code>aes</code> puts raisins across the bottom, and each <code>+</code> adds something.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stripchart</span>(<span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>),</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">method =</span> <span class="st">"stack"</span>, <span class="at">pch =</span> <span class="dv">19</span>,</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>           <span class="at">at =</span> <span class="dv">0</span>, <span class="at">offset =</span> <span class="dv">1</span>,</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>           <span class="at">col =</span> <span class="st">"#d81e5b"</span>, <span class="at">xlab =</span> <span class="st">"raisins"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">raisins =</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">8</span>, <span class="dv">8</span>, <span class="dv">8</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> raisins)) <span class="sc">+</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_dotplot</span>(<span class="at">binwidth =</span> <span class="fl">0.25</span>,</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>               <span class="at">fill =</span> <span class="st">"#d81e5b"</span>) <span class="sc">+</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="cn">NULL</span>, <span class="at">breaks =</span> <span class="cn">NULL</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
@@ -471,7 +473,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Yes, and there are the two heaps, with nothing at the mean of 6.</p>
+<p>Yes, and there are the two heaps, with nothing at the mean of 6. The last line only takes away the numbers up the side, which a dot plot does not need.</p>
 </div>
 </div>
 <div id="q-4-7" class="frame">
@@ -571,9 +573,14 @@ window.Quarto = {
 <p>We have no 200 muffins, so let us have R invent some. What does this say?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">4</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>w <span class="ot">&lt;-</span> <span class="fu">rnorm</span>(<span class="dv">200</span>, <span class="at">mean =</span> <span class="dv">100</span>, <span class="at">sd =</span> <span class="dv">7</span>)</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(w, <span class="at">col =</span> <span class="st">"#d81e5b"</span>, <span class="at">border =</span> <span class="st">"white"</span>,</span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">""</span>, <span class="at">xlab =</span> <span class="st">"weight (g)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>muffins <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight =</span> <span class="fu">rnorm</span>(<span class="dv">200</span>, <span class="at">mean =</span> <span class="dv">100</span>, <span class="at">sd =</span> <span class="dv">7</span>))</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>muffins <span class="sc">|&gt;</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> weight)) <span class="sc">+</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">binwidth =</span> <span class="dv">5</span>, <span class="at">boundary =</span> <span class="dv">100</span>,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>                 <span class="at">fill =</span> <span class="st">"#d81e5b"</span>,</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>                 <span class="at">colour =</span> <span class="st">"white"</span>) <span class="sc">+</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"weight (g)"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
@@ -586,7 +593,7 @@ window.Quarto = {
 </div>
 </div>
 </div>
-<p>Two hundred invented weights near 100 grams. <code>set.seed</code> makes sure that you and I invent the same ones.</p>
+<p>Two hundred invented weights near 100 grams, in bins 5 grams wide. <code>set.seed</code> makes sure that you and I invent the same ones.</p>
 </div>
 </div>
 <div id="q-4-16" class="frame computing">
@@ -596,12 +603,11 @@ window.Quarto = {
 <div class="question">
 <p>What if we ask for 3 bins, or for 80?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(w, <span class="at">breaks =</span> <span class="dv">3</span>, <span class="at">main =</span> <span class="st">"too few"</span>,</span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"#d81e5b"</span>, <span class="at">xlab =</span> <span class="st">"g"</span>)</span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">hist</span>(w, <span class="at">breaks =</span> <span class="dv">80</span>, <span class="at">main =</span> <span class="st">"too many"</span>,</span>
-<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>     <span class="at">col =</span> <span class="st">"#d81e5b"</span>, <span class="at">border =</span> <span class="st">"#d81e5b"</span>,</span>
-<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">"g"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>picture <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(muffins, <span class="fu">aes</span>(<span class="at">x =</span> weight))</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>picture <span class="sc">+</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">3</span>, <span class="at">fill =</span> <span class="st">"#d81e5b"</span>)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>picture <span class="sc">+</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_histogram</span>(<span class="at">bins =</span> <span class="dv">80</span>, <span class="at">fill =</span> <span class="st">"#d81e5b"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
@@ -613,8 +619,15 @@ window.Quarto = {
 </figure>
 </div>
 </div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="04-draw-it-first_files/figure-html/unnamed-chunk-3-2.svg" class="img-fluid figure-img" alt="The same weights in a histogram with a few wide bins and in one with many narrow bins." width="480"></p>
+</figure>
 </div>
-<p>One is a block and the other is a lawn. R takes <code>breaks</code> as a hint and chooses round numbers near it.</p>
+</div>
+</div>
+<p>One is a block and the other is a lawn. We may give the start of a picture a name, and then add different things to it.</p>
 </div>
 </div>
 <div id="q-4-17" class="frame">
@@ -739,20 +752,24 @@ window.Quarto = {
 <p>Make a right-skewed heap, and compare its mean with its median.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">4</span>)</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>income <span class="ot">&lt;-</span> <span class="fu">rlnorm</span>(<span class="dv">1000</span>, <span class="at">meanlog =</span> <span class="fl">3.7</span>,</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">sdlog =</span> <span class="fl">0.8</span>)</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">c</span>(<span class="at">mean =</span> <span class="fu">mean</span>(income),</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">median =</span> <span class="fu">median</span>(income))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>people <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">income =</span> <span class="fu">rlnorm</span>(<span class="dv">1000</span>, <span class="at">meanlog =</span> <span class="fl">3.7</span>,</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                  <span class="at">sdlog =</span> <span class="fl">0.8</span>))</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>people <span class="sc">|&gt;</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean =</span> <span class="fu">mean</span>(income),</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>            <span class="at">median =</span> <span class="fu">median</span>(income))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt;     mean   median 
-#&gt; 53.03019 39.18011</code></pre>
+<pre><code>#&gt; # A tibble: 1 × 2
+#&gt;    mean median
+#&gt;   &lt;dbl&gt;  &lt;dbl&gt;
+#&gt; 1  53.0   39.2</code></pre>
 </div>
 </div>
-<p>The tail pulls the mean above the median, just as we said.</p>
+<p><code>summarise</code> boils the whole table down to one row. The tail pulls the mean above the median, just as we said.</p>
 </div>
 </div>
 <div id="q-4-28" class="frame">
@@ -899,22 +916,38 @@ window.Quarto = {
 <a href="#q-4-40">4.40 R</a>
 </div>
 <div class="question">
-<p>With <code>freq = FALSE</code> the histogram shows density. How can we check that the total area is 1?</p>
+<p>Make the density yourself, for bins 5 grams wide. How can we check that the total area is 1?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>h <span class="ot">&lt;-</span> <span class="fu">hist</span>(w, <span class="at">plot =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>h<span class="sc">$</span>density</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(h<span class="sc">$</span>density <span class="sc">*</span> <span class="fu">diff</span>(h<span class="sc">$</span>breaks))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>bars <span class="ot">&lt;-</span> muffins <span class="sc">|&gt;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">count</span>(<span class="at">bin =</span> <span class="fu">cut_width</span>(weight, <span class="dv">5</span>,</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>                        <span class="at">boundary =</span> <span class="dv">100</span>)) <span class="sc">|&gt;</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">proportion =</span> n <span class="sc">/</span> <span class="fu">sum</span>(n),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>         <span class="at">density =</span> proportion <span class="sc">/</span> <span class="dv">5</span>)</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>bars</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>bars <span class="sc">|&gt;</span> <span class="fu">summarise</span>(<span class="at">area =</span> <span class="fu">sum</span>(density <span class="sc">*</span> <span class="dv">5</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt; [1] 0.002 0.011 0.036 0.055 0.046 0.034 0.015
-#&gt; [8] 0.001
-#&gt; [1] 1</code></pre>
+<pre><code>#&gt; # A tibble: 8 × 4
+#&gt;   bin           n proportion density
+#&gt;   &lt;fct&gt;     &lt;int&gt;      &lt;dbl&gt;   &lt;dbl&gt;
+#&gt; 1 [80,85]       2      0.01    0.002
+#&gt; 2 (85,90]      11      0.055   0.011
+#&gt; 3 (90,95]      36      0.18    0.036
+#&gt; 4 (95,100]     55      0.275   0.055
+#&gt; 5 (100,105]    46      0.23    0.046
+#&gt; 6 (105,110]    34      0.17    0.034
+#&gt; 7 (110,115]    15      0.075   0.015
+#&gt; 8 (115,120]     1      0.005   0.001
+#&gt; # A tibble: 1 × 1
+#&gt;    area
+#&gt;   &lt;dbl&gt;
+#&gt; 1     1</code></pre>
 </div>
 </div>
-<p>Multiply each height by its width, which is what <code>diff</code> finds, and add. It is 1.</p>
+<p><code>cut_width</code> puts each muffin into its bin. The density is the proportion divided by the width. Multiply each height by its width again, and add. It is 1.</p>
 </div>
 </div>
 <div id="q-4-41" class="frame">
@@ -1039,14 +1072,15 @@ The sum of thin bars turned into an integral, as sums of thin bars do.</p>
 <p>How do we draw boxes side by side?</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">4</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>d <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>batch <span class="ot">&lt;-</span> <span class="fu">tibble</span>(</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">flavour =</span> <span class="fu">rep</span>(<span class="fu">c</span>(<span class="st">"bran"</span>, <span class="st">"carrot"</span>, <span class="st">"lemon"</span>),</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>                <span class="at">each =</span> <span class="dv">30</span>),</span>
 <span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">weight =</span> <span class="fu">rnorm</span>(<span class="dv">90</span>, <span class="at">mean =</span> <span class="fu">rep</span>(</span>
 <span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>             <span class="fu">c</span>(<span class="dv">90</span>, <span class="dv">107</span>, <span class="dv">96</span>), <span class="at">each =</span> <span class="dv">30</span>),</span>
 <span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>             <span class="at">sd =</span> <span class="dv">6</span>))</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a><span class="fu">boxplot</span>(weight <span class="sc">~</span> flavour, <span class="at">data =</span> d,</span>
-<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="st">"#f6b3c8"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>batch <span class="sc">|&gt;</span></span>
+<span id="cb10-9"><a href="#cb10-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> flavour, <span class="at">y =</span> weight)) <span class="sc">+</span></span>
+<span id="cb10-10"><a href="#cb10-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_boxplot</span>(<span class="at">fill =</span> <span class="st">"#f6b3c8"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
@@ -1059,7 +1093,7 @@ The sum of thin bars turned into an integral, as sums of thin bars do.</p>
 </div>
 </div>
 </div>
-<p>Read the <code>~</code> as “by”: weight by flavour. We shall meet it again when we draw lines.</p>
+<p>Flavour goes across, weight goes up, and <code>geom_boxplot</code> draws one box for each flavour.</p>
 </div>
 </div>
 <div id="q-4-52" class="frame">

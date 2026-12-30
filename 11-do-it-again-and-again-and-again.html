@@ -1156,21 +1156,25 @@ The answer had itself inside it!</p>
 <div class="question">
 <p>Compare the thousand crumbs with the Poisson.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">6</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">rbind</span>(</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">crumbs  =</span> <span class="fu">dbinom</span>(k, <span class="dv">1000</span>, <span class="fl">0.003</span>),</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">poisson =</span> <span class="fu">dpois</span>(k, <span class="dv">3</span>)), <span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(tidyverse)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tibble</span>(<span class="at">k =</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">6</span>,</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>       <span class="at">crumbs =</span> <span class="fu">dbinom</span>(k, <span class="dv">1000</span>, <span class="fl">0.003</span>),</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>       <span class="at">poisson =</span> <span class="fu">dpois</span>(k, <span class="dv">3</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
 <div class="cell">
 <div class="cell-output cell-output-stdout">
-<pre><code>#&gt;           [,1]   [,2]   [,3]   [,4]   [,5]
-#&gt; crumbs  0.0496 0.1491 0.2242 0.2244 0.1683
-#&gt; poisson 0.0498 0.1494 0.2240 0.2240 0.1680
-#&gt;           [,6]   [,7]
-#&gt; crumbs  0.1009 0.0503
-#&gt; poisson 0.1008 0.0504</code></pre>
+<pre><code>#&gt; # A tibble: 7 × 3
+#&gt;       k crumbs poisson
+#&gt;   &lt;int&gt;  &lt;dbl&gt;   &lt;dbl&gt;
+#&gt; 1     0 0.0496  0.0498
+#&gt; 2     1 0.149   0.149 
+#&gt; 3     2 0.224   0.224 
+#&gt; 4     3 0.224   0.224 
+#&gt; 5     4 0.168   0.168 
+#&gt; 6     5 0.101   0.101 
+#&gt; 7     6 0.0503  0.0504</code></pre>
 </div>
 </div>
 <p>They agree to the third decimal or nearly so. The Poisson needs only one number, the mean.</p>
