@@ -4,7 +4,7 @@ An introduction to statistics and probability for first-year university students
 
 The book is at <https://andrewirwin.github.io/little-sampler/>.
 
-It has 21 chapters. Each begins with what you need to know and ends with what you have learned. Buttons at the top of each chapter hide or show the answers, the optional calculus questions (∫), and the optional computing examples in R.
+It has 21 chapters. Each begins with what you need to know and ends with what you have learned. Answers start hidden, and a small button shows each one. Buttons at the top of each chapter hide or show all the answers, the optional calculus questions (∫), and the optional computing examples in R.
 
 The text was drafted with Claude, an AI model made by Anthropic.
 

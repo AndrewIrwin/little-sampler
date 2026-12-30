@@ -1,8 +1,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
 <script>
-// Apply the reader's saved choices before the page is drawn.
+// Apply the reader's saved choices before the page is drawn. Answers start hidden.
+document.documentElement.classList.add("hide-answers");
 for (const k of ["answers", "calculus", "computing"]) {
-  try { if (localStorage.getItem("sampler-hide-" + k) === "1") document.documentElement.classList.add("hide-" + k); } catch {}
+  try {
+    const saved = localStorage.getItem("sampler-hide-" + k);
+    if (saved) document.documentElement.classList.toggle("hide-" + k, saved === "1");
+  } catch {}
 }
 </script>

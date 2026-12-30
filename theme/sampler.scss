@@ -76,15 +76,14 @@ h2 { font-size: 1.45rem; border-bottom: 0; margin-top: 2.6rem; }
 
 // The three buttons
 .hide-calculus .calculus, .hide-computing .computing { display: none; }
-.hide-answers .answer:not(.shown) {
-  position: relative; min-height: 44px; cursor: pointer;
-  border: 1.5px dashed $soft; border-radius: 8px;
-  > * { visibility: hidden; }
-  &::before {
-    content: "Show the answer"; position: absolute; inset: 0;
-    display: grid; place-items: center; color: $soft; font-size: .9rem;
-  }
+.hide-answers .answer:not(.shown) > :not(.reveal) { display: none; }
+.reveal {
+  display: none; place-items: center; width: 40px; height: 40px; padding: 0; margin: 0; cursor: pointer;
+  color: $raspberry; background: $body-bg; border: 1.5px solid $raspberry; border-radius: 50%;
+  &:hover { background: $raspberry; color: #fff; }
 }
+.hide-answers .answer:not(.shown) > .reveal { display: grid; }
+.answer:focus { outline: none; }
 :focus-visible { outline: 3px solid $raspberry; outline-offset: 2px; }
 
 .cover { background: $lemon; padding: 24px 24px 8px; margin-bottom: 1.5rem; img { width: 100%; } p { margin: 0; } }
@@ -100,4 +99,4 @@ h2 { font-size: 1.45rem; border-bottom: 0; margin-top: 2.6rem; }
   .show-hide { top: 44px; }
   #quarto-header.headroom--unpinned ~ #quarto-content .show-hide { top: 0; }
 }
-@media print { .show-hide { display: none; } .frame, .law { break-inside: avoid; } }
+@media print { .show-hide, .frame .answer > .reveal { display: none !important; } .frame, .law { break-inside: avoid; } }
