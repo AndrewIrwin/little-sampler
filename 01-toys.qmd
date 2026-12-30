@@ -284,15 +284,7 @@ No. I found the row, I found the column, and I looked.
 :::
 
 ::: {.frame}
-That is most of statistics.
-
----
-
-Then I am most of the way there.
-:::
-
-::: {.frame}
-Not quite. Suppose instead we ask 200 students how many muffins they ate this week. What is one case?
+Suppose instead we ask 200 students how many muffins they ate this week. What is one case?
 
 ---
 
