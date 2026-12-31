@@ -641,3 +641,88 @@ Aristotle was married. He could have asked.
 ## What you have learned {.unnumbered}
 
 We have a sample and want to know about a population. A *statistic*, such as $\bar{x}$, is what we compute from the sample, and a *parameter*, such as $\mu$, is what we want to know. Random sampling gives every group the same chance and has no favourite direction to miss in, while a biased method stays wrong however large the sample. Watching people can reveal that two things go together, but confounders may be responsible. Assigning treatments by chance balances the confounders, even the ones nobody thought of. Random sampling lets us speak of everyone, and random assignment lets us speak of causes.
+
+## Exercises {.unnumbered}
+
+::: exercise
+A city has 300,000 adults. A newspaper picks 1200 of them at random and asks whether they support a new stadium. It finds that 54% do.
+
+(a) What are the population and the sample?
+(b) What is the parameter, and do we know it?
+(c) What is the statistic, and do we know it?
+:::
+
+::: exercise
+Name the method used to choose each sample: simple random, stratified, cluster, or voluntary response.
+
+(a) A university puts all of its students' names in a computer, which picks 200.
+(b) A radio station invites listeners to telephone with their opinions.
+(c) A school board picks 6 of its 80 schools at random, and tests every pupil in those 6.
+(d) A company picks 30 people at random from each of its five offices.
+:::
+
+::: exercise
+In each case say why the method is biased, and in which direction the answer will probably be wrong.
+
+(a) To find the mean number of hours that adults work, an interviewer telephones homes on weekday mornings.
+(b) To find the proportion of customers who are unhappy, a shop leaves comment cards by the door.
+(c) To find the mean number of children in families that have children, a teacher asks each pupil in a school how many children there are in their family.
+:::
+
+::: exercise
+Rewrite each question so that it does not push people toward an answer.
+
+(a) "Do you agree that our hard-working nurses deserve better pay?"
+(b) "Should the city waste more money on bicycle lanes?"
+:::
+
+::: exercise
+A study follows 20,000 people for ten years, and finds that those who drink a lot of coffee have more heart disease.
+
+(a) Is this an observational study or an experiment?
+(b) Suggest a confounder, and explain how it could produce the result.
+(c) Does the large sample remove the problem?
+:::
+
+::: exercise
+You have 60 tomato plants, and you want to know whether a new fertilizer increases the weight of fruit.
+
+(a) Describe an experiment, and say exactly how you would assign the plants.
+(b) Why not give the fertilizer to the 30 plants nearest to the door, where they are easy to reach?
+(c) What would play the part of a placebo?
+:::
+
+::: exercise
+In 1936 a magazine, the *Literary Digest*, sent out about 10 million ballots to people whose names came mostly from lists of telephone and car owners. About 2.4 million were returned, and they predicted that Landon would easily beat Roosevelt. Roosevelt won with more than 60% of the vote.
+
+(a) Name two sources of bias.
+(b) Why did 2.4 million replies not help?
+:::
+
+::: exercise
+A company tests a new pill for headaches. It gives the pill to 100 volunteers, and 70 of them feel better within two hours.
+
+(a) Why does this not show that the pill works?
+(b) Describe a better design. Use the words *control*, *random*, *placebo*, and *double-blind*.
+:::
+
+::: exercise
+Say what each study allows us to conclude, about whom, and whether about causes.
+
+(a) From a list of all the students at a university, 500 are chosen at random. Those who sleep more have better grades.
+(b) Eighty volunteers from a psychology class are assigned at random to sleep 6 hours or 8 hours for a week. The second group does better on a memory test.
+:::
+
+::: exercise
+A university has 600 undergraduates, 300 graduate students, and 100 staff in one faculty. You want a stratified sample of 50 people that matches these proportions. How many should come from each group? When would you want to take more from a small group than this?
+:::
+
+::: {.exercise .computing}
+Treat the 32 cars in `mtcars` as a whole population, and `mpg` (miles per gallon) as the variable.
+
+(a) Find the population mean $\mu$.
+(b) Take 1000 simple random samples of 8 cars, and find the mean of each. Where is the centre of those 1000 means?
+(c) Now sample only from cars with 4 cylinders. What happens?
+:::
+
+<!-- end of exercises -->

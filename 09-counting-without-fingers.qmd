@@ -566,3 +566,87 @@ Put the kettle on.
 ## What you have learned {.unnumbered}
 
 When one choice follows another, multiply the numbers of choices. There are $n!$ orders for $n$ things. If order does not matter, count as if it did and then divide by the orders you counted for nothing, which gives $\binom{n}{k}$, the number of ways to choose $k$ from $n$. Pascal's triangle builds these numbers by addition alone. With them we can find the probability of 3 heads in 5 flips, and the probability that a lady who is only guessing sorts eight cups of tea correctly.
+
+## Exercises {.unnumbered}
+
+::: exercise
+A restaurant offers 4 starters, 6 main courses, and 3 desserts.
+
+(a) How many different meals of three courses are there?
+(b) How many are there if you may leave out the dessert?
+:::
+
+::: exercise
+A code is made of three letters followed by three digits, such as KTB407.
+
+(a) How many codes are there?
+(b) How many have no letter and no digit repeated?
+(c) A code is made at random. Find the probability that nothing is repeated.
+:::
+
+::: exercise
+Six different books stand on a shelf.
+
+(a) In how many orders can they stand?
+(b) In how many orders are the two cookbooks side by side?
+(c) The books are put on the shelf at random. Find the probability that the cookbooks are side by side.
+:::
+
+::: exercise
+Eight runners enter a race.
+
+(a) In how many ways can the first, second, and third places be filled?
+(b) Three of the eight will be chosen to train together. In how many ways?
+(c) Explain why one answer is six times the other.
+:::
+
+::: exercise
+A committee of 4 is chosen at random from 6 biologists and 5 chemists. Find the probability that it has
+
+(a) exactly two biologists and two chemists
+(b) no chemists
+(c) at least one chemist.
+:::
+
+::: exercise
+How many different "words", with or without meaning, can be made with all the letters of BANANA?
+:::
+
+::: exercise
+A fair coin is flipped 8 times.
+
+(a) Find the probability of exactly 4 heads.
+(b) Find the probability of 3, 4, or 5 heads.
+(c) Is a result of half heads more likely with 8 flips or with 2?
+:::
+
+::: exercise
+(a) Write down the row of Pascal's triangle for $n = 6$.
+(b) Find the sum of the row, and explain it by thinking about coins.
+(c) Explain without a formula why $\binom{n}{k} = \binom{n}{n-k}$.
+:::
+
+::: exercise
+In a lottery, 6 numbers are drawn from 1 to 49. A ticket has 6 numbers on it.
+
+(a) How many different draws are there?
+(b) Find the probability that a ticket matches exactly 3 of the numbers drawn.
+:::
+
+::: exercise
+A friend claims to be able to tell expensive coffee from cheap coffee. You pour 6 cups, 3 of each, in random order. Your friend knows that there are 3 of each.
+
+(a) If your friend is only guessing, what is the probability of getting all six right?
+(b) Your friend gets all six right. Are you convinced? Compare this with the eight cups of tea in the chapter.
+(c) How could you make the test more convincing?
+:::
+
+::: {.exercise .computing}
+Five cards are dealt from a well-shuffled deck of 52.
+
+(a) Use `choose` to find the probability of a flush, which is five cards of the same suit.
+(b) Find the probability of exactly one ace.
+(c) Check (b) by dealing 100,000 hands.
+:::
+
+<!-- end of exercises -->

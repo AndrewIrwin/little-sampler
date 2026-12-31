@@ -83,6 +83,19 @@ h2 { font-size: 1.45rem; border-bottom: 0; margin-top: 2.6rem; }
 }
 @media (max-width: 700px) { .entry { grid-template-columns: minmax(0, 1fr); } }
 
+// Exercises at the end of a chapter
+@counter-style parts { system: extends lower-alpha; prefix: "("; suffix: ") "; }
+.exercise {
+  max-width: 720px; margin: 0 -12px; padding: 14px 12px 6px; border-top: 1px solid $rule; border-radius: 6px;
+  scroll-margin-top: 80px;
+  > .num { margin-bottom: 4px; a { color: $raspberry; font-weight: 700; text-decoration: none; } }
+  p { margin-bottom: .5rem; }
+  ol[type="a"] { list-style-type: parts; padding-left: 2.2em; margin-bottom: .5rem; }
+  table { width: auto; max-width: 100%; font-size: .9em; th, td { padding: 4px 14px 4px 0; } }
+}
+.exercise.calculus { background: $butter; }
+.exercise.computing { background: $mint; }
+
 // The three buttons
 .hide-calculus .calculus, .hide-computing .computing { display: none; }
 .hide-answers .answer:not(.shown) > :not(.reveal) { display: none; }

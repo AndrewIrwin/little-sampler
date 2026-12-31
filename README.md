@@ -4,7 +4,7 @@ An introduction to statistics and probability for first-year university students
 
 The book is at <https://andrewirwin.github.io/little-sampler/>.
 
-It has 21 chapters. Each begins with what you need to know and ends with what you have learned. Answers start hidden, and a small button shows each one. Buttons at the top of each chapter hide or show all the answers, the optional calculus questions (∫), and the optional computing examples in R.
+It has 21 chapters. Each begins with what you need to know and ends with what you have learned and a set of exercises. Answers start hidden, and a small button shows each one. Buttons at the top of each chapter hide or show all the answers, the optional calculus questions (∫), and the optional computing examples in R.
 
 The text was drafted with Claude, an AI model made by Anthropic.
 
@@ -34,7 +34,7 @@ What is the mean of (2 4 9)?
 :::
 ```
 
-Use `::: {.frame .calculus}` or `::: {.frame .computing}` for the optional questions. The numbers are added by `theme/frames.lua`, so questions can be added, moved, or removed freely. A boxed law is written `::: {.law title="The Law of the Spoon"}`, and is also listed in `laws.qmd`.
+Use `::: {.frame .calculus}` or `::: {.frame .computing}` for the optional questions. The numbers are added by `theme/frames.lua`, so questions can be added, moved, or removed freely. An exercise is written `::: exercise`, or `::: {.exercise .computing}` and so on. A boxed law is written `::: {.law title="The Law of the Spoon"}`, and is also listed in `laws.qmd`.
 
 `theme/sampler.scss` holds the colours and layout, and `theme/buttons.html` the buttons. [KaTeX](https://katex.org) is included in `katex/` under its own MIT license.
 

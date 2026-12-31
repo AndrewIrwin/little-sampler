@@ -10,7 +10,7 @@ The manner is borrowed, with affection, from Daniel P. Friedman's *The Little LI
 
 ## What you need to know {.unnumbered}
 
-You need arithmetic with fractions, decimals, percentages, and negative numbers, a little algebra, and a calculator with a square root on it. You should be able to read a point off a graph. You do *not* need calculus, and you do not need to have met statistics or probability before. Each chapter begins with a paragraph that says what it leans on, and ends with one that says what you have learned. If you are taking a course, the [preface](preface.qmd) lists the conventional name of every topic and the chapter where you will find it.
+You need arithmetic with fractions, decimals, percentages, and negative numbers, a little algebra, and a calculator with a square root on it. You should be able to read a point off a graph. You do *not* need calculus, and you do not need to have met statistics or probability before. Each chapter begins with a paragraph that says what it leans on, and ends with one that says what you have learned, followed by exercises. If you are taking a course, the [preface](preface.qmd) lists the conventional name of every topic and the chapter where you will find it.
 
 ## Three buttons {.unnumbered}
 
@@ -26,7 +26,7 @@ R is free, from [r-project.org](https://www.r-project.org), and many people use 
 
 ## What is real {.unnumbered}
 
-The muffins, loaves, students, and runners are made up, and so are their numbers. The kidney stones, the tea, and Aristotle are real. The text was drafted with Claude, an AI model made by Anthropic.
+The muffins, loaves, students, and runners are made up, and so are their numbers. The kidney stones, the tea, and Aristotle are real, and so are the data sets that come with R. The text was drafted with Claude, an AI model made by Anthropic.
 
 Do not read more than one chapter at a sitting. When the book tells you to eat something, use your judgment.
 

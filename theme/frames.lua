@@ -1,6 +1,7 @@
 -- Turns each `::: frame` block into a numbered question and answer.
 -- Inside the block, a horizontal rule (---) separates the two.
 -- Add .calculus or .computing to mark the optional ones.
+-- Turns each `::: exercise` block into a numbered exercise.
 
 local n = 0
 
@@ -74,6 +75,20 @@ local function frame(div)
   return div
 end
 
+local m = 0
+local function exercise(div)
+  m = m + 1
+  local ch = chapter()
+  local id = ch and (ch .. "." .. m) or tostring(m)
+  local mark = ""
+  if div.classes:includes("calculus") then mark = " ∫" end
+  if div.classes:includes("computing") then mark = " R" end
+  div.identifier = "ex-" .. id:gsub("%.", "-")
+  div.content:insert(1, pandoc.Div(
+    pandoc.Plain({ pandoc.Link("Exercise " .. id .. mark, "#" .. div.identifier) }), { class = "num" }))
+  return div
+end
+
 local function law(div)
   local title = div.attributes.title or ""
   div.attributes.title = nil
@@ -87,6 +102,7 @@ return {
     traverse = "topdown",
     Div = function(div)
       if div.classes:includes("frame") then return frame(div), false end
+      if div.classes:includes("exercise") then return exercise(div), false end
       if div.classes:includes("law") then return law(div), false end
     end,
   },

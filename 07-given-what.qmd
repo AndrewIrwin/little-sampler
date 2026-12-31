@@ -588,3 +588,104 @@ If you ate the candies as we went along, the answers are now different.
 ## What you have learned {.unnumbered}
 
 The conditional probability $P(A \mid B)$ asks about $A$ among only those cases where $B$ happened, so $B$ becomes the bottom of the fraction. It is not the same as $P(B \mid A)$. For both to happen we multiply: $P(A \text{ and } B) = P(B) \times P(A \mid B)$. When knowing $B$ tells us nothing about $A$, the two are *independent*, and only then may we multiply $P(A)$ by $P(B)$. In Simpson's paradox a comparison reverses when the cases are split by a hidden third variable, so always ask what else differs between the groups.
+
+## Exercises {.unnumbered}
+
+::: exercise
+A library asked 200 people what they last borrowed.
+
+| | e-book | printed book | total |
+|---|---|---|---|
+| student | 70 | 50 | 120 |
+| not a student | 20 | 60 | 80 |
+| total | 90 | 110 | 200 |
+
+One of the 200 is chosen at random. Find
+
+(a) $P(\text{e-book})$
+(b) $P(\text{e-book} \mid \text{student})$
+(c) $P(\text{student} \mid \text{e-book})$
+(d) $P(\text{student and e-book})$.
+(e) Are "student" and "e-book" independent?
+:::
+
+::: exercise
+Suppose that $P(A) = 0.4$, $P(B) = 0.5$, and $P(A \text{ and } B) = 0.2$.
+
+(a) Find $P(A \mid B)$.
+(b) Are $A$ and $B$ independent?
+(c) Find $P(A \text{ or } B)$.
+:::
+
+::: exercise
+A box holds 5 good batteries and 3 dead ones. You take two without looking. Find the probability that
+
+(a) both are good
+(b) at least one is dead
+(c) exactly one is dead.
+:::
+
+::: exercise
+A machine has three parts that fail independently. In a year they keep working with probabilities 0.95, 0.90, and 0.99.
+
+(a) The machine works only if all three parts work. Find the probability that it works all year.
+(b) A second copy of the weakest part is added, and only one of the two copies has to work. Find the new probability.
+:::
+
+::: exercise
+Events $A$ and $B$ each have probability 0.3. Find $P(A \text{ or } B)$ if
+
+(a) they are disjoint
+(b) they are independent.
+(c) Can they be both disjoint and independent?
+:::
+
+::: exercise
+It rains on 30% of the days in a town. Sam carries an umbrella on 90% of the rainy days and on 20% of the dry days.
+
+(a) Draw a tree with the four possibilities, and find the probability of each.
+(b) On what proportion of days does Sam carry an umbrella?
+:::
+
+::: exercise
+Suppose that people are equally likely to be born in each of the 12 months. Find the probability that at least two people in a group of five were born in the same month.
+:::
+
+::: exercise
+Two surgeons keep records of their operations.
+
+| | easy operations | hard operations |
+|---|---|---|
+| Dr. Ash | 19 of 20 succeed | 56 of 80 succeed |
+| Dr. Birch | 72 of 80 succeed | 12 of 20 succeed |
+
+(a) Find each surgeon's success rate for easy operations and for hard ones.
+(b) Find each surgeon's overall success rate.
+(c) Explain what happened, and say which surgeon you would choose.
+:::
+
+::: exercise
+Suppose that an illness kills one baby in 8500. Two babies in one family died, and an expert told a court that the probability of this was $1/8500 \times 1/8500$, about 1 in 72 million, so the parents must have harmed them.
+
+(a) What did the expert assume when multiplying? Why might it be false?
+(b) Suppose that the number were correct. Is it the probability that the parents are innocent?
+:::
+
+::: exercise
+Which is larger in each pair, or are they equal?
+
+(a) $P(\text{is a dog} \mid \text{is a mammal})$ or $P(\text{is a mammal} \mid \text{is a dog})$
+(b) $P(\text{has a fever} \mid \text{has malaria})$ or $P(\text{has malaria} \mid \text{has a fever})$, in a cold country
+:::
+
+::: {.exercise .computing}
+R has a table called `UCBAdmissions`. It counts the applicants to the six largest departments of a university in 1973, by gender and by whether they were admitted. Begin with
+
+`ucb <- as_tibble(UCBAdmissions)`
+
+(a) Find the proportion admitted for each gender, over all departments. The counts are in the column `n`.
+(b) Find it again for each gender in each department.
+(c) Explain the difference.
+:::
+
+<!-- end of exercises -->

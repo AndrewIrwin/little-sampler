@@ -649,3 +649,102 @@ You have done it again and again. Now rest and rest.
 ## What you have learned {.unnumbered}
 
 Three distributions describe things that happen again and again. The *binomial* counts successes in a fixed number $n$ of independent tries with the same $p$, with mean $np$ and variance $np(1-p)$. The *geometric* counts how many tries it takes until the first success, with mean $1/p$, and it does not remember how long you have waited. The *Poisson* counts events that have many chances to happen, each of them small, and its variance equals its mean. Before using the binomial, check its four conditions.
+
+## Exercises {.unnumbered}
+
+::: exercise
+Does $X$ have a binomial distribution? If so, give $n$ and $p$. If not, say which condition fails.
+
+(a) $X$ is the number of sixes in 10 rolls of a fair die.
+(b) $X$ is the number of rolls of a fair die until the first six.
+(c) $X$ is the number of hearts in 5 cards dealt from a deck of 52.
+(d) $X$ is the number of rainy days next week, if the chance of rain is 30% each day.
+:::
+
+::: exercise
+$X$ has a binomial distribution with $n = 8$ and $p = 0.25$. Find
+
+(a) $P(X = 2)$
+(b) $P(X \ge 1)$
+(c) the mean and the standard deviation.
+:::
+
+::: exercise
+A machine makes parts, and 5% of them are defective, independently of one another. A box holds 20 parts. Find the probability that a box has
+
+(a) no defective parts
+(b) exactly one
+(c) two or more.
+:::
+
+::: exercise
+A test has 12 questions, each with 4 possible answers. A student guesses every answer.
+
+(a) Find the expected number of correct answers and the standard deviation.
+(b) Is a score of 6 or more surprising for a guesser? Use a computer, or add up the binomial probabilities, to find how likely it is.
+:::
+
+::: exercise
+An aircraft has 50 seats. The airline sells 52 tickets, because each passenger, independently, arrives with probability 0.95.
+
+(a) Find the probability that more passengers arrive than there are seats.
+(b) Why might the passengers not be independent?
+:::
+
+::: exercise
+A salesperson makes a sale at each house with probability 0.1, independently.
+
+(a) Find the probability that the first sale is at the fourth house.
+(b) Find the expected number of houses up to and including the first sale.
+(c) Find the probability of no sale at the first 10 houses.
+(d) There has been no sale at 10 houses. How many more houses do you expect it to take?
+:::
+
+::: exercise
+A help desk receives 4 calls an hour on average, and the calls follow a Poisson distribution. Find the probability of
+
+(a) no calls in an hour
+(b) at most 2 calls in an hour
+(c) no calls in half an hour.
+:::
+
+::: exercise
+A mutation occurs in 1 cell out of 2000. A sample has 3000 cells.
+
+(a) Explain why a Poisson distribution is a good approximation, and give its mean.
+(b) Use it to find the probability of at least one mutation in the sample.
+(c) Compare with the exact binomial answer.
+:::
+
+::: exercise
+An ecologist counts the snails in 100 squares of the same size on a beach. The mean count is 3 per square, and the variance is 12.
+
+(a) What would the variance be, roughly, if the counts were Poisson?
+(b) What does the large variance suggest about how the snails are placed?
+:::
+
+::: exercise
+In a game you win with probability 0.3 each time, independently.
+
+(a) Find the probability that you win exactly once in 5 games.
+(b) Find the probability that your first win is in the fifth game.
+(c) Both answers have $0.7^4 \times 0.3$ in them. Why is one of them 5 times the other?
+:::
+
+::: {.exercise .calculus}
+Let $X$ have the Poisson distribution with mean $\lambda$, so that $P(X = k) = e^{-\lambda}\lambda^k/k!$ for $k = 0, 1, 2, \dots$. Use the series $e^\lambda = \sum \lambda^k/k!$ to show that
+
+(a) $E(X) = \lambda$
+(b) $E\left(X(X - 1)\right) = \lambda^2$
+(c) the variance is $\lambda$.
+:::
+
+::: {.exercise .computing}
+Go back to the test of Exercise 11.4.
+
+(a) Draw a bar chart of the distribution of a guesser's score.
+(b) What is the lowest pass mark that a guesser reaches with probability less than 0.01?
+(c) Suppose that the test had 48 questions instead of 12. What proportion of the questions would the pass mark be now?
+:::
+
+<!-- end of exercises -->

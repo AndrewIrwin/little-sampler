@@ -445,3 +445,101 @@ Now go and make some bread.
 ## What you have learned {.unnumbered}
 
 Before choosing a tool, ask what one case is, how the cases were chosen, whether anyone flipped a coin, and what you want to know. Then draw a picture. Nearly every test in this book is what we saw, minus what we supposed, divided by its usual wobble, and nearly every interval is the estimate, give or take a few wobbles. When no formula exists, the *bootstrap* lets the sample stand in for the population. Above all, say what you did, all of what you did, and how sure you are. That is as much as statistics can promise, and it is a good deal.
+
+## Exercises {.unnumbered}
+
+::: exercise
+Choose a method for each question, and say which picture you would draw first.
+
+(a) Do men and women differ in the proportion who are left-handed?
+(b) Does a diet lower blood pressure? 25 people are measured before and after.
+(c) How is the yield of wheat related to the amount of rain?
+(d) Do four brands of battery have the same mean life?
+(e) What is the mean income in a town, to within 500 dollars?
+(f) Is the kind of pet that people have related to where they live (city, suburb, farm)?
+:::
+
+::: exercise
+Read this invented summary.
+
+> We tested 14 students who volunteered for our course on memory. After the course their mean score rose from 61 to 70 (p = 0.04). We also measured mood, sleep, and stress, but these did not change significantly and are not discussed. We conclude that the course improves memory in adults.
+
+Name at least four problems.
+:::
+
+::: exercise
+The data (2 4 9) are a random sample. Here is the bootstrap by hand.
+
+(a) How many samples of 3 can be drawn from these data with replacement, if the order counts?
+(b) In how many of them is the median 2? 4? 9?
+(c) What are the smallest and the largest bootstrap means, and how likely is each?
+(d) Find the bootstrap standard error of the mean, which is the standard deviation of the data (dividing by $n$) over $\sqrt n$.
+:::
+
+::: exercise
+Many methods in this book use the pattern "(estimate − supposed value) / standard error". Write down the estimate, the supposed value, and the standard error for a test of
+
+(a) one mean
+(b) one proportion
+(c) a difference of two independent means
+(d) a slope.
+:::
+
+::: exercise
+A library wants to know whether a text message reminds people to return their books on time. Plan a study. Say
+
+(a) what a case is
+(b) who is in the study, and how they are divided
+(c) what will be measured
+(d) which method you will use
+(e) what you must decide before you look at the data.
+:::
+
+::: exercise
+What is wrong with each sentence? Write a better one.
+
+(a) "The p-value was 0.20, which proves that the drug has no effect."
+(b) "The result was significant (p = 0.04), so there is a 96% chance that the theory is true."
+(c) "The difference was highly significant (p < 0.0001), and therefore very large."
+(d) "The p-value was 0.06, so there was a trend toward significance."
+:::
+
+::: exercise
+A study compared 40 plants in the sun with 40 in the shade, assigned at random. The mean heights were 31.2 cm in the sun and 27.8 cm in the shade. The difference was 3.4 cm, with a standard error of 1.1 cm. Write two or three sentences that report the result to a reader who does not know statistics.
+:::
+
+::: exercise
+A famous study with 20 people found a large effect with p = 0.04. Another team repeats it with 200 people and finds a small effect with p = 0.35.
+
+(a) Which study should you trust more?
+(b) How can small studies that are published show effects that are too large, even if nobody cheats?
+(c) What would help to prevent this?
+:::
+
+::: exercise
+Return to the first chapters. For each number, say what kind of average or spread it is, and what it hides.
+
+(a) "The average person here has 1.7 cars."
+(b) "Half of the houses sold for more than 400,000 dollars."
+(c) "The treatment cuts the risk by 50%."
+:::
+
+::: {.exercise .computing}
+The ozone levels in `airquality` are strongly skewed, so the median is a better summary than the mean.
+
+(a) Find the median, leaving out the missing values.
+(b) Use the bootstrap with 10,000 samples to find a 95% interval for the median.
+(c) What does the bootstrap suppose about the days? Is it true?
+:::
+
+::: {.exercise .computing}
+**A small project.** The data frame `penguins` comes with R from version 4.5 on. It has the species, the island, the sex, the body mass in grams (`body_mass`), and other measurements of 344 penguins.
+
+(a) Say what a case is. Which values are missing?
+(b) Draw the body mass by species and sex.
+(c) Do males and females of the species Adelie differ in mean body mass? Give an interval.
+(d) How is the body mass related to the length of the flippers (`flipper_len`)? Does the answer change if you allow for the species?
+(e) Write a short paragraph about what you found, and how sure you are.
+:::
+
+<!-- end of exercises -->

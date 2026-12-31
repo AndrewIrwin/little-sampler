@@ -751,6 +751,114 @@ Measure two things about five friends. Draw the dots. Eat the leftover soup.
 
 Draw the dots first. *Correlation* $r$, between −1 and 1, says how closely the dots follow a straight line, and nothing about curves or causes. The *least squares* line $\hat{y} = a + bx$ makes the sum of squared residuals as small as possible, passes through the point of means, and has slope $b = r\,s_y/s_x$. The number $r^2$ is the proportion by which the line reduces the squared mistakes. Look at the residuals for patterns, do not follow the line beyond the data, and expect extreme cases to be followed by more ordinary ones.
 
+## Exercises {.unnumbered}
+
+::: exercise
+Five plants were watered for $x$ days and grew $y$ cm.
+
+| $x$ | 1 | 2 | 4 | 5 | 8 |
+|---|---|---|---|---|---|
+| $y$ | 2 | 3 | 6 | 6 | 8 |
+
+(a) Draw a scatterplot.
+(b) Find the correlation $r$.
+(c) Find the least squares line.
+(d) Find the five residuals, and check that they add up to 0.
+(e) What does the line predict for 6 days?
+:::
+
+::: exercise
+For used cars of one model, a line predicts the price in dollars from the age in years: $\hat{y} = 24{,}000 - 1800x$. The data had ages from 1 to 9 years.
+
+(a) What does 1800 mean?
+(b) What does 24,000 mean? Should you trust it?
+(c) Predict the price of a car that is 5 years old. One such car was sold for 16,200 dollars. Find its residual.
+(d) Predict the price of a car that is 15 years old. What is wrong?
+:::
+
+::: exercise
+In a class, the mark in the midterm has mean 70 and standard deviation 10. The mark in the final has mean 65 and standard deviation 12. The correlation is 0.6.
+
+(a) Find the line that predicts the final from the midterm.
+(b) Predict the final mark of a student with 85 in the midterm.
+(c) What proportion of the variation in the final marks does the line explain?
+:::
+
+::: exercise
+True or false? Explain.
+
+(a) If $r = 0$, there is no relation between $x$ and $y$.
+(b) If $r = 0.9$, the slope is 0.9.
+(c) If $x$ is changed from metres to centimetres, $r$ does not change.
+(d) A correlation of −0.8 is stronger than one of 0.5.
+(e) If $r = 1$, all of the dots are on a line.
+:::
+
+::: exercise
+Describe what a plot of the residuals against $x$ would look like in each case, and say whether the line is a good summary.
+
+(a) The relation is straight, with the same spread everywhere.
+(b) The true relation is a curve.
+(c) The relation is straight, but large $x$ have a much larger spread.
+:::
+
+::: exercise
+The students with the ten lowest marks in the first test were sent to a special class. In the second test their mean was 8 marks higher, although the mean of the whole group had not changed.
+
+(a) Give an explanation that has nothing to do with the special class.
+(b) How could you find out whether the class helped?
+:::
+
+::: exercise
+Suggest a likely explanation for each correlation other than "$x$ causes $y$".
+
+(a) Children with bigger feet read better.
+(b) In towns with more fire engines, fires do more damage.
+(c) Patients who take more medicine are more ill.
+:::
+
+::: exercise
+A scatterplot shows 20 dots in a shapeless cloud with $r = 0.05$. One more dot is added, far above and to the right of the others. Now $r = 0.7$.
+
+(a) How can one dot do that?
+(b) What do you do with it?
+:::
+
+::: exercise
+Use the data of Exercise 19.1.
+
+(a) Find the least squares line that predicts $x$ from $y$.
+(b) Turn that line around, so that it has the form $y = \dots$. Is it the same as the first line?
+(c) Multiply the two slopes of the least squares lines. What do you get?
+:::
+
+::: exercise
+Use the data of Exercise 19.1 again.
+
+(a) Find the sum of the squared residuals.
+(b) Find the sum of the squared distances of $y$ from its mean.
+(c) Use them to find $r^2$, and check it with your value of $r$.
+:::
+
+::: {.exercise .calculus}
+A line through the origin has the form $\hat{y} = bx$.
+
+(a) Use calculus to find the $b$ that makes $S(b) = \sum (y - bx)^2$ smallest.
+(b) Find it for the data of Exercise 19.1.
+(c) Do the residuals add up to 0?
+:::
+
+::: {.exercise .computing}
+The data frame `cars` has the speeds of 50 cars from the 1920s, in miles per hour, and the distances that they needed to stop, in feet.
+
+(a) Draw the data with the least squares line.
+(b) Find the line and $r^2$.
+(c) Plot the residuals against the speed. What do you see?
+(d) What does the line predict for a car that is standing still?
+:::
+
+<!-- end of exercises -->
+
 ## Appendix: the line in matrices {.unnumbered .calculus}
 
 This appendix finds the same line again, for readers who know both calculus and linear algebra. You need partial derivatives, matrix products, transposes, inverses, and the dot product. A vector is a column here, $\mathbf{u}^{\mathsf T}\mathbf{v}$ is a dot product, and $\lVert\mathbf{u}\rVert^2 = \mathbf{u}^{\mathsf T}\mathbf{u}$ is a squared length. Nothing later in the book depends on it, and the *Hide calculus* button puts it all away.
@@ -1267,3 +1375,49 @@ I shall not have to.
 ### What the appendix added {.unnumbered}
 
 Stack the cases into a vector $\mathbf{y}$ and a *design matrix* $X$, and a line, a parabola, or a model with many variables is all one equation, $\hat{\mathbf{y}} = X\mathbf{b}$. Setting the gradient of $\lVert\mathbf{y} - X\mathbf{b}\rVert^2$ to zero gives the *normal equations*, $X^{\mathsf T}X\mathbf{b} = X^{\mathsf T}\mathbf{y}$. So does asking for residuals perpendicular to the columns of $X$, because the fit is the shadow of $\mathbf{y}$ on the plane that the columns make. The *hat matrix* casts that shadow, its diagonal holds the *leverages*, and Pythagoras turns the triangle into $r^2$. If the columns are multiples of each other the slopes cannot be told apart. If the noise is independent with variance $\sigma^2$, the variances of the coefficients are on the diagonal of $\sigma^2(X^{\mathsf T}X)^{-1}$.
+
+### Exercises {.unnumbered .calculus}
+
+::: {.exercise .calculus}
+Fit a line to the three points (0, 1), (1, 3), and (2, 4) with matrices.
+
+(a) Write $X$ and $\mathbf{y}$, and find $X^{\mathsf T}X$ and $X^{\mathsf T}\mathbf{y}$.
+(b) Solve the normal equations.
+(c) Find the residuals $\mathbf{e}$, and check that $X^{\mathsf T}\mathbf{e} = \mathbf{0}$.
+:::
+
+::: {.exercise .calculus}
+Let $H = X(X^{\mathsf T}X)^{-1}X^{\mathsf T}$. Show that
+
+(a) $HX = X$
+(b) $H\mathbf{e} = \mathbf{0}$, where $\mathbf{e} = \mathbf{y} - H\mathbf{y}$
+(c) the entries on the diagonal of $H$ add up to $p$, the number of columns of $X$. You may use $\operatorname{tr}(AB) = \operatorname{tr}(BA)$.
+
+What does (a) say about shadows?
+:::
+
+::: {.exercise .calculus}
+Suppose that $\mathbf{y} = X\boldsymbol\beta + \boldsymbol\varepsilon$, where the noises are independent with mean 0 and variance $\sigma^2$. If $\mathbf{u} = M\boldsymbol\varepsilon$, the variances of the entries of $\mathbf{u}$ are on the diagonal of $\sigma^2MM^{\mathsf T}$.
+
+(a) Show that the variance of the guess $\hat{y}_i$ is $\sigma^2h_{ii}$.
+(b) Show that the variance of the residual $e_i$ is $\sigma^2(1 - h_{ii})$.
+(c) Show that the expected value of $\sum e_i^2$ is $\sigma^2(n - p)$. What does this say about dividing by $n - 2$ for a line?
+:::
+
+::: {.exercise .calculus}
+There are two groups. The column $x$ is 0 for the $n_0$ cases of the first group and 1 for the $n_1$ cases of the second.
+
+(a) Find $X^{\mathsf T}X$ and $X^{\mathsf T}\mathbf{y}$, in terms of $n_0$, $n_1$, and the group means $\bar{y}_0$ and $\bar{y}_1$.
+(b) Show that the least squares line has intercept $\bar{y}_0$ and slope $\bar{y}_1 - \bar{y}_0$.
+(c) Which test of an earlier chapter is the test of this slope?
+:::
+
+::: {.exercise .computing}
+Use the data of Exercise 19.1 to find these in R with matrices, and check them with `lm`.
+
+(a) the coefficients
+(b) the leverages, and their sum
+(c) the estimate of $\sigma^2$, and the standard error of the slope
+:::
+
+<!-- end of exercises -->

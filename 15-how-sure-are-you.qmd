@@ -687,3 +687,102 @@ How sure are you that you are hungry? Give an interval.
 ## What you have learned {.unnumbered}
 
 An honest estimate comes with a margin of error. A *confidence interval* is the estimate, give or take a number of standard errors: $\bar{x} \pm t^* s/\sqrt{n}$ for a mean, and $\hat{p} \pm 1.96\sqrt{\hat{p}(1-\hat{p})/n}$ for a proportion. We use Student's $t$ for means because $s$ is itself an estimate. "95%" describes how often the method catches the truth, and not the chance that one finished interval is right. More confidence means a wider interval, and more data a narrower one. No margin of error covers a biased sample.
+
+## Exercises {.unnumbered}
+
+::: exercise
+The weights of the bags filled by a machine have a known standard deviation of 12 g. A random sample of 64 bags has mean weight 503 g.
+
+(a) Find a 95% confidence interval for the mean weight of all the bags.
+(b) Find a 99% confidence interval.
+(c) Which one is wider? Why must it be?
+:::
+
+::: exercise
+Ten seedlings have mean height 14.2 cm and standard deviation 2.5 cm. The heights are nearly normal.
+
+(a) Find a 95% confidence interval for the mean height of all such seedlings.
+(b) What would the interval be if you used 1.96 instead of the value of $t$? What is wrong with it?
+:::
+
+::: exercise
+A 95% confidence interval for the mean time that students at a college sleep is 6.8 to 7.4 hours. Which of these statements are correct?
+
+(a) 95% of the students sleep between 6.8 and 7.4 hours.
+(b) If the college took many samples and made an interval from each, about 95% of the intervals would contain the true mean.
+(c) The sample mean is between 6.8 and 7.4 hours with probability 95%.
+(d) The sample mean was 7.1 hours.
+:::
+
+::: exercise
+In a random sample of 400 adults, 156 have a dog.
+
+(a) Find a 95% confidence interval for the proportion of all adults who have a dog.
+(b) A newspaper writes, "Half of all adults have a dog." Is that plausible?
+:::
+
+::: exercise
+How large a sample is needed for a 95% confidence interval with a margin of error of
+
+(a) 2 units for a mean, when $\sigma = 15$
+(b) 0.03 for a proportion, when nothing is known about $p$
+(c) 0.03 for a proportion, when $p$ is known to be near 0.1?
+:::
+
+::: exercise
+A paper reports a mean of 48.0 with a 95% confidence interval from 46.0 to 50.0, from a sample of 100. It does not report the standard deviation.
+
+(a) Find the standard error and the standard deviation, roughly.
+(b) Would it be right to say that most of the data are between 46 and 50?
+:::
+
+::: exercise
+What happens to the width of a 95% confidence interval for a mean when
+
+(a) the sample is four times as large
+(b) the standard deviation is twice as large
+(c) the confidence is raised to 99%
+(d) the population is ten times as large, but the sample is not?
+:::
+
+::: exercise
+A new treatment was given to 150 patients, and none of them had a serious reaction.
+
+(a) What does the usual interval for a proportion give? Why is it useless here?
+(b) Suppose that the true probability of a reaction is $p$. For which $p$ would "none in 150" have a probability of 5%?
+(c) A common rule says that the upper limit is about $3/n$. Does it agree?
+:::
+
+::: exercise
+A poll of 1000 adults reports that 52% support a new law, "with a margin of error of 3 percentage points".
+
+(a) Give the 95% confidence interval. Can we be sure that a majority supports the law?
+(b) The poll was made on a news website, where any reader could answer. What does the margin of error say about that problem?
+:::
+
+::: exercise
+For each case say whether the $t$ interval for a mean is reasonable.
+
+(a) 12 data, nearly symmetric, with no outliers
+(b) 12 data with one enormous value
+(c) 200 data that are skewed to the right
+(d) 200 data from volunteers
+:::
+
+::: {.exercise .calculus}
+Waiting times $x_1, \dots, x_n$ come from an exponential distribution with density $f(x) = \lambda e^{-\lambda x}$.
+
+(a) Write the likelihood $L(\lambda)$ and its logarithm.
+(b) Find the value of $\lambda$ that makes the likelihood greatest.
+(c) Check that it is a maximum.
+(d) Find the estimate for the data (2 7 3 8).
+:::
+
+::: {.exercise .computing}
+The data frame `chickwts` has the weights in grams of chicks that were given different feeds.
+
+(a) Find a 95% confidence interval for the mean weight of chicks that were fed casein, step by step.
+(b) Check your interval with `t.test`.
+:::
+
+<!-- end of exercises -->

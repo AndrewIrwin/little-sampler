@@ -474,6 +474,249 @@ Because people may run faster the second time, soup or no soup.
 If the data come in pairs, subtract first. Then there is only one sample.
 :::
 
+## Only the order {.unnumbered}
+
+::: frame
+Two taverns, four visits to each. Here are the minutes we waited for soup.
+
+old: (4 6 7 8)
+
+new: (9 12 15 95)
+
+Which tavern is slower?
+
+---
+
+The new one. Every wait there was longer than every wait at the old one!
+:::
+
+::: frame
+The means are 6.25 and 32.75. Welch's test gives a p-value of 0.29. Why is it not impressed?
+
+---
+
+Because of the 95. It stretched the mean of the new tavern, but it stretched $s$ even more.
+:::
+
+::: frame
+What if we throw the 95 away?
+
+---
+
+We may not. It happened, and I was hungry.
+:::
+
+::: frame
+Then let us keep it, but listen only to the *order*. Put all eight waits in a row, from the shortest to the longest, and number them. Those numbers are called *ranks*.
+
+---
+
+(4 6 7 8 9 12 15 95) become (1 2 3 4 5 6 7 8).
+:::
+
+::: frame
+What are the ranks of the new tavern, and what is their sum?
+
+---
+
+(5 6 7 8), and the sum is 26.
+:::
+
+::: frame
+Suppose that we had waited 950 minutes instead of 95. What would its rank be?
+
+---
+
+Still 8. Ranks do not care how far away the last one is.
+:::
+
+::: frame
+If nothing is going on, what may we do with the ranks?
+
+---
+
+Shuffle them! Any 4 of the 8 ranks could have gone to the new tavern, and all $\binom{8}{4} = 70$ choices are equally likely.
+:::
+
+::: frame
+How many of the 70 choices have a sum of 26 or more?
+
+---
+
+Only (5 6 7 8). So 1.
+:::
+
+::: frame
+And counting both sides?
+
+---
+
+(1 2 3 4) is as far the other way. So the p-value is $2/70$, about 0.029.
+:::
+
+::: frame
+This is the *Wilcoxon rank-sum test*. What is it, really?
+
+---
+
+It is the shuffle from the start of the chapter, done with ranks instead of heights.
+:::
+
+::: frame
+Some people call it the *Mann–Whitney test*, and they count pairs. There are $4 \times 4 = 16$ ways to match a new wait with an old one. In how many is the new wait longer?
+
+---
+
+All 16. If nothing were going on, I would expect about half of them.
+:::
+
+::: frame
+The sum of ranks was 26, and the smallest sum it could have been is $1 + 2 + 3 + 4 = 10$. Subtract.
+
+---
+
+$26 - 10 = 16$. It is the same count, so it is the same test with two names.
+:::
+
+::: {.frame .computing}
+Ask R.
+
+```{r}
+#| label: r17-7
+#| eval: false
+old <- c(4, 6, 7, 8)
+new <- c(9, 12, 15, 95)
+rank(c(old, new))
+wilcox.test(new, old)
+t.test(new, old)$p.value
+```
+
+---
+
+```{r}
+#| ref-label: r17-7
+#| echo: false
+```
+
+R calls the count of pairs `W`. The p-value is 0.029, and Welch's test is still at 0.29.
+:::
+
+::: frame
+What if two numbers are equal? Rank the four quiet loaves, (8 9 10 9).
+
+---
+
+The two 9s are in places 2 and 3, so they share, and each gets 2.5. The ranks are (1 2.5 4 2.5).
+:::
+
+::: frame
+What do we lose when we keep only the ranks?
+
+---
+
+How far apart the numbers are. If the data are nearly normal, the $t$ test uses that and notices a little more.
+:::
+
+::: frame
+And what do we gain?
+
+---
+
+One wild number cannot spoil everything, and we need no bell.
+:::
+
+::: frame
+The rank-sum test says that something differs. Does it say by how much the *means* differ?
+
+---
+
+No, it never looked at the means. It says that waits at one tavern tend to be longer than at the other.
+:::
+
+::: frame
+Must the cases still be independent?
+
+---
+
+Yes. Ranks forgive a strange shape. They do not forgive a bad sample.
+:::
+
+::: frame
+Can we use ranks when the data come in pairs?
+
+---
+
+Subtract first! That is the Law of the Partner.
+:::
+
+::: frame
+Six people drink warm milk on one night and not on another. A coin decides which night comes first. With milk they sleep longer by (10 25 −5 40 15 90) minutes. Rank the *sizes* of the differences, and forget the minus sign for a moment.
+
+---
+
+(2 4 1 5 3 6)
+:::
+
+::: frame
+Now add up the ranks that belong to minus signs.
+
+---
+
+Only the −5 has one, and its rank is 1. So the sum is 1.
+:::
+
+::: frame
+If milk does nothing, each difference could as well have had the other sign. How many patterns of signs are there?
+
+---
+
+$2^6 = 64$, all equally likely.
+:::
+
+::: frame
+In how many of them is the sum of the minus ranks 1 or less?
+
+---
+
+Two. Either there is no minus sign at all, or only the smallest difference has one.
+:::
+
+::: frame
+What is the p-value, counting both sides?
+
+---
+
+$4/64$, about 0.06. It is suggestive, and I would like more sleepers.
+:::
+
+::: {.frame .computing}
+That was the *Wilcoxon signed-rank test*. Does R agree?
+
+```{r}
+#| label: r17-8
+#| eval: false
+milk <- c(10, 25, -5, 40, 15, 90)
+wilcox.test(milk)
+```
+
+---
+
+```{r}
+#| ref-label: r17-8
+#| echo: false
+```
+
+`V` is the sum of the ranks that belong to plus signs, $21 - 1 = 20$. With the times themselves in two lists, we would add `paired = TRUE`.
+:::
+
+::: frame
+When will you choose ranks?
+
+---
+
+When the samples are small and I do not trust the bell, when there may be wild numbers, or when the data are only an order to begin with, such as "bad, fair, good". And I will choose before I see the p-value.
+:::
+
 ## Two proportions {.unnumbered}
 
 ::: {.frame}
@@ -606,4 +849,129 @@ One bowl of soup now, and one later. Which was better? Did you flip a coin?
 
 ## What you have learned {.unnumbered}
 
-To compare two groups, ask whether the difference between them is large beside its usual wobble. A *permutation test* shuffles the labels to see what luck alone would do. The two-sample $t$ test uses the standard error $\sqrt{s_1^2/n_1 + s_2^2/n_2}$ instead. When data come in natural pairs, subtract first, and you have a single sample of differences. For two proportions, pool the groups to test and keep them apart to make an interval. How the groups were made still decides whether the difference can be called an effect.
+To compare two groups, ask whether the difference between them is large beside its usual wobble. A *permutation test* shuffles the labels to see what luck alone would do. The two-sample $t$ test uses the standard error $\sqrt{s_1^2/n_1 + s_2^2/n_2}$ instead. When data come in natural pairs, subtract first, and you have a single sample of differences. When a few wild numbers or a strange shape make means a poor summary, replace the data by their *ranks*, and use the *rank-sum* test for two samples or the *signed-rank* test for pairs. For two proportions, pool the groups to test and keep them apart to make an interval. How the groups were made still decides whether the difference can be called an effect.
+
+## Exercises {.unnumbered}
+
+::: exercise
+Should the data be treated as pairs or as two independent samples?
+
+(a) The pulse of 20 people is measured before and after they climb the stairs.
+(b) The pulse of 20 people who smoke is compared with that of 20 others who do not.
+(c) Two kinds of tire are tested by putting one of each kind on the rear wheels of 12 cars.
+(d) 15 plants get fertilizer and 18 plants do not.
+:::
+
+::: exercise
+Forty students were assigned at random to two methods of learning. The 20 with method A had mean mark 72 and standard deviation 8. The 20 with method B had mean 67 and standard deviation 9.
+
+(a) Find the standard error of the difference.
+(b) Find $t$. Use 19 degrees of freedom, as a careful person would, to say something about the p-value. (The table has no row for 19, so use 15 or 20.)
+(c) Find a rough 95% confidence interval for the difference.
+(d) What do you conclude?
+:::
+
+::: exercise
+Six people were tested before and after a course. Their gains were (4 −1 3 5 2 5).
+
+(a) Find the mean and the standard deviation of the gains.
+(b) Test the hypothesis that the course has no effect on average.
+(c) There was no control group. What else could explain the gain?
+:::
+
+::: exercise
+Two plants were given music and three were not, at random. They grew (9 12) cm with music and (5 6 10) cm without.
+
+(a) Find the difference of the means.
+(b) How many ways are there to choose which two of the five plants get music?
+(c) List the sums of all the possible pairs. In how many of them is the sum at least as large as the one observed?
+(d) Find the one-sided permutation p-value. Could an experiment of this size ever give a p-value below 0.05?
+:::
+
+::: exercise
+In an experiment, 45 of 150 patients who were given a placebo became ill, and so did 30 of 150 who were given a vaccine.
+
+(a) Test the hypothesis that the vaccine makes no difference.
+(b) Find a 95% confidence interval for the difference between the proportions.
+:::
+
+::: exercise
+Use the data of Exercise 17.5.
+
+(a) By how many percentage points did the vaccine lower the risk?
+(b) By what percentage of the original risk did it lower it?
+(c) How many people must be given the vaccine to prevent one illness?
+(d) If the risk without the vaccine were 0.3% instead of 30%, and the vaccine lowered it to 0.2%, which of your answers would be the same?
+:::
+
+::: exercise
+The 95% confidence interval for the mean of group A is from 10 to 16, and the one for group B is from 15 to 21. The samples are large and independent.
+
+(a) Find the two standard errors, and the standard error of the difference.
+(b) Test whether the means are equal.
+(c) "The intervals overlap, so there is no significant difference," says a friend. What do you say?
+:::
+
+::: exercise
+A student measured 12 people before and after a treatment, and used a test for two independent samples. The p-value was 0.4. A test for pairs gave 0.01.
+
+(a) Which test is right?
+(b) Why are the results so different?
+(c) The student had tried both, and says, "I shall report whichever is smaller." What is wrong with that rule?
+:::
+
+::: exercise
+A study finds that people who own a piano live longer on average than those who do not. The difference has a p-value of 0.001.
+
+(a) Does this show that a piano makes you live longer?
+(b) Suggest another explanation.
+(c) Describe an experiment that would answer the question. Is it practical?
+:::
+
+::: exercise
+You want to know whether a new running shoe makes people faster. You have 30 runners and both kinds of shoe. Describe a design with two independent groups and a design with pairs. Which one do you prefer? Where do you use a coin in each?
+:::
+
+::: exercise
+Three patients took a new medicine and three took the old one, at random. The days until they were well were (2 3 5) with the new and (6 9 30) with the old.
+
+(a) Rank all six numbers, and find the sum of the ranks for the new medicine.
+(b) In how many ways can three of the six ranks be chosen? In how many is the sum as small as this one?
+(c) Find the two-sided p-value of the rank-sum test.
+(d) What would change if the 30 were 300?
+(e) Could any result with three patients in each group be significant at the 5% level?
+:::
+
+::: exercise
+Choose between a $t$ test, a rank-sum test, and a signed-rank test. Give a reason.
+
+(a) The incomes of 8 people in one town and 9 in another. One of them is a millionaire.
+(b) The weights of 60 apples from each of two orchards.
+(c) The pain of 10 patients on a scale from 0 to 10, before and after a treatment. The changes are very uneven.
+(d) Customers of two shops choose "poor", "fair", "good", or "excellent".
+:::
+
+::: exercise
+Seven people tried a new keyboard and their old one, in random order. With the new one they typed more words in a minute by (6 −2 9 4 12 −1 7).
+
+(a) Rank the sizes of the differences.
+(b) Find the sum of the ranks for the minus signs.
+(c) There are $2^7 = 128$ patterns of signs. List those in which the sum is 3 or less, and find the two-sided p-value.
+:::
+
+::: {.exercise .computing}
+The data frame `sleep` has the extra hours of sleep that 10 patients had with each of two drugs. The column `ID` names the patient, and `group` names the drug.
+
+(a) Make a table with one row for each patient, and add the difference.
+(b) Test whether the drugs differ. Compare the result with that of the wrong test, which ignores the pairs.
+:::
+
+::: {.exercise .computing}
+Use a permutation test to compare the weights of the chicks in `chickwts` that were fed `linseed` with those that were fed `soybean`.
+
+(a) Find the observed difference of the means.
+(b) Shuffle the feeds 10,000 times, and find the two-sided p-value.
+(c) Compare it with the result of `t.test`.
+:::
+
+<!-- end of exercises -->

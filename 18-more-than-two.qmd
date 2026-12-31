@@ -617,7 +617,201 @@ You would win, if the $t$ test supposes that the two spreads are equal. What do 
 
 ---
 
-We look at the means, and we compare the pairs carefully, remembering how many places we looked.
+We find out which means differ. But I remember how many places we would be looking.
+:::
+
+## Which ones? {.unnumbered}
+
+::: frame
+How many pairs of bakeries are there?
+
+---
+
+Three: A and B, B and C, A and C.
+:::
+
+::: frame
+If we use an ordinary $t$ test at the 5% level for each pair, what goes wrong?
+
+---
+
+Each one has its own chance of a false alarm, so the chance of at least one is more than 5%. With ten bakeries there would be 45 pairs!
+:::
+
+::: frame
+Suppose that nothing is going on. Which pair is the most likely to fool us?
+
+---
+
+The one with the highest mean and the lowest mean.
+:::
+
+::: frame
+So how large a gap should we ask for?
+
+---
+
+One that the highest and the lowest hardly ever reach by luck. Then no other pair will reach it either.
+:::
+
+::: frame
+That was John Tukey's idea. He divided the gap between the highest and the lowest mean by $\sqrt{\text{mean square within}/n}$, where $n$ is the number in each group, and he called it $q$. What is $\sqrt{\text{mean square within}/n}$ for our bakeries?
+
+---
+
+$\sqrt{1/3}$, about 0.577. It is the standard error of one bakery's mean.
+:::
+
+::: frame
+For 3 groups and 6 degrees of freedom within, luck alone takes $q$ past 4.34 only 5% of the time. How large must a gap be?
+
+---
+
+$4.34 \times 0.577$, about 2.5 raisins.
+:::
+
+::: frame
+That is Tukey's *honestly significant difference*, or HSD. Why "honestly"?
+
+---
+
+Because it admits that we looked at every pair.
+:::
+
+::: frame
+The means are (4 7 4). Which gaps are larger than 2.5?
+
+---
+
+B is 3 above A and 3 above C. A and C do not differ at all.
+:::
+
+::: frame
+So what do you say?
+
+---
+
+"B puts more raisins in its muffins than A or C." Now I know where the something is.
+:::
+
+::: frame
+Make an interval for how much more B has than A.
+
+---
+
+$3 \pm 2.5$, from 0.5 to 5.5 raisins.
+:::
+
+::: frame
+An ordinary $t$ interval would be $3 \pm 2.0$. Why is Tukey's wider?
+
+---
+
+His three intervals must *all* catch the truth at once, 95% of the time. That takes a wider net.
+:::
+
+::: frame
+Does this prove that A and C have the same mean?
+
+---
+
+No. Their interval is $0 \pm 2.5$. They could differ by a raisin or two, and nine muffins would not notice.
+:::
+
+::: {.frame .computing}
+Let R do all three.
+
+```{r}
+#| label: r18-7
+#| eval: false
+fit <- aov(raisins ~ bakery,
+           data = batch)
+round(TukeyHSD(fit)$bakery, 3)
+```
+
+---
+
+```{r}
+#| ref-label: r18-7
+#| echo: false
+```
+
+Each row is a pair, with the difference, the two ends of its interval, and a p-value that has been adjusted for looking at every pair.
+:::
+
+::: {.frame .computing}
+Where does 4.34 come from? Make three bakeries that are all alike, many times.
+
+```{r}
+#| label: r18-8
+#| eval: false
+set.seed(18)
+q <- replicate(10000, {
+  x <- matrix(rnorm(9), nrow = 3)
+  within <- mean(apply(x, 2, var))
+  gap <- diff(range(colMeans(x)))
+  gap / sqrt(within / 3)
+})
+quantile(q, 0.95)
+qtukey(0.95, nmeans = 3, df = 6)
+```
+
+---
+
+```{r}
+#| ref-label: r18-8
+#| echo: false
+```
+
+Each column is a bakery. Luck alone passes about 4.3 one time in twenty. `qtukey` knows the exact value.
+:::
+
+::: frame
+What does Tukey's method assume?
+
+---
+
+The same as $F$: independent cases, equal spreads, and samples that are roughly normal or large.
+:::
+
+::: frame
+And if one muffin had 95 raisins?
+
+---
+
+Then I would not trust the means. I would want ranks.
+:::
+
+::: frame
+Rank all nine muffins together, and compare the mean ranks of the bakeries. If nothing is going on, what should they look like?
+
+---
+
+All three should be near 5, the middle of the ranks from 1 to 9.
+:::
+
+::: {.frame .computing}
+That is the *Kruskal–Wallis test*. Try it.
+
+```{r}
+#| label: r18-9
+#| eval: false
+batch |>
+  mutate(rank = rank(raisins)) |>
+  group_by(bakery) |>
+  summarise(mean_rank = mean(rank))
+kruskal.test(raisins ~ bakery,
+             data = batch)
+```
+
+---
+
+```{r}
+#| ref-label: r18-9
+#| echo: false
+```
+
+The mean ranks are 3.5, 8, and 3.5, and the p-value is 0.06. $F$ gave 0.016. With so few muffins, ranks can say less, and this p-value is itself only an approximation.
 :::
 
 ::: {.closing}
@@ -626,4 +820,136 @@ Three bakeries, nine muffins. You know what to do.
 
 ## What you have learned {.unnumbered}
 
-With counts in several categories, $\chi^2$ adds up the squared differences between observed and expected, each divided by what was expected. It can test whether counts fit a claim, or whether the rows and columns of a table are independent. With several means, *analysis of variance* compares the variation between the groups with the variation within them, and their ratio $F$ is near 1 when nothing is going on. Both tests ask one question about many things at once, so neither says which of them is odd. For that, look at the data again.
+With counts in several categories, $\chi^2$ adds up the squared differences between observed and expected, each divided by what was expected. It can test whether counts fit a claim, or whether the rows and columns of a table are independent. With several means, *analysis of variance* compares the variation between the groups with the variation within them, and their ratio $F$ is near 1 when nothing is going on. Both tests ask one question about many things at once, so neither says which of them is odd. After an analysis of variance, *Tukey's honestly significant difference* compares every pair of means and keeps the chance of any false alarm at 5%. The *Kruskal–Wallis* test does the work of $F$ with ranks, when a few wild numbers would spoil the means.
+
+## Exercises {.unnumbered}
+
+::: exercise
+A die is rolled 120 times. The faces from 1 to 6 appear (15 25 18 22 28 12) times.
+
+(a) What counts do you expect from a fair die?
+(b) Find the value of chi-squared and the degrees of freedom.
+(c) Is the die fair? Use the 5% level.
+:::
+
+::: exercise
+A theory of genetics says that four kinds of plant should appear in the proportions 9 : 3 : 3 : 1. Of 160 plants, there were (95 28 30 7).
+
+(a) Find the expected counts.
+(b) Test the theory.
+(c) Do the data prove that the theory is right?
+:::
+
+::: exercise
+100 people at two campuses were asked how they travel.
+
+| | Walk | Bus | Car |
+|---|---|---|---|
+| North | 25 | 15 | 10 |
+| South | 15 | 15 | 20 |
+
+(a) Find the expected counts if travel is independent of campus.
+(b) Find chi-squared and the degrees of freedom.
+(c) State your conclusion.
+(d) Which cells contribute the most?
+:::
+
+::: exercise
+How many degrees of freedom does chi-squared have for
+
+(a) a test of whether births are equally common on the 7 days of the week
+(b) a table with 4 rows and 5 columns
+(c) a table with 2 rows and 2 columns?
+(d) Explain the answer to (c), if the totals of the rows and the columns are known.
+:::
+
+::: exercise
+The table in Exercise 18.3 is changed in two ways.
+
+(a) Every count is multiplied by 10. What happens to the percentages, to chi-squared, and to the conclusion?
+(b) Somebody replaces the counts by percentages of each row, and calculates chi-squared from the percentages. Why is that wrong?
+:::
+
+::: exercise
+A chi-squared test is made with the expected counts (22 14 3.1 0.9).
+
+(a) Why is the usual p-value doubtful?
+(b) What could you do?
+:::
+
+::: exercise
+Three fertilizers were given to three plants each, at random. The yields were
+
+- A: (4 5 6)
+- B: (6 7 8)
+- C: (8 9 10)
+
+(a) Find the mean of each group and the mean of all.
+(b) Find the sum of squares between the groups and the sum of squares within them.
+(c) Find $F$ and its two degrees of freedom.
+(d) What do you conclude?
+:::
+
+::: exercise
+Fill in the table for an analysis of variance with 4 groups of 10.
+
+| | Sum of squares | df | Mean square | $F$ |
+|---|---|---|---|---|
+| Between | 90 | ? | ? | ? |
+| Within | ? | ? | 12 | |
+| Total | ? | ? | | |
+
+How large should $F$ be, roughly, if all of the population means are equal?
+:::
+
+::: exercise
+You have five groups.
+
+(a) How many pairs of groups can be compared?
+(b) Suppose that all five population means are equal. If the tests were independent and each was made at the 5% level, what would be the probability of at least one false alarm?
+(c) How does an analysis of variance avoid this?
+(d) $F$ turns out to be significant. Does that tell you which groups differ?
+:::
+
+::: exercise
+Two groups of three have the data (1 2 3) and (4 5 6).
+
+(a) Find $t$ for the difference of the means.
+(b) Find $F$ from an analysis of variance.
+(c) How are the two related?
+:::
+
+::: exercise
+Return to the three fertilizers of Exercise 18.7. For 3 groups and 6 degrees of freedom, luck alone takes Tukey's $q$ past 4.34 only 5% of the time.
+
+(a) Find Tukey's honestly significant difference.
+(b) Which pairs of fertilizers differ?
+(c) Find an interval for the difference between C and A.
+(d) A and B do not differ significantly, and neither do B and C, but A and C do. Is that a contradiction?
+:::
+
+::: {.exercise .computing}
+The data frame `PlantGrowth` has the weights of 30 plants in a control group (`ctrl`) and two treatments.
+
+(a) Draw the data, and find the mean of each group.
+(b) Make an analysis of variance.
+(c) Which groups differ? Use `TukeyHSD`, which allows for the number of comparisons.
+:::
+
+::: {.exercise .computing}
+`Titanic` is a table of the 2201 people on board the ship, by class, sex, age, and survival.
+
+(a) Make a data frame with `as_tibble`, and find the proportion that survived in each class.
+(b) Test whether survival was independent of class.
+(c) These are all of the people on board, and not a sample. What does the test mean here?
+:::
+
+::: {.exercise .computing}
+The data frame `InsectSprays` has the number of insects found on 72 plots of land, after each plot was treated with one of six sprays.
+
+(a) Draw the data. Which condition of the analysis of variance looks doubtful?
+(b) Use the Kruskal–Wallis test.
+(c) What does the result not tell you?
+:::
+
+<!-- end of exercises -->

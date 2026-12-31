@@ -617,3 +617,81 @@ Was that last part strange? If you have not met derivatives, the seesaw is all y
 ## What you have learned {.unnumbered}
 
 The *mean* is the total shared equally, $\bar{x} = \sum x / n$, and it is where the data balance, because the deviations from it always add up to 0. The *median* is the middle of the ordered data, and it hardly notices one wild value. The *mode* is the most common value, and the only one of the three that works for categories without an order. Use the mean when totals matter and the median when you want to describe a typical case in lopsided data.
+
+## Exercises {.unnumbered}
+
+::: exercise
+The times, in minutes, that seven people took to travel to work were (12 18 25 15 40 22 15). Find the mean, the median, and the mode.
+:::
+
+::: exercise
+For the data (4 7 7 10 12), find the mean and the five deviations from the mean, and check that the deviations add up to 0.
+:::
+
+::: exercise
+Six newborn babies weighed (3.1 2.8 4.0 3.5 3.3 2.9) kg. Find the median. Why is it not one of the weights?
+:::
+
+::: exercise
+Nine employees of a small firm earn 40 thousand dollars a year each, and the owner earns 400 thousand.
+
+(a) Find the mean and the median salary.
+(b) How many of the ten people earn less than the mean?
+(c) The owner says in an advertisement that "the average salary here is 76 thousand dollars". Is that false? Is it honest?
+:::
+
+::: exercise
+The mean mark of 24 students on a test was 72. A 25th student then wrote the test and got 92. What is the new mean?
+:::
+
+::: exercise
+A course grade is made of assignments (20%), a midterm (30%), and a final examination (50%). A student has 85 on the assignments, 70 on the midterm, and 78 on the final.
+
+(a) Find the course grade.
+(b) What mark on the final would have given a course grade of 80?
+:::
+
+::: exercise
+Let the data be (2 5 1 4). Find each of these.
+
+(a) $\sum x$
+(b) $\sum x^2$
+(c) $\left(\sum x\right)^2$
+(d) $\sum (x - 3)$
+:::
+
+::: exercise
+Would you use the mean, the median, or the mode? Give a reason.
+
+(a) To describe the price of a typical house in a city that has a few mansions.
+(b) To work out how much bread to order for 200 guests, from the amounts eaten by guests at an earlier dinner.
+(c) To describe the favourite colour of a class.
+:::
+
+::: exercise
+The mean of five numbers is 14. Four of them are 10, 12, 15, and 16. What is the fifth?
+:::
+
+::: exercise
+Forty households were asked how many children they have.
+
+| children | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| households | 12 | 9 | 15 | 3 | 1 |
+
+Find the mean, the median, and the mode of the number of children per household.
+:::
+
+::: {.exercise .calculus}
+Let $w_1, \dots, w_n$ be positive weights. Show that the number $c$ that makes $\sum w_i (x_i - c)^2$ as small as possible is the weighted mean $\sum w_i x_i / \sum w_i$.
+:::
+
+::: {.exercise .computing}
+The data frame `airquality` is built into R. It holds daily air measurements made in New York in 1973.
+
+(a) Try `mean(airquality$Ozone)`. What happens, and why?
+(b) Add `na.rm = TRUE`. What are the mean and the median?
+(c) What does the difference between them suggest about the shape of the data?
+:::
+
+<!-- end of exercises -->

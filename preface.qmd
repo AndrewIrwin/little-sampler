@@ -196,7 +196,7 @@ The book covers the usual first course in statistics and probability, in roughly
 :::::
 
 ::::: topics
-**Comparing two groups.** Permutation (randomization) tests; the two-sample (Welch) $t$ test and interval; the paired $t$ test; the two-proportion $z$ test and interval.
+**Comparing two groups.** Permutation (randomization) tests; the two-sample (Welch) $t$ test and interval; the paired $t$ test; tests based on ranks, which are the Wilcoxon rank-sum (Mann–Whitney) and signed-rank tests; the two-proportion $z$ test and interval.
 :::::
 ::::
 
@@ -206,7 +206,7 @@ The book covers the usual first course in statistics and probability, in roughly
 :::::
 
 ::::: topics
-**Chi-squared tests and analysis of variance.** The goodness-of-fit test; the test of independence in a contingency table; one-way ANOVA and the $F$ test.
+**Chi-squared tests and analysis of variance.** The goodness-of-fit test; the test of independence in a contingency table; one-way ANOVA and the $F$ test; multiple comparisons with Tukey's HSD; the Kruskal–Wallis test.
 :::::
 ::::
 :::
@@ -261,6 +261,10 @@ Some courses teach correlation and the least squares line with the other descrip
 
 Some courses begin inference with randomization and simulation, before any formulas. The first part of chapter 17 does that. It needs the idea of a p-value from the start of chapter 16, and one number from chapter 9.
 
+## Exercises {.unnumbered}
+
+Every chapter ends with a set of exercises in the usual style of a textbook. They ask for longer answers than the questions in the chapter do, and their solutions are not printed here. Those marked ∫ need calculus, those marked R need a computer, and the buttons hide them with the rest.
+
 ## What is not here {.unnumbered}
 
-A first course may also include some topics that this book leaves out or only mentions: percentiles other than the quartiles, the pooled two-sample $t$ test, follow-up comparisons after an analysis of variance, tests based on ranks, two-way analysis of variance, and logistic regression. There are also no exercises without answers, so use your course's problem sets as well.
+A first course may also include some topics that this book leaves out or only mentions: percentiles other than the quartiles, the pooled two-sample $t$ test, two-way analysis of variance, and logistic regression. 

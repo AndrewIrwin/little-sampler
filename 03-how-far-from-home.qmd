@@ -720,3 +720,69 @@ If you can find $s$ for (1 3 5 5 6) with the page covered, turn to the next chap
 ## What you have learned {.unnumbered}
 
 A middle without a spread tells half the story. The *standard deviation* $s$ is the typical distance from the mean: square the deviations, add them, divide by $n - 1$, and take the square root. The *interquartile range* is the width of the middle half of the data, and like the median it does not mind outliers. Shifting the data leaves a spread alone, and stretching the data stretches it. A *z-score* tells how many standard deviations a value is from the mean, and so lets us compare things measured on different scales.
+
+## Exercises {.unnumbered}
+
+::: exercise
+Find the range, the variance, and the standard deviation of (2 4 4 6 9).
+:::
+
+::: exercise
+Eleven students waited (12 14 15 18 19 21 22 25 28 30 47) minutes for a bus.
+
+(a) Find the five-number summary, leaving the median out of both halves.
+(b) Find the interquartile range.
+(c) Is 47 an outlier by the usual rule of 1.5 interquartile ranges?
+(d) Describe the box plot.
+:::
+
+::: exercise
+Put these three lists in order, from the smallest standard deviation to the largest, without calculating. Then calculate to check.
+
+A: (5 5 5 5)  B: (1 1 9 9)  C: (1 5 5 9)
+:::
+
+::: exercise
+The daily high temperatures in a town in June had mean 20 °C and standard deviation 4 °C. A Fahrenheit temperature is $1.8$ times the Celsius temperature, plus 32. Find the mean, the standard deviation, and the variance in Fahrenheit.
+:::
+
+::: exercise
+Maya got 82 on a test with mean 70 and standard deviation 8. Leo got 88 on a test with mean 80 and standard deviation 10. Who did better, compared with their own class?
+:::
+
+::: exercise
+The birth weights of babies at a hospital have mean 3400 g and standard deviation 500 g.
+
+(a) A baby has a z-score of −1.2. What does the baby weigh?
+(b) What is the z-score of a baby of 4500 g?
+:::
+
+::: exercise
+In the data (2 4 4 6 9), somebody types 90 instead of 9. Which of these change, and which do not: the mean, the median, the range, the standard deviation, the interquartile range?
+:::
+
+::: exercise
+Waiting times at a clinic have mean 50 minutes and standard deviation 5 minutes. Nothing else is known about their shape. At least what proportion of the waits are between 35 and 65 minutes?
+:::
+
+::: exercise
+Five data have deviations from their mean. Four of the deviations are 3, −1, 2, and −6.
+
+(a) Find the fifth.
+(b) Find the variance.
+(c) Explain why we say that there are 4 degrees of freedom.
+:::
+
+::: exercise
+Can the standard deviation be larger than the range? Can it be zero? Can it be negative? Explain.
+:::
+
+::: {.exercise .computing}
+The data frame `faithful` is built into R. It holds the lengths of eruptions of the Old Faithful geyser (`eruptions`) and the waits until the next one (`waiting`), in minutes.
+
+(a) Find the mean, the standard deviation, and the five-number summary of `waiting`.
+(b) What proportion of the waits are within 2 standard deviations of the mean?
+(c) Compare your answer to (b) with what Chebyshev's inequality promises.
+:::
+
+<!-- end of exercises -->

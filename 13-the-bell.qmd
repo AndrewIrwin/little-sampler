@@ -536,3 +536,94 @@ Sleep anyway. 6.8 hours will do.
 ## What you have learned {.unnumbered}
 
 The *normal* curve is a symmetric hill, fixed entirely by its mean $\mu$ and its standard deviation $\sigma$. About 68% of its area lies within one $\sigma$ of the mean, 95% within two (1.96, to be exact), and 99.7% within three. A z-score turns every normal question into a question about one standard curve, and we can go from a value to an area or from an area back to a value. Draw the hill and shade it first. Many things are not normal, which is no fault of theirs, and a quantile plot helps to tell.
+
+## Exercises {.unnumbered}
+
+::: exercise
+$Z$ has the standard normal distribution. Sketch the area, and then find it.
+
+(a) $P(Z < 1.25)$
+(b) $P(Z > -0.6)$
+(c) $P(-1 < Z < 2)$
+:::
+
+::: exercise
+Find $z$ so that
+
+(a) 10% of the standard normal curve is above $z$
+(b) 90% of it is between $-z$ and $z$.
+:::
+
+::: exercise
+The heights of the men in a country are nearly normal, with mean 175 cm and standard deviation 7 cm.
+
+(a) What proportion are taller than 185 cm?
+(b) What proportion are between 168 and 182 cm?
+(c) How tall must a doorway be for 99% of them to walk through without ducking?
+:::
+
+::: exercise
+Scores on a test are normal with mean 100 and standard deviation 15. Use only the 68–95–99.7 rule.
+
+(a) What percentage of people score above 130?
+(b) What percentage score between 85 and 130?
+(c) Between which two scores are the middle 99.7%?
+:::
+
+::: exercise
+A machine fills bottles. The amounts are normal with mean 505 mL and standard deviation 6 mL.
+
+(a) What proportion of the bottles hold less than 500 mL?
+(b) What should the mean be, if only 1% are to hold less than 500 mL?
+(c) If the mean stays at 505 mL, what should the standard deviation be?
+:::
+
+::: exercise
+The marks on a large examination are nearly normal, with mean 62 and standard deviation 12.
+
+(a) The top 15% get an A. What is the lowest mark that gets an A?
+(b) A student is told, "80% of the students had a lower mark than you." What was the student's mark?
+:::
+
+::: exercise
+Apples have weights that are normal with mean 150 g and standard deviation 10 g. A bag holds 4 apples, picked independently. The total weight of independent normal variables is also normal.
+
+(a) Find the mean and the standard deviation of the weight of a bag.
+(b) Find the probability that a bag weighs more than 630 g.
+:::
+
+::: exercise
+The lengths of stay at a hospital have mean 5 days and standard deviation 6 days.
+
+(a) If the lengths were normal, what proportion of the stays would be negative?
+(b) What do you conclude about the shape of the distribution?
+:::
+
+::: exercise
+Describe what you would see in a normal quantile plot of
+
+(a) 300 data from a normal distribution
+(b) 300 data that are strongly skewed to the right
+(c) 300 data from a normal distribution, with one value typed ten times too large.
+:::
+
+::: exercise
+In one country the winning time for a race was 2.5 standard deviations faster than the mean, and a rainfall record was 5 standard deviations above the mean. If both variables were normal, about how often would each be as extreme as that, in one direction? Why should you doubt the second answer?
+:::
+
+::: {.exercise .calculus}
+The normal density is $f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-(x - \mu)^2/2\sigma^2}$. Show that
+
+(a) its greatest height is at $x = \mu$
+(b) the curve changes its bending at $x = \mu - \sigma$ and $x = \mu + \sigma$.
+:::
+
+::: {.exercise .computing}
+The data frame `airquality` has the daily wind speed (`Wind`) and ozone level (`Ozone`) for 153 days in New York.
+
+(a) Draw a normal quantile plot of each.
+(b) Which of the two is nearly normal?
+(c) For the variable that is nearly normal, compare the proportion of days within 1 standard deviation of the mean with what the normal curve says.
+:::
+
+<!-- end of exercises -->

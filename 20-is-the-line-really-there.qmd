@@ -446,3 +446,104 @@ Zoe got 5. Good for Zoe.
 ## What you have learned {.unnumbered}
 
 The slope we compute is a statistic, so it wobbles from sample to sample, and it has a standard error, an interval, and a test like any other. We estimate the noise from the residuals with $n - 2$ degrees of freedom. The mean of many cases can be predicted closely, but one case brings its own noise, so its interval stays wide. *Multiple regression* compares cases that agree on the other variables we measured, but it cannot adjust for what we did not measure. A good fit to old data proves little until it has been tried on new data.
+
+## Exercises {.unnumbered}
+
+::: exercise
+A regression with 22 cases gives a slope of 1.8 with a standard error of 0.6.
+
+(a) Test the hypothesis that the true slope is 0.
+(b) Find a 95% confidence interval for the slope.
+(c) Is it plausible that the true slope is 1? And 3.5?
+:::
+
+::: exercise
+For the five plants of Exercise 19.1, the line was $\hat{y} = 1.53 + 0.87x$, the sum of the squared residuals was about 1.47, and $\sum (x - \bar{x})^2 = 30$.
+
+(a) Estimate the standard deviation of the noise.
+(b) Find the standard error of the slope.
+(c) Test whether the slope is 0, and find a 95% confidence interval.
+:::
+
+::: exercise
+A line predicts the weight of a person from height. At a height of 170 cm, a computer gives the intervals 68 to 72 kg and 50 to 90 kg.
+
+(a) Which one is the confidence interval for the mean, and which one is the prediction interval for one person?
+(b) The sample becomes 100 times as large. What happens to each?
+(c) A shop wants to know what one customer of 170 cm may weigh. Which interval does it need?
+:::
+
+::: exercise
+You may choose the ten values of $x$ in an experiment. Compare the standard errors of the slope, if the noise has the same $\sigma$, for
+
+(a) five at 4 and five at 6
+(b) five at 0 and five at 10
+(c) all ten at 5.
+(d) Why might you still want some values in the middle?
+:::
+
+::: exercise
+The selling price of houses, in thousands of dollars, was predicted from the area in square metres and the age in years, for 60 houses.
+
+| | Estimate | Standard error |
+|---|---|---|
+| Intercept | 45 | 20 |
+| Area | 2.1 | 0.25 |
+| Age | −1.4 | 0.5 |
+
+(a) Write the equation, and predict the price of a house of 120 square metres that is 10 years old.
+(b) Say in words what −1.4 means.
+(c) Which slopes are clearly different from 0?
+(d) How many degrees of freedom are there?
+:::
+
+::: exercise
+When the price of ice cream sold is predicted from the number of swimmers on the beach, the slope is large and its p-value is tiny. When the temperature is added to the model, the slope for swimmers is close to 0.
+
+(a) Explain what happened.
+(b) Which of the two slopes is "the right one"?
+(c) Suppose that the temperature had never been measured. What should the report say?
+:::
+
+::: exercise
+Name the condition for inference about a line that is broken in each case.
+
+(a) The residuals make a U when they are plotted against $x$.
+(b) The data are the daily temperatures at one place, for 100 days in a row.
+(c) The residuals are small on the left and large on the right.
+(d) With 8 cases, one residual is ten times as large as all of the others.
+:::
+
+::: exercise
+A regression with 5 cases gives $r^2 = 0.70$ and a p-value of 0.08 for the slope. Another, with 500 cases, gives $r^2 = 0.03$ and a p-value below 0.001.
+
+(a) How can the weaker relation have the smaller p-value?
+(b) Which one is more useful for predicting a single case, if the relation is real?
+:::
+
+::: exercise
+A student has 20 cases and tries models with 1, 2, 5, and 15 variables. $r^2$ is 0.40, 0.45, 0.60, and 0.97.
+
+(a) Why does $r^2$ never fall when a variable is added?
+(b) Why is the last model probably the worst one for new cases?
+(c) How could the student choose among the models honestly?
+:::
+
+::: exercise
+For 27 trees, a line predicts the height in metres from the diameter in centimetres: $\hat{y} = 4 + 0.5x$. The mean diameter is 30 cm, $\sum (x - \bar{x})^2 = 900$, and the noise has $s = 3$ m.
+
+(a) The standard error of the *mean* height at $x$ is $s\sqrt{\dfrac1n + \dfrac{(x - \bar{x})^2}{\sum (x - \bar{x})^2}}$. Find it for $x = 30$ and for $x = 50$.
+(b) For *one* tree there is another 1 under the square root. Find a rough 95% prediction interval for a tree of 30 cm, with 2 standard errors.
+(c) Where is the mean height known best?
+:::
+
+::: {.exercise .computing}
+The data frame `mtcars` has 32 cars, with the distance they go on a gallon (`mpg`), their weight in thousands of pounds (`wt`), and their horsepower (`hp`).
+
+(a) Predict `mpg` from `hp` alone, and find a 95% confidence interval for the slope.
+(b) Add `wt` to the model. What happens to the slope for `hp`, and why?
+(c) For the second model, find a prediction interval for a car of 3000 pounds with 120 horsepower.
+(d) Plot the residuals against the fitted values.
+:::
+
+<!-- end of exercises -->

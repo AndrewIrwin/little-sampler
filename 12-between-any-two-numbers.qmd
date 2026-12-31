@@ -465,3 +465,100 @@ The bus is here.
 ## What you have learned {.unnumbered}
 
 A continuous random variable can fall anywhere in an interval, so any single exact value has probability 0 and only intervals have probability. We describe it by a *density*, a curve that is never negative and has total area 1, and probability is the area under it. The *uniform* distribution spreads probability evenly. The *exponential* describes waits that have no memory, and because it is skewed its mean is larger than its median. With calculus the areas are integrals, and without it many of them are rectangles and triangles.
+
+## Exercises {.unnumbered}
+
+::: exercise
+A bus comes every 20 minutes, and you arrive at a random time. Your wait $X$ is uniform between 0 and 20 minutes.
+
+(a) What is the height of the density?
+(b) Find $P(X < 5)$ and $P(8 < X < 14)$.
+(c) Find the mean and the median wait.
+:::
+
+::: exercise
+$X$ is uniform between 0 and 0.5.
+
+(a) What is the height of its density?
+(b) How can a density be greater than 1, when a probability cannot?
+(c) What is $P(X = 0.2)$?
+:::
+
+::: exercise
+A random variable has density $f(x) = x/8$ for $x$ between 0 and 4, and 0 elsewhere. Use the areas of triangles.
+
+(a) Check that the total area is 1.
+(b) Find $P(X < 2)$.
+(c) Find $P(X > 3)$.
+(d) Find the median.
+:::
+
+::: exercise
+A density has height 0.3 from 0 to 2 and height 0.1 from 2 to 6.
+
+(a) Check that the total area is 1.
+(b) Find $P(1 < X < 4)$.
+(c) Find the median.
+:::
+
+::: exercise
+The time between customers at a shop is exponential with mean 8 minutes, so $P(X > t) = e^{-t/8}$. Find
+
+(a) the probability of waiting more than 10 minutes
+(b) the probability that the next customer comes within 4 minutes
+(c) the median time.
+:::
+
+::: exercise
+At the shop of Exercise 12.5, nobody has come for 10 minutes. Find the probability that nobody comes for another 10 minutes. What property of the exponential distribution did you use?
+:::
+
+::: exercise
+Would an exponential distribution be a reasonable model for each of these? Think about memory.
+
+(a) the length of a human life
+(b) the time until the next small earthquake somewhere in the world
+(c) the time until the next train, when trains run every 15 minutes
+:::
+
+::: exercise
+Two buses both have a mean wait of 10 minutes. For the first, the wait is uniform from 0 to 20 minutes. For the second, it is exponential.
+
+(a) For each bus find the probability of a wait of more than 15 minutes.
+(b) For each bus find the probability of a wait of more than 25 minutes.
+(c) For each bus find the probability of a wait of less than 2 minutes.
+:::
+
+::: exercise
+A town's buses come after gaps of 5 minutes and 25 minutes, taking turns.
+
+(a) What is the mean gap between buses?
+(b) You arrive at a random time. What is the probability that you land in a long gap?
+(c) What is your mean wait?
+(d) The bus company says that the mean wait is half of the mean gap, 7.5 minutes. What did it forget?
+:::
+
+::: {.exercise .calculus}
+A random variable has density $f(x) = c\,x(1 - x)$ for $0 < x < 1$. Find
+
+(a) $c$
+(b) the mean
+(c) the variance
+(d) $P(X < 1/4)$.
+:::
+
+::: {.exercise .calculus}
+For $x \ge 1$, let $F(x) = P(X \le x) = 1 - 1/x^2$.
+
+(a) Find the density.
+(b) Find the median.
+(c) Find the mean.
+(d) Try to find the variance. What happens?
+:::
+
+::: {.exercise .computing}
+(a) Simulate 100,000 of the waits in Exercise 12.5, with `rexp`, and check your three answers.
+(b) Simulate Exercise 12.9. Give each of 100,000 people an arrival time that is uniform between 0 and 30, when buses leave at 5 and at 30.
+:::
+
+<!-- end of exercises -->
