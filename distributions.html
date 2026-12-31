@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>The distributions, all together – The Little Sampler</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./tables.html" rel="next">
+<link href="./laws.html" rel="prev">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d2022bcd2331b9603bfb02cd1dff669d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "sidebar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "start",
+  "type": "textbox",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@500;700&amp;family=Source+Serif+4:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<script>
+// Apply the reader's saved choices before the page is drawn. Answers start hidden.
+document.documentElement.classList.add("hide-answers");
+for (const k of ["answers", "calculus", "computing"]) {
+  try {
+    const saved = localStorage.getItem("sampler-hide-" + k);
+    if (saved) document.documentElement.classList.toggle("hide-" + k, saved === "1");
+  } catch {}
+}
+</script>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script><script src="katex/katex.min.js"></script>
+  <script>document.addEventListener("DOMContentLoaded", function () {
+ var mathElements = document.getElementsByClassName("math");
+ var macros = [];
+ for (var i = 0; i < mathElements.length; i++) {
+  var texText = mathElements[i].firstChild;
+  if (mathElements[i].tagName == "SPAN") {
+   katex.render(texText.data, mathElements[i], {
+    displayMode: mathElements[i].classList.contains('display'),
+    throwOnError: false,
+    macros: macros,
+    fleqn: false
+   });
+}}});
+  </script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script><link rel="stylesheet" href="katex/katex.min.css">
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-sidebar docked fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+  <nav class="quarto-secondary-nav" aria-label="Toolbar">
+    <div class="container-fluid d-flex">
+      <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+        <i class="bi bi-layout-text-sidebar-reverse"></i>
+      </button>
+        <nav class="quarto-page-breadcrumbs" aria-label="Breadcrumbs"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./distributions.html">The distributions, all together</a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        </a>
+      <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
+        <i class="bi bi-search"></i>
+      </button>
+    </div>
+  </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation docked overflow-auto" aria-label="Site">
+    <div class="pt-lg-2 mt-2 text-left sidebar-header">
+    <div class="sidebar-title mb-0 py-0">
+      <a href="./">The Little Sampler</a> 
+        <div class="sidebar-tools-main">
+    <a href="https://github.com/AndrewIrwin/little-sampler" title="Source Code" class="quarto-navigation-tool px-1" aria-label="Source Code"><i class="bi bi-github"></i></a>
+</div>
+    </div>
+      </div>
+        <div class="mt-2 flex-shrink-0 align-items-center">
+        <div class="sidebar-search">
+        <div id="quarto-search" class="" title="Search"></div>
+        </div>
+        </div>
+    <div class="sidebar-menu-container"> 
+    <ul class="list-unstyled mt-1">
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./index.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">How to read this book</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./preface.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Preface: the usual names for things</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./01-toys.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Toys</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./02-the-middle-of-things.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">The Middle of Things</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./03-how-far-from-home.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">How Far From Home?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./04-draw-it-first.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Draw It First</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./05-whom-did-you-ask.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Whom Did You Ask?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./06-shake-the-bag.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Shake the Bag</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./07-given-what.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Given What?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./08-turning-it-around.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Turning It Around</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./09-counting-without-fingers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Counting Without Fingers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./10-numbers-from-chance.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Numbers from Chance</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./11-do-it-again-and-again-and-again.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Do It Again, and Again, and Again</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./12-between-any-two-numbers.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Between Any Two Numbers</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./13-the-bell.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">The Bell</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./14-the-average-of-averages.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">The Average of Averages</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./15-how-sure-are-you.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">15</span>&nbsp; <span class="chapter-title">How Sure Are You?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./16-suppose-nothing-is-going-on.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">16</span>&nbsp; <span class="chapter-title">Suppose Nothing Is Going On</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./17-two-bowls.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">17</span>&nbsp; <span class="chapter-title">Two Bowls</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./18-more-than-two.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">18</span>&nbsp; <span class="chapter-title">More Than Two</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./19-the-best-straight-line.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">19</span>&nbsp; <span class="chapter-title">The Best Straight Line</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./20-is-the-line-really-there.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">20</span>&nbsp; <span class="chapter-title">Is the Line Really There?</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./21-the-whole-meal.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">21</span>&nbsp; <span class="chapter-title">The Whole Meal</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./laws.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">The laws, all together</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./distributions.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">The distributions, all together</span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./tables.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Three small tables</span></a>
+  </div>
+</li>
+    </ul>
+    </div>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">The distributions, all together</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>A distribution says what can happen and how often. This page lists every distribution in the book, with what it describes, its centre and spread, and its name in R. The link beside each one goes back to the question that introduces it.</p>
+<p>In R, put <code>d</code> before the name for a probability or a density, <code>p</code> for the area up to a value, <code>q</code> to go from an area back to a value, and <code>r</code> for random numbers. So <code>dbinom</code>, <code>pbinom</code>, <code>qbinom</code>, and <code>rbinom</code> all belong to the binomial.</p>
+<section id="distributions-that-count" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="distributions-that-count">Distributions that count</h2>
+<p>These give a probability to each separate value, and the probabilities add up to 1.</p>
+<div class="curriculum distributions">
+<div class="entry">
+<div class="chap">
+<p>Equally likely outcomes</p>
+<p><a href="./10-numbers-from-chance.html#equally-likely">Chapter 10, What to expect</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="distributions_files/figure-html/unnamed-chunk-2-1.svg" class="img-fluid figure-img" alt="Six bars of equal height." width="230"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="topics">
+<p>Each of <span class="math inline">n</span> values has the same probability, <span class="math inline">1/n</span>. One roll of a fair die is the usual example. Other books call it the <em>discrete uniform</em> distribution.</p>
+<p>For the values from 1 to <span class="math inline">n</span>: mean <span class="math inline">\dfrac{n+1}{2}</span>, variance <span class="math inline">\dfrac{n^2-1}{12}</span>. For a die, 3.5 and <span class="math inline">35/12</span>.</p>
+<p>R: <code>sample(1:n, 1)</code> draws one value.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>Bernoulli</p>
+<p><a href="./11-do-it-again-and-again-and-again.html#bernoulli">Chapter 11, Let us begin</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="distributions_files/figure-html/unnamed-chunk-3-1.svg" class="img-fluid figure-img" alt="Two bars, for 0 and 1." width="230"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="topics">
+<p>One trial with two outcomes. Count 1 for a success, which has probability <span class="math inline">p</span>, and 0 for a failure. All of the other counting distributions here, except the first, are built from trials like this.</p>
+<p>Mean <span class="math inline">p</span>, variance <span class="math inline">p(1-p)</span>.</p>
+<p>R: <code>binom</code> with <code>size = 1</code>.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>Binomial</p>
+<p><a href="./11-do-it-again-and-again-and-again.html#binomial">Chapter 11, Let us begin</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="distributions_files/figure-html/unnamed-chunk-4-1.svg" class="img-fluid figure-img" alt="Bars of a binomial distribution with n = 10 and p = 0.3." width="230"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="topics">
+<p>The number of successes in a fixed number <span class="math inline">n</span> of independent trials, each with the same probability <span class="math inline">p</span>. Ask the four questions before you use it.</p>
+<p><span class="math inline">P(X = k) = \dbinom{n}{k}\, p^k (1-p)^{n-k}</span>, for <span class="math inline">k = 0, 1, \dots, n</span>. Mean <span class="math inline">np</span>, variance <span class="math inline">np(1-p)</span>.</p>
+<p>When <span class="math inline">n</span> is large it is nearly normal, and when <span class="math inline">n</span> is large and <span class="math inline">p</span> is tiny it is nearly Poisson.</p>
+<p>R: <code>binom</code>, with <code>size</code> and <code>prob</code>.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>Hypergeometric</p>
+<p><a href="./09-counting-without-fingers.html#hypergeometric">Chapter 9, The lady and the tea</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="distributions_files/figure-html/unnamed-chunk-5-1.svg" class="img-fluid figure-img" alt="Five symmetric bars, for 0 to 4 cups guessed right." width="230"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="topics">
+<p>The number of successes when <span class="math inline">n</span> things are drawn <em>without</em> putting them back, from <span class="math inline">N</span> things of which <span class="math inline">K</span> are successes. The lady with her eight cups is an example, although the chapter does not use this name.</p>
+<p><span class="math inline">P(X = k) = \dbinom{K}{k}\dbinom{N-K}{n-k} \Big/ \dbinom{N}{n}</span>. With <span class="math inline">p = K/N</span>: mean <span class="math inline">np</span>, variance <span class="math inline">np(1-p)\,\dfrac{N-n}{N-1}</span>.</p>
+<p>If the sample is less than about a tenth of the whole, the binomial is near enough.</p>
+<p>R: <code>hyper</code>, with <code>m</code> <span class="math inline">= K</span>, <code>n</code> <span class="math inline">= N - K</span>, and <code>k</code> <span class="math inline">= n</span>.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>Geometric</p>
+<p><a href="./11-do-it-again-and-again-and-again.html#geometric">Chapter 11, How long must I wait?</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="distributions_files/figure-html/unnamed-chunk-6-1.svg" class="img-fluid figure-img" alt="Bars that fall steadily from left to right." width="230"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="topics">
+<p>The number of independent trials up to and including the first success. It does not remember how long you have waited.</p>
+<p><span class="math inline">P(X = k) = (1-p)^{k-1}p</span>, for <span class="math inline">k = 1, 2, \dots</span> Mean <span class="math inline">1/p</span>, variance <span class="math inline">(1-p)/p^2</span>.</p>
+<p>R: <code>geom</code>, with <code>prob</code>. R counts only the failures, so take 1 from <span class="math inline">k</span> first.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>Poisson</p>
+<p><a href="./11-do-it-again-and-again-and-again.html#poisson">Chapter 11, Raisins again</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="distributions_files/figure-html/unnamed-chunk-7-1.svg" class="img-fluid figure-img" alt="Bars of a Poisson distribution with mean 3, with a tail to the right." width="230"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="topics">
+<p>The number of events when there are very many chances and each one is small: raisins in a muffin, or calls in an hour. The events must be independent.</p>
+<p><span class="math inline">P(X = k) = \dfrac{e^{-\lambda}\lambda^k}{k!}</span>, for <span class="math inline">k = 0, 1, 2, \dots</span> Mean <span class="math inline">\lambda</span>, and variance <span class="math inline">\lambda</span> too.</p>
+<p>R: <code>pois</code>, with <code>lambda</code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="distributions-that-measure" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="distributions-that-measure">Distributions that measure</h2>
+<p>These have a density. Probability is the area under it, and any single value has probability 0.</p>
+<div class="curriculum distributions">
+<div class="entry">
+<div class="chap">
+<p>Uniform</p>
+<p><a href="./12-between-any-two-numbers.html#uniform">Chapter 12, The area under the line</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="distributions_files/figure-html/unnamed-chunk-8-1.svg" class="img-fluid figure-img" alt="A rectangle." width="230"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="topics">
+<p>Every value between <span class="math inline">a</span> and <span class="math inline">b</span> is as likely as any other, such as the wait for a punctual bus when you arrive at a random time.</p>
+<p><span class="math inline">f(x) = \dfrac{1}{b-a}</span> for <span class="math inline">a &lt; x &lt; b</span>. Mean <span class="math inline">\dfrac{a+b}{2}</span>, variance <span class="math inline">\dfrac{(b-a)^2}{12}</span>.</p>
+<p>R: <code>unif</code>, with <code>min</code> and <code>max</code>.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>Exponential</p>
+<p><a href="./12-between-any-two-numbers.html#exponential">Chapter 12, The other bus</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="distributions_files/figure-html/unnamed-chunk-9-1.svg" class="img-fluid figure-img" alt="A curve that falls steeply and then levels off." width="230"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="topics">
+<p>The wait for the next event, when events come at any moment whatever happened before. It is the geometric distribution without steps, and it has no memory either. If the waits between events are exponential, the number of events in a fixed time is Poisson.</p>
+<p>With mean <span class="math inline">m</span>: <span class="math inline">P(X &gt; t) = e^{-t/m}</span> and <span class="math inline">f(t) = \dfrac1m e^{-t/m}</span>. Median <span class="math inline">m \ln 2</span>, variance <span class="math inline">m^2</span>.</p>
+<p>R: <code>exp</code>, with <code>rate</code> <span class="math inline">= 1/m</span>.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>Normal</p>
+<p><a href="./13-the-bell.html#normal">Chapter 13, Let us begin</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="distributions_files/figure-html/unnamed-chunk-10-1.svg" class="img-fluid figure-img" alt="A symmetric bell curve." width="230"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="topics">
+<p>The bell. A symmetric hill, fixed by its mean <span class="math inline">\mu</span> and its standard deviation <span class="math inline">\sigma</span>. About 68% of it is within 1 standard deviation of the mean, 95% within 2, and 99.7% within 3. Sums and means of many independent things are nearly normal, and <a href="./14-the-average-of-averages.html">chapter 14</a> says why it is so common.</p>
+<p><span class="math inline">f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-(x-\mu)^2/2\sigma^2}</span></p>
+<p>R: <code>norm</code>, with <code>mean</code> and <code>sd</code>.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>Standard normal</p>
+<p><a href="./13-the-bell.html#standard-normal">Chapter 13, One curve for all</a></p>
+</div>
+<div class="topics">
+<p>The normal curve with mean 0 and standard deviation 1. If <span class="math inline">X</span> is normal, then <span class="math inline">z = (X - \mu)/\sigma</span> has this distribution, so one <a href="./tables.html">table</a> serves for all. Use it for proportions, and for a mean when <span class="math inline">\sigma</span> is known.</p>
+<p>R: <code>norm</code>, with nothing more.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="distributions-for-tests" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="distributions-for-tests">Distributions for tests</h2>
+<p>Nobody measures these directly. They say how a test statistic varies when nothing is going on. Each one has <em>degrees of freedom</em> (df).</p>
+<div class="curriculum distributions">
+<div class="entry">
+<div class="chap">
+<p>Student’s t</p>
+<p><a href="./15-how-sure-are-you.html#student-t">Chapter 15, When nobody knows sigma</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="distributions_files/figure-html/unnamed-chunk-11-1.svg" class="img-fluid figure-img" alt="A bell with thick tails." width="230"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="topics">
+<p>How a mean varies when it is measured in <em>estimated</em> standard errors, <span class="math inline">t = (\bar{x} - \mu)/(s/\sqrt n)</span>. It is a bell with fatter tails, and it approaches the standard normal as the df grow.</p>
+<p>For one mean, or for pairs, df <span class="math inline">= n - 1</span>. Mean 0 (for df above 1), variance <span class="math inline">\dfrac{\text{df}}{\text{df} - 2}</span> (for df above 2).</p>
+<p>Also used for <a href="./16-suppose-nothing-is-going-on.html">testing a mean</a>, <a href="./17-two-bowls.html">comparing two means</a>, and <a href="./20-is-the-line-really-there.html">the slope of a line</a>, where df <span class="math inline">= n - 2</span>. There is a <a href="./tables.html">table</a>.</p>
+<p>R: <code>t</code>, with <code>df</code>.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>Chi-squared, <span class="math inline">\chi^2</span></p>
+<p><a href="./18-more-than-two.html#chi-squared">Chapter 18, Let us begin</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="distributions_files/figure-html/unnamed-chunk-12-1.svg" class="img-fluid figure-img" alt="A hill near the left with a tail to the right." width="230"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="topics">
+<p>How far counts fall from what was expected, <span class="math inline">\sum (\text{observed} - \text{expected})^2/\text{expected}</span>. It is never negative, and only large values are surprising. It is the distribution of a sum of df squared standard normals, and for counts it is an approximation.</p>
+<p>Mean df, variance <span class="math inline">2 \times</span> df. For <span class="math inline">k</span> kinds, df <span class="math inline">= k - 1</span>. For a table, df <span class="math inline">= (r-1)(c-1)</span>. There is a <a href="./tables.html">table</a>.</p>
+<p>R: <code>chisq</code>, with <code>df</code>.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>F</p>
+<p><a href="./18-more-than-two.html#f-ratio">Chapter 18, Three bakeries</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="distributions_files/figure-html/unnamed-chunk-13-1.svg" class="img-fluid figure-img" alt="A hill near 1 with a tail to the right." width="230"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="topics">
+<p>The variation between groups divided by the variation within them. It is near 1 when nothing is going on.</p>
+<p>It has two df: for <span class="math inline">k</span> groups and <span class="math inline">n</span> cases in all, <span class="math inline">k - 1</span> and <span class="math inline">n - k</span>. With only two groups, <span class="math inline">F = t^2</span>.</p>
+<p>R: <code>f</code>, with <code>df1</code> and <code>df2</code>.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>Tukey’s q</p>
+<p><a href="./18-more-than-two.html#studentized-range">Chapter 18, Which ones?</a></p>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="distributions_files/figure-html/unnamed-chunk-14-1.svg" class="img-fluid figure-img" alt="A hill with a tail to the right." width="230"></p>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="topics">
+<p>The gap between the highest and the lowest of several group means, in standard errors of one mean, when all of the groups are alike. It lets you compare every pair honestly. Other books call it the <em>studentized range</em>.</p>
+<p>It depends on the number of groups and on the df within them. For 3 groups and 6 df, luck passes 4.34 only 5% of the time.</p>
+<p>R: <code>ptukey</code> and <code>qtukey</code>, with <code>nmeans</code> and <code>df</code>.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="distributions-made-from-the-data" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="distributions-made-from-the-data">Distributions made from the data</h2>
+<p>These have no curve of their own. Find them by listing, shuffling, or resampling.</p>
+<div class="curriculum distributions">
+<div class="entry">
+<div class="chap">
+<p>Sampling distribution</p>
+<p><a href="./14-the-average-of-averages.html#sampling-distribution">Chapter 14, Let us begin</a></p>
+</div>
+<div class="topics">
+<p>The distribution of a statistic over all the samples that you might have drawn. Every interval and every test in the book rests on one.</p>
+<p>For <span class="math inline">\bar{x}</span>: mean <span class="math inline">\mu</span>, standard deviation <span class="math inline">\sigma/\sqrt n</span>, and nearly normal when <span class="math inline">n</span> is large.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>Permutation distribution</p>
+<p><a href="./17-two-bowls.html#permutation">Chapter 17, Let us begin</a></p>
+</div>
+<div class="topics">
+<p>The values that a statistic takes when the labels are shuffled in every possible way, or in a few thousand random ways. It is what luck does when the labels mean nothing.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>Rank sums</p>
+<p><a href="./17-two-bowls.html#rank-sum">Chapter 17, Only the order</a><br>
+<a href="./17-two-bowls.html#signed-rank">Signed ranks, in the same section</a></p>
+</div>
+<div class="topics">
+<p>Permutation distributions for data that have been replaced by their ranks. The rank-sum test shuffles which ranks belong to which group. The signed-rank test tries every pattern of plus and minus signs. For three groups or more, the Kruskal–Wallis test uses ranks and the <span class="math inline">\chi^2</span> curve.</p>
+<p>R: <code>wilcox</code> for rank sums and <code>signrank</code> for signed ranks. In practice, use <code>wilcox.test</code> and <code>kruskal.test</code>.</p>
+</div>
+</div>
+<div class="entry">
+<div class="chap">
+<p>Bootstrap distribution</p>
+<p><a href="./21-the-whole-meal.html#bootstrap">Chapter 21, One pattern</a></p>
+</div>
+<div class="topics">
+<p>The values that a statistic takes when you draw many new samples, with replacement, from your own. Its spread estimates the standard error, even for a statistic with no formula, such as a median.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script>
+{
+  const root = document.documentElement;
+  const main = document.querySelector("main.content");
+  const kinds = { answers: ".frame", calculus: ".calculus", computing: ".computing" };
+  const answers = [...document.querySelectorAll(".frame > .answer")];
+
+  // Each answer gets a small button that shows it. The style sheet puts the
+  // button away when the answer is showing.
+  const eye = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  const reveal = a => a.classList.add("shown");
+  const addReveal = a => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "reveal";
+    b.title = "Show the answer";
+    b.setAttribute("aria-label", "Show the answer to " + a.parentElement.id.replace("q-", "").replace("-", "."));
+    b.innerHTML = eye;
+    b.onclick = () => { reveal(a); a.tabIndex = -1; a.focus({ preventScroll: true }); };
+    a.prepend(b);
+  };
+
+  if (main && answers.length) {
+    const bar = document.createElement("div");
+    bar.className = "show-hide";
+    for (const [kind, sel] of Object.entries(kinds)) {
+      if (!document.querySelector(sel)) continue;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.id = "toggle-" + kind;
+      const label = () => { b.textContent = (root.classList.contains("hide-" + kind) ? "Show " : "Hide ") + (kind === "answers" ? "all answers" : kind); };
+      label();
+      b.onclick = () => {
+        // Keep the reader's place when things above it appear or vanish.
+        const top = bar.getBoundingClientRect().bottom;
+        const here = [...document.querySelectorAll(".frame:not(.calculus, .computing)")]
+          .find(f => f.getBoundingClientRect().bottom > top);
+        const y = here && here.getBoundingClientRect().top;
+        const off = root.classList.toggle("hide-" + kind);
+        if (kind === "answers") answers.forEach(a => a.classList.remove("shown"));
+        label();
+        try { localStorage.setItem("sampler-hide-" + kind, off ? "1" : "0"); } catch {}
+        if (here && window.scrollY > 200) window.scrollBy({ top: here.getBoundingClientRect().top - y, behavior: "instant" });
+      };
+      bar.append(b);
+    }
+    const header = document.getElementById("title-block-header");
+    header ? header.after(bar) : main.prepend(bar);
+    answers.forEach(addReveal);
+    // Coming from the search box, show the answers that hold the words searched for.
+    if (new URLSearchParams(location.search).has("q")) addEventListener("load", () => setTimeout(() =>
+      document.querySelectorAll(".answer mark").forEach(m => reveal(m.closest(".answer"))), 300));
+  }
+}
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/andrewirwin\.github\.io\/little-sampler\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+<nav class="page-navigation" aria-label="Page">
+  <div class="nav-page nav-page-previous">
+      <a href="./laws.html" class="pagination-link" aria-label="The laws, all together">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">The laws, all together</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="./tables.html" class="pagination-link" aria-label="Three small tables">
+        <span class="nav-page-text">Three small tables</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Andrew Irwin. Licensed under <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a>.</p>
+<div class="toc-actions"><ul><li><a href="https://github.com/AndrewIrwin/little-sampler/blob/main/distributions.qmd" class="toc-action"><i class="bi bi-github"></i>View source</a></li><li><a href="https://github.com/AndrewIrwin/little-sampler/issues/new" class="toc-action"><i class="bi empty"></i>Report an issue</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
