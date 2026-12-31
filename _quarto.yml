@@ -42,6 +42,7 @@ book:
     - 20-is-the-line-really-there.qmd
     - 21-the-whole-meal.qmd
     - laws.qmd
+    - distributions.qmd
     - tables.qmd
 
 license: "CC BY-NC"

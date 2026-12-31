@@ -34,7 +34,7 @@ What is the mean of (2 4 9)?
 :::
 ```
 
-Use `::: {.frame .calculus}` or `::: {.frame .computing}` for the optional questions. The numbers are added by `theme/frames.lua`, so questions can be added, moved, or removed freely. An exercise is written `::: exercise`, or `::: {.exercise .computing}` and so on. A boxed law is written `::: {.law title="The Law of the Spoon"}`, and is also listed in `laws.qmd`.
+Use `::: {.frame .calculus}` or `::: {.frame .computing}` for the optional questions. The numbers are added by `theme/frames.lua`, so questions can be added, moved, or removed freely. An exercise is written `::: exercise`, or `::: {.exercise .computing}` and so on. Give a question a name, as in `::: {.frame #binomial}`, to link to it from another page; `distributions.qmd` uses these names. A boxed law is written `::: {.law title="The Law of the Spoon"}`, and is also listed in `laws.qmd`.
 
 `theme/sampler.scss` holds the colours and layout, and `theme/buttons.html` the buttons. [KaTeX](https://katex.org) is included in `katex/` under its own MIT license.
 

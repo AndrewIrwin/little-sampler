@@ -251,6 +251,8 @@ The book covers the usual first course in statistics and probability, in roughly
 ::::
 :::
 
+At the end of the book, [a list of distributions](distributions.qmd) gathers every probability distribution in one place, with a short summary of each and a link to where it is introduced.
+
 ## The calculus questions {.unnumbered}
 
 A course that requires calculus adds some topics, and the questions marked ∫ give a first look at them: the mean and the median as minimizers (chapter 2), densities as limits of histograms (4), series for the geometric and Poisson distributions (11), expected values and probabilities as integrals and the cumulative distribution function (12), the shape of the normal curve (13), moment generating functions and a sketch of the proof of the central limit theorem (14), maximum likelihood (15), and least squares by derivatives and by matrices (19).

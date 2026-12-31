@@ -159,7 +159,7 @@ Have we seen anything like it?
 Yes, the weighted mean. Probabilities make fine weights.
 :::
 
-::: {.frame}
+::: {.frame #equally-likely}
 We also call it $\mu$. What is $\mu$ for one roll of a fair die?
 
 ---

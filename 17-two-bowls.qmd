@@ -100,7 +100,7 @@ So what is the p-value, counting both sides?
 $4/70$, about 0.057.
 :::
 
-::: {.frame}
+::: {.frame #permutation}
 That is a *permutation test*. What did it need?
 
 ---
@@ -554,7 +554,7 @@ And counting both sides?
 (1 2 3 4) is as far the other way. So the p-value is $2/70$, about 0.029.
 :::
 
-::: frame
+::: {.frame #rank-sum}
 This is the *Wilcoxon rank-sum test*. What is it, really?
 
 ---
@@ -665,7 +665,7 @@ Now add up the ranks that belong to minus signs.
 Only the −5 has one, and its rank is 1. So the sum is 1.
 :::
 
-::: frame
+::: {.frame #signed-rank}
 If milk does nothing, each difference could as well have had the other sign. How many patterns of signs are there?
 
 ---

@@ -239,7 +239,7 @@ Yes! Draw $n$ cases *from your sample*, with replacement, and find the median. D
 5000 medians, and I can see how much they wobble.
 :::
 
-::: {.frame}
+::: {.frame #bootstrap}
 That is the *bootstrap*. For the sample (3 5 4 8 5), is (5 5 8 3 5) a possible resample?
 
 ---

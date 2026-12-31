@@ -120,7 +120,7 @@ How wide is it, and how tall?
 It is 10 wide. The area must be 1, so it is $1/10$ tall.
 :::
 
-::: {.frame}
+::: {.frame #uniform}
 The top edge is the *density* $f(x) = 0.1$. This is the *uniform distribution*. What is $P(2 < X < 5)$ as an area?
 
 ![](figures/uniform.svg){fig-alt="A rectangle of height 0.1 from 0 to 10, shaded between 2 and 5."}
@@ -301,7 +301,7 @@ $F'(x) = f(x)$. That is the fundamental theorem of calculus, wearing an apron.
 
 ## The other bus {.unnumbered}
 
-::: {.frame}
+::: {.frame #exponential}
 On another street the buses keep no timetable. They come at any moment, whatever happened before, one every 10 minutes on average. Is the wait uniform?
 
 ---

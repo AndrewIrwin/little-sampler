@@ -59,7 +59,7 @@ Does $\bar{x}$ have a distribution?
 It must, because every random variable has one.
 :::
 
-::: {.frame}
+::: {.frame #sampling-distribution}
 It is called the *sampling distribution* of $\bar{x}$. Does $\bar{x}$ have a mean?
 
 ---

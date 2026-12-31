@@ -1,6 +1,7 @@
 -- Turns each `::: frame` block into a numbered question and answer.
 -- Inside the block, a horizontal rule (---) separates the two.
 -- Add .calculus or .computing to mark the optional ones.
+-- Give a frame a name, as in `::: {.frame #binomial}`, to link to it from another page.
 -- Turns each `::: exercise` block into a numbered exercise.
 
 local n = 0
@@ -66,9 +67,11 @@ local function frame(div)
   local mark = ""
   if div.classes:includes("calculus") then mark = " ∫" end
   if div.classes:includes("computing") then mark = " R" end
+  local label = pandoc.List({ pandoc.Link(id .. mark, "#q-" .. id:gsub("%.", "-")) })
+  if div.identifier ~= "" then label:insert(1, pandoc.Span({}, { id = div.identifier })) end
   div.identifier = "q-" .. id:gsub("%.", "-")
   div.content = {
-    pandoc.Div(pandoc.Plain({ pandoc.Link(id .. mark, "#" .. div.identifier) }), { class = "num" }),
+    pandoc.Div(pandoc.Plain(label), { class = "num" }),
     pandoc.Div(q, { class = "question" }),
     pandoc.Div(a, { class = "answer" }),
   }

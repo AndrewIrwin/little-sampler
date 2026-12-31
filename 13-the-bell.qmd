@@ -21,7 +21,7 @@ What do you see?
 A hill, the same on both sides.
 :::
 
-::: {.frame}
+::: {.frame #normal}
 It is the *normal* curve. Is it a density?
 
 ---
@@ -214,7 +214,7 @@ What are the mean and the standard deviation of z-scores?
 0 and 1.
 :::
 
-::: {.frame}
+::: {.frame #standard-normal}
 So how many normal curves do we need a table for?
 
 ---

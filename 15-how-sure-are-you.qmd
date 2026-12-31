@@ -351,7 +351,7 @@ How much farther was worked out by William Gosset, who worked at the Guinness br
 Another bell, with fatter tails.
 :::
 
-::: {.frame}
+::: {.frame #student-t}
 It is *Student's t distribution*. It has one number of its own, the degrees of freedom. What are they here?
 
 ---

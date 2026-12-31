@@ -118,7 +118,7 @@ So how many degrees of freedom are there?
 2\. One less than the number of colours.
 :::
 
-::: {.frame}
+::: {.frame #chi-squared}
 Here is the $\chi^2$ curve with 2 degrees of freedom.
 
 ![](figures/chi-squared.svg){fig-alt="The chi-squared curve with 2 degrees of freedom, falling from the left, shaded beyond 4.9."}
@@ -490,7 +490,7 @@ If nothing is going on, what does the mean square between estimate?
 The means would differ only by luck, so it would estimate $\sigma^2$ too. That is why we multiplied by 3.
 :::
 
-::: {.frame}
+::: {.frame #f-ratio}
 So what should the ratio of between to within be, if nothing is going on?
 
 ---
@@ -654,7 +654,7 @@ So how large a gap should we ask for?
 One that the highest and the lowest hardly ever reach by luck. Then no other pair will reach it either.
 :::
 
-::: frame
+::: {.frame #studentized-range}
 That was John Tukey's idea. He divided the gap between the highest and the lowest mean by $\sqrt{\text{mean square within}/n}$, where $n$ is the number in each group, and he called it $q$. What is $\sqrt{\text{mean square within}/n}$ for our bakeries?
 
 ---

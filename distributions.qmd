@@ -1,0 +1,439 @@
+# The distributions, all together {.unnumbered}
+
+A distribution says what can happen and how often. This page lists every distribution in the book, with what it describes, its centre and spread, and its name in R. The link beside each one goes back to the question that introduces it.
+
+In R, put `d` before the name for a probability or a density, `p` for the area up to a value, `q` to go from an area back to a value, and `r` for random numbers. So `dbinom`, `pbinom`, `qbinom`, and `rbinom` all belong to the binomial.
+
+```{r}
+#| include: false
+library(ggplot2)
+small <- theme_void() +
+  theme(axis.line.x = element_line(colour = "#8a7f70", linewidth = .4),
+        plot.margin = margin(4, 2, 2, 2))
+bars <- function(x, p) ggplot(data.frame(x, p), aes(x, p)) +
+  geom_col(fill = "#d81e5b", width = .75) + small
+hill <- function(f, from, to) {
+  x <- seq(from, to, length.out = 400)
+  ggplot(data.frame(x, y = f(x)), aes(x, y)) +
+    geom_area(fill = "#d81e5b", alpha = .25) +
+    geom_line(colour = "#d81e5b", linewidth = .8) +
+    scale_y_continuous(limits = c(0, NA)) + small
+}
+```
+
+## Distributions that count {.unnumbered}
+
+These give a probability to each separate value, and the probabilities add up to 1.
+
+::: {.curriculum .distributions}
+
+:::: entry
+::::: chap
+Equally likely outcomes
+
+[Chapter 10, What to expect](10-numbers-from-chance.qmd#equally-likely)
+
+```{r}
+#| echo: false
+#| fig-width: 2.4
+#| fig-height: 1
+#| fig-alt: "Six bars of equal height."
+bars(1:6, rep(1/6, 6)) + ylim(0, .3)
+```
+:::::
+
+::::: topics
+Each of $n$ values has the same probability, $1/n$. One roll of a fair die is the usual example. Other books call it the *discrete uniform* distribution.
+
+For the values from 1 to $n$: mean $\dfrac{n+1}{2}$, variance $\dfrac{n^2-1}{12}$. For a die, 3.5 and $35/12$.
+
+R: `sample(1:n, 1)` draws one value.
+:::::
+::::
+
+:::: entry
+::::: chap
+Bernoulli
+
+[Chapter 11, Let us begin](11-do-it-again-and-again-and-again.qmd#bernoulli)
+
+```{r}
+#| echo: false
+#| fig-width: 2.4
+#| fig-height: 1
+#| fig-alt: "Two bars, for 0 and 1."
+bars(0:1, c(.7, .3)) + xlim(-1.5, 2.5)
+```
+:::::
+
+::::: topics
+One trial with two outcomes. Count 1 for a success, which has probability $p$, and 0 for a failure. All of the other counting distributions here, except the first, are built from trials like this.
+
+Mean $p$, variance $p(1-p)$.
+
+R: `binom` with `size = 1`.
+:::::
+::::
+
+:::: entry
+::::: chap
+Binomial
+
+[Chapter 11, Let us begin](11-do-it-again-and-again-and-again.qmd#binomial)
+
+```{r}
+#| echo: false
+#| fig-width: 2.4
+#| fig-height: 1
+#| fig-alt: "Bars of a binomial distribution with n = 10 and p = 0.3."
+bars(0:10, dbinom(0:10, 10, .3))
+```
+:::::
+
+::::: topics
+The number of successes in a fixed number $n$ of independent trials, each with the same probability $p$. Ask the four questions before you use it.
+
+$P(X = k) = \dbinom{n}{k}\, p^k (1-p)^{n-k}$, for $k = 0, 1, \dots, n$. Mean $np$, variance $np(1-p)$.
+
+When $n$ is large it is nearly normal, and when $n$ is large and $p$ is tiny it is nearly Poisson.
+
+R: `binom`, with `size` and `prob`.
+:::::
+::::
+
+:::: entry
+::::: chap
+Hypergeometric
+
+[Chapter 9, The lady and the tea](09-counting-without-fingers.qmd#hypergeometric)
+
+```{r}
+#| echo: false
+#| fig-width: 2.4
+#| fig-height: 1
+#| fig-alt: "Five symmetric bars, for 0 to 4 cups guessed right."
+bars(0:4, dhyper(0:4, 4, 4, 4))
+```
+:::::
+
+::::: topics
+The number of successes when $n$ things are drawn *without* putting them back, from $N$ things of which $K$ are successes. The lady with her eight cups is an example, although the chapter does not use this name.
+
+$P(X = k) = \dbinom{K}{k}\dbinom{N-K}{n-k} \Big/ \dbinom{N}{n}$. With $p = K/N$: mean $np$, variance $np(1-p)\,\dfrac{N-n}{N-1}$.
+
+If the sample is less than about a tenth of the whole, the binomial is near enough.
+
+R: `hyper`, with `m` $= K$, `n` $= N - K$, and `k` $= n$.
+:::::
+::::
+
+:::: entry
+::::: chap
+Geometric
+
+[Chapter 11, How long must I wait?](11-do-it-again-and-again-and-again.qmd#geometric)
+
+```{r}
+#| echo: false
+#| fig-width: 2.4
+#| fig-height: 1
+#| fig-alt: "Bars that fall steadily from left to right."
+bars(1:12, dgeom(0:11, .25))
+```
+:::::
+
+::::: topics
+The number of independent trials up to and including the first success. It does not remember how long you have waited.
+
+$P(X = k) = (1-p)^{k-1}p$, for $k = 1, 2, \dots$ Mean $1/p$, variance $(1-p)/p^2$.
+
+R: `geom`, with `prob`. R counts only the failures, so take 1 from $k$ first.
+:::::
+::::
+
+:::: entry
+::::: chap
+Poisson
+
+[Chapter 11, Raisins again](11-do-it-again-and-again-and-again.qmd#poisson)
+
+```{r}
+#| echo: false
+#| fig-width: 2.4
+#| fig-height: 1
+#| fig-alt: "Bars of a Poisson distribution with mean 3, with a tail to the right."
+bars(0:10, dpois(0:10, 3))
+```
+:::::
+
+::::: topics
+The number of events when there are very many chances and each one is small: raisins in a muffin, or calls in an hour. The events must be independent.
+
+$P(X = k) = \dfrac{e^{-\lambda}\lambda^k}{k!}$, for $k = 0, 1, 2, \dots$ Mean $\lambda$, and variance $\lambda$ too.
+
+R: `pois`, with `lambda`.
+:::::
+::::
+
+:::
+
+## Distributions that measure {.unnumbered}
+
+These have a density. Probability is the area under it, and any single value has probability 0.
+
+::: {.curriculum .distributions}
+
+:::: entry
+::::: chap
+Uniform
+
+[Chapter 12, The area under the line](12-between-any-two-numbers.qmd#uniform)
+
+```{r}
+#| echo: false
+#| fig-width: 2.4
+#| fig-height: 1
+#| fig-alt: "A rectangle."
+hill(\(x) dunif(x, 0, 10), -1.5, 11.5) + ylim(0, .16)
+```
+:::::
+
+::::: topics
+Every value between $a$ and $b$ is as likely as any other, such as the wait for a punctual bus when you arrive at a random time.
+
+$f(x) = \dfrac{1}{b-a}$ for $a < x < b$. Mean $\dfrac{a+b}{2}$, variance $\dfrac{(b-a)^2}{12}$.
+
+R: `unif`, with `min` and `max`.
+:::::
+::::
+
+:::: entry
+::::: chap
+Exponential
+
+[Chapter 12, The other bus](12-between-any-two-numbers.qmd#exponential)
+
+```{r}
+#| echo: false
+#| fig-width: 2.4
+#| fig-height: 1
+#| fig-alt: "A curve that falls steeply and then levels off."
+hill(dexp, 0, 5)
+```
+:::::
+
+::::: topics
+The wait for the next event, when events come at any moment whatever happened before. It is the geometric distribution without steps, and it has no memory either. If the waits between events are exponential, the number of events in a fixed time is Poisson.
+
+With mean $m$: $P(X > t) = e^{-t/m}$ and $f(t) = \dfrac1m e^{-t/m}$. Median $m \ln 2$, variance $m^2$.
+
+R: `exp`, with `rate` $= 1/m$.
+:::::
+::::
+
+:::: entry
+::::: chap
+Normal
+
+[Chapter 13, Let us begin](13-the-bell.qmd#normal)
+
+```{r}
+#| echo: false
+#| fig-width: 2.4
+#| fig-height: 1
+#| fig-alt: "A symmetric bell curve."
+hill(dnorm, -3.5, 3.5)
+```
+:::::
+
+::::: topics
+The bell. A symmetric hill, fixed by its mean $\mu$ and its standard deviation $\sigma$. About 68% of it is within 1 standard deviation of the mean, 95% within 2, and 99.7% within 3. Sums and means of many independent things are nearly normal, and [chapter 14](14-the-average-of-averages.qmd) says why it is so common.
+
+$f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-(x-\mu)^2/2\sigma^2}$
+
+R: `norm`, with `mean` and `sd`.
+:::::
+::::
+
+:::: entry
+::::: chap
+Standard normal
+
+[Chapter 13, One curve for all](13-the-bell.qmd#standard-normal)
+:::::
+
+::::: topics
+The normal curve with mean 0 and standard deviation 1. If $X$ is normal, then $z = (X - \mu)/\sigma$ has this distribution, so one [table](tables.qmd) serves for all. Use it for proportions, and for a mean when $\sigma$ is known.
+
+R: `norm`, with nothing more.
+:::::
+::::
+
+:::
+
+## Distributions for tests {.unnumbered}
+
+Nobody measures these directly. They say how a test statistic varies when nothing is going on. Each one has *degrees of freedom* (df).
+
+::: {.curriculum .distributions}
+
+:::: entry
+::::: chap
+Student's t
+
+[Chapter 15, When nobody knows sigma](15-how-sure-are-you.qmd#student-t)
+
+```{r}
+#| echo: false
+#| fig-width: 2.4
+#| fig-height: 1
+#| fig-alt: "A bell with thick tails."
+hill(\(x) dt(x, 2), -5, 5)
+```
+:::::
+
+::::: topics
+How a mean varies when it is measured in *estimated* standard errors, $t = (\bar{x} - \mu)/(s/\sqrt n)$. It is a bell with fatter tails, and it approaches the standard normal as the df grow.
+
+For one mean, or for pairs, df $= n - 1$. Mean 0 (for df above 1), variance $\dfrac{\text{df}}{\text{df} - 2}$ (for df above 2).
+
+Also used for [testing a mean](16-suppose-nothing-is-going-on.qmd), [comparing two means](17-two-bowls.qmd), and [the slope of a line](20-is-the-line-really-there.qmd), where df $= n - 2$. There is a [table](tables.qmd).
+
+R: `t`, with `df`.
+:::::
+::::
+
+:::: entry
+::::: chap
+Chi-squared, $\chi^2$
+
+[Chapter 18, Let us begin](18-more-than-two.qmd#chi-squared)
+
+```{r}
+#| echo: false
+#| fig-width: 2.4
+#| fig-height: 1
+#| fig-alt: "A hill near the left with a tail to the right."
+hill(\(x) dchisq(x, 4), 0, 16)
+```
+:::::
+
+::::: topics
+How far counts fall from what was expected, $\sum (\text{observed} - \text{expected})^2/\text{expected}$. It is never negative, and only large values are surprising. It is the distribution of a sum of df squared standard normals, and for counts it is an approximation.
+
+Mean df, variance $2 \times$ df. For $k$ kinds, df $= k - 1$. For a table, df $= (r-1)(c-1)$. There is a [table](tables.qmd).
+
+R: `chisq`, with `df`.
+:::::
+::::
+
+:::: entry
+::::: chap
+F
+
+[Chapter 18, Three bakeries](18-more-than-two.qmd#f-ratio)
+
+```{r}
+#| echo: false
+#| fig-width: 2.4
+#| fig-height: 1
+#| fig-alt: "A hill near 1 with a tail to the right."
+hill(\(x) df(x, 4, 20), 0, 5)
+```
+:::::
+
+::::: topics
+The variation between groups divided by the variation within them. It is near 1 when nothing is going on.
+
+It has two df: for $k$ groups and $n$ cases in all, $k - 1$ and $n - k$. With only two groups, $F = t^2$.
+
+R: `f`, with `df1` and `df2`.
+:::::
+::::
+
+:::: entry
+::::: chap
+Tukey's q
+
+[Chapter 18, Which ones?](18-more-than-two.qmd#studentized-range)
+
+```{r}
+#| echo: false
+#| fig-width: 2.4
+#| fig-height: 1
+#| fig-alt: "A hill with a tail to the right."
+hill(\(x) (ptukey(x + .02, 3, 6) - ptukey(pmax(x - .02, 0), 3, 6)) / .04, 0, 8)
+```
+:::::
+
+::::: topics
+The gap between the highest and the lowest of several group means, in standard errors of one mean, when all of the groups are alike. It lets you compare every pair honestly. Other books call it the *studentized range*.
+
+It depends on the number of groups and on the df within them. For 3 groups and 6 df, luck passes 4.34 only 5% of the time.
+
+R: `ptukey` and `qtukey`, with `nmeans` and `df`.
+:::::
+::::
+
+:::
+
+## Distributions made from the data {.unnumbered}
+
+These have no curve of their own. Find them by listing, shuffling, or resampling.
+
+::: {.curriculum .distributions}
+
+:::: entry
+::::: chap
+Sampling distribution
+
+[Chapter 14, Let us begin](14-the-average-of-averages.qmd#sampling-distribution)
+:::::
+
+::::: topics
+The distribution of a statistic over all the samples that you might have drawn. Every interval and every test in the book rests on one.
+
+For $\bar{x}$: mean $\mu$, standard deviation $\sigma/\sqrt n$, and nearly normal when $n$ is large.
+:::::
+::::
+
+:::: entry
+::::: chap
+Permutation distribution
+
+[Chapter 17, Let us begin](17-two-bowls.qmd#permutation)
+:::::
+
+::::: topics
+The values that a statistic takes when the labels are shuffled in every possible way, or in a few thousand random ways. It is what luck does when the labels mean nothing.
+:::::
+::::
+
+:::: entry
+::::: chap
+Rank sums
+
+[Chapter 17, Only the order](17-two-bowls.qmd#rank-sum)\
+[Signed ranks, in the same section](17-two-bowls.qmd#signed-rank)
+:::::
+
+::::: topics
+Permutation distributions for data that have been replaced by their ranks. The rank-sum test shuffles which ranks belong to which group. The signed-rank test tries every pattern of plus and minus signs. For three groups or more, the Kruskal–Wallis test uses ranks and the $\chi^2$ curve.
+
+R: `wilcox` for rank sums and `signrank` for signed ranks. In practice, use `wilcox.test` and `kruskal.test`.
+:::::
+::::
+
+:::: entry
+::::: chap
+Bootstrap distribution
+
+[Chapter 21, One pattern](21-the-whole-meal.qmd#bootstrap)
+:::::
+
+::::: topics
+The values that a statistic takes when you draw many new samples, with replacement, from your own. Its spread estimates the standard error, even for a statistic with no formula, such as a median.
+:::::
+::::
+
+:::

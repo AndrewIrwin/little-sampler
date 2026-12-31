@@ -452,7 +452,7 @@ A lady says that she can tell whether the milk or the tea was poured into the cu
 I would like to see it.
 :::
 
-::: {.frame}
+::: {.frame #hypergeometric}
 Eight cups are made, four of each kind, and given to her in random order. She must say which four had milk first. How many ways are there to choose 4 cups out of 8?
 
 ---

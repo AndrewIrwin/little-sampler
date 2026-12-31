@@ -27,7 +27,7 @@ Count the burnt biscuits, when there is only one biscuit. What is $X$?
 1 with probability 0.2, and 0 with probability 0.8.
 :::
 
-::: {.frame}
+::: {.frame #bernoulli}
 An experiment with two outcomes is a *Bernoulli trial*. We call one of them "success". Is a burnt biscuit a success?
 
 ---
@@ -131,7 +131,7 @@ And so?
 $P(X = k) = \dbinom{n}{k} p^k (1-p)^{n-k}$
 :::
 
-::: {.frame}
+::: {.frame #binomial}
 That is the *binomial distribution*. Which part counts and which part weighs?
 
 ---
@@ -399,7 +399,7 @@ Exactly $k$?
 $P(X = k) = (1 - p)^{k-1}\, p$. All failures, and then a success.
 :::
 
-::: {.frame}
+::: {.frame #geometric}
 This is the *geometric distribution*. Where is $\binom{n}{k}$?
 
 ---
@@ -560,7 +560,7 @@ Why is $\displaystyle\lim_{n \to \infty} \left(1 - \frac{\lambda}{n}\right)^n = 
 Take logarithms. $n \ln(1 - \lambda/n)$ is about $n \times (-\lambda/n) = -\lambda$ when $n$ is large, since the slope of $\ln$ at 1 is 1.
 :::
 
-::: {.frame}
+::: {.frame #poisson}
 With mean $\lambda$, the probability of $k$ raisins is
 
 $$P(X = k) = \frac{e^{-\lambda}\lambda^k}{k!}$$
