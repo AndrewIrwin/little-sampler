@@ -1,0 +1,266 @@
+# Preface: the usual names for things {.unnumbered}
+
+The chapters of this book have names such as *Two Bowls* and *Shake the Bag*. A course outline, an examination, or another textbook will use different ones. This preface connects the two. Use it to find the chapter that goes with this week's lecture, to look up a topic in another book, or to plan a course.
+
+The book covers the usual first course in statistics and probability, in roughly the usual order: describing data, collecting data, probability, random variables, inference, and regression. Most of the conventional terms are introduced in the chapters themselves, in *italics*, once there is something for them to name. Sometimes a chapter teaches an idea and leaves out its usual name. The coin that never pays its debts, in chapter 6, is a lesson on the gambler's fallacy, and extrapolation is the Law of the Known Road in chapter 19. The list below gives those names too.
+
+## Chapter by chapter {.unnumbered}
+
+### Describing data {.unnumbered}
+
+::: curriculum
+
+:::: entry
+::::: chap
+[1. Toys](01-toys.qmd)
+:::::
+
+::::: topics
+**Data and variables.** Cases and variables; quantitative and categorical, ordinal, discrete and continuous variables; counts, proportions, and percentages.
+:::::
+::::
+
+:::: entry
+::::: chap
+[2. The Middle of Things](02-the-middle-of-things.qmd)
+:::::
+
+::::: topics
+**Measures of centre.** Mean, median, and mode; weighted mean; summation notation; deviations from the mean; resistance to extreme values.
+:::::
+::::
+
+:::: entry
+::::: chap
+[3. How Far From Home?](03-how-far-from-home.qmd)
+:::::
+
+::::: topics
+**Measures of spread and position.** Range, variance, and standard deviation; degrees of freedom; quartiles, interquartile range, five-number summary, and box plots; outliers; linear transformations; z-scores; Chebyshev's inequality.
+:::::
+::::
+
+:::: entry
+::::: chap
+[4. Draw It First](04-draw-it-first.qmd)
+:::::
+
+::::: topics
+**Graphical displays.** Dot plots, histograms, bar charts, side-by-side box plots, and scatterplots; shape, skewness, and modes; the density scale; misleading graphs.
+:::::
+::::
+:::
+
+### Collecting data {.unnumbered}
+
+::: curriculum
+
+:::: entry
+::::: chap
+[5. Whom Did You Ask?](05-whom-did-you-ask.qmd)
+:::::
+
+::::: topics
+**Sampling and experimental design.** Populations and samples; parameters and statistics; simple random, stratified, and cluster samples; selection, response, and nonresponse bias; observational studies and randomized experiments; confounding, control groups, placebos, and blinding.
+:::::
+::::
+:::
+
+### Probability {.unnumbered}
+
+::: curriculum
+
+:::: entry
+::::: chap
+[6. Shake the Bag](06-shake-the-bag.qmd)
+:::::
+
+::::: topics
+**Basic probability.** Sample spaces and events; equally likely outcomes; complement and addition rules; disjoint events; long-run relative frequency; the gambler's fallacy.
+:::::
+::::
+
+:::: entry
+::::: chap
+[7. Given What?](07-given-what.qmd)
+:::::
+
+::::: topics
+**Conditional probability and independence.** Conditional probability from tables; the multiplication rule; independent events; sampling without replacement; the birthday problem; Simpson's paradox.
+:::::
+::::
+
+:::: entry
+::::: chap
+[8. Turning It Around](08-turning-it-around.qmd)
+:::::
+
+::::: topics
+**Bayes' theorem.** Base rates and diagnostic tests; false positives; the law of total probability; prior and posterior probability; the Monty Hall problem.
+:::::
+::::
+
+:::: entry
+::::: chap
+[9. Counting Without Fingers](09-counting-without-fingers.qmd)
+:::::
+
+::::: topics
+**Counting methods, or combinatorics.** The multiplication principle; factorials, permutations, and combinations; Pascal's triangle and binomial coefficients; the lady tasting tea, which is Fisher's exact test.
+:::::
+::::
+:::
+
+### Random variables and distributions {.unnumbered}
+
+::: curriculum
+
+:::: entry
+::::: chap
+[10. Numbers from Chance](10-numbers-from-chance.qmd)
+:::::
+
+::::: topics
+**Discrete random variables.** Probability distributions; expected value, variance, and standard deviation; linear transformations; sums and differences of independent variables.
+:::::
+::::
+
+:::: entry
+::::: chap
+[11. Do It Again, and Again, and Again](11-do-it-again-and-again-and-again.qmd)
+:::::
+
+::::: topics
+**Discrete distributions.** Bernoulli trials; the binomial, geometric, and Poisson distributions; the memoryless property; the Poisson approximation to the binomial.
+:::::
+::::
+
+:::: entry
+::::: chap
+[12. Between Any Two Numbers](12-between-any-two-numbers.qmd)
+:::::
+
+::::: topics
+**Continuous random variables.** Probability density; the uniform and exponential distributions; probability as area.
+:::::
+::::
+
+:::: entry
+::::: chap
+[13. The Bell](13-the-bell.qmd)
+:::::
+
+::::: topics
+**The normal distribution.** The 68–95–99.7 rule; standardizing; the standard normal table; finding a value from a probability; normal quantile (Q–Q) plots.
+:::::
+::::
+:::
+
+### Statistical inference {.unnumbered}
+
+::: curriculum
+
+:::: entry
+::::: chap
+[14. The Average of Averages](14-the-average-of-averages.qmd)
+:::::
+
+::::: topics
+**Sampling distributions.** The sampling distribution of a mean and of a proportion; unbiased estimators; standard error; the law of large numbers; the central limit theorem.
+:::::
+::::
+
+:::: entry
+::::: chap
+[15. How Sure Are You?](15-how-sure-are-you.qmd)
+:::::
+
+::::: topics
+**Confidence intervals.** Intervals for one mean, with $\sigma$ known ($z$) and unknown ($t$); intervals for one proportion; confidence level and margin of error; choosing a sample size.
+:::::
+::::
+
+:::: entry
+::::: chap
+[16. Suppose Nothing Is Going On](16-suppose-nothing-is-going-on.qmd)
+:::::
+
+::::: topics
+**Hypothesis testing.** Null and alternative hypotheses; test statistics and p-values; the one-sample $t$ test; one-sided and two-sided tests; tests and intervals; Type I and Type II errors; power; multiple testing and the Bonferroni correction.
+:::::
+::::
+
+:::: entry
+::::: chap
+[17. Two Bowls](17-two-bowls.qmd)
+:::::
+
+::::: topics
+**Comparing two groups.** Permutation (randomization) tests; the two-sample (Welch) $t$ test and interval; the paired $t$ test; the two-proportion $z$ test and interval.
+:::::
+::::
+
+:::: entry
+::::: chap
+[18. More Than Two](18-more-than-two.qmd)
+:::::
+
+::::: topics
+**Chi-squared tests and analysis of variance.** The goodness-of-fit test; the test of independence in a contingency table; one-way ANOVA and the $F$ test.
+:::::
+::::
+:::
+
+### Regression {.unnumbered}
+
+::: curriculum
+
+:::: entry
+::::: chap
+[19. The Best Straight Line](19-the-best-straight-line.qmd)
+:::::
+
+::::: topics
+**Correlation and simple linear regression.** Pearson correlation; least squares; residuals and residual plots; $r^2$; influential points and extrapolation; correlation and causation; regression to the mean. The appendix gives the matrix form, with the normal equations, the hat matrix, and leverage.
+:::::
+::::
+
+:::: entry
+::::: chap
+[20. Is the Line Really There?](20-is-the-line-really-there.qmd)
+:::::
+
+::::: topics
+**Inference for regression, and multiple regression.** The regression model and its conditions; $t$ test and interval for the slope; confidence and prediction intervals; multiple regression and adjusting for confounders; overfitting.
+:::::
+::::
+:::
+
+### Putting it together {.unnumbered}
+
+::: curriculum
+
+:::: entry
+::::: chap
+[21. The Whole Meal](21-the-whole-meal.qmd)
+:::::
+
+::::: topics
+**Review, and choosing a method.** Matching a question to a test; the common form of tests and intervals; the bootstrap; critical reading and reproducible reporting.
+:::::
+::::
+:::
+
+## The calculus questions {.unnumbered}
+
+A course that requires calculus adds some topics, and the questions marked ∫ give a first look at them: the mean and the median as minimizers (chapter 2), densities as limits of histograms (4), series for the geometric and Poisson distributions (11), expected values and probabilities as integrals and the cumulative distribution function (12), the shape of the normal curve (13), moment generating functions and a sketch of the proof of the central limit theorem (14), maximum likelihood (15), and least squares by derivatives and by matrices (19).
+
+## If your course goes in another order {.unnumbered}
+
+Some courses teach correlation and the least squares line with the other descriptive statistics. You can read chapter 19 straight after chapter 4, except for its appendix, and leave chapter 20 until after chapter 16.
+
+Some courses begin inference with randomization and simulation, before any formulas. The first part of chapter 17 does that. It needs the idea of a p-value from the start of chapter 16, and one number from chapter 9.
+
+## What is not here {.unnumbered}
+
+A first course may also include some topics that this book leaves out or only mentions: percentiles other than the quartiles, the pooled two-sample $t$ test, follow-up comparisons after an analysis of variance, tests based on ranks, two-way analysis of variance, and logistic regression. There are also no exercises without answers, so use your course's problem sets as well.

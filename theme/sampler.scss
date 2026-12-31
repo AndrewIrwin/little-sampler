@@ -74,6 +74,15 @@ h2 { font-size: 1.45rem; border-bottom: 0; margin-top: 2.6rem; }
 }
 .closing { text-align: center; font-style: italic; color: $soft; max-width: 36em; margin: 2rem auto; }
 
+// The preface: chapters beside their conventional names
+.curriculum { margin-bottom: 1.6rem; border-bottom: 1px solid $rule; }
+.entry {
+  display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr); gap: 2px 26px;
+  padding: 11px 0; border-top: 1px solid $rule;
+  p { margin: 0; }
+}
+@media (max-width: 700px) { .entry { grid-template-columns: minmax(0, 1fr); } }
+
 // The three buttons
 .hide-calculus .calculus, .hide-computing .computing { display: none; }
 .hide-answers .answer:not(.shown) > :not(.reveal) { display: none; }

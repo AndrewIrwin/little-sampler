@@ -19,6 +19,7 @@ book:
     style: docked
   chapters:
     - index.qmd
+    - preface.qmd
     - 01-toys.qmd
     - 02-the-middle-of-things.qmd
     - 03-how-far-from-home.qmd
