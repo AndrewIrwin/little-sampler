@@ -1,0 +1,185 @@
+@
+A die is rolled 120 times. The faces from 1 to 6 appear (15 25 18 22 28 12) times.
+(a) What counts do you expect from a fair die?
+(b) Find the value of chi-squared and the degrees of freedom.
+(c) Is the die fair? Use the 5% level.
+=
+% o <- c(15,25,18,22,28,12)
+(a) 20 of each.
+(b) $(25 + 25 + 4 + 4 + 64 + 64)/20 = 186/20 = {{sum((o-20)^2)/20|1}}$, with 5 degrees of freedom.
+(c) The value in the table is {{qchisq(.95,5)|2}}, and 9.3 is less, so we do not reject fairness. The p-value is about {{1-pchisq(9.3,5)|2}}. The die is a little suspicious, and it would be worthwhile to roll it more.
+@
+A theory of genetics says that four kinds of plant should appear in the proportions 9 : 3 : 3 : 1. Of 160 plants, there were (95 28 30 7).
+(a) Find the expected counts.
+(b) Test the theory.
+(c) Do the data prove that the theory is right?
+=
+% o <- c(95,28,30,7); e <- c(90,30,30,10); X <- sum((o-e)^2/e)
+(a) $160/16 = 10$, so the counts are (90 30 30 10).
+(b) $25/90 + 4/30 + 0 + 9/10$, about {{X|2}}, with 3 degrees of freedom. The value in the table is {{qchisq(.95,3)|2}}, so the data agree well with the theory.
+(c) No. They are compatible with it, but they would be compatible with slightly different proportions as well.
+@
+100 people at two campuses were asked how they travel.
+
+| | Walk | Bus | Car |
+|---|---|---|---|
+| North | 25 | 15 | 10 |
+| South | 15 | 15 | 20 |
+
+(a) Find the expected counts if travel is independent of campus.
+(b) Find chi-squared and the degrees of freedom.
+(c) State your conclusion.
+(d) Which cells contribute the most?
+=
+% o <- rbind(c(25,15,10),c(15,15,20)); k <- chisq.test(o)
+(a) Each row has half of the people, so each expected count is half of its column: (20 15 15) in both rows.
+(b) $25/20 + 0 + 25/15$ for each row, so $\chi^2$ is about {{k$statistic|2}}, with $(2 - 1)(3 - 1) = 2$ degrees of freedom.
+(c) The value in the table is {{qchisq(.95,2)|2}}, and ours is a little less. The p-value is about {{k$p.value|3}}. The data suggest a difference between the campuses, but they are not strong enough to establish it at the 5% level.
+(d) The two for cars, with $25/15$ each. North has fewer cars than expected and South has more.
+@
+How many degrees of freedom does chi-squared have for
+(a) a test of whether births are equally common on the 7 days of the week
+(b) a table with 4 rows and 5 columns
+(c) a table with 2 rows and 2 columns?
+(d) Explain the answer to (c), if the totals of the rows and the columns are known.
+=
+(a) 6.
+(b) $3 \times 4 = 12$.
+(c) $1 \times 1 = 1$.
+(d) As soon as one of the four numbers is written down, the totals force the other three.
+@
+The table in Exercise 18.3 is changed in two ways.
+(a) Every count is multiplied by 10. What happens to the percentages, to chi-squared, and to the conclusion?
+(b) Somebody replaces the counts by percentages of each row, and calculates chi-squared from the percentages. Why is that wrong?
+=
+% o <- rbind(c(25,15,10),c(15,15,20)); X <- chisq.test(o)$statistic
+(a) The percentages do not change. Chi-squared is 10 times as large, about {{10*X|1}}, and now the difference is overwhelming. The same pattern in 1000 people is much stronger evidence than in 100.
+(b) Chi-squared needs to know how many people there were. Percentages pretend that each row had exactly 100, however many there really were.
+@
+A chi-squared test is made with the expected counts (22 14 3.1 0.9).
+(a) Why is the usual p-value doubtful?
+(b) What could you do?
+=
+(a) The chi-squared curve is only an approximation, and it is poor when expected counts are small. The custom asks for at least 5 in each cell.
+(b) Combine the small kinds, if that makes sense: (22 14 4). That is still a little small, so another way is to find the p-value by simulation. Or collect more data.
+@
+Three fertilizers were given to three plants each, at random. The yields were
+
+- A: (4 5 6)
+- B: (6 7 8)
+- C: (8 9 10)
+
+(a) Find the mean of each group and the mean of all.
+(b) Find the sum of squares between the groups and the sum of squares within them.
+(c) Find $F$ and its two degrees of freedom.
+(d) What do you conclude?
+=
+% y <- c(4:6,6:8,8:10); g <- factor(rep(1:3,each=3)); a <- anova(lm(y~g))
+(a) 5, 7, and 9. The mean of all is 7.
+(b) Between: $3 \times (4 + 0 + 4) = 24$. Within: $2 + 2 + 2 = 6$.
+(c) The mean squares are $24/2 = 12$ and $6/6 = 1$, so $F = 12$, with 2 and 6 degrees of freedom.
+(d) The groups differ much more than chance within the groups would produce. (The p-value is about {{a$"Pr(>F)"[1]|3}}.) The fertilizers do not all have the same effect.
+@
+Fill in the table for an analysis of variance with 4 groups of 10.
+
+| | Sum of squares | df | Mean square | $F$ |
+|---|---|---|---|---|
+| Between | 90 | ? | ? | ? |
+| Within | ? | ? | 12 | |
+| Total | ? | ? | | |
+
+How large should $F$ be, roughly, if all of the population means are equal?
+=
+Between: $4 - 1 = 3$ degrees of freedom, and a mean square of $90/3 = 30$. Within: $40 - 4 = 36$ degrees of freedom, and a sum of squares of $36 \times 12 = 432$. $F = 30/12 = 2.5$. The total has 39 degrees of freedom and a sum of squares of 522.
+If all of the means are equal, $F$ should be near 1. The p-value for 2.5 is about {{1-pf(2.5,3,36)|2}}, so the evidence is weak.
+@
+You have five groups.
+(a) How many pairs of groups can be compared?
+(b) Suppose that all five population means are equal. If the tests were independent and each was made at the 5% level, what would be the probability of at least one false alarm?
+(c) How does an analysis of variance avoid this?
+(d) $F$ turns out to be significant. Does that tell you which groups differ?
+=
+(a) $\binom52 = 10$.
+(b) $1 - 0.95^{10}$, about {{1-.95^10|2}}. (The tests are not really independent, because they share groups, but the probability is still far above 5%.)
+(c) It asks one question, whether all of the means are equal, with one test at the 5% level.
+(d) No. It says only that they are not all equal. To find out which ones differ you need comparisons that allow for their number.
+@
+Two groups of three have the data (1 2 3) and (4 5 6).
+(a) Find $t$ for the difference of the means.
+(b) Find $F$ from an analysis of variance.
+(c) How are the two related?
+=
+(a) The means are 2 and 5, and both variances are 1. $t = \dfrac{3}{\sqrt{1/3 + 1/3}}$, about {{3/sqrt(2/3)|2}}.
+(b) The mean of all is 3.5. Between: $3 \times (1.5^2 + 1.5^2) = 13.5$, with 1 degree of freedom. Within: 4, with 4 degrees of freedom. $F = 13.5/1 = 13.5$.
+(c) $F = t^2$. For two groups the two tests are the same.
+@
+Return to the three fertilizers of Exercise 18.7. For 3 groups and 6 degrees of freedom, luck alone takes Tukey's $q$ past 4.34 only 5% of the time.
+(a) Find Tukey's honestly significant difference.
+(b) Which pairs of fertilizers differ?
+(c) Find an interval for the difference between C and A.
+(d) A and B do not differ significantly, and neither do B and C, but A and C do. Is that a contradiction?
+=
+(a) The mean square within is 1 and there are 3 plants in each group, so it is $4.34 \times \sqrt{1/3}$, about {{4.339*sqrt(1/3)|1}}.
+(b) The means are 5, 7, and 9. Only A and C, which are 4 apart, differ by more than 2.5.
+(c) $4 \pm 2.5$, from 1.5 to 6.5.
+(d) No. "Not significant" does not mean "equal". The data cannot separate B from either neighbour, but they can separate the two ends.
+@ computing
+The data frame `PlantGrowth` has the weights of 30 plants in a control group (`ctrl`) and two treatments.
+(a) Draw the data, and find the mean of each group.
+(b) Make an analysis of variance.
+(c) Which groups differ? Use `TukeyHSD`, which allows for the number of comparisons.
+=
+```{r}
+#| fig-alt: "Dots for the weights of plants in the control group and two treatment groups."
+library(tidyverse)
+PlantGrowth |>
+  ggplot(aes(x = group, y = weight)) +
+  geom_jitter(width = 0.1, size = 2,
+              colour = "#d81e5b")
+PlantGrowth |>
+  group_by(group) |>
+  summarise(n = n(), mean = mean(weight),
+            sd = sd(weight))
+fit <- aov(weight ~ group, data = PlantGrowth)
+summary(fit)
+TukeyHSD(fit)$group
+```
+$F$ is about 4.8, with a p-value of about 0.016, so the means are not all equal. Only the two treatments differ clearly from each other. Neither one differs significantly from the control.
+@ computing
+`Titanic` is a table of the 2201 people on board the ship, by class, sex, age, and survival.
+(a) Make a data frame with `as_tibble`, and find the proportion that survived in each class.
+(b) Test whether survival was independent of class.
+(c) These are all of the people on board, and not a sample. What does the test mean here?
+=
+```{r}
+library(tidyverse)
+ship <- as_tibble(Titanic)
+ship |>
+  group_by(Class) |>
+  summarise(
+    people = sum(n),
+    survived = sum(n[Survived == "Yes"]) /
+      people)
+counts <- xtabs(n ~ Class + Survived,
+                data = ship)
+chisq.test(counts)
+```
+(b) Chi-squared is about 190 with 3 degrees of freedom, and the p-value is almost zero. Survival depended strongly on class.
+(c) The table is what happened, so nothing needs to be estimated. The test says that such differences would hardly ever arise if the survivors had been picked at random, without regard to class. It does not say why they arose. For example, more women and children were saved, and they were not spread evenly among the classes.
+@ computing
+The data frame `InsectSprays` has the number of insects found on 72 plots of land, after each plot was treated with one of six sprays.
+(a) Draw the data. Which condition of the analysis of variance looks doubtful?
+(b) Use the Kruskal–Wallis test.
+(c) What does the result not tell you?
+=
+```{r}
+#| fig-alt: "Box plots of insect counts for six sprays. A, B and F have high, widely spread counts, and C, D and E have low counts with little spread."
+library(tidyverse)
+InsectSprays |>
+  ggplot(aes(x = spray, y = count)) +
+  geom_boxplot()
+kruskal.test(count ~ spray, data = InsectSprays)
+```
+(a) The spreads are not equal. The sprays with high counts vary much more than those with low counts.
+(b) The p-value is almost zero, so the sprays do not all work equally well.
+(c) Which sprays differ. The picture suggests two groups: C, D, and E leave few insects, and A, B, and F leave many.

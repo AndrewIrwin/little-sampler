@@ -1,0 +1,102 @@
+@
+A city has 300,000 adults. A newspaper picks 1200 of them at random and asks whether they support a new stadium. It finds that 54% do.
+(a) What are the population and the sample?
+(b) What is the parameter, and do we know it?
+(c) What is the statistic, and do we know it?
+=
+(a) The population is the 300,000 adults of the city. The sample is the 1200 who were asked.
+(b) The parameter is the proportion $p$ of all the adults who support the stadium. We do not know it.
+(c) The statistic is the proportion of the sample, $\hat{p} = 0.54$. We know it, because we computed it.
+@
+Name the method used to choose each sample: simple random, stratified, cluster, or voluntary response.
+(a) A university puts all of its students' names in a computer, which picks 200.
+(b) A radio station invites listeners to telephone with their opinions.
+(c) A school board picks 6 of its 80 schools at random, and tests every pupil in those 6.
+(d) A company picks 30 people at random from each of its five offices.
+=
+(a) Simple random.
+(b) Voluntary response.
+(c) Cluster. Each school is a cluster.
+(d) Stratified. Each office is a stratum.
+@
+In each case say why the method is biased, and in which direction the answer will probably be wrong.
+(a) To find the mean number of hours that adults work, an interviewer telephones homes on weekday mornings.
+(b) To find the proportion of customers who are unhappy, a shop leaves comment cards by the door.
+(c) To find the mean number of children in families that have children, a teacher asks each pupil in a school how many children there are in their family.
+=
+(a) People who work long hours are less likely to be at home, so the estimate will probably be too low.
+(b) People with a complaint are more likely to write a card, so the estimate will probably be too high.
+(c) A family with five children can send five pupils to the school, and a family with one can send only one. Large families are counted more often, so the estimate will be too high.
+@
+Rewrite each question so that it does not push people toward an answer.
+(a) "Do you agree that our hard-working nurses deserve better pay?"
+(b) "Should the city waste more money on bicycle lanes?"
+=
+Many answers are possible. For example:
+(a) "Should nurses' pay be increased, kept the same, or reduced?"
+(b) "Should the city spend more, the same, or less on bicycle lanes than it does now?"
+
+Each version leaves out the words of praise or blame, and offers the choices evenly.
+@
+A study follows 20,000 people for ten years, and finds that those who drink a lot of coffee have more heart disease.
+(a) Is this an observational study or an experiment?
+(b) Suggest a confounder, and explain how it could produce the result.
+(c) Does the large sample remove the problem?
+=
+(a) Observational. The people chose their own coffee.
+(b) Smoking is one. If people who drink a lot of coffee are also more likely to smoke, and smoking causes heart disease, then coffee drinkers would have more heart disease even if coffee did no harm.
+(c) No. A larger sample makes the estimate steadier, but the confounder is still there.
+@
+You have 60 tomato plants, and you want to know whether a new fertilizer increases the weight of fruit.
+(a) Describe an experiment, and say exactly how you would assign the plants.
+(b) Why not give the fertilizer to the 30 plants nearest to the door, where they are easy to reach?
+(c) What would play the part of a placebo?
+=
+(a) Number the plants from 1 to 60. Have a computer pick 30 of the numbers at random. Those plants get the fertilizer and the others do not. Treat all of the plants alike in every other way, and weigh the fruit from each plant at the end of the season.
+(b) The plants near the door may get more light, or more cold air. Then we could not tell the effect of the fertilizer from the effect of the place.
+(c) The same amount of water, given at the same times, but without the fertilizer. The person who weighs the fruit should not know which plants are which.
+@
+In 1936 a magazine, the *Literary Digest*, sent out about 10 million ballots to people whose names came mostly from lists of telephone and car owners. About 2.4 million were returned, and they predicted that Landon would easily beat Roosevelt. Roosevelt won with more than 60% of the vote.
+(a) Name two sources of bias.
+(b) Why did 2.4 million replies not help?
+=
+(a) In 1936 the people who owned telephones and cars were richer than most, and richer people were less likely to vote for Roosevelt. That is a biased way to choose a sample. Also, fewer than a quarter of the people replied, and those who bother to reply may differ from those who do not. That is nonresponse bias.
+(b) A large sample reduces the luck of the draw, but it does not remove bias. It gives a very steady wrong answer.
+@
+A company tests a new pill for headaches. It gives the pill to 100 volunteers, and 70 of them feel better within two hours.
+(a) Why does this not show that the pill works?
+(b) Describe a better design. Use the words *control*, *random*, *placebo*, and *double-blind*.
+=
+(a) There is nobody to compare them with. Many headaches go away within two hours by themselves, and people who expect to feel better often do.
+(b) Assign the volunteers at *random* to two groups. One group gets the pill. The other is the *control* group, and gets a *placebo*, a pill that looks and tastes the same but does nothing. Neither the volunteers nor the people who record their headaches know who got which, so the study is *double-blind*. Then compare the two proportions.
+@
+Say what each study allows us to conclude, about whom, and whether about causes.
+(a) From a list of all the students at a university, 500 are chosen at random. Those who sleep more have better grades.
+(b) Eighty volunteers from a psychology class are assigned at random to sleep 6 hours or 8 hours for a week. The second group does better on a memory test.
+=
+(a) The sample is random, so the result describes all of the students at the university. The students chose how much to sleep, so it does not show that sleep causes better grades.
+(b) The groups were assigned at random, so the extra sleep did cause the better scores, unless luck did. The people were volunteers from one class, so we should be careful about saying the same of everybody.
+@
+A university has 600 undergraduates, 300 graduate students, and 100 staff in one faculty. You want a stratified sample of 50 people that matches these proportions. How many should come from each group? When would you want to take more from a small group than this?
+=
+The sample is $50/1000 = 0.05$ of the faculty, so take ${{.05*600|0}}$ undergraduates, ${{.05*300|0}}$ graduate students, and ${{.05*100|0}}$ staff. If you want to say something about the staff by themselves, 5 is too few, and you should take more of them. Then you must weight the groups when you combine them.
+@ computing
+Treat the 32 cars in `mtcars` as a whole population, and `mpg` (miles per gallon) as the variable.
+(a) Find the population mean $\mu$.
+(b) Take 1000 simple random samples of 8 cars, and find the mean of each. Where is the centre of those 1000 means?
+(c) Now sample only from cars with 4 cylinders. What happens?
+=
+```{r}
+mean(mtcars$mpg)
+set.seed(1)
+random <- replicate(1000,
+  mean(sample(mtcars$mpg, 8)))
+mean(random)
+four <- mtcars$mpg[mtcars$cyl == 4]
+biased <- replicate(1000,
+  mean(sample(four, 8)))
+mean(biased)
+```
+(a) $\mu$ is about 20.1 miles per gallon.
+(b) The means of the random samples miss $\mu$ by a little, some above and some below, and they centre on it.
+(c) The means centre near 26.7. The method is biased, and taking more samples does not help.

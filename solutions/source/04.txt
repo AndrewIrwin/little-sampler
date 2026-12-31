@@ -1,0 +1,118 @@
+@
+Which kind of picture would you draw for each of these? Say why.
+(a) the blood types of 500 donors
+(b) the heights of 500 donors
+(c) the heights of donors from four cities, to compare the cities
+(d) the height and the weight of each donor
+=
+(a) A bar chart, because blood type is categorical.
+(b) A histogram, because height is quantitative and there are many data.
+(c) Four box plots side by side, on one scale.
+(d) A scatterplot, because there are two quantitative variables for each case.
+@
+Twenty patients waited these numbers of minutes: (3 7 8 12 14 15 17 18 21 22 24 26 29 33 35 38 44 47 56 71).
+(a) Count the data in bins of width 10, starting at 0.
+(b) Sketch the histogram and describe its shape.
+(c) Without calculating, say whether the mean or the median is larger. Then check.
+=
+% x <- c(3,7,8,12,14,15,17,18,21,22,24,26,29,33,35,38,44,47,56,71)
+(a) From 0 to 10 there are 3, then 5, 5, 3, 2, 1, 0, and 1.
+(b) It has one hump between 10 and 30, and a long tail to the right. The 71 stands apart from the rest.
+(c) The tail pulls the mean above the median. The mean is {{mean(x)|0}} and the median is $(22 + 24)/2 = {{median(x)|0}}$.
+@
+In a town, 30% of the people are under 20, 25% are from 20 to 30, 36% are from 30 to 60, and 9% are from 60 to 100.
+(a) Find the height of each bar of a histogram on the density scale.
+(b) Which bar is the tallest? Is it the bar with the most people?
+=
+(a) Divide each proportion by the width of its bin: $0.30/20 = {{.3/20|3}}$, $0.25/10 = {{.25/10|3}}$, $0.36/30 = {{.36/30|3}}$, and $0.09/40$, about {{.09/40|4}}, all per year of age.
+(b) The bar from 20 to 30 is the tallest, but the most people are from 30 to 60. Height shows how crowded a bin is. Area shows how many people are in it.
+@
+What shape would you expect for each histogram: symmetric, skewed to the right, skewed to the left, bimodal, or flat?
+(a) the incomes of all the adults in a country
+(b) the ages at which people retire
+(c) the last digits of 10,000 telephone numbers
+(d) the marks on a very easy test
+(e) the lengths of adult lions and house cats, all together
+=
+(a) Skewed to the right, because a few incomes are very large.
+(b) Skewed to the left. Most people retire in their sixties, and some retire much earlier.
+(c) Flat, because every digit is about equally common.
+(d) Skewed to the left, with most marks near the top.
+(e) Bimodal, with one hump for each kind of animal.
+@
+The mean price of the houses sold in a city last year was 540 thousand dollars, and the median was 410 thousand.
+(a) What does that suggest about the shape of the histogram?
+(b) The city has 2000 sales a year and a sales tax of 1% of the price. Which of the two numbers do you need to work out the total tax? Find the tax.
+=
+(a) The mean is well above the median, so it is probably skewed to the right.
+(b) The mean, because the total is the number of sales times the mean. The tax is $0.01 \times 2000 \times 540 = {{.01*2000*540|0}}$ thousand dollars, or 10.8 million dollars.
+@
+A shop sold 98 bicycles last year and 104 this year. Its bar chart has a vertical axis that starts at 95.
+(a) How tall do the two bars look, compared with each other?
+(b) By what percentage did sales really rise?
+(c) How should the chart be changed?
+=
+(a) They have heights 3 and 9, so this year's bar looks three times as tall.
+(b) $6/98$, about {{6/98*100|1}}%.
+(c) The bars should start at zero, because we compare bars by their lengths.
+@
+A histogram on the density scale has three bars. From 0 to 5 the height is 0.04, from 5 to 10 it is 0.10, and from 10 to 20 it is 0.03.
+(a) Check that the total area is 1.
+(b) What proportion of the data are greater than 5?
+(c) In which bin is the median?
+=
+(a) $5 \times 0.04 + 5 \times 0.10 + 10 \times 0.03 = 0.2 + 0.5 + 0.3 = 1$.
+(b) $0.5 + 0.3 = 0.8$.
+(c) Up to 5 there is 0.2 of the data, and up to 10 there is 0.7, so the median is between 5 and 10.
+@
+A driver has two routes to work. These are the five-number summaries of the times, in minutes, for many trips.
+
+| route | min | $Q_1$ | median | $Q_3$ | max |
+|---|---|---|---|---|---|
+| A | 18 | 22 | 25 | 28 | 35 |
+| B | 15 | 19 | 24 | 33 | 52 |
+
+(a) Which route is usually faster? By how much?
+(b) Which route is more predictable?
+(c) The driver must arrive within 30 minutes. Which route would you choose?
+=
+(a) B, but its median is only 1 minute less.
+(b) A. Its interquartile range is 6 minutes and B's is 14, and its range is 17 minutes against 37.
+(c) A. At least three quarters of its trips take 28 minutes or less. On B at least a quarter of the trips take 33 minutes or more.
+@
+For each pair of variables, would you expect a scatterplot that rises, one that falls, or neither? Which variable would you put on the horizontal axis?
+(a) the age of a car and its price
+(b) the height of a father and the height of his adult son
+(c) the last digit of a person's telephone number and their weight
+=
+(a) It falls. Age goes on the horizontal axis, because we think of the price as depending on the age.
+(b) It rises. The father's height usually goes on the horizontal axis, because it came first.
+(c) Neither. The dots should make a shapeless cloud, and the choice of axes does not matter.
+@ calculus
+As the bins of a histogram become narrower, its outline approaches the curve $f(x) = 3x^2$ for $x$ from 0 to 1.
+(a) Check that the total area is 1.
+(b) What proportion of the data are below $0.5$?
+(c) Find the median.
+=
+(a) $\int_0^1 3x^2\,dx = \left[x^3\right]_0^1 = 1$.
+(b) $\int_0^{0.5} 3x^2\,dx = 0.5^3 = 0.125$.
+(c) We need $m^3 = 0.5$, so $m = 0.5^{1/3}$, about {{.5^(1/3)|3}}.
+@ computing
+Use the `waiting` times in `faithful`, which is built into R.
+(a) Draw a histogram with bins 5 minutes wide. What is its shape?
+(b) Where is the mean? Is it a good description of a typical wait?
+(c) Try bins that are 25 minutes wide. What is lost?
+=
+```{r}
+#| fig-alt: "Histogram of waiting times with two humps, near 55 and 80 minutes."
+library(tidyverse)
+faithful |>
+  ggplot(aes(x = waiting)) +
+  geom_histogram(binwidth = 5, boundary = 0,
+                 fill = "#d81e5b",
+                 colour = "white")
+mean(faithful$waiting)
+```
+(a) It is bimodal. There is one hump between 50 and 60 minutes and a larger one near 80.
+(b) The mean is about 70.9 minutes, in the valley between the humps, where waits are less common. It is not a typical wait. It would be better to describe the two groups separately.
+(c) With `binwidth = 25` there are only three or so bars, and the two humps disappear.

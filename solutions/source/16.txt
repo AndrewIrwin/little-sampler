@@ -1,0 +1,133 @@
+@
+Write the null hypothesis and the alternative for each question, and say what the parameter is.
+(a) A label says that a bottle holds 750 mL. Does the mean content differ from that?
+(b) In the past 20% of the visitors to a website signed up. Has a new design changed that?
+(c) Is a coin fair?
+=
+(a) $\mu$ is the mean content of all the bottles. $H_0: \mu = 750$, and $H_a: \mu \ne 750$.
+(b) $p$ is the proportion of all visitors who sign up with the new design. $H_0: p = 0.20$, and $H_a: p \ne 0.20$.
+(c) $p$ is the probability of heads. $H_0: p = 0.5$, and $H_a: p \ne 0.5$.
+@
+A sample of 25 has mean 52 and standard deviation 6. Test the hypothesis that the population mean is 50, against the two-sided alternative.
+(a) Find the value of $t$ and the degrees of freedom.
+(b) What can you say about the p-value from the table of $t$?
+(c) State your conclusion, at the 5% level.
+=
+(a) $t = \dfrac{52 - 50}{6/\sqrt{25}} = \dfrac{2}{1.2}$, about {{2/1.2|2}}, with 24 degrees of freedom.
+(b) It is less than {{qt(.975,24)|3}}, so the p-value is greater than 0.05. (A computer gives about {{2*pt(-2/1.2,24)|2}}.)
+(c) We do not reject $H_0$. The data are compatible with a mean of 50, but they do not show that it is 50.
+@
+The sample in Exercise 16.2 is replaced by one of 100, and again $\bar{x} = 52$ and $s = 6$.
+(a) Find the new value of $t$ and your conclusion.
+(b) The difference between 52 and 50 did not change. Why did the conclusion change?
+=
+(a) $t = 2/0.6$, about {{2/.6|2}}, with 99 degrees of freedom. It is far beyond {{qt(.975,99)|2}}, and the p-value is about {{2*pt(-2/.6,99)|3}}. We reject $H_0$.
+(b) The standard error is half as large, so the same difference is twice as many standard errors. A larger sample can see a smaller effect.
+@
+A 95% confidence interval for a mean is from 3.1 to 7.9. What is the result of a two-sided test at the 5% level of
+(a) $H_0: \mu = 5$
+(b) $H_0: \mu = 8$
+(c) $H_0: \mu = 0$?
+(d) Can you tell the result of (b) at the 1% level?
+=
+(a) Not rejected, because 5 is in the interval.
+(b) Rejected, because 8 is outside of it, although only just.
+(c) Rejected.
+(d) Not from this interval alone in general, but here we can guess. A 99% interval is wider, and 8 is so near the end that it would be inside. So $H_0: \mu = 8$ would not be rejected at the 1% level.
+@
+In a blind test, 20 people taste two drinks, and 14 of them prefer the first.
+(a) If the drinks were equally good, how likely is it that 14 or more would prefer the first?
+(b) Find the two-sided p-value.
+(c) State your conclusion.
+=
+(a) Under $H_0$ the number is binomial with $n = 20$ and $p = 0.5$. The probability of 14 or more is about {{1-pbinom(13,20,.5)|3}}.
+(b) 6 or fewer is just as far from 10, so we double it: about {{2*(1-pbinom(13,20,.5))|3}}.
+(c) 14 of 20 is not very surprising for two equally good drinks. We do not reject $H_0$. With only 20 people, the test could easily miss a real preference.
+@
+A test gives a p-value of 0.03. Which of these statements are correct?
+(a) The probability that $H_0$ is true is 0.03.
+(b) If $H_0$ were true, results at least as far from it as ours would occur about 3% of the time.
+(c) The probability that the result was caused by chance is 3%.
+(d) The effect is large.
+(e) $H_0$ is rejected at the 5% level, but not at the 1% level.
+=
+(a) Wrong. The p-value is calculated on the supposition that $H_0$ is true.
+(b) Correct. This is the definition.
+(c) Wrong. This is only (a) in other words.
+(d) Wrong. A tiny effect can have a small p-value if the sample is large.
+(e) Correct.
+@
+A smoke alarm must decide between "no fire", the null hypothesis, and "fire".
+(a) What is a type I error here, and what is a type II error?
+(b) Which one is worse?
+(c) If the alarm is made less sensitive, what happens to the probability of each?
+=
+(a) A type I error is an alarm when there is no fire. A type II error is silence when there is one.
+(b) The type II error is far worse here. In other cases, such as a court, the type I error is usually thought to be worse.
+(c) Type I errors become less likely, and type II errors more likely.
+@
+A population has standard deviation 12. You will take a sample of 36 to test $H_0: \mu = 100$ at the 5% level.
+(a) Which values of $\bar{x}$ lead you to reject $H_0$?
+(b) Suppose that $\mu$ is really 106. Find the power of the test.
+(c) Suppose that $\mu$ is really 102. Find the power.
+(d) Give two ways to increase the power.
+=
+% pw <- function(m) pnorm(96.08,m,2)+1-pnorm(103.92,m,2)
+The standard error is $12/\sqrt{36} = 2$.
+(a) Less than $100 - 1.96 \times 2 = 96.08$ or greater than 103.92.
+(b) $\bar{x} > 103.92$ when $\mu = 106$: $z = (103.92 - 106)/2 = -1.04$, so the power is about {{pw(106)|2}}.
+(c) $z = (103.92 - 102)/2 = 0.96$, so the power is about {{pw(102)|2}}. The test would usually miss so small a difference. (The other side adds almost nothing.)
+(d) A larger sample, or less variation in the measurements. (Accepting more type I errors would also do it, at a price.)
+@
+A student makes 10 independent tests at the 5% level. In every one the null hypothesis is true.
+(a) Find the probability of at least one significant result.
+(b) What level should each test have, to bring that probability down to about 5%?
+(c) The student reports only the one significant result. What is wrong with that?
+=
+(a) $1 - 0.95^{10}$, about {{1-.95^10|2}}.
+(b) About $0.05/10 = 0.005$, because $1 - 0.995^{10}$ is about {{1-.995^10|3}}.
+(c) The reader will think that there was only one test, and that such a result happens by luck only one time in twenty. In fact it was to be expected with so many tries. The student should report all ten.
+@
+In a field of research, 500 hypotheses are tested. In 50 of them there is a real effect. The tests have a power of 80% and are made at the 5% level.
+(a) How many real effects do you expect to be found?
+(b) How many false ones?
+(c) What proportion of the significant results is false? Why is it not 5%?
+=
+(a) $50 \times 0.80 = 40$.
+(b) $450 \times 0.05 = 22.5$.
+(c) $22.5/62.5$, or {{22.5/62.5|2}}. The 5% is the proportion of *true null hypotheses* that are rejected. The proportion of *rejections* that are wrong also depends on how many of the hypotheses were true, as in Chapter 8.
+@
+A study of a million people finds that those who take a certain vitamin sleep 0.4 minutes longer each night, with a p-value of 0.001.
+(a) What does the p-value show?
+(b) Would you advise a friend to take the vitamin in order to sleep longer?
+(c) What would you like to see in the report instead of the p-value alone?
+=
+(a) That the difference is unlikely to be only luck. (If it was not an experiment, the difference need not be the vitamin's doing.)
+(b) No. Less than half a minute is of no use to anyone. The result is statistically significant, but not important.
+(c) The size of the effect with a confidence interval.
+@ computing
+(a) Take 10,000 samples of 15 from a normal population with mean 100 and standard deviation 10. Test the true hypothesis $\mu = 100$ with each sample, and draw a histogram of the p-values.
+(b) What proportion of them is below 0.05?
+(c) Repeat with a population whose mean is 105. What is the proportion below 0.05 called now?
+=
+```{r}
+#| fig-alt: "Two histograms of p-values: flat when the null hypothesis is true, and piled up near zero when it is false."
+library(tidyverse)
+set.seed(16)
+pvalues <- expand_grid(mu = c(100, 105),
+                       try = 1:10000) |>
+  mutate(p = map_dbl(mu,
+    \(m) t.test(rnorm(15, m, 10),
+                mu = 100)$p.value))
+pvalues |>
+  group_by(mu) |>
+  summarise(below = mean(p < 0.05))
+pvalues |>
+  ggplot(aes(x = p)) +
+  geom_histogram(breaks = seq(0, 1, 0.05),
+                 fill = "#d81e5b") +
+  facet_wrap(~mu, labeller = label_both)
+```
+(a) When $H_0$ is true, the histogram is flat. Every p-value is as likely as every other.
+(b) About 5%, as it should be.
+(c) It is the power of the test, a little less than a half.

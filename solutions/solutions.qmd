@@ -1,0 +1,4832 @@
+---
+title: "The Little Sampler: exercises with solutions"
+author: "Andrew Irwin"
+date: "2026-12-31"
+lang: en
+toc: true
+toc-depth: 1
+format:
+  typst:
+    papersize: us-letter
+    margin: {x: 1in, y: 0.9in}
+    mainfont: "Libertinus Serif"
+    fontsize: 10.5pt
+    fig-width: 5
+    fig-height: 3
+    fig-format: svg
+    include-in-header:
+      text: |
+        #set enum(spacing: 0.95em)
+        #show heading.where(level: 1): it => { block(below: 1em, text(size: 1.5em, fill: rgb("#c2134b"), it.body)) }
+        #show heading.where(level: 2): it => block(above: 1.8em, below: .8em, sticky: true, text(size: 1.12em, it.body))
+filters:
+  - solutions.lua
+knitr:
+  opts_chunk:
+    comment: "#>"
+    results: hold
+    message: false
+    R.options:
+      width: 60
+---
+
+This document repeats every exercise in *The Little Sampler* and gives a solution. Exercises marked "calculus" need derivatives and integrals, and those marked "R" need a computer. Many numbers are rounded, so a last digit may differ from yours. Data are invented unless the exercise names a data set that comes with R.
+
+
+# Chapter 1: Toys
+
+## Exercise 1.1
+
+::: question
+For each study, say what one case is, give $n$, and list the variables.
+
+(a) A biologist measures the length and records the sex of each of 48 lobsters.
+(b) A weather station records the high temperature, and whether it rained, on each day of April.
+(c) A school board reports the number of pupils, and the percentage who walk to school, for each of its 35 schools.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) One case is a lobster, so $n = 48$. The variables are length and sex.
+(b) One case is a day, so $n = 30$. The variables are high temperature and whether it rained.
+(c) One case is a school, and not a pupil, so $n = 35$. The variables are the number of pupils and the percentage who walk. A percentage can be a variable when each case has its own.
+
+## Exercise 1.2
+
+::: question
+Classify each variable as quantitative or categorical. If it is quantitative, say whether it is discrete or continuous. If it is categorical, say whether it is ordinal.
+
+(a) number of siblings
+(b) postal code
+(c) time to run 5 km
+(d) T-shirt size (S, M, L, XL)
+(e) blood type
+(f) temperature of a cup of tea
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Quantitative and discrete.
+(b) Categorical and not ordinal. Even a postal code made of digits is only a label, because adding two of them means nothing.
+(c) Quantitative and continuous.
+(d) Categorical and ordinal.
+(e) Categorical and not ordinal.
+(f) Quantitative and continuous.
+
+## Exercise 1.3
+
+::: question
+The table describes some library books.
+
+| book | pages | subject | times borrowed | condition |
+|---|---|---|---|---|
+| 1 | 312 | history | 4 | good |
+| 2 | 188 | poetry | 0 | new |
+| 3 | 540 | history | 11 | worn |
+| 4 | 275 | science | 7 | good |
+| 5 | 96 | poetry | 2 | good |
+| 6 | 410 | science | 15 | worn |
+
+(a) What is $n$?
+(b) How many variables are there, not counting the book number? Classify each one.
+(c) What proportion of the books are in good condition?
+(d) What proportion of the history books are worn?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $n = 6$.
+(b) Four. Pages and times borrowed are quantitative and discrete. Subject is categorical, and condition is categorical and ordinal (new, good, worn).
+(c) $3/6 = 0.5$.
+(d) $1/2 = 0.5$. The bottom number is now the 2 history books, and not all 6.
+
+## Exercise 1.4
+
+::: question
+Forty commuters were asked how they travel to work: 14 take the bus, 10 drive, 9 cycle, and 7 walk.
+
+(a) Find the proportion for each answer.
+(b) What should the four proportions add up to? Check it.
+(c) What percentage do not drive?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Bus $14/40 = 0.350$, drive $10/40 = 0.250$, cycle $9/40 = 0.225$, walk $7/40 = 0.175$.
+(b) They add up to 1, because everybody is in exactly one group: $0.350 + 0.250 + 0.225 + 0.175 = 1$.
+(c) $30/40$, which is 75%.
+
+## Exercise 1.5
+
+::: question
+Last year 30 of the 2000 patients at Hospital A died, and 12 of the 400 patients at Hospital B died.
+
+(a) Which hospital had more deaths?
+(b) Which had the higher proportion of deaths?
+(c) What else would you want to know before choosing a hospital?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Hospital A, with 30 against 12.
+(b) Hospital B. The proportions are $30/2000 = 0.015$ and $12/400 = 0.030$, so B's is twice as large.
+(c) How ill the patients were when they arrived. A hospital that takes the most serious cases will have more deaths even if its care is excellent. (Chapter 7 returns to this.)
+
+## Exercise 1.6
+
+::: question
+(a) In a sample of 240 voters, 35% support a new bridge. How many voters is that?
+(b) In another sample, 45 people are left-handed, and they make up 12.5% of the sample. How large is the sample?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $0.35 \times 240 = 84$.
+(b) $45/0.125 = 360$.
+
+## Exercise 1.7
+
+::: question
+Support for a party rose from 40% to 46%. One newspaper says that support rose by 6%, and another says 15%. Explain how each number was found, and suggest a clearer way to say it.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The first subtracted: $46 - 40 = 6$. The second divided the change by the starting value: $6/40 = 0.15$, or 15%. A difference between two percentages is best given in *percentage points*, so "support rose by 6 percentage points, from 40% to 46%" is clear.
+
+## Exercise 1.8
+
+::: question
+A school reports that 45% of its students play a sport, 30% play music, 15% act in plays, and 35% do none of these. A reader complains that this adds up to 125%, so there must be a mistake. Is the reader right?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+Not necessarily. A student can play a sport *and* play music, so the first three groups may overlap. Proportions must add up to 1 only when every case falls into exactly one category. Here 65% of students do at least one activity, and $45 + 30 + 15 = 90$, so there must be some overlap.
+
+## Exercise 1.9
+
+::: question
+In one class 18 of 24 students passed a test, and in another class 21 of 30 passed.
+
+(a) Find the proportion who passed in each class.
+(b) Find the proportion who passed in the two classes together.
+(c) Why is the answer to (b) not exactly halfway between the answers to (a)?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $18/24 = 0.75$ and $21/30 = 0.70$.
+(b) $39/54$, about 0.722.
+(c) Halfway would be 0.725. The second class is larger, so it counts for more, and it pulls the combined proportion toward its own 0.70.
+
+## Exercise 1.10 (R)
+
+::: question
+The data frame `mtcars` is built into R. It describes some car models from the 1970s. Type `mtcars` to see it, and `?mtcars` to read about it.
+
+(a) How many cases and how many variables are there?
+(b) Count the cars with 4, 6, and 8 cylinders (`cyl`), and find the proportion of each.
+(c) The variable `am` is 0 or 1. Is it quantitative?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+library(tidyverse)
+dim(mtcars)
+mtcars |>
+  count(cyl) |>
+  mutate(proportion = n / sum(n))
+```
+
+(a) There are 32 cases (car models) and 11 variables.
+(b) The proportions are about 0.34, 0.22, and 0.44.
+(c) No. It is categorical. The help page says that 0 means an automatic transmission and 1 means a manual one, so the numbers are only labels.
+
+# Chapter 2: The Middle of Things
+
+## Exercise 2.1
+
+::: question
+The times, in minutes, that seven people took to travel to work were (12 18 25 15 40 22 15). Find the mean, the median, and the mode.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The mean is $147/7 = 21$ minutes. In order, the data are (12 15 15 18 22 25 40), so the median is the fourth, 18 minutes. The mode is 15 minutes.
+
+## Exercise 2.2
+
+::: question
+For the data (4 7 7 10 12), find the mean and the five deviations from the mean, and check that the deviations add up to 0.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The mean is $40/5 = 8$. The deviations are (−4 −1 −1 2 4), and $-4 - 1 - 1 + 2 + 4 = 0$.
+
+## Exercise 2.3
+
+::: question
+Six newborn babies weighed (3.1 2.8 4.0 3.5 3.3 2.9) kg. Find the median. Why is it not one of the weights?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+In order, the weights are (2.8 2.9 3.1 3.3 3.5 4.0). With an even number of cases there are two in the middle, 3.1 and 3.3, and the median is halfway between them, 3.2 kg.
+
+## Exercise 2.4
+
+::: question
+Nine employees of a small firm earn 40 thousand dollars a year each, and the owner earns 400 thousand.
+
+(a) Find the mean and the median salary.
+(b) How many of the ten people earn less than the mean?
+(c) The owner says in an advertisement that "the average salary here is 76 thousand dollars". Is that false? Is it honest?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The mean is $(9 \times 40 + 400)/10 = 76$ thousand dollars. The median is 40 thousand.
+(b) Nine of the ten.
+(c) It is true if "average" means the mean, but it misleads, because no one earns anything close to 76 thousand. The median describes the typical employee.
+
+## Exercise 2.5
+
+::: question
+The mean mark of 24 students on a test was 72. A 25th student then wrote the test and got 92. What is the new mean?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The total was $24 \times 72 = 1728$. The new total is 1820, and the new mean is $1820/25 = 72.8$.
+
+## Exercise 2.6
+
+::: question
+A course grade is made of assignments (20%), a midterm (30%), and a final examination (50%). A student has 85 on the assignments, 70 on the midterm, and 78 on the final.
+
+(a) Find the course grade.
+(b) What mark on the final would have given a course grade of 80?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $0.2 \times 85 + 0.3 \times 70 + 0.5 \times 78 = 77$.
+(b) The assignments and the midterm gave $17 + 21 = 38$. The final must give the other 42, so the mark needed is $42/0.5 = 84$.
+
+## Exercise 2.7
+
+::: question
+Let the data be (2 5 1 4). Find each of these.
+
+(a) $\sum x$
+(b) $\sum x^2$
+(c) $\left(\sum x\right)^2$
+(d) $\sum (x - 3)$
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $2 + 5 + 1 + 4 = 12$.
+(b) $4 + 25 + 1 + 16 = 46$.
+(c) $12^2 = 144$. It is not the same as (b), so the order of squaring and adding matters.
+(d) $-1 + 2 - 2 + 1 = 0$, because the mean is 3.
+
+## Exercise 2.8
+
+::: question
+Would you use the mean, the median, or the mode? Give a reason.
+
+(a) To describe the price of a typical house in a city that has a few mansions.
+(b) To work out how much bread to order for 200 guests, from the amounts eaten by guests at an earlier dinner.
+(c) To describe the favourite colour of a class.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The median, because the mansions pull the mean up.
+(b) The mean, because the total is what matters, and the total is 200 times the mean.
+(c) The mode. Colours cannot be added or put in order.
+
+## Exercise 2.9
+
+::: question
+The mean of five numbers is 14. Four of them are 10, 12, 15, and 16. What is the fifth?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The total must be $5 \times 14 = 70$. The four add up to 53, so the fifth is 17.
+
+## Exercise 2.10
+
+::: question
+Forty households were asked how many children they have.
+
+| children | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| households | 12 | 9 | 15 | 3 | 1 |
+
+Find the mean, the median, and the mode of the number of children per household.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+There are $0 \times 12 + 1 \times 9 + 2 \times 15 + 3 \times 3 + 4 \times 1 = 52$ children, so the mean is $52/40 = 1.3$. The median is between the 20th and the 21st household. The first 12 have none and the next 9 have one, so both of them have 1 child, and the median is 1. The mode is 2.
+
+## Exercise 2.11 (calculus)
+
+::: question
+Let $w_1, \dots, w_n$ be positive weights. Show that the number $c$ that makes $\sum w_i (x_i - c)^2$ as small as possible is the weighted mean $\sum w_i x_i / \sum w_i$.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+Let $f(c) = \sum w_i (x_i - c)^2$. Then $f'(c) = -2 \sum w_i (x_i - c)$. It is zero when $\sum w_i x_i = c \sum w_i$, so $c = \sum w_i x_i / \sum w_i$. The second derivative is $2\sum w_i$, which is positive, so this is a minimum. With equal weights it is the ordinary mean.
+
+## Exercise 2.12 (R)
+
+::: question
+The data frame `airquality` is built into R. It holds daily air measurements made in New York in 1973.
+
+(a) Try `mean(airquality$Ozone)`. What happens, and why?
+(b) Add `na.rm = TRUE`. What are the mean and the median?
+(c) What does the difference between them suggest about the shape of the data?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+mean(airquality$Ozone)
+sum(is.na(airquality$Ozone))
+mean(airquality$Ozone, na.rm = TRUE)
+median(airquality$Ozone, na.rm = TRUE)
+```
+
+(a) R answers `NA`, "not available", because ozone was not recorded on 37 of the days, and R will not guess the missing values.
+(b) `na.rm = TRUE` removes the missing values first. The mean is about 42.1 and the median is 31.5 parts per billion.
+(c) The mean is well above the median, so there is probably a long tail of days with very high ozone.
+
+# Chapter 3: How Far From Home?
+
+## Exercise 3.1
+
+::: question
+Find the range, the variance, and the standard deviation of (2 4 4 6 9).
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The range is $9 - 2 = 7$. The mean is 5, and the deviations are (−3 −1 −1 1 4). Their squares add up to $9 + 1 + 1 + 1 + 16 = 28$. The variance is $28/4 = 7$, and $s = \sqrt{7}$, about 2.65.
+
+## Exercise 3.2
+
+::: question
+Eleven students waited (12 14 15 18 19 21 22 25 28 30 47) minutes for a bus.
+
+(a) Find the five-number summary, leaving the median out of both halves.
+(b) Find the interquartile range.
+(c) Is 47 an outlier by the usual rule of 1.5 interquartile ranges?
+(d) Describe the box plot.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The median is the sixth, 21. The lower half is (12 14 15 18 19), with median 15, and the upper half is (22 25 28 30 47), with median 28. The summary is (12 15 21 28 47).
+(b) $28 - 15 = 13$ minutes.
+(c) The upper fence is at $28 + 1.5 \times 13 = 47.5$. Since 47 is just inside it, it is not marked as an outlier, although it is far from the rest. The lower fence is at $15 - 19.5 = -4.5$, and nothing is below that.
+(d) The box goes from 15 to 28 with a line at 21. One whisker reaches down to 12 and the other, much longer, reaches up to 47, so the data are skewed to the right.
+
+## Exercise 3.3
+
+::: question
+Put these three lists in order, from the smallest standard deviation to the largest, without calculating. Then calculate to check.
+
+A: (5 5 5 5)  B: (1 1 9 9)  C: (1 5 5 9)
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+All three have mean 5. In A nothing differs from the mean, so $s = 0$. In C two of the four values are at the mean, and in B all four are far away. The order is A, C, B. For C, $s = \sqrt{32/3}$, about 3.27, and for B, $s = \sqrt{64/3}$, about 4.62.
+
+## Exercise 3.4
+
+::: question
+The daily high temperatures in a town in June had mean 20 °C and standard deviation 4 °C. A Fahrenheit temperature is $1.8$ times the Celsius temperature, plus 32. Find the mean, the standard deviation, and the variance in Fahrenheit.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The mean is $1.8 \times 20 + 32 = 68$ °F. Adding 32 does not change the spread, so the standard deviation is $1.8 \times 4 = 7.2$ °F. The variance is $7.2^2 = 51.84$, which is $1.8^2$ times the old variance of 16.
+
+## Exercise 3.5
+
+::: question
+Maya got 82 on a test with mean 70 and standard deviation 8. Leo got 88 on a test with mean 80 and standard deviation 10. Who did better, compared with their own class?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+Maya's z-score is $(82 - 70)/8 = 1.5$, and Leo's is $(88 - 80)/10 = 0.8$. Maya did better compared with her class, although her mark was lower.
+
+## Exercise 3.6
+
+::: question
+The birth weights of babies at a hospital have mean 3400 g and standard deviation 500 g.
+
+(a) A baby has a z-score of −1.2. What does the baby weigh?
+(b) What is the z-score of a baby of 4500 g?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $3400 - 1.2 \times 500 = 2800$ g.
+(b) $(4500 - 3400)/500 = 2.2$.
+
+## Exercise 3.7
+
+::: question
+In the data (2 4 4 6 9), somebody types 90 instead of 9. Which of these change, and which do not: the mean, the median, the range, the standard deviation, the interquartile range?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The mean rises from 5 to 21.2, the range from 7 to 88, and the standard deviation from 2.65 to 38.5. The median stays at 4. If the quartiles are found by leaving out the median, the upper half was (6 9), with median 7.5, and is now (6 90), with median 48, so the interquartile range changes too. Here the upper half has only two values, so each of them matters a great deal. In a larger set of data, changing only the largest value would not move the quartiles.
+
+## Exercise 3.8
+
+::: question
+Waiting times at a clinic have mean 50 minutes and standard deviation 5 minutes. Nothing else is known about their shape. At least what proportion of the waits are between 35 and 65 minutes?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+35 and 65 are 3 standard deviations from the mean. By Chebyshev's inequality at most $1/3^2 = 1/9$ of the data are that far away or farther. So at least $8/9$, about 0.89, are between them.
+
+## Exercise 3.9
+
+::: question
+Five data have deviations from their mean. Four of the deviations are 3, −1, 2, and −6.
+
+(a) Find the fifth.
+(b) Find the variance.
+(c) Explain why we say that there are 4 degrees of freedom.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The deviations must add up to 0. The four add up to −2, so the fifth is 2.
+(b) $(9 + 1 + 4 + 36 + 4)/4 = 13.5$.
+(c) Once four of the deviations are known, the fifth is decided. Only four are free to vary.
+
+## Exercise 3.10
+
+::: question
+Can the standard deviation be larger than the range? Can it be zero? Can it be negative? Explain.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+It cannot be larger than the range, because the standard deviation is a sort of typical distance from the mean, and no distance from the mean is larger than the range. (Dividing by $n - 1$ makes $s$ a little larger, but even for two values it is only $\text{range}/\sqrt2$.) It is zero when all of the data are equal. It is never negative, because it is the square root of a mean of squares.
+
+## Exercise 3.11 (R)
+
+::: question
+The data frame `faithful` is built into R. It holds the lengths of eruptions of the Old Faithful geyser (`eruptions`) and the waits until the next one (`waiting`), in minutes.
+
+(a) Find the mean, the standard deviation, and the five-number summary of `waiting`.
+(b) What proportion of the waits are within 2 standard deviations of the mean?
+(c) Compare your answer to (b) with what Chebyshev's inequality promises.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+w <- faithful$waiting
+c(mean = mean(w), sd = sd(w))
+fivenum(w)
+z <- (w - mean(w)) / sd(w)
+mean(abs(z) < 2)
+```
+
+(a) The mean is about 70.9 minutes and $s$ is about 13.6 minutes. `fivenum` gives (43 58 76 82 96).
+(b) About 0.996, which is all but one of the 272 waits.
+(c) Chebyshev promises only that at least $1 - 1/4 = 0.75$ are within 2 standard deviations. The promise holds for all data, so for most data it is very cautious.
+
+# Chapter 4: Draw It First
+
+## Exercise 4.1
+
+::: question
+Which kind of picture would you draw for each of these? Say why.
+
+(a) the blood types of 500 donors
+(b) the heights of 500 donors
+(c) the heights of donors from four cities, to compare the cities
+(d) the height and the weight of each donor
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) A bar chart, because blood type is categorical.
+(b) A histogram, because height is quantitative and there are many data.
+(c) Four box plots side by side, on one scale.
+(d) A scatterplot, because there are two quantitative variables for each case.
+
+## Exercise 4.2
+
+::: question
+Twenty patients waited these numbers of minutes: (3 7 8 12 14 15 17 18 21 22 24 26 29 33 35 38 44 47 56 71).
+
+(a) Count the data in bins of width 10, starting at 0.
+(b) Sketch the histogram and describe its shape.
+(c) Without calculating, say whether the mean or the median is larger. Then check.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) From 0 to 10 there are 3, then 5, 5, 3, 2, 1, 0, and 1.
+(b) It has one hump between 10 and 30, and a long tail to the right. The 71 stands apart from the rest.
+(c) The tail pulls the mean above the median. The mean is 27 and the median is $(22 + 24)/2 = 23$.
+
+## Exercise 4.3
+
+::: question
+In a town, 30% of the people are under 20, 25% are from 20 to 30, 36% are from 30 to 60, and 9% are from 60 to 100.
+
+(a) Find the height of each bar of a histogram on the density scale.
+(b) Which bar is the tallest? Is it the bar with the most people?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Divide each proportion by the width of its bin: $0.30/20 = 0.015$, $0.25/10 = 0.025$, $0.36/30 = 0.012$, and $0.09/40$, about 0.0023, all per year of age.
+(b) The bar from 20 to 30 is the tallest, but the most people are from 30 to 60. Height shows how crowded a bin is. Area shows how many people are in it.
+
+## Exercise 4.4
+
+::: question
+What shape would you expect for each histogram: symmetric, skewed to the right, skewed to the left, bimodal, or flat?
+
+(a) the incomes of all the adults in a country
+(b) the ages at which people retire
+(c) the last digits of 10,000 telephone numbers
+(d) the marks on a very easy test
+(e) the lengths of adult lions and house cats, all together
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Skewed to the right, because a few incomes are very large.
+(b) Skewed to the left. Most people retire in their sixties, and some retire much earlier.
+(c) Flat, because every digit is about equally common.
+(d) Skewed to the left, with most marks near the top.
+(e) Bimodal, with one hump for each kind of animal.
+
+## Exercise 4.5
+
+::: question
+The mean price of the houses sold in a city last year was 540 thousand dollars, and the median was 410 thousand.
+
+(a) What does that suggest about the shape of the histogram?
+(b) The city has 2000 sales a year and a sales tax of 1% of the price. Which of the two numbers do you need to work out the total tax? Find the tax.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The mean is well above the median, so it is probably skewed to the right.
+(b) The mean, because the total is the number of sales times the mean. The tax is $0.01 \times 2000 \times 540 = 10800$ thousand dollars, or 10.8 million dollars.
+
+## Exercise 4.6
+
+::: question
+A shop sold 98 bicycles last year and 104 this year. Its bar chart has a vertical axis that starts at 95.
+
+(a) How tall do the two bars look, compared with each other?
+(b) By what percentage did sales really rise?
+(c) How should the chart be changed?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) They have heights 3 and 9, so this year's bar looks three times as tall.
+(b) $6/98$, about 6.1%.
+(c) The bars should start at zero, because we compare bars by their lengths.
+
+## Exercise 4.7
+
+::: question
+A histogram on the density scale has three bars. From 0 to 5 the height is 0.04, from 5 to 10 it is 0.10, and from 10 to 20 it is 0.03.
+
+(a) Check that the total area is 1.
+(b) What proportion of the data are greater than 5?
+(c) In which bin is the median?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $5 \times 0.04 + 5 \times 0.10 + 10 \times 0.03 = 0.2 + 0.5 + 0.3 = 1$.
+(b) $0.5 + 0.3 = 0.8$.
+(c) Up to 5 there is 0.2 of the data, and up to 10 there is 0.7, so the median is between 5 and 10.
+
+## Exercise 4.8
+
+::: question
+A driver has two routes to work. These are the five-number summaries of the times, in minutes, for many trips.
+
+| route | min | $Q_1$ | median | $Q_3$ | max |
+|---|---|---|---|---|---|
+| A | 18 | 22 | 25 | 28 | 35 |
+| B | 15 | 19 | 24 | 33 | 52 |
+
+(a) Which route is usually faster? By how much?
+(b) Which route is more predictable?
+(c) The driver must arrive within 30 minutes. Which route would you choose?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) B, but its median is only 1 minute less.
+(b) A. Its interquartile range is 6 minutes and B's is 14, and its range is 17 minutes against 37.
+(c) A. At least three quarters of its trips take 28 minutes or less. On B at least a quarter of the trips take 33 minutes or more.
+
+## Exercise 4.9
+
+::: question
+For each pair of variables, would you expect a scatterplot that rises, one that falls, or neither? Which variable would you put on the horizontal axis?
+
+(a) the age of a car and its price
+(b) the height of a father and the height of his adult son
+(c) the last digit of a person's telephone number and their weight
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) It falls. Age goes on the horizontal axis, because we think of the price as depending on the age.
+(b) It rises. The father's height usually goes on the horizontal axis, because it came first.
+(c) Neither. The dots should make a shapeless cloud, and the choice of axes does not matter.
+
+## Exercise 4.10 (calculus)
+
+::: question
+As the bins of a histogram become narrower, its outline approaches the curve $f(x) = 3x^2$ for $x$ from 0 to 1.
+
+(a) Check that the total area is 1.
+(b) What proportion of the data are below $0.5$?
+(c) Find the median.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\int_0^1 3x^2\,dx = \left[x^3\right]_0^1 = 1$.
+(b) $\int_0^{0.5} 3x^2\,dx = 0.5^3 = 0.125$.
+(c) We need $m^3 = 0.5$, so $m = 0.5^{1/3}$, about 0.794.
+
+## Exercise 4.11 (R)
+
+::: question
+Use the `waiting` times in `faithful`, which is built into R.
+
+(a) Draw a histogram with bins 5 minutes wide. What is its shape?
+(b) Where is the mean? Is it a good description of a typical wait?
+(c) Try bins that are 25 minutes wide. What is lost?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+#| fig-alt: "Histogram of waiting times with two humps, near 55 and 80 minutes."
+library(tidyverse)
+faithful |>
+  ggplot(aes(x = waiting)) +
+  geom_histogram(binwidth = 5, boundary = 0,
+                 fill = "#d81e5b",
+                 colour = "white")
+mean(faithful$waiting)
+```
+
+(a) It is bimodal. There is one hump between 50 and 60 minutes and a larger one near 80.
+(b) The mean is about 70.9 minutes, in the valley between the humps, where waits are less common. It is not a typical wait. It would be better to describe the two groups separately.
+(c) With `binwidth = 25` there are only three or so bars, and the two humps disappear.
+
+# Chapter 5: Whom Did You Ask?
+
+## Exercise 5.1
+
+::: question
+A city has 300,000 adults. A newspaper picks 1200 of them at random and asks whether they support a new stadium. It finds that 54% do.
+
+(a) What are the population and the sample?
+(b) What is the parameter, and do we know it?
+(c) What is the statistic, and do we know it?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The population is the 300,000 adults of the city. The sample is the 1200 who were asked.
+(b) The parameter is the proportion $p$ of all the adults who support the stadium. We do not know it.
+(c) The statistic is the proportion of the sample, $\hat{p} = 0.54$. We know it, because we computed it.
+
+## Exercise 5.2
+
+::: question
+Name the method used to choose each sample: simple random, stratified, cluster, or voluntary response.
+
+(a) A university puts all of its students' names in a computer, which picks 200.
+(b) A radio station invites listeners to telephone with their opinions.
+(c) A school board picks 6 of its 80 schools at random, and tests every pupil in those 6.
+(d) A company picks 30 people at random from each of its five offices.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Simple random.
+(b) Voluntary response.
+(c) Cluster. Each school is a cluster.
+(d) Stratified. Each office is a stratum.
+
+## Exercise 5.3
+
+::: question
+In each case say why the method is biased, and in which direction the answer will probably be wrong.
+
+(a) To find the mean number of hours that adults work, an interviewer telephones homes on weekday mornings.
+(b) To find the proportion of customers who are unhappy, a shop leaves comment cards by the door.
+(c) To find the mean number of children in families that have children, a teacher asks each pupil in a school how many children there are in their family.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) People who work long hours are less likely to be at home, so the estimate will probably be too low.
+(b) People with a complaint are more likely to write a card, so the estimate will probably be too high.
+(c) A family with five children can send five pupils to the school, and a family with one can send only one. Large families are counted more often, so the estimate will be too high.
+
+## Exercise 5.4
+
+::: question
+Rewrite each question so that it does not push people toward an answer.
+
+(a) "Do you agree that our hard-working nurses deserve better pay?"
+(b) "Should the city waste more money on bicycle lanes?"
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+Many answers are possible. For example:
+
+(a) "Should nurses' pay be increased, kept the same, or reduced?"
+(b) "Should the city spend more, the same, or less on bicycle lanes than it does now?"
+
+Each version leaves out the words of praise or blame, and offers the choices evenly.
+
+## Exercise 5.5
+
+::: question
+A study follows 20,000 people for ten years, and finds that those who drink a lot of coffee have more heart disease.
+
+(a) Is this an observational study or an experiment?
+(b) Suggest a confounder, and explain how it could produce the result.
+(c) Does the large sample remove the problem?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Observational. The people chose their own coffee.
+(b) Smoking is one. If people who drink a lot of coffee are also more likely to smoke, and smoking causes heart disease, then coffee drinkers would have more heart disease even if coffee did no harm.
+(c) No. A larger sample makes the estimate steadier, but the confounder is still there.
+
+## Exercise 5.6
+
+::: question
+You have 60 tomato plants, and you want to know whether a new fertilizer increases the weight of fruit.
+
+(a) Describe an experiment, and say exactly how you would assign the plants.
+(b) Why not give the fertilizer to the 30 plants nearest to the door, where they are easy to reach?
+(c) What would play the part of a placebo?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Number the plants from 1 to 60. Have a computer pick 30 of the numbers at random. Those plants get the fertilizer and the others do not. Treat all of the plants alike in every other way, and weigh the fruit from each plant at the end of the season.
+(b) The plants near the door may get more light, or more cold air. Then we could not tell the effect of the fertilizer from the effect of the place.
+(c) The same amount of water, given at the same times, but without the fertilizer. The person who weighs the fruit should not know which plants are which.
+
+## Exercise 5.7
+
+::: question
+In 1936 a magazine, the *Literary Digest*, sent out about 10 million ballots to people whose names came mostly from lists of telephone and car owners. About 2.4 million were returned, and they predicted that Landon would easily beat Roosevelt. Roosevelt won with more than 60% of the vote.
+
+(a) Name two sources of bias.
+(b) Why did 2.4 million replies not help?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) In 1936 the people who owned telephones and cars were richer than most, and richer people were less likely to vote for Roosevelt. That is a biased way to choose a sample. Also, fewer than a quarter of the people replied, and those who bother to reply may differ from those who do not. That is nonresponse bias.
+(b) A large sample reduces the luck of the draw, but it does not remove bias. It gives a very steady wrong answer.
+
+## Exercise 5.8
+
+::: question
+A company tests a new pill for headaches. It gives the pill to 100 volunteers, and 70 of them feel better within two hours.
+
+(a) Why does this not show that the pill works?
+(b) Describe a better design. Use the words *control*, *random*, *placebo*, and *double-blind*.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) There is nobody to compare them with. Many headaches go away within two hours by themselves, and people who expect to feel better often do.
+(b) Assign the volunteers at *random* to two groups. One group gets the pill. The other is the *control* group, and gets a *placebo*, a pill that looks and tastes the same but does nothing. Neither the volunteers nor the people who record their headaches know who got which, so the study is *double-blind*. Then compare the two proportions.
+
+## Exercise 5.9
+
+::: question
+Say what each study allows us to conclude, about whom, and whether about causes.
+
+(a) From a list of all the students at a university, 500 are chosen at random. Those who sleep more have better grades.
+(b) Eighty volunteers from a psychology class are assigned at random to sleep 6 hours or 8 hours for a week. The second group does better on a memory test.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The sample is random, so the result describes all of the students at the university. The students chose how much to sleep, so it does not show that sleep causes better grades.
+(b) The groups were assigned at random, so the extra sleep did cause the better scores, unless luck did. The people were volunteers from one class, so we should be careful about saying the same of everybody.
+
+## Exercise 5.10
+
+::: question
+A university has 600 undergraduates, 300 graduate students, and 100 staff in one faculty. You want a stratified sample of 50 people that matches these proportions. How many should come from each group? When would you want to take more from a small group than this?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The sample is $50/1000 = 0.05$ of the faculty, so take $30$ undergraduates, $15$ graduate students, and $5$ staff. If you want to say something about the staff by themselves, 5 is too few, and you should take more of them. Then you must weight the groups when you combine them.
+
+## Exercise 5.11 (R)
+
+::: question
+Treat the 32 cars in `mtcars` as a whole population, and `mpg` (miles per gallon) as the variable.
+
+(a) Find the population mean $\mu$.
+(b) Take 1000 simple random samples of 8 cars, and find the mean of each. Where is the centre of those 1000 means?
+(c) Now sample only from cars with 4 cylinders. What happens?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+mean(mtcars$mpg)
+set.seed(1)
+random <- replicate(1000,
+  mean(sample(mtcars$mpg, 8)))
+mean(random)
+four <- mtcars$mpg[mtcars$cyl == 4]
+biased <- replicate(1000,
+  mean(sample(four, 8)))
+mean(biased)
+```
+
+(a) $\mu$ is about 20.1 miles per gallon.
+(b) The means of the random samples miss $\mu$ by a little, some above and some below, and they centre on it.
+(c) The means centre near 26.7. The method is biased, and taking more samples does not help.
+
+# Chapter 6: Shake the Bag
+
+## Exercise 6.1
+
+::: question
+Two fair dice are rolled. Find the probability that
+
+(a) the sum is 5
+(b) the sum is 10 or more
+(c) the two dice show the same number.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+There are 36 equally likely outcomes.
+
+(a) (1, 4), (2, 3), (3, 2), and (4, 1): $4/36 = 1/9$, about 0.111.
+(b) Three ways to make 10, two to make 11, and one to make 12: $6/36 = 1/6$, about 0.167.
+(c) Six ways: $6/36 = 1/6$.
+
+## Exercise 6.2
+
+::: question
+A fair die is rolled four times. Find the probability of at least one six.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The probability of no six on one roll is $5/6$. On four independent rolls it is $(5/6)^4$, about 0.482. So the probability of at least one six is $1 - 0.482 = 0.518$.
+
+## Exercise 6.3
+
+::: question
+In a town, 40% of the workers ever take the bus to work, 25% ever cycle, and 10% do both. A worker is chosen at random. Find the probability that the worker
+
+(a) takes the bus or cycles, or both
+(b) does neither
+(c) does exactly one of the two.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $0.40 + 0.25 - 0.10 = 0.55$.
+(b) $1 - 0.55 = 0.45$.
+(c) $0.55 - 0.10 = 0.45$.
+
+## Exercise 6.4
+
+::: question
+An experiment has three outcomes, $a$, $b$, and $c$, and no others. Which of these could be their probabilities?
+
+(a) 0.2, 0.5, 0.3
+(b) 0.6, 0.6, −0.2
+(c) 0.3, 0.3, 0.3
+(d) 0, 1, 0
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Yes. They are all between 0 and 1, and they add up to 1.
+(b) No. A probability cannot be negative.
+(c) No. They add up to only 0.9.
+(d) Yes. It is dull, but it is allowed. The outcome $b$ always happens.
+
+## Exercise 6.5
+
+::: question
+One card is drawn from a well-shuffled deck of 52. Find the probability that it is a heart or a face card (jack, queen, or king).
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+There are 13 hearts and 12 face cards, and 3 cards are both. So the probability is $(13 + 12 - 3)/52 = 22/52$, about 0.423.
+
+## Exercise 6.6
+
+::: question
+A couple has three children. Suppose that each child is equally likely to be a girl or a boy, independently of the others.
+
+(a) List the sample space.
+(b) Find the probability of exactly two girls.
+(c) Find the probability of at least one girl.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) GGG, GGB, GBG, BGG, GBB, BGB, BBG, BBB. The 8 outcomes are equally likely.
+(b) GGB, GBG, and BGG: $3/8$.
+(c) Everything but BBB: $1 - 1/8 = 7/8$.
+
+## Exercise 6.7
+
+::: question
+A roulette wheel has 37 pockets, of which 18 are red. Red has come up on the last five spins.
+
+(a) What is the probability of red on the next spin?
+(b) A gambler says that black is now "due". What do you say?
+(c) What was the probability, before any of the spins, of five reds in a row?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $18/37$, about 0.486, as always.
+(b) The wheel has no memory. The five reds do not change the next spin.
+(c) $(18/37)^5$, about 0.027. That is small, but any other particular list of five results is about as unlikely.
+
+## Exercise 6.8
+
+::: question
+Nina is a quiet person who loves poetry. Which is more probable: that Nina is a bank teller, or that Nina is a bank teller who writes poems in the evening? Explain with a rule of probability.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+That Nina is a bank teller. Everyone who is a bank teller and writes poems is also a bank teller, so $P(A \text{ and } B)$ cannot be greater than $P(A)$. The second description sounds more like Nina, but a story with more details is never more probable.
+
+## Exercise 6.9
+
+::: question
+What is wrong with each argument?
+
+(a) "Tomorrow it will rain or it will not. There are two possibilities, so the probability of rain is 1/2."
+(b) "Two coins can show 0, 1, or 2 heads. So the probability of one head is 1/3."
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Counting outcomes works only when they are equally likely, and there is no reason to think that rain and no rain are.
+(b) The three results are not equally likely. The equally likely outcomes are HH, HT, TH, and TT, and two of the four give one head. The probability is 1/2.
+
+## Exercise 6.10
+
+::: question
+Suppose that $P(A) = 0.5$ and $P(B) = 0.6$.
+
+(a) Can $A$ and $B$ be disjoint?
+(b) What is the smallest that $P(A \text{ and } B)$ can be?
+(c) What is the largest?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) No. If they were, $P(A \text{ or } B)$ would be 1.1.
+(b) $P(A \text{ or } B) = 1.1 - P(A \text{ and } B)$ cannot be more than 1, so $P(A \text{ and } B)$ is at least 0.1.
+(c) It cannot be more than $P(A)$, so it is at most 0.5. That happens when $B$ happens every time that $A$ does.
+
+## Exercise 6.11 (R)
+
+::: question
+A gambler of the 1600s wondered which is more likely: at least one six in 4 rolls of one die, or at least one double six in 24 rolls of two dice.
+
+(a) Find both probabilities exactly.
+(b) Check them by simulating each game 100,000 times.
+(c) How many games would the gambler have to watch to notice the difference?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+1 - (5/6)^4
+1 - (35/36)^24
+set.seed(6)
+one <- replicate(100000,
+  any(sample(1:6, 4, replace = TRUE) == 6))
+two <- replicate(100000,
+  any(sample(1:36, 24, replace = TRUE) == 36))
+c(mean(one), mean(two))
+```
+
+(a) They are about 0.518 and 0.491, so the first is a good bet and the second is a bad one.
+(b) The simulation agrees. We let the number 36 stand for a double six, because it is one outcome of 36.
+(c) A great many. The two differ by less than 0.03. After 100 games the proportion of wins still wobbles by about 0.05, so it would take thousands of games to see it. Chapter 14 shows how to work this out.
+
+# Chapter 7: Given What?
+
+## Exercise 7.1
+
+::: question
+A library asked 200 people what they last borrowed.
+
+| | e-book | printed book | total |
+|---|---|---|---|
+| student | 70 | 50 | 120 |
+| not a student | 20 | 60 | 80 |
+| total | 90 | 110 | 200 |
+
+One of the 200 is chosen at random. Find
+
+(a) $P(\text{e-book})$
+(b) $P(\text{e-book} \mid \text{student})$
+(c) $P(\text{student} \mid \text{e-book})$
+(d) $P(\text{student and e-book})$.
+(e) Are "student" and "e-book" independent?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $90/200 = 0.45$.
+(b) $70/120$, about 0.583.
+(c) $70/90$, about 0.778.
+(d) $70/200 = 0.35$.
+(e) No. If they were, (a) and (b) would be equal.
+
+## Exercise 7.2
+
+::: question
+Suppose that $P(A) = 0.4$, $P(B) = 0.5$, and $P(A \text{ and } B) = 0.2$.
+
+(a) Find $P(A \mid B)$.
+(b) Are $A$ and $B$ independent?
+(c) Find $P(A \text{ or } B)$.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $0.2/0.5 = 0.4$.
+(b) Yes, because $P(A \mid B) = P(A)$. Also, $0.4 \times 0.5 = 0.2$.
+(c) $0.4 + 0.5 - 0.2 = 0.7$.
+
+## Exercise 7.3
+
+::: question
+A box holds 5 good batteries and 3 dead ones. You take two without looking. Find the probability that
+
+(a) both are good
+(b) at least one is dead
+(c) exactly one is dead.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\frac58 \times \frac47 = \frac{20}{56}$, about 0.357.
+(b) $1 - \frac{20}{56} = \frac{36}{56}$, about 0.643.
+(c) Good then dead, or dead then good: $\frac58 \times \frac37 + \frac38 \times \frac57 = \frac{30}{56}$, about 0.536.
+
+## Exercise 7.4
+
+::: question
+A machine has three parts that fail independently. In a year they keep working with probabilities 0.95, 0.90, and 0.99.
+
+(a) The machine works only if all three parts work. Find the probability that it works all year.
+(b) A second copy of the weakest part is added, and only one of the two copies has to work. Find the new probability.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $0.95 \times 0.90 \times 0.99$, about 0.846.
+(b) Both copies fail with probability $0.10 \times 0.10 = 0.01$, so at least one works with probability 0.99. The machine works with probability $0.95 \times 0.99 \times 0.99$, about 0.931.
+
+## Exercise 7.5
+
+::: question
+Events $A$ and $B$ each have probability 0.3. Find $P(A \text{ or } B)$ if
+
+(a) they are disjoint
+(b) they are independent.
+(c) Can they be both disjoint and independent?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $0.3 + 0.3 = 0.6$.
+(b) $0.3 + 0.3 - 0.3 \times 0.3 = 0.51$.
+(c) No. Disjoint means that $P(A \text{ and } B) = 0$, and independent means that it is 0.09. If one happens and they are disjoint, the other cannot, so knowing one tells us a great deal about the other.
+
+## Exercise 7.6
+
+::: question
+It rains on 30% of the days in a town. Sam carries an umbrella on 90% of the rainy days and on 20% of the dry days.
+
+(a) Draw a tree with the four possibilities, and find the probability of each.
+(b) On what proportion of days does Sam carry an umbrella?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Rain and umbrella: $0.3 \times 0.9 = 0.27$. Rain and no umbrella: $0.3 \times 0.1 = 0.03$. Dry and umbrella: $0.7 \times 0.2 = 0.14$. Dry and no umbrella: $0.7 \times 0.8 = 0.56$. They add up to 1.
+(b) $0.27 + 0.14 = 0.41$.
+
+## Exercise 7.7
+
+::: question
+Suppose that people are equally likely to be born in each of the 12 months. Find the probability that at least two people in a group of five were born in the same month.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The probability that all five months are different is $\frac{12}{12} \times \frac{11}{12} \times \frac{10}{12} \times \frac{9}{12} \times \frac{8}{12}$, about 0.382. So the probability that at least two are the same is about 0.618.
+
+## Exercise 7.8
+
+::: question
+Two surgeons keep records of their operations.
+
+| | easy operations | hard operations |
+|---|---|---|
+| Dr. Ash | 19 of 20 succeed | 56 of 80 succeed |
+| Dr. Birch | 72 of 80 succeed | 12 of 20 succeed |
+
+(a) Find each surgeon's success rate for easy operations and for hard ones.
+(b) Find each surgeon's overall success rate.
+(c) Explain what happened, and say which surgeon you would choose.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Easy: Ash 0.95 and Birch 0.90. Hard: Ash 0.70 and Birch 0.60. Ash is better at both.
+(b) Ash $75/100 = 0.75$, and Birch $84/100 = 0.84$. Birch is better overall.
+(c) This is Simpson's paradox. Ash takes mostly hard operations and Birch takes mostly easy ones, and hard operations fail more often whoever does them. Whichever kind of operation you need, these records favour Ash.
+
+## Exercise 7.9
+
+::: question
+Suppose that an illness kills one baby in 8500. Two babies in one family died, and an expert told a court that the probability of this was $1/8500 \times 1/8500$, about 1 in 72 million, so the parents must have harmed them.
+
+(a) What did the expert assume when multiplying? Why might it be false?
+(b) Suppose that the number were correct. Is it the probability that the parents are innocent?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) That the two deaths were independent. Children in one family share genes and a home, so if one baby died of the illness, the second may be in much greater danger than other babies are.
+(b) No. It would be the probability of two such deaths in a family, given that nothing criminal was done. The court needs the probability that nothing criminal was done, given two deaths. That is the conditional probability the other way around. Two murders in one family are also very rare, and the two rare explanations must be compared.
+
+## Exercise 7.10
+
+::: question
+Which is larger in each pair, or are they equal?
+
+(a) $P(\text{is a dog} \mid \text{is a mammal})$ or $P(\text{is a mammal} \mid \text{is a dog})$
+(b) $P(\text{has a fever} \mid \text{has malaria})$ or $P(\text{has malaria} \mid \text{has a fever})$, in a cold country
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The second, which is 1. Most mammals are not dogs.
+(b) The first. Most people with malaria have a fever, but in a cold country nearly all fevers have other causes.
+
+## Exercise 7.11 (R)
+
+::: question
+R has a table called `UCBAdmissions`. It counts the applicants to the six largest departments of a university in 1973, by gender and by whether they were admitted. Begin with
+
+`ucb <- as_tibble(UCBAdmissions)`
+
+(a) Find the proportion admitted for each gender, over all departments. The counts are in the column `n`.
+(b) Find it again for each gender in each department.
+(c) Explain the difference.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+library(tidyverse)
+ucb <- as_tibble(UCBAdmissions)
+ucb |>
+  group_by(Gender) |>
+  summarise(admitted =
+    sum(n[Admit == "Admitted"]) / sum(n))
+ucb |>
+  group_by(Dept, Gender) |>
+  summarise(applied = sum(n), admitted =
+    sum(n[Admit == "Admitted"]) / sum(n),
+    .groups = "drop") |>
+  pivot_wider(names_from = Gender,
+    values_from = c(applied, admitted)) |>
+  mutate(across(starts_with("admitted"),
+                \(p) round(p, 2))) |>
+  as.data.frame()
+```
+
+(a) About 45% of the men and 30% of the women were admitted.
+(b) In four of the six departments (A, B, D, and F) the women were admitted at a slightly or much higher rate than the men.
+(c) It is Simpson's paradox. Most of the men applied to departments A and B, which admitted most of their applicants. Most of the women applied to departments that admitted few of anybody.
+
+# Chapter 8: Turning It Around
+
+## Exercise 8.1
+
+::: question
+A disease affects 2% of a population. A test is positive for 95% of the people who have it, and for 10% of the people who do not.
+
+(a) Imagine 10,000 people. How many test positive?
+(b) A person tests positive. Find the probability that they have the disease.
+(c) A person tests negative. Find the probability that they do *not* have it.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) 200 people have the disease, and 190 of them test positive. 9800 do not, and 980 of them test positive. In all, 1170 test positive.
+(b) $190/1170$, about 0.162.
+(c) 10 ill people and $9800 - 980 = 8820$ healthy people test negative, so it is $8820/8830$, about 0.9989.
+
+## Exercise 8.2
+
+::: question
+Of the messages that reach a mailbox, 40% are junk. The word "winner" appears in 30% of the junk and in 1% of the rest. A message contains the word "winner". Find the probability that it is junk.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+$\dfrac{0.4 \times 0.3}{0.4 \times 0.3 + 0.6 \times 0.01} = \dfrac{0.12}{0.126}$, about 0.952.
+
+## Exercise 8.3
+
+::: question
+A company makes light bulbs in three factories. Factory A makes 50% of them, and 2% of its bulbs are defective. Factory B makes 30%, and 3% are defective. Factory C makes 20%, and 5% are defective.
+
+(a) Find the probability that a bulb is defective.
+(b) A bulb is defective. Find the probability that it came from each factory.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) By the law of total probability, $0.5 \times 0.02 + 0.3 \times 0.03 + 0.2 \times 0.05 = 0.010 + 0.009 + 0.010 = 0.029$.
+(b) A: $0.010/0.029$, about 0.345. B: $0.009/0.029$, about 0.310. C: $0.010/0.029$, about 0.345. Factory C makes only a fifth of the bulbs, but a third of the defective ones.
+
+## Exercise 8.4
+
+::: question
+The person who tested positive in Exercise 8.1 takes a second test. Suppose that the two results are independent, given whether the person is ill.
+
+(a) The second test is positive too. Find the new probability that the person has the disease.
+(b) Why might the results of the two tests not be independent?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Today's answer is tomorrow's prior. The prior is now 0.162, so the probability is $\dfrac{0.162 \times 0.95}{0.162 \times 0.95 + 0.838 \times 0.10}$, about 0.648.
+(b) Something about the person may cause the false alarm, such as another illness or a medicine. Then the same thing would probably happen again.
+
+## Exercise 8.5
+
+::: question
+The test of Exercise 8.1 is used in a clinic where 20% of the patients have the disease. Find the probability that a patient who tests positive has it. Why is the answer so different?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+$\dfrac{0.2 \times 0.95}{0.2 \times 0.95 + 0.8 \times 0.10} = \dfrac{0.19}{0.27}$, about 0.704. The test is the same, but the base rate is ten times as high, so many more of the positive results come from people who are ill.
+
+## Exercise 8.6
+
+::: question
+"This test gives a false alarm for only 10% of healthy people," says a friend. "I tested positive, so there is a 90% chance that I am ill." Explain the mistake in two or three sentences.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The 10% is $P(\text{positive} \mid \text{healthy})$, and the friend wants $P(\text{healthy} \mid \text{positive})$. These are different questions, and the second one also depends on how common the illness is. If it is rare, most of the positive results come from the many healthy people.
+
+## Exercise 8.7
+
+::: question
+In a city 85% of the taxis are green and 15% are blue. A taxi leaves the scene of an accident at night. A witness says that it was blue. Tests show that the witness names the colour correctly 80% of the time, for either colour. Find the probability that the taxi was blue.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+$\dfrac{0.15 \times 0.80}{0.15 \times 0.80 + 0.85 \times 0.20} = \dfrac{0.12}{0.29}$, about 0.414. In spite of the witness, the taxi was more likely to be green, because there are so many more green ones.
+
+## Exercise 8.8
+
+::: question
+A bag holds two coins. One is fair, and the other has heads on both sides. You take one without looking and flip it.
+
+(a) It shows heads. Find the probability that it is the two-headed coin.
+(b) You flip the same coin twice more, and it shows heads both times. Find the probability now.
+(c) How many heads in a row would make the probability greater than 0.99?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\dfrac{0.5 \times 1}{0.5 \times 1 + 0.5 \times 0.5} = \dfrac23$.
+(b) The fair coin gives three heads with probability $1/8$, so it is $\dfrac{1}{1 + 1/8} = \dfrac89$.
+(c) After $n$ heads it is $\dfrac{1}{1 + 1/2^n}$. That is greater than 0.99 when $1/2^n < 1/99$, which first happens at $n = 7$, because $2^7 = 128$.
+
+## Exercise 8.9
+
+::: question
+A trace left at a crime matches a suspect. Only 1 person in 10,000 would match by chance, and the person who left the trace is certain to match. The city has 500,000 people, and there is no other evidence.
+
+(a) About how many innocent people in the city would match?
+(b) Find the probability that the suspect left the trace, if each person in the city was equally likely to have done so.
+(c) The prosecutor says, "The probability that the suspect is innocent is 1 in 10,000." What is wrong?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) About $500{,}000/10{,}000 = 50$.
+(b) About 1 of the 51 people who match, so about 0.02.
+(c) The prosecutor has turned the condition around. 1 in 10,000 is $P(\text{match} \mid \text{innocent})$, and not $P(\text{innocent} \mid \text{match})$.
+
+## Exercise 8.10
+
+::: question
+A game has four doors, with a cake behind one of them and turnips behind the others. You pick a door. The host, who knows where the cake is, always opens one of the other doors to show a turnip. You may stay with your door, or switch to one of the two that are still closed.
+
+(a) What is the probability of winning if you stay?
+(b) What is it if you switch to one of the other two, picked at random?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $1/4$. The host can always find a turnip to show, so opening a door tells you nothing about your own.
+(b) The cake is behind one of the other two with probability $3/4$, and they are alike, so each has probability $3/8$. Switching is better.
+
+## Exercise 8.11 (R)
+
+::: question
+(a) Write a function in R that takes the prior probability, the probability of a positive test for an ill person, and the probability of a positive test for a healthy person, and gives the probability of illness after a positive test.
+(b) Use it to check Exercises 8.1, 8.4, and 8.5.
+(c) Check Exercise 8.1 by simulating a million people.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+posterior <- function(prior, ill, healthy)
+  prior * ill /
+    (prior * ill + (1 - prior) * healthy)
+first <- posterior(0.02, 0.95, 0.10)
+first
+posterior(first, 0.95, 0.10)
+posterior(0.20, 0.95, 0.10)
+
+set.seed(8)
+ill <- runif(1e6) < 0.02
+positive <- runif(1e6) < ifelse(ill, 0.95, 0.10)
+mean(ill[positive])
+```
+
+`runif(1e6) < 0.02` is true for about 2% of the people. The last line looks only at those who tested positive, which is what "given" means.
+
+# Chapter 9: Counting Without Fingers
+
+## Exercise 9.1
+
+::: question
+A restaurant offers 4 starters, 6 main courses, and 3 desserts.
+
+(a) How many different meals of three courses are there?
+(b) How many are there if you may leave out the dessert?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $4 \times 6 \times 3 = 72$.
+(b) "No dessert" is a fourth choice for the last course: $4 \times 6 \times 4 = 96$.
+
+## Exercise 9.2
+
+::: question
+A code is made of three letters followed by three digits, such as KTB407.
+
+(a) How many codes are there?
+(b) How many have no letter and no digit repeated?
+(c) A code is made at random. Find the probability that nothing is repeated.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $26^3 \times 10^3 = 17{,}576{,}000$.
+(b) $26 \times 25 \times 24 \times 10 \times 9 \times 8 = 11{,}232{,}000$.
+(c) About 0.639.
+
+## Exercise 9.3
+
+::: question
+Six different books stand on a shelf.
+
+(a) In how many orders can they stand?
+(b) In how many orders are the two cookbooks side by side?
+(c) The books are put on the shelf at random. Find the probability that the cookbooks are side by side.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $6! = 720$.
+(b) Tie the two cookbooks together. Now there are 5 things to order, in $5! = 120$ ways, and the cookbooks can be tied in 2 orders. $2 \times 120 = 240$.
+(c) $240/720 = 1/3$.
+
+## Exercise 9.4
+
+::: question
+Eight runners enter a race.
+
+(a) In how many ways can the first, second, and third places be filled?
+(b) Three of the eight will be chosen to train together. In how many ways?
+(c) Explain why one answer is six times the other.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $8 \times 7 \times 6 = 336$.
+(b) $\binom83 = 56$.
+(c) In (a) the order matters. Every group of three can finish in $3! = 6$ orders, so each group is counted 6 times.
+
+## Exercise 9.5
+
+::: question
+A committee of 4 is chosen at random from 6 biologists and 5 chemists. Find the probability that it has
+
+(a) exactly two biologists and two chemists
+(b) no chemists
+(c) at least one chemist.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+There are $\binom{11}{4} = 330$ committees.
+
+(a) $\binom62 \binom52 = 15 \times 10 = 150$ of them, so the probability is $150/330$, about 0.455.
+(b) $\binom64 = 15$, so $15/330$, about 0.045.
+(c) $1 - 15/330$, about 0.955.
+
+## Exercise 9.6
+
+::: question
+How many different "words", with or without meaning, can be made with all the letters of BANANA?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+If the six letters were all different, there would be $6! = 720$. The three A's can be exchanged in $3! = 6$ ways and the two N's in $2! = 2$ ways without changing the word. So there are $720/(6 \times 2) = 60$.
+
+## Exercise 9.7
+
+::: question
+A fair coin is flipped 8 times.
+
+(a) Find the probability of exactly 4 heads.
+(b) Find the probability of 3, 4, or 5 heads.
+(c) Is a result of half heads more likely with 8 flips or with 2?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\binom84/2^8 = 70/256$, about 0.273.
+(b) $(56 + 70 + 56)/256 = 182/256$, about 0.711.
+(c) With 2 flips, exactly one head has probability $2/4 = 0.5$. So exactly half is more likely with 2 flips. With more flips the proportion is more likely to be *near* a half, but less likely to be exactly a half.
+
+## Exercise 9.8
+
+::: question
+(a) Write down the row of Pascal's triangle for $n = 6$.
+(b) Find the sum of the row, and explain it by thinking about coins.
+(c) Explain without a formula why $\binom{n}{k} = \binom{n}{n-k}$.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) (1 6 15 20 15 6 1).
+(b) $64 = 2^6$. Each number counts the ways to get that many heads in 6 flips, and together they count all of the $2^6$ outcomes.
+(c) To choose the $k$ things that you take is also to choose the $n - k$ things that you leave behind.
+
+## Exercise 9.9
+
+::: question
+In a lottery, 6 numbers are drawn from 1 to 49. A ticket has 6 numbers on it.
+
+(a) How many different draws are there?
+(b) Find the probability that a ticket matches exactly 3 of the numbers drawn.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\binom{49}{6} = 13{,}983{,}816$.
+(b) Three must come from the 6 that were drawn, and three from the other 43: $\binom63 \binom{43}{3} = 20 \times 12{,}341 = 246{,}820$ ways. The probability is about 0.0177, or about 1 in 57.
+
+## Exercise 9.10
+
+::: question
+A friend claims to be able to tell expensive coffee from cheap coffee. You pour 6 cups, 3 of each, in random order. Your friend knows that there are 3 of each.
+
+(a) If your friend is only guessing, what is the probability of getting all six right?
+(b) Your friend gets all six right. Are you convinced? Compare this with the eight cups of tea in the chapter.
+(c) How could you make the test more convincing?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $1/\binom63 = 1/20 = 0.05$.
+(b) It is some evidence, but one guesser in twenty would do as well. With eight cups it is only 1 in 70.
+(c) Use more cups. With 5 of each, a guesser gets them all right with probability $1/\binom{10}{5} = 1/252$, about 0.004.
+
+## Exercise 9.11 (R)
+
+::: question
+Five cards are dealt from a well-shuffled deck of 52.
+
+(a) Use `choose` to find the probability of a flush, which is five cards of the same suit.
+(b) Find the probability of exactly one ace.
+(c) Check (b) by dealing 100,000 hands.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+4 * choose(13, 5) / choose(52, 5)
+4 * choose(48, 4) / choose(52, 5)
+set.seed(9)
+deck <- rep(c("ace", "other"), c(4, 48))
+aces <- replicate(100000,
+  sum(sample(deck, 5) == "ace"))
+mean(aces == 1)
+```
+
+(a) About 0.002. (This counts the straight flushes too.)
+(b) About 0.299. We choose 1 ace of the 4, and then 4 cards of the 48 that are not aces.
+
+# Chapter 10: Numbers from Chance
+
+## Exercise 10.1
+
+::: question
+The number $X$ of telephone calls that a small office receives in ten minutes has this distribution.
+
+| $x$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $P(X = x)$ | 0.1 | 0.3 | 0.4 | 0.2 |
+
+(a) Check that this is a probability distribution.
+(b) Find $P(X \ge 2)$.
+(c) Find $E(X)$, the variance, and the standard deviation.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The probabilities are all between 0 and 1, and $0.1 + 0.3 + 0.4 + 0.2 = 1$.
+(b) $0.4 + 0.2 = 0.6$.
+(c) $E(X) = 0 \times 0.1 + 1 \times 0.3 + 2 \times 0.4 + 3 \times 0.2 = 1.7$. $E(X^2) = 0.3 + 1.6 + 1.8 = 3.7$, so the variance is $3.7 - 1.7^2 = 0.81$, and the standard deviation is 0.9.
+
+## Exercise 10.2
+
+::: question
+A random variable takes the values 1, 2, 3, and 4 with probabilities 0.20, 0.35, $c$, and 0.15. Find $c$ and the expected value.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+$c = 1 - 0.20 - 0.35 - 0.15 = 0.30$. The expected value is $0.20 + 0.70 + 0.90 + 0.60 = 2.4$.
+
+## Exercise 10.3
+
+::: question
+A club sells 1000 raffle tickets at 2 dollars each. There is one prize of 500 dollars, and there are five prizes of 50 dollars.
+
+(a) Find the expected amount that one ticket wins.
+(b) Find the expected gain of a person who buys one ticket.
+(c) How much money does the club make?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $500 \times 0.001 + 50 \times 0.005 = 0.50 + 0.25 = 0.75$ dollars.
+(b) $0.75 - 2 = -1.25$ dollars. On average a buyer loses 1.25 dollars.
+(c) 1250 dollars, if every ticket is sold. That is 1000 times what one buyer expects to lose.
+
+## Exercise 10.4
+
+::: question
+An insurance company charges 120 dollars a year. In a year a customer makes a claim of 8000 dollars with probability 0.01, and otherwise makes no claim.
+
+(a) Find the expected profit from one customer.
+(b) Find the standard deviation of the profit from one customer.
+(c) The company has 10,000 independent customers. Find the mean and the standard deviation of its total profit.
+(d) Why is this a safe business for the company, and a dangerous one for a person with a single customer?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $120 - 0.01 \times 8000 = 40$ dollars.
+(b) The profit is 120 minus the claim, so its spread is the spread of the claim. The variance is $8000^2 \times 0.01 - 80^2 = 633{,}600$, and the standard deviation is about 796 dollars.
+(c) The mean is $10{,}000 \times 40 = 400{,}000$ dollars. The standard deviation is $\sqrt{10{,}000} \times 796$, about 79,600 dollars.
+(d) For one customer the spread is about 20 times the expected profit. For 10,000 customers the spread is only a fifth of the expected profit, so a loss is very unlikely. The mean grows like $n$, and the spread grows only like $\sqrt n$.
+
+## Exercise 10.5
+
+::: question
+$X$ has mean 20 and standard deviation 3. Find the mean and the standard deviation of
+
+(a) $X + 7$
+(b) $4X$
+(c) $5 - 2X$.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Mean 27, standard deviation 3.
+(b) Mean 80, standard deviation 12.
+(c) Mean $5 - 40 = -35$, standard deviation 6. The minus sign turns the distribution over, but does not change its spread.
+
+## Exercise 10.6
+
+::: question
+A task has two stages. The first takes 30 minutes on average, with standard deviation 4. The second takes 45 minutes on average, with standard deviation 3. The two times are independent.
+
+(a) Find the mean and the standard deviation of the total time.
+(b) Find the mean and the standard deviation of the difference, second minus first.
+(c) Which of your answers would change if the two times were not independent?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The mean is 75 minutes. The variance is $16 + 9 = 25$, so the standard deviation is 5 minutes.
+(b) The mean is 15 minutes. The variance is again $16 + 9 = 25$, and the standard deviation is 5 minutes.
+(c) Only the standard deviations. Expected values add whether or not the variables are independent.
+
+## Exercise 10.7
+
+::: question
+The weights of apples have mean 150 g and standard deviation 20 g.
+
+(a) Find the mean and the standard deviation of the total weight of 25 apples, picked independently.
+(b) One apple is weighed, and the result is multiplied by 25. Find the mean and the standard deviation of that number.
+(c) Why are the two standard deviations different?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Mean $25 \times 150 = 3750$ g, and standard deviation $\sqrt{25} \times 20 = 100$ g.
+(b) Mean 3750 g, and standard deviation $25 \times 20 = 500$ g.
+(c) With 25 separate apples, some are heavy and some are light, and the errors partly cancel. When one apple is multiplied by 25 its error is multiplied too, and nothing cancels it.
+
+## Exercise 10.8
+
+::: question
+You must choose between a gift of 50 dollars and a ticket that pays 220 dollars with probability 0.25 and nothing otherwise.
+
+(a) Which has the greater expected value?
+(b) Find the standard deviation of the ticket's value.
+(c) Is it foolish to take the 50 dollars?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The ticket: $0.25 \times 220 = 55$ dollars.
+(b) $220 \times \sqrt{0.25 \times 0.75}$, about 95.3 dollars.
+(c) No. The expected value is what you would get on average over many tickets, and you have only one. Three times out of four it pays nothing. Someone who needs the 50 dollars is right to take it.
+
+## Exercise 10.9
+
+::: question
+There are 20 students in a class. Suppose that each pair of students shares a birthday with probability $1/365$. Find the expected number of pairs that share a birthday. Do you need the pairs to be independent?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+There are $\binom{20}{2} = 190$ pairs. Let each pair count 1 if they share a birthday and 0 if not. Each has expected value $1/365$, and expected values always add, so the answer is $190/365$, about 0.52. Independence is not needed.
+
+## Exercise 10.10
+
+::: question
+$X$ and $Y$ are the results of two rolls of a fair die. Compare $X + Y$ with $2X$.
+
+(a) Do they have the same expected value?
+(b) Do they have the same variance? The variance of one roll is $35/12$.
+(c) List the values that each can take.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Yes. Both have expected value 7.
+(b) No. The variance of $X + Y$ is $35/12 + 35/12 = 35/6$, about 5.83. The variance of $2X$ is $4 \times 35/12 = 35/3$, about 11.67.
+(c) $X + Y$ can be any whole number from 2 to 12, and it favours the middle. $2X$ can be only 2, 4, 6, 8, 10, or 12, all equally likely.
+
+## Exercise 10.11 (R)
+
+::: question
+Use R to simulate the distribution in Exercise 10.1.
+
+(a) Draw 100,000 values, and compare their mean and standard deviation with your answers.
+(b) An hour has six periods of ten minutes. Suppose that they are independent. Find the mean and the standard deviation of the number of calls in an hour, by rules and by simulation.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+x <- 0:3
+p <- c(0.1, 0.3, 0.4, 0.2)
+set.seed(10)
+calls <- sample(x, 100000, replace = TRUE,
+                prob = p)
+c(mean = mean(calls), sd = sd(calls))
+hour <- replicate(20000,
+  sum(sample(x, 6, replace = TRUE, prob = p)))
+c(mean = mean(hour), sd = sd(hour))
+```
+
+(a) They are close to 1.7 and 0.9.
+(b) By the rules, the mean is $6 \times 1.7 = 10.2$ and the standard deviation is $\sqrt6 \times 0.9$, about 2.20. The simulation agrees.
+
+# Chapter 11: Do It Again, and Again, and Again
+
+## Exercise 11.1
+
+::: question
+Does $X$ have a binomial distribution? If so, give $n$ and $p$. If not, say which condition fails.
+
+(a) $X$ is the number of sixes in 10 rolls of a fair die.
+(b) $X$ is the number of rolls of a fair die until the first six.
+(c) $X$ is the number of hearts in 5 cards dealt from a deck of 52.
+(d) $X$ is the number of rainy days next week, if the chance of rain is 30% each day.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Yes, with $n = 10$ and $p = 1/6$.
+(b) No. The number of trials is not fixed. This is a geometric distribution.
+(c) No. The cards are not replaced, so the draws are not independent.
+(d) Probably not. Rainy days tend to come together, so the days are not independent.
+
+## Exercise 11.2
+
+::: question
+$X$ has a binomial distribution with $n = 8$ and $p = 0.25$. Find
+
+(a) $P(X = 2)$
+(b) $P(X \ge 1)$
+(c) the mean and the standard deviation.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\binom82 (0.25)^2 (0.75)^6$, about 0.311.
+(b) $1 - 0.75^8$, about 0.900.
+(c) The mean is $8 \times 0.25 = 2$, and the standard deviation is $\sqrt{8 \times 0.25 \times 0.75} = \sqrt{1.5}$, about 1.22.
+
+## Exercise 11.3
+
+::: question
+A machine makes parts, and 5% of them are defective, independently of one another. A box holds 20 parts. Find the probability that a box has
+
+(a) no defective parts
+(b) exactly one
+(c) two or more.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $0.95^{20}$, about 0.358.
+(b) $20 \times 0.05 \times 0.95^{19}$, about 0.377.
+(c) 1 minus the other two answers, about 0.264.
+
+## Exercise 11.4
+
+::: question
+A test has 12 questions, each with 4 possible answers. A student guesses every answer.
+
+(a) Find the expected number of correct answers and the standard deviation.
+(b) Is a score of 6 or more surprising for a guesser? Use a computer, or add up the binomial probabilities, to find how likely it is.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $12 \times 0.25 = 3$, and $\sqrt{12 \times 0.25 \times 0.75} = \sqrt{2.25} = 1.5$.
+(b) 6 is 2 standard deviations above the mean. The probability of 6 or more is about 0.054, so about one guesser in 18 would do it.
+
+## Exercise 11.5
+
+::: question
+An aircraft has 50 seats. The airline sells 52 tickets, because each passenger, independently, arrives with probability 0.95.
+
+(a) Find the probability that more passengers arrive than there are seats.
+(b) Why might the passengers not be independent?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) There are too many if 51 or 52 arrive: $52 \times 0.95^{51} \times 0.05 + 0.95^{52}$, which is about $0.190 + 0.069 = 0.259$.
+(b) Families travel together, and either all arrive or none do. Bad traffic could also delay many of them at once.
+
+## Exercise 11.6
+
+::: question
+A salesperson makes a sale at each house with probability 0.1, independently.
+
+(a) Find the probability that the first sale is at the fourth house.
+(b) Find the expected number of houses up to and including the first sale.
+(c) Find the probability of no sale at the first 10 houses.
+(d) There has been no sale at 10 houses. How many more houses do you expect it to take?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $0.9^3 \times 0.1 = 0.0729$.
+(b) $1/0.1 = 10$.
+(c) $0.9^{10}$, about 0.349.
+(d) 10. The geometric distribution has no memory.
+
+## Exercise 11.7
+
+::: question
+A help desk receives 4 calls an hour on average, and the calls follow a Poisson distribution. Find the probability of
+
+(a) no calls in an hour
+(b) at most 2 calls in an hour
+(c) no calls in half an hour.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $e^{-4}$, about 0.018.
+(b) $e^{-4}(1 + 4 + 8) = 13e^{-4}$, about 0.238.
+(c) The mean for half an hour is 2, so it is $e^{-2}$, about 0.135.
+
+## Exercise 11.8
+
+::: question
+A mutation occurs in 1 cell out of 2000. A sample has 3000 cells.
+
+(a) Explain why a Poisson distribution is a good approximation, and give its mean.
+(b) Use it to find the probability of at least one mutation in the sample.
+(c) Compare with the exact binomial answer.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) There are many cells, each has a small chance, and we suppose that they are independent. The mean is $3000/2000 = 1.5$.
+(b) $1 - e^{-1.5}$, about 0.7769.
+(c) $1 - (1999/2000)^{3000}$, about 0.7770. They agree to three decimal places.
+
+## Exercise 11.9
+
+::: question
+An ecologist counts the snails in 100 squares of the same size on a beach. The mean count is 3 per square, and the variance is 12.
+
+(a) What would the variance be, roughly, if the counts were Poisson?
+(b) What does the large variance suggest about how the snails are placed?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) About 3, because the variance of a Poisson distribution equals its mean.
+(b) The snails are probably clumped. Many squares have few or none, and a few squares have many. Snails that settled independently, anywhere on the beach, would not vary so much.
+
+## Exercise 11.10
+
+::: question
+In a game you win with probability 0.3 each time, independently.
+
+(a) Find the probability that you win exactly once in 5 games.
+(b) Find the probability that your first win is in the fifth game.
+(c) Both answers have $0.7^4 \times 0.3$ in them. Why is one of them 5 times the other?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $5 \times 0.3 \times 0.7^4$, about 0.360.
+(b) $0.7^4 \times 0.3$, about 0.072.
+(c) In (a) the single win may be in any of the 5 games. In (b) it must be in the last.
+
+## Exercise 11.11 (calculus)
+
+::: question
+Let $X$ have the Poisson distribution with mean $\lambda$, so that $P(X = k) = e^{-\lambda}\lambda^k/k!$ for $k = 0, 1, 2, \dots$. Use the series $e^\lambda = \sum \lambda^k/k!$ to show that
+
+(a) $E(X) = \lambda$
+(b) $E\left(X(X - 1)\right) = \lambda^2$
+(c) the variance is $\lambda$.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The term for $k = 0$ is zero. So $E(X) = \sum_{k \ge 1} k e^{-\lambda} \dfrac{\lambda^k}{k!} = \lambda e^{-\lambda} \sum_{k \ge 1} \dfrac{\lambda^{k-1}}{(k-1)!} = \lambda e^{-\lambda} e^\lambda = \lambda$.
+(b) In the same way, $\sum_{k \ge 2} k(k-1) e^{-\lambda}\dfrac{\lambda^k}{k!} = \lambda^2 e^{-\lambda} \sum_{k \ge 2} \dfrac{\lambda^{k-2}}{(k-2)!} = \lambda^2$.
+(c) $E(X^2) = \lambda^2 + \lambda$, so the variance is $\lambda^2 + \lambda - \lambda^2 = \lambda$.
+
+## Exercise 11.12 (R)
+
+::: question
+Go back to the test of Exercise 11.4.
+
+(a) Draw a bar chart of the distribution of a guesser's score.
+(b) What is the lowest pass mark that a guesser reaches with probability less than 0.01?
+(c) Suppose that the test had 48 questions instead of 12. What proportion of the questions would the pass mark be now?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+#| fig-alt: "Bar chart of the binomial distribution with n = 12 and p = 0.25, highest at 3."
+library(tidyverse)
+tibble(score = 0:12,
+       p = dbinom(score, 12, 0.25)) |>
+  ggplot(aes(x = score, y = p)) +
+  geom_col(fill = "#d81e5b")
+lowest <- function(n)
+  min(which(1 - pbinom((0:n) - 1, n, 0.25)
+            < 0.01)) - 1
+lowest(12)
+lowest(48)
+```
+
+(b) The probability of a score of $k$ or more is `1 - pbinom(k - 1, 12, 0.25)`. The first $k$ that makes it less than 0.01 is 8.
+(c) It is 20 out of 48, or 42%, instead of 67%. A longer test makes it harder to do well by luck.
+
+# Chapter 12: Between Any Two Numbers
+
+## Exercise 12.1
+
+::: question
+A bus comes every 20 minutes, and you arrive at a random time. Your wait $X$ is uniform between 0 and 20 minutes.
+
+(a) What is the height of the density?
+(b) Find $P(X < 5)$ and $P(8 < X < 14)$.
+(c) Find the mean and the median wait.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $1/20 = 0.05$ per minute.
+(b) $5 \times 0.05 = 0.25$, and $6 \times 0.05 = 0.30$.
+(c) Both are 10 minutes, by symmetry.
+
+## Exercise 12.2
+
+::: question
+$X$ is uniform between 0 and 0.5.
+
+(a) What is the height of its density?
+(b) How can a density be greater than 1, when a probability cannot?
+(c) What is $P(X = 0.2)$?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) 2, because the area must be $0.5 \times 2 = 1$.
+(b) The height is not a probability. Only areas are probabilities, and no area here is greater than 1.
+(c) 0. The area above a single point has no width.
+
+## Exercise 12.3
+
+::: question
+A random variable has density $f(x) = x/8$ for $x$ between 0 and 4, and 0 elsewhere. Use the areas of triangles.
+
+(a) Check that the total area is 1.
+(b) Find $P(X < 2)$.
+(c) Find $P(X > 3)$.
+(d) Find the median.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The triangle has base 4 and height $4/8 = 0.5$, so its area is $\frac12 \times 4 \times 0.5 = 1$.
+(b) The triangle up to 2 has height $2/8$, so its area is $\frac12 \times 2 \times \frac28 = \frac14$.
+(c) The triangle up to 3 has area $\frac12 \times 3 \times \frac38 = \frac{9}{16}$, so $P(X > 3) = \frac{7}{16}$, about 0.438.
+(d) Up to $m$ the area is $m^2/16$. That is a half when $m = \sqrt8$, about 2.83.
+
+## Exercise 12.4
+
+::: question
+A density has height 0.3 from 0 to 2 and height 0.1 from 2 to 6.
+
+(a) Check that the total area is 1.
+(b) Find $P(1 < X < 4)$.
+(c) Find the median.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $2 \times 0.3 + 4 \times 0.1 = 0.6 + 0.4 = 1$.
+(b) $1 \times 0.3 + 2 \times 0.1 = 0.5$.
+(c) The median is before 2, because the area up to 2 is already 0.6. We need $0.3m = 0.5$, so $m$ is about 1.67.
+
+## Exercise 12.5
+
+::: question
+The time between customers at a shop is exponential with mean 8 minutes, so $P(X > t) = e^{-t/8}$. Find
+
+(a) the probability of waiting more than 10 minutes
+(b) the probability that the next customer comes within 4 minutes
+(c) the median time.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $e^{-10/8}$, about 0.287.
+(b) $1 - e^{-4/8}$, about 0.393.
+(c) $e^{-m/8} = 0.5$ when $m = 8 \ln 2$, about 5.55 minutes. It is less than the mean, because the distribution is skewed to the right.
+
+## Exercise 12.6
+
+::: question
+At the shop of Exercise 12.5, nobody has come for 10 minutes. Find the probability that nobody comes for another 10 minutes. What property of the exponential distribution did you use?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+$P(X > 20 \mid X > 10) = e^{-20/8}/e^{-10/8} = e^{-10/8}$, about 0.287, the same as before. The exponential distribution has no memory.
+
+## Exercise 12.7
+
+::: question
+Would an exponential distribution be a reasonable model for each of these? Think about memory.
+
+(a) the length of a human life
+(b) the time until the next small earthquake somewhere in the world
+(c) the time until the next train, when trains run every 15 minutes
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) No. An old person is more likely to die in the next year than a young adult, so the future depends on how long one has already lived.
+(b) Yes, roughly. Many places could have one, and none of them is waiting its turn. (After a large earthquake there are many aftershocks, and then the model is poor.)
+(c) No. If you have waited 14 minutes, you know that the train will come within a minute.
+
+## Exercise 12.8
+
+::: question
+Two buses both have a mean wait of 10 minutes. For the first, the wait is uniform from 0 to 20 minutes. For the second, it is exponential.
+
+(a) For each bus find the probability of a wait of more than 15 minutes.
+(b) For each bus find the probability of a wait of more than 25 minutes.
+(c) For each bus find the probability of a wait of less than 2 minutes.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Uniform: $5/20 = 0.25$. Exponential: $e^{-1.5}$, about 0.223.
+(b) Uniform: 0. Exponential: $e^{-2.5}$, about 0.082.
+(c) Uniform: $2/20 = 0.1$. Exponential: $1 - e^{-0.2}$, about 0.181. The exponential has more very short waits and more very long ones.
+
+## Exercise 12.9
+
+::: question
+A town's buses come after gaps of 5 minutes and 25 minutes, taking turns.
+
+(a) What is the mean gap between buses?
+(b) You arrive at a random time. What is the probability that you land in a long gap?
+(c) What is your mean wait?
+(d) The bus company says that the mean wait is half of the mean gap, 7.5 minutes. What did it forget?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $(5 + 25)/2 = 15$ minutes.
+(b) Of every 30 minutes, 25 belong to a long gap, so $25/30 = 5/6$.
+(c) In a long gap the mean wait is 12.5 minutes, and in a short one 2.5 minutes. The mean is $\frac56 \times 12.5 + \frac16 \times 2.5$, about 10.8 minutes.
+(d) People are more likely to arrive in the long gaps, because they take up more of the time.
+
+## Exercise 12.10 (calculus)
+
+::: question
+A random variable has density $f(x) = c\,x(1 - x)$ for $0 < x < 1$. Find
+
+(a) $c$
+(b) the mean
+(c) the variance
+(d) $P(X < 1/4)$.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\int_0^1 (x - x^2)\,dx = \frac12 - \frac13 = \frac16$, so $c = 6$.
+(b) $\int_0^1 6(x^2 - x^3)\,dx = 6\left(\frac13 - \frac14\right) = \frac12$, as the symmetry suggests.
+(c) $E(X^2) = \int_0^1 6(x^3 - x^4)\,dx = 6\left(\frac14 - \frac15\right) = \frac{3}{10}$. The variance is $\frac{3}{10} - \frac14 = \frac{1}{20}$.
+(d) $\left[3x^2 - 2x^3\right]_0^{1/4} = \frac{3}{16} - \frac{2}{64} = \frac{5}{32}$, about 0.156.
+
+## Exercise 12.11 (calculus)
+
+::: question
+For $x \ge 1$, let $F(x) = P(X \le x) = 1 - 1/x^2$.
+
+(a) Find the density.
+(b) Find the median.
+(c) Find the mean.
+(d) Try to find the variance. What happens?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $f(x) = F'(x) = 2/x^3$ for $x \ge 1$.
+(b) $1 - 1/m^2 = 1/2$ gives $m = \sqrt2$, about 1.41.
+(c) $\int_1^\infty x \cdot \dfrac{2}{x^3}\,dx = \left[-\dfrac2x\right]_1^\infty = 2$.
+(d) $E(X^2) = \int_1^\infty \dfrac{2}{x}\,dx$, which grows without limit. The variance is infinite. The tail is so long that the usual rules about spread do not apply.
+
+## Exercise 12.12 (R)
+
+::: question
+(a) Simulate 100,000 of the waits in Exercise 12.5, with `rexp`, and check your three answers.
+(b) Simulate Exercise 12.9. Give each of 100,000 people an arrival time that is uniform between 0 and 30, when buses leave at 5 and at 30.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+set.seed(12)
+x <- rexp(100000, rate = 1/8)
+c(more_10 = mean(x > 10),
+  within_4 = mean(x < 4),
+  median = median(x))
+arrive <- runif(100000, 0, 30)
+wait <- ifelse(arrive < 5, 5 - arrive,
+               30 - arrive)
+c(long_gap = mean(arrive > 5),
+  mean_wait = mean(wait))
+```
+
+The results are close to 0.287, 0.393, and 5.55, and then to $5/6$ and 10.8.
+
+# Chapter 13: The Bell
+
+## Exercise 13.1
+
+::: question
+$Z$ has the standard normal distribution. Sketch the area, and then find it.
+
+(a) $P(Z < 1.25)$
+(b) $P(Z > -0.6)$
+(c) $P(-1 < Z < 2)$
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) About 0.894.
+(b) By symmetry it is the same as $P(Z < 0.6)$, about 0.726.
+(c) $P(Z < 2) - P(Z < -1)$, which is $0.9772 - 0.1587$, about 0.819.
+
+## Exercise 13.2
+
+::: question
+Find $z$ so that
+
+(a) 10% of the standard normal curve is above $z$
+(b) 90% of it is between $-z$ and $z$.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) 90% is below $z$, so $z$ is about 1.28.
+(b) 5% is in each tail, so 95% is below $z$, and $z$ is about 1.645. In the table it lies between 1.64 and 1.65.
+
+## Exercise 13.3
+
+::: question
+The heights of the men in a country are nearly normal, with mean 175 cm and standard deviation 7 cm.
+
+(a) What proportion are taller than 185 cm?
+(b) What proportion are between 168 and 182 cm?
+(c) How tall must a doorway be for 99% of them to walk through without ducking?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $z = 10/7$, about 1.43, so about 0.077.
+(b) These are 1 standard deviation from the mean, so about 68%.
+(c) $z = 2.33$, so the height is $175 + 2.33 \times 7$, about 191 cm.
+
+## Exercise 13.4
+
+::: question
+Scores on a test are normal with mean 100 and standard deviation 15. Use only the 68–95–99.7 rule.
+
+(a) What percentage of people score above 130?
+(b) What percentage score between 85 and 130?
+(c) Between which two scores are the middle 99.7%?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) 130 is 2 standard deviations above the mean. 5% are outside of 2 standard deviations, and half of those are above, so about 2.5%.
+(b) From 85 to 100 is half of 68%, or 34%. From 100 to 130 is half of 95%, or 47.5%. Together, about 81.5%.
+(c) $100 \pm 45$, from 55 to 145.
+
+## Exercise 13.5
+
+::: question
+A machine fills bottles. The amounts are normal with mean 505 mL and standard deviation 6 mL.
+
+(a) What proportion of the bottles hold less than 500 mL?
+(b) What should the mean be, if only 1% are to hold less than 500 mL?
+(c) If the mean stays at 505 mL, what should the standard deviation be?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $z = -5/6$, about −0.83, so about 0.202.
+(b) 500 must be 2.33 standard deviations below the mean, so the mean is $500 + 2.33 \times 6$, about 514 mL.
+(c) 5 mL must be 2.33 standard deviations, so $\sigma = 5/2.33$, about 2.15 mL.
+
+## Exercise 13.6
+
+::: question
+The marks on a large examination are nearly normal, with mean 62 and standard deviation 12.
+
+(a) The top 15% get an A. What is the lowest mark that gets an A?
+(b) A student is told, "80% of the students had a lower mark than you." What was the student's mark?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) 85% are below, so $z$ is about 1.04, and the mark is $62 + 1.04 \times 12$, about 74.4. The lowest whole mark is 75.
+(b) $z$ is about 0.84, so the mark was about 72.
+
+## Exercise 13.7
+
+::: question
+Apples have weights that are normal with mean 150 g and standard deviation 10 g. A bag holds 4 apples, picked independently. The total weight of independent normal variables is also normal.
+
+(a) Find the mean and the standard deviation of the weight of a bag.
+(b) Find the probability that a bag weighs more than 630 g.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The mean is 600 g. The variance is $4 \times 100 = 400$, so the standard deviation is 20 g.
+(b) $z = 30/20 = 1.5$, so about 0.067.
+
+## Exercise 13.8
+
+::: question
+The lengths of stay at a hospital have mean 5 days and standard deviation 6 days.
+
+(a) If the lengths were normal, what proportion of the stays would be negative?
+(b) What do you conclude about the shape of the distribution?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $z = -5/6$, so about 0.20. One stay in five would end before it began.
+(b) It cannot be normal. No stay is negative, so the distribution must be skewed to the right, with a few very long stays. When the standard deviation of a positive variable is as large as its mean, suspect a long tail.
+
+## Exercise 13.9
+
+::: question
+Describe what you would see in a normal quantile plot of
+
+(a) 300 data from a normal distribution
+(b) 300 data that are strongly skewed to the right
+(c) 300 data from a normal distribution, with one value typed ten times too large.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The dots lie close to a straight line, with a little wandering at the ends.
+(b) The dots make a curve that bends upward at the right, because the largest data are farther out than normal data would be. At the left the smallest data are too close together, so the curve is flat there.
+(c) A straight line, and one dot far above it at the right-hand end.
+
+## Exercise 13.10
+
+::: question
+In one country the winning time for a race was 2.5 standard deviations faster than the mean, and a rainfall record was 5 standard deviations above the mean. If both variables were normal, about how often would each be as extreme as that, in one direction? Why should you doubt the second answer?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+$P(Z > 2.5)$ is about 0.0062, or about 1 in 161. $P(Z > 5)$ is about 0.0000003, or 1 in 3,500,000. Daily rainfall is strongly skewed to the right, so very large amounts are far more common than the normal curve says. The bell is least reliable in its tails.
+
+## Exercise 13.11 (calculus)
+
+::: question
+The normal density is $f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-(x - \mu)^2/2\sigma^2}$. Show that
+
+(a) its greatest height is at $x = \mu$
+(b) the curve changes its bending at $x = \mu - \sigma$ and $x = \mu + \sigma$.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $f'(x) = -\dfrac{x - \mu}{\sigma^2} f(x)$. Since $f(x) > 0$, the derivative is zero only at $x = \mu$. It is positive before and negative after, so this is a maximum.
+(b) $f''(x) = \left[\dfrac{(x - \mu)^2}{\sigma^4} - \dfrac{1}{\sigma^2}\right] f(x)$. It is zero when $(x - \mu)^2 = \sigma^2$, which is at $x = \mu \pm \sigma$, and it changes sign there.
+
+## Exercise 13.12 (R)
+
+::: question
+The data frame `airquality` has the daily wind speed (`Wind`) and ozone level (`Ozone`) for 153 days in New York.
+
+(a) Draw a normal quantile plot of each.
+(b) Which of the two is nearly normal?
+(c) For the variable that is nearly normal, compare the proportion of days within 1 standard deviation of the mean with what the normal curve says.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+#| fig-alt: "Two normal quantile plots: wind follows its line closely, and ozone bends upward at the right."
+#| warning: false
+library(tidyverse)
+airquality |>
+  select(Wind, Ozone) |>
+  pivot_longer(everything()) |>
+  ggplot(aes(sample = value)) +
+  geom_qq(colour = "#d81e5b") +
+  geom_qq_line() +
+  facet_wrap(~name, scales = "free")
+w <- airquality$Wind
+mean(abs(w - mean(w)) < sd(w))
+```
+
+(b) Wind speed follows its line closely. Ozone bends upward at the right, because it has a long right tail.
+(c) The proportion is 0.65, close to 0.68.
+
+# Chapter 14: The Average of Averages
+
+## Exercise 14.1
+
+::: question
+A population has mean 80 and standard deviation 12. Samples of 36 are drawn at random.
+
+(a) Find the mean and the standard error of $\bar{x}$.
+(b) Find the probability that $\bar{x}$ is greater than 83.
+(c) Did you need the population to be normal?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The mean is 80, and the standard error is $12/\sqrt{36} = 2$.
+(b) $z = (83 - 80)/2 = 1.5$, so about 0.067.
+(c) Not really. With 36 cases the central limit theorem makes $\bar{x}$ nearly normal, unless the population is very skewed.
+
+## Exercise 14.2
+
+::: question
+One case is drawn from the population of Exercise 14.1.
+
+(a) Suppose that the population is normal. Find the probability that the case is greater than 83.
+(b) Compare it with the answer for a mean of 36. Why are they so different?
+(c) Did you need the population to be normal this time?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $z = 3/12 = 0.25$, so about 0.401.
+(b) Single cases vary by 12, but means of 36 vary by only 2. Being 3 above the mean is ordinary for one case and unusual for a mean.
+(c) Yes. The central limit theorem is about means, and says nothing about a single case.
+
+## Exercise 14.3
+
+::: question
+The standard error of a mean is 2 when $n = 36$.
+
+(a) How large a sample would give a standard error of 1?
+(b) How large a sample would give 0.5?
+(c) If each case costs 10 dollars, what does it cost to go from 1 to 0.5?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Half the error needs four times the data: 144.
+(b) Four times again: 576.
+(c) $(576 - 144) \times 10 = 4320$ dollars.
+
+## Exercise 14.4
+
+::: question
+True or false? Correct the statements that are false.
+
+(a) As $n$ grows, the distribution of the *data* in the sample becomes normal.
+(b) As $n$ grows, the distribution of $\bar{x}$ becomes more nearly normal.
+(c) As $n$ grows, $\sigma$ becomes smaller.
+(d) If the population is normal, $\bar{x}$ is normal for every $n$.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) False. The data look more and more like the population, whatever its shape is.
+(b) True. This is the central limit theorem.
+(c) False. $\sigma$ belongs to the population and does not change. The standard error, $\sigma/\sqrt n$, becomes smaller.
+(d) True.
+
+## Exercise 14.5
+
+::: question
+In a large city 30% of the adults have a library card. A random sample of 200 adults is taken.
+
+(a) Find the mean and the standard error of $\hat{p}$.
+(b) Check that the normal approximation is reasonable.
+(c) Find the probability that more than 35% of the sample have a card.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The mean is 0.30 and the standard error is $\sqrt{0.3 \times 0.7/200}$, about 0.0324.
+(b) We expect 60 with a card and 140 without. Both are at least 10.
+(c) $z = 0.05/0.0324$, about 1.54, so about 0.061.
+
+## Exercise 14.6
+
+::: question
+A tiny population is (1 3 8).
+
+(a) Find $\mu$ and $\sigma^2$.
+(b) List the 9 samples of size 2, drawn with replacement, and the mean of each.
+(c) Find the mean and the variance of the 9 sample means, and compare them with $\mu$ and $\sigma^2/2$.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\mu = 4$ and $\sigma^2 = (9 + 1 + 16)/3 = 26/3$, about 8.67.
+(b) From (1 3 8) first and (1 3 8) second, the means are (1 2 4.5), (2 3 5.5), and (4.5 5.5 8).
+(c) Their sum is 36, so their mean is $36/9 = 4$, which is $\mu$. Their squared distances from 4 add up to 39, so the variance is $39/9$, about 4.33, which is $\sigma^2/2 = 13/3$.
+
+## Exercise 14.7
+
+::: question
+A lift is marked "16 people, 1300 kg". The people who use it have mean weight 75 kg and standard deviation 15 kg. Sixteen of them, chosen at random, get in. Find the probability that they weigh more than 1300 kg altogether.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The total has mean $16 \times 75 = 1200$ kg and standard deviation $\sqrt{16} \times 15 = 60$ kg. So $z = 100/60$, about 1.67, and the probability is about 0.048. (With 16 people the total should be nearly normal, unless the weights are very skewed.)
+
+## Exercise 14.8
+
+::: question
+A large hospital has 45 births a day, and a small one has 15. About half of all babies are girls. Over a year, each hospital counts the days on which more than 60% of the babies were girls. Which hospital counts more such days? Explain without calculating.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The small one. The proportion of girls in a small group varies more, because its standard error is $\sqrt{0.25/15}$, about 0.13, against $\sqrt{0.25/45}$, about 0.07. So it is more often far from a half.
+
+## Exercise 14.9
+
+::: question
+In which of these cases would you trust the normal curve for the sampling distribution? Explain.
+
+(a) the mean income of 5 people
+(b) the mean income of 500 people
+(c) the proportion of defective parts in a sample of 80, when 5% of all parts are defective
+(d) the mean of 6 measurements that have normal errors
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) No. Incomes are strongly skewed, and 5 is too few.
+(b) Yes. 500 is enough even for skewed data, unless there are a few gigantic incomes.
+(c) No. We expect only $80 \times 0.05 = 4$ defective parts, and the custom asks for at least 10 of each kind.
+(d) Yes. If the population is normal, so is $\bar{x}$, for any $n$.
+
+## Exercise 14.10
+
+::: question
+A town has 1000 households. A student wants the mean income, and asks everybody who lives in one apartment building of 50 households. The student then uses $s/\sqrt{50}$ as the standard error. Give two reasons why this is wrong.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The households were not chosen at random from the town, so the mean may be biased, and no standard error shows that. Also, people in one building are likely to have similar incomes and rents. The 50 cases are not independent, so $s$ is too small to describe the town, and $s/\sqrt{50}$ is too small to describe the error.
+
+## Exercise 14.11 (calculus)
+
+::: question
+Let $X$ have the Poisson distribution with mean $\lambda$, and let $M(t) = E(e^{tX})$.
+
+(a) Show that $M(t) = e^{\lambda(e^t - 1)}$.
+(b) Find $M'(0)$ and $M''(0)$, and use them to find the mean and the variance.
+(c) $X$ and $Y$ are independent and Poisson, with means $\lambda$ and $\mu$. What is the distribution of $X + Y$?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $M(t) = \sum e^{tk} e^{-\lambda}\dfrac{\lambda^k}{k!} = e^{-\lambda} \sum \dfrac{(\lambda e^t)^k}{k!} = e^{-\lambda} e^{\lambda e^t}$.
+(b) $M'(t) = \lambda e^t M(t)$, so $M'(0) = \lambda$, and the mean is $\lambda$. $M''(t) = \lambda e^t M(t) + (\lambda e^t)^2 M(t)$, so $M''(0) = E(X^2) = \lambda + \lambda^2$. The variance is $\lambda + \lambda^2 - \lambda^2 = \lambda$.
+(c) The function for the sum is the product $e^{\lambda(e^t - 1)} e^{\mu(e^t - 1)} = e^{(\lambda + \mu)(e^t - 1)}$. That is the function of a Poisson distribution with mean $\lambda + \mu$, and the function decides the distribution.
+
+## Exercise 14.12 (R)
+
+::: question
+Waits are exponential with mean 10, so their standard deviation is also 10.
+
+(a) Draw 10,000 samples of 5 waits, and find the mean of each. Do the same with samples of 50.
+(b) Compare the standard deviations of the two sets of means with $\sigma/\sqrt n$.
+(c) Draw both histograms. Which one is nearer to a bell?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+#| fig-alt: "Histograms of sample means: skewed for n = 5 and nearly bell-shaped for n = 50."
+library(tidyverse)
+set.seed(14)
+means <- expand_grid(n = c(5, 50),
+                     sample = 1:10000) |>
+  mutate(xbar = map_dbl(n,
+    \(k) mean(rexp(k, rate = 1/10))))
+means |>
+  group_by(n) |>
+  summarise(sd = sd(xbar)) |>
+  mutate(theory = 10 / sqrt(n))
+means |>
+  ggplot(aes(x = xbar)) +
+  geom_histogram(bins = 40,
+                 fill = "#d81e5b") +
+  facet_wrap(~n, scales = "free",
+             labeller = label_both)
+```
+
+The standard deviations agree with the rule. For $n = 5$ the histogram still has a long right tail, and for $n = 50$ it is nearly a bell.
+
+# Chapter 15: How Sure Are You?
+
+## Exercise 15.1
+
+::: question
+The weights of the bags filled by a machine have a known standard deviation of 12 g. A random sample of 64 bags has mean weight 503 g.
+
+(a) Find a 95% confidence interval for the mean weight of all the bags.
+(b) Find a 99% confidence interval.
+(c) Which one is wider? Why must it be?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The standard error is $12/\sqrt{64} = 1.5$ g.
+
+(a) $503 \pm 1.96 \times 1.5$, from about 500.1 to 505.9 g.
+(b) $503 \pm 2.576 \times 1.5$, from about 499.1 to 506.9 g.
+(c) The 99% interval. To catch the truth more often with the same data, we need a wider net.
+
+## Exercise 15.2
+
+::: question
+Ten seedlings have mean height 14.2 cm and standard deviation 2.5 cm. The heights are nearly normal.
+
+(a) Find a 95% confidence interval for the mean height of all such seedlings.
+(b) What would the interval be if you used 1.96 instead of the value of $t$? What is wrong with it?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+There are 9 degrees of freedom, so $t = 2.262$. The standard error is $2.5/\sqrt{10}$, about 0.791 cm.
+
+(a) $14.2 \pm 2.262 \times 0.791$, from about 12.4 to 16.0 cm.
+(b) From about 12.65 to 15.75 cm. It is too narrow, because it ignores the fact that $s$ is only an estimate of $\sigma$. It would catch the truth less than 95% of the time.
+
+## Exercise 15.3
+
+::: question
+A 95% confidence interval for the mean time that students at a college sleep is 6.8 to 7.4 hours. Which of these statements are correct?
+
+(a) 95% of the students sleep between 6.8 and 7.4 hours.
+(b) If the college took many samples and made an interval from each, about 95% of the intervals would contain the true mean.
+(c) The sample mean is between 6.8 and 7.4 hours with probability 95%.
+(d) The sample mean was 7.1 hours.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Wrong. The interval is about the mean and not about single students, who vary much more.
+(b) Correct. That is what 95% means.
+(c) Wrong. The sample mean is certainly in the interval, because it is in the middle.
+(d) Correct. It is halfway between the two ends.
+
+## Exercise 15.4
+
+::: question
+In a random sample of 400 adults, 156 have a dog.
+
+(a) Find a 95% confidence interval for the proportion of all adults who have a dog.
+(b) A newspaper writes, "Half of all adults have a dog." Is that plausible?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\hat{p} = 0.39$, and the standard error is $\sqrt{0.39 \times 0.61/400}$, about 0.0244. The interval is $0.39 \pm 0.048$, from about 0.34 to 0.44.
+(b) No. 0.50 is far outside of the interval.
+
+## Exercise 15.5
+
+::: question
+How large a sample is needed for a 95% confidence interval with a margin of error of
+
+(a) 2 units for a mean, when $\sigma = 15$
+(b) 0.03 for a proportion, when nothing is known about $p$
+(c) 0.03 for a proportion, when $p$ is known to be near 0.1?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $n = (1.96 \times 15/2)^2$, about 216.1, so 217.
+(b) Use $p = 0.5$, the worst case: $n = (1.96/0.03)^2 \times 0.25$, about 1067.1, so 1068.
+(c) $n = (1.96/0.03)^2 \times 0.09$, about 384.2, so 385.
+
+## Exercise 15.6
+
+::: question
+A paper reports a mean of 48.0 with a 95% confidence interval from 46.0 to 50.0, from a sample of 100. It does not report the standard deviation.
+
+(a) Find the standard error and the standard deviation, roughly.
+(b) Would it be right to say that most of the data are between 46 and 50?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The margin is 2.0, and it is about 2 standard errors, so the standard error is about 1.0. Then $s$ is about $1.0 \times \sqrt{100} = 10$.
+(b) No. The data spread by about 10 on each side of the mean. The interval is about the mean only.
+
+## Exercise 15.7
+
+::: question
+What happens to the width of a 95% confidence interval for a mean when
+
+(a) the sample is four times as large
+(b) the standard deviation is twice as large
+(c) the confidence is raised to 99%
+(d) the population is ten times as large, but the sample is not?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) It is about half as wide.
+(b) It is twice as wide.
+(c) It is wider, by a factor of about $2.576/1.96$, or 1.31.
+(d) Almost nothing. The width depends on the size of the sample and not on that of the population, as long as the sample is a small part of it.
+
+## Exercise 15.8
+
+::: question
+A new treatment was given to 150 patients, and none of them had a serious reaction.
+
+(a) What does the usual interval for a proportion give? Why is it useless here?
+(b) Suppose that the true probability of a reaction is $p$. For which $p$ would "none in 150" have a probability of 5%?
+(c) A common rule says that the upper limit is about $3/n$. Does it agree?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\hat{p} = 0$, so the standard error is 0, and the interval is from 0 to 0. It claims certainty after only 150 patients. We have no reactions, and the custom asks for at least 10 of each kind.
+(b) $(1 - p)^{150} = 0.05$ gives $p = 1 - 0.05^{1/150}$, about 0.0198. A true rate of up to about 2% would still be compatible with the data.
+(c) Yes: $3/150 = 0.02$.
+
+## Exercise 15.9
+
+::: question
+A poll of 1000 adults reports that 52% support a new law, "with a margin of error of 3 percentage points".
+
+(a) Give the 95% confidence interval. Can we be sure that a majority supports the law?
+(b) The poll was made on a news website, where any reader could answer. What does the margin of error say about that problem?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) From 49% to 55%. It includes values below 50%, so we cannot be sure.
+(b) Nothing. The margin measures only the luck of random sampling. Readers who choose to answer may differ from other adults, and a larger sample of them would not help.
+
+## Exercise 15.10
+
+::: question
+For each case say whether the $t$ interval for a mean is reasonable.
+
+(a) 12 data, nearly symmetric, with no outliers
+(b) 12 data with one enormous value
+(c) 200 data that are skewed to the right
+(d) 200 data from volunteers
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Yes.
+(b) No. The outlier has a strong effect on both $\bar{x}$ and $s$, and the data do not look normal. Find out whether the value is a mistake.
+(c) Yes. With 200 data the mean is nearly normal, unless the skew is extreme. (First ask whether the mean is what you want to know.)
+(d) The arithmetic is fine, but the interval describes people who volunteer, and nobody knows how they differ from the others.
+
+## Exercise 15.11 (calculus)
+
+::: question
+Waiting times $x_1, \dots, x_n$ come from an exponential distribution with density $f(x) = \lambda e^{-\lambda x}$.
+
+(a) Write the likelihood $L(\lambda)$ and its logarithm.
+(b) Find the value of $\lambda$ that makes the likelihood greatest.
+(c) Check that it is a maximum.
+(d) Find the estimate for the data (2 7 3 8).
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $L(\lambda) = \lambda^n e^{-\lambda \sum x}$, and $\ln L = n \ln\lambda - \lambda \sum x$.
+(b) The derivative is $\dfrac{n}{\lambda} - \sum x$. It is zero at $\hat\lambda = n/\sum x = 1/\bar{x}$.
+(c) The second derivative is $-n/\lambda^2$, which is negative everywhere.
+(d) $\bar{x} = 5$, so $\hat\lambda = 0.2$.
+
+## Exercise 15.12 (R)
+
+::: question
+The data frame `chickwts` has the weights in grams of chicks that were given different feeds.
+
+(a) Find a 95% confidence interval for the mean weight of chicks that were fed casein, step by step.
+(b) Check your interval with `t.test`.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+library(tidyverse)
+chickwts |>
+  filter(feed == "casein") |>
+  summarise(n = n(), mean = mean(weight),
+            se = sd(weight) / sqrt(n),
+            t = qt(0.975, n - 1),
+            lower = mean - t * se,
+            upper = mean + t * se)
+casein <- filter(chickwts, feed == "casein")
+t.test(casein$weight)$conf.int
+```
+
+We are 95% confident that the mean for all such chicks is between 283 and 365 g.
+
+# Chapter 16: Suppose Nothing Is Going On
+
+## Exercise 16.1
+
+::: question
+Write the null hypothesis and the alternative for each question, and say what the parameter is.
+
+(a) A label says that a bottle holds 750 mL. Does the mean content differ from that?
+(b) In the past 20% of the visitors to a website signed up. Has a new design changed that?
+(c) Is a coin fair?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\mu$ is the mean content of all the bottles. $H_0: \mu = 750$, and $H_a: \mu \ne 750$.
+(b) $p$ is the proportion of all visitors who sign up with the new design. $H_0: p = 0.20$, and $H_a: p \ne 0.20$.
+(c) $p$ is the probability of heads. $H_0: p = 0.5$, and $H_a: p \ne 0.5$.
+
+## Exercise 16.2
+
+::: question
+A sample of 25 has mean 52 and standard deviation 6. Test the hypothesis that the population mean is 50, against the two-sided alternative.
+
+(a) Find the value of $t$ and the degrees of freedom.
+(b) What can you say about the p-value from the table of $t$?
+(c) State your conclusion, at the 5% level.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $t = \dfrac{52 - 50}{6/\sqrt{25}} = \dfrac{2}{1.2}$, about 1.67, with 24 degrees of freedom.
+(b) It is less than 2.064, so the p-value is greater than 0.05. (A computer gives about 0.11.)
+(c) We do not reject $H_0$. The data are compatible with a mean of 50, but they do not show that it is 50.
+
+## Exercise 16.3
+
+::: question
+The sample in Exercise 16.2 is replaced by one of 100, and again $\bar{x} = 52$ and $s = 6$.
+
+(a) Find the new value of $t$ and your conclusion.
+(b) The difference between 52 and 50 did not change. Why did the conclusion change?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $t = 2/0.6$, about 3.33, with 99 degrees of freedom. It is far beyond 1.98, and the p-value is about 0.001. We reject $H_0$.
+(b) The standard error is half as large, so the same difference is twice as many standard errors. A larger sample can see a smaller effect.
+
+## Exercise 16.4
+
+::: question
+A 95% confidence interval for a mean is from 3.1 to 7.9. What is the result of a two-sided test at the 5% level of
+
+(a) $H_0: \mu = 5$
+(b) $H_0: \mu = 8$
+(c) $H_0: \mu = 0$?
+(d) Can you tell the result of (b) at the 1% level?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Not rejected, because 5 is in the interval.
+(b) Rejected, because 8 is outside of it, although only just.
+(c) Rejected.
+(d) Not from this interval alone in general, but here we can guess. A 99% interval is wider, and 8 is so near the end that it would be inside. So $H_0: \mu = 8$ would not be rejected at the 1% level.
+
+## Exercise 16.5
+
+::: question
+In a blind test, 20 people taste two drinks, and 14 of them prefer the first.
+
+(a) If the drinks were equally good, how likely is it that 14 or more would prefer the first?
+(b) Find the two-sided p-value.
+(c) State your conclusion.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Under $H_0$ the number is binomial with $n = 20$ and $p = 0.5$. The probability of 14 or more is about 0.058.
+(b) 6 or fewer is just as far from 10, so we double it: about 0.115.
+(c) 14 of 20 is not very surprising for two equally good drinks. We do not reject $H_0$. With only 20 people, the test could easily miss a real preference.
+
+## Exercise 16.6
+
+::: question
+A test gives a p-value of 0.03. Which of these statements are correct?
+
+(a) The probability that $H_0$ is true is 0.03.
+(b) If $H_0$ were true, results at least as far from it as ours would occur about 3% of the time.
+(c) The probability that the result was caused by chance is 3%.
+(d) The effect is large.
+(e) $H_0$ is rejected at the 5% level, but not at the 1% level.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Wrong. The p-value is calculated on the supposition that $H_0$ is true.
+(b) Correct. This is the definition.
+(c) Wrong. This is only (a) in other words.
+(d) Wrong. A tiny effect can have a small p-value if the sample is large.
+(e) Correct.
+
+## Exercise 16.7
+
+::: question
+A smoke alarm must decide between "no fire", the null hypothesis, and "fire".
+
+(a) What is a type I error here, and what is a type II error?
+(b) Which one is worse?
+(c) If the alarm is made less sensitive, what happens to the probability of each?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) A type I error is an alarm when there is no fire. A type II error is silence when there is one.
+(b) The type II error is far worse here. In other cases, such as a court, the type I error is usually thought to be worse.
+(c) Type I errors become less likely, and type II errors more likely.
+
+## Exercise 16.8
+
+::: question
+A population has standard deviation 12. You will take a sample of 36 to test $H_0: \mu = 100$ at the 5% level.
+
+(a) Which values of $\bar{x}$ lead you to reject $H_0$?
+(b) Suppose that $\mu$ is really 106. Find the power of the test.
+(c) Suppose that $\mu$ is really 102. Find the power.
+(d) Give two ways to increase the power.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The standard error is $12/\sqrt{36} = 2$.
+
+(a) Less than $100 - 1.96 \times 2 = 96.08$ or greater than 103.92.
+(b) $\bar{x} > 103.92$ when $\mu = 106$: $z = (103.92 - 106)/2 = -1.04$, so the power is about 0.85.
+(c) $z = (103.92 - 102)/2 = 0.96$, so the power is about 0.17. The test would usually miss so small a difference. (The other side adds almost nothing.)
+(d) A larger sample, or less variation in the measurements. (Accepting more type I errors would also do it, at a price.)
+
+## Exercise 16.9
+
+::: question
+A student makes 10 independent tests at the 5% level. In every one the null hypothesis is true.
+
+(a) Find the probability of at least one significant result.
+(b) What level should each test have, to bring that probability down to about 5%?
+(c) The student reports only the one significant result. What is wrong with that?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $1 - 0.95^{10}$, about 0.40.
+(b) About $0.05/10 = 0.005$, because $1 - 0.995^{10}$ is about 0.049.
+(c) The reader will think that there was only one test, and that such a result happens by luck only one time in twenty. In fact it was to be expected with so many tries. The student should report all ten.
+
+## Exercise 16.10
+
+::: question
+In a field of research, 500 hypotheses are tested. In 50 of them there is a real effect. The tests have a power of 80% and are made at the 5% level.
+
+(a) How many real effects do you expect to be found?
+(b) How many false ones?
+(c) What proportion of the significant results is false? Why is it not 5%?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $50 \times 0.80 = 40$.
+(b) $450 \times 0.05 = 22.5$.
+(c) $22.5/62.5$, or 0.36. The 5% is the proportion of *true null hypotheses* that are rejected. The proportion of *rejections* that are wrong also depends on how many of the hypotheses were true, as in Chapter 8.
+
+## Exercise 16.11
+
+::: question
+A study of a million people finds that those who take a certain vitamin sleep 0.4 minutes longer each night, with a p-value of 0.001.
+
+(a) What does the p-value show?
+(b) Would you advise a friend to take the vitamin in order to sleep longer?
+(c) What would you like to see in the report instead of the p-value alone?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) That the difference is unlikely to be only luck. (If it was not an experiment, the difference need not be the vitamin's doing.)
+(b) No. Less than half a minute is of no use to anyone. The result is statistically significant, but not important.
+(c) The size of the effect with a confidence interval.
+
+## Exercise 16.12 (R)
+
+::: question
+(a) Take 10,000 samples of 15 from a normal population with mean 100 and standard deviation 10. Test the true hypothesis $\mu = 100$ with each sample, and draw a histogram of the p-values.
+(b) What proportion of them is below 0.05?
+(c) Repeat with a population whose mean is 105. What is the proportion below 0.05 called now?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+#| fig-alt: "Two histograms of p-values: flat when the null hypothesis is true, and piled up near zero when it is false."
+library(tidyverse)
+set.seed(16)
+pvalues <- expand_grid(mu = c(100, 105),
+                       try = 1:10000) |>
+  mutate(p = map_dbl(mu,
+    \(m) t.test(rnorm(15, m, 10),
+                mu = 100)$p.value))
+pvalues |>
+  group_by(mu) |>
+  summarise(below = mean(p < 0.05))
+pvalues |>
+  ggplot(aes(x = p)) +
+  geom_histogram(breaks = seq(0, 1, 0.05),
+                 fill = "#d81e5b") +
+  facet_wrap(~mu, labeller = label_both)
+```
+
+(a) When $H_0$ is true, the histogram is flat. Every p-value is as likely as every other.
+(b) About 5%, as it should be.
+(c) It is the power of the test, a little less than a half.
+
+# Chapter 17: Two Bowls
+
+## Exercise 17.1
+
+::: question
+Should the data be treated as pairs or as two independent samples?
+
+(a) The pulse of 20 people is measured before and after they climb the stairs.
+(b) The pulse of 20 people who smoke is compared with that of 20 others who do not.
+(c) Two kinds of tire are tested by putting one of each kind on the rear wheels of 12 cars.
+(d) 15 plants get fertilizer and 18 plants do not.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Pairs. Each person is measured twice.
+(b) Two independent samples. No smoker belongs with any particular nonsmoker.
+(c) Pairs. The two tires on one car share the same driver and the same roads.
+(d) Two independent samples. The numbers are not even equal.
+
+## Exercise 17.2
+
+::: question
+Forty students were assigned at random to two methods of learning. The 20 with method A had mean mark 72 and standard deviation 8. The 20 with method B had mean 67 and standard deviation 9.
+
+(a) Find the standard error of the difference.
+(b) Find $t$. Use 19 degrees of freedom, as a careful person would, to say something about the p-value. (The table has no row for 19, so use 15 or 20.)
+(c) Find a rough 95% confidence interval for the difference.
+(d) What do you conclude?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\sqrt{8^2/20 + 9^2/20} = \sqrt{7.25}$, about 2.69.
+(b) $t = 5/2.69$, about 1.86. The value in the table is about 2.09 to 2.13, so the p-value is a little greater than 0.05. (A computer uses about 37 degrees of freedom and gives 0.07.)
+(c) $5 \pm 2.1 \times 2.69$, from about −0.7 to 10.7 marks.
+(d) The data lean toward method A, but they do not settle the matter. The true difference could be as large as 10 marks, or nearly nothing.
+
+## Exercise 17.3
+
+::: question
+Six people were tested before and after a course. Their gains were (4 −1 3 5 2 5).
+
+(a) Find the mean and the standard deviation of the gains.
+(b) Test the hypothesis that the course has no effect on average.
+(c) There was no control group. What else could explain the gain?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The mean is $18/6 = 3$. The squared distances are (1 16 0 4 1 4), and their sum is 26, so $s = \sqrt{26/5}$, about 2.28.
+(b) $t = \dfrac{3}{2.28/\sqrt6}$, about 3.22, with 5 degrees of freedom. The table gives 2.571, so the p-value is less than 0.05 (about 0.02). We reject the hypothesis of no change.
+(c) People may do better simply because they have seen the test before, or because time has passed. The test shows that there was a change, and not that the course caused it.
+
+## Exercise 17.4
+
+::: question
+Two plants were given music and three were not, at random. They grew (9 12) cm with music and (5 6 10) cm without.
+
+(a) Find the difference of the means.
+(b) How many ways are there to choose which two of the five plants get music?
+(c) List the sums of all the possible pairs. In how many of them is the sum at least as large as the one observed?
+(d) Find the one-sided permutation p-value. Could an experiment of this size ever give a p-value below 0.05?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $10.5 - 7 = 3.5$ cm.
+(b) $\binom52 = 10$.
+(c) The data are (5 6 9 10 12). The sums are 11, 14, 15, 17, 15, 16, 18, 19, 21, and 22. The observed sum is $9 + 12 = 21$, and only 21 and 22 are as large. A larger sum always means a larger difference, so 2 of the 10 count.
+(d) $2/10 = 0.2$. No. The smallest possible p-value is $1/10$, so the experiment was too small to convince anybody.
+
+## Exercise 17.5
+
+::: question
+In an experiment, 45 of 150 patients who were given a placebo became ill, and so did 30 of 150 who were given a vaccine.
+
+(a) Test the hypothesis that the vaccine makes no difference.
+(b) Find a 95% confidence interval for the difference between the proportions.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The proportions are 0.30 and 0.20. Under $H_0$ they estimate the same thing, and the pooled proportion is $75/300 = 0.25$. The standard error is $\sqrt{0.25 \times 0.75 \times (1/150 + 1/150)} = 0.05$, so $z = 0.10/0.05 = 2.0$, and the p-value is about 0.046. This is some evidence that the vaccine helps.
+(b) For the interval we do not suppose that the two are equal. The standard error is $\sqrt{0.3 \times 0.7/150 + 0.2 \times 0.8/150}$, about 0.0497, and the interval is $0.10 \pm 0.097$, from about 0.003 to 0.197.
+
+## Exercise 17.6
+
+::: question
+Use the data of Exercise 17.5.
+
+(a) By how many percentage points did the vaccine lower the risk?
+(b) By what percentage of the original risk did it lower it?
+(c) How many people must be given the vaccine to prevent one illness?
+(d) If the risk without the vaccine were 0.3% instead of 30%, and the vaccine lowered it to 0.2%, which of your answers would be the same?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) By 10 percentage points, from 30% to 20%.
+(b) By $10/30$, about 33%.
+(c) $1/0.10 = 10$.
+(d) Only (b). The risk would fall by just 0.1 percentage points, and 1000 people would need the vaccine to prevent one illness. A report that gives only the relative change hides this.
+
+## Exercise 17.7
+
+::: question
+The 95% confidence interval for the mean of group A is from 10 to 16, and the one for group B is from 15 to 21. The samples are large and independent.
+
+(a) Find the two standard errors, and the standard error of the difference.
+(b) Test whether the means are equal.
+(c) "The intervals overlap, so there is no significant difference," says a friend. What do you say?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Each margin is 3, so each standard error is $3/1.96$, about 1.53. The standard error of the difference is $\sqrt{1.53^2 + 1.53^2}$, about 2.16.
+(b) The means are 13 and 18, so $z = 5/2.16$, about 2.31, and the p-value is about 0.02. They differ significantly at the 5% level.
+(c) Two intervals may overlap a little even though the difference is significant. The question is about the difference, so make one interval for the difference and see whether 0 is in it.
+
+## Exercise 17.8
+
+::: question
+A student measured 12 people before and after a treatment, and used a test for two independent samples. The p-value was 0.4. A test for pairs gave 0.01.
+
+(a) Which test is right?
+(b) Why are the results so different?
+(c) The student had tried both, and says, "I shall report whichever is smaller." What is wrong with that rule?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The one for pairs. Each person was measured twice, so the two samples are not independent.
+(b) People differ a great deal from one another, and those differences are in the standard error of the first test. In the second, each person is compared with himself or herself, and the differences between people cancel.
+(c) The test should follow from the design and be chosen before looking at the results. Whoever picks the smallest p-value will find "effects" too often.
+
+## Exercise 17.9
+
+::: question
+A study finds that people who own a piano live longer on average than those who do not. The difference has a p-value of 0.001.
+
+(a) Does this show that a piano makes you live longer?
+(b) Suggest another explanation.
+(c) Describe an experiment that would answer the question. Is it practical?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) No. The p-value says only that the difference is unlikely to be luck.
+(b) People who own a piano are richer on average, and richer people live longer for many other reasons.
+(c) Choose many households, flip a coin for each to decide which will get a piano, and wait for some decades. It is fair, but expensive and very slow, and some people would sell the piano.
+
+## Exercise 17.10
+
+::: question
+You want to know whether a new running shoe makes people faster. You have 30 runners and both kinds of shoe. Describe a design with two independent groups and a design with pairs. Which one do you prefer? Where do you use a coin in each?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+*Two groups.* Choose 15 runners at random to wear the new shoe. The other 15 wear the old one. Compare the means of the groups.
+
+*Pairs.* Every runner runs twice, once in each shoe, on different days. A coin decides for each runner which shoe comes first. Analyse the 30 differences.
+
+The design with pairs is better here. Runners differ greatly in speed, and those differences cancel. Without the coin, the second run could be slower because of tiredness or faster because of practice, and we could not tell that from an effect of the shoe.
+
+## Exercise 17.11
+
+::: question
+Three patients took a new medicine and three took the old one, at random. The days until they were well were (2 3 5) with the new and (6 9 30) with the old.
+
+(a) Rank all six numbers, and find the sum of the ranks for the new medicine.
+(b) In how many ways can three of the six ranks be chosen? In how many is the sum as small as this one?
+(c) Find the two-sided p-value of the rank-sum test.
+(d) What would change if the 30 were 300?
+(e) Could any result with three patients in each group be significant at the 5% level?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The ranks are (1 2 3) for the new medicine and (4 5 6) for the old. The sum is 6.
+(b) $\binom63 = 20$ ways. Only (1 2 3) has a sum of 6.
+(c) (4 5 6) is just as far the other way, so it is $2/20 = 0.10$.
+(d) Nothing. Its rank would still be 6. A $t$ test would change a great deal.
+(e) No. The new medicine did as well as it possibly could, and the p-value was 0.10. The experiment was too small.
+
+## Exercise 17.12
+
+::: question
+Choose between a $t$ test, a rank-sum test, and a signed-rank test. Give a reason.
+
+(a) The incomes of 8 people in one town and 9 in another. One of them is a millionaire.
+(b) The weights of 60 apples from each of two orchards.
+(c) The pain of 10 patients on a scale from 0 to 10, before and after a treatment. The changes are very uneven.
+(d) Customers of two shops choose "poor", "fair", "good", or "excellent".
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) A rank-sum test. The samples are small and independent, and one income would dominate the means.
+(b) A $t$ test for two samples. The samples are large, and weights of apples are not likely to have wild values.
+(c) A signed-rank test. The data are pairs, the sample is small, and the changes do not look normal. (It supposes that the changes would be symmetric around 0 if the treatment did nothing.)
+(d) A rank-sum test. The answers have an order, but no distances. There will be many ties, so let the computer do it.
+
+## Exercise 17.13
+
+::: question
+Seven people tried a new keyboard and their old one, in random order. With the new one they typed more words in a minute by (6 −2 9 4 12 −1 7).
+
+(a) Rank the sizes of the differences.
+(b) Find the sum of the ranks for the minus signs.
+(c) There are $2^7 = 128$ patterns of signs. List those in which the sum is 3 or less, and find the two-sided p-value.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The sizes (6 2 9 4 12 1 7) have ranks (4 2 6 3 7 1 5).
+(b) The −2 has rank 2 and the −1 has rank 1, so the sum is 3.
+(c) The minus signs could belong to no ranks at all, to (1), to (2), to (3), or to (1 2). That is 5 patterns. Counting both sides, the p-value is $10/128$, about 0.078. This is weak evidence that the new keyboard is faster.
+
+## Exercise 17.14 (R)
+
+::: question
+The data frame `sleep` has the extra hours of sleep that 10 patients had with each of two drugs. The column `ID` names the patient, and `group` names the drug.
+
+(a) Make a table with one row for each patient, and add the difference.
+(b) Test whether the drugs differ. Compare the result with that of the wrong test, which ignores the pairs.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+library(tidyverse)
+wide <- sleep |>
+  pivot_wider(names_from = group,
+              values_from = extra,
+              names_prefix = "drug") |>
+  mutate(diff = drug2 - drug1)
+wide
+c(right = t.test(wide$diff)$p.value,
+  wrong = t.test(wide$drug1,
+                 wide$drug2)$p.value)
+t.test(wide$diff)$conf.int
+```
+
+The second drug gave about 1.6 hours more on average, and the test for pairs is convincing. The wrong test misses the difference, because some patients slept much more than others with either drug.
+
+## Exercise 17.15 (R)
+
+::: question
+Use a permutation test to compare the weights of the chicks in `chickwts` that were fed `linseed` with those that were fed `soybean`.
+
+(a) Find the observed difference of the means.
+(b) Shuffle the feeds 10,000 times, and find the two-sided p-value.
+(c) Compare it with the result of `t.test`.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+library(tidyverse)
+two <- chickwts |>
+  filter(feed %in% c("linseed", "soybean"))
+gap <- function(w, f)
+  mean(w[f == "soybean"]) -
+    mean(w[f == "linseed"])
+seen <- gap(two$weight, two$feed)
+seen
+set.seed(17)
+shuffled <- replicate(10000,
+  gap(two$weight, sample(two$feed)))
+mean(abs(shuffled) >= abs(seen))
+t.test(weight ~ feed, data = two)$p.value
+```
+
+The difference is about 28 g, and the two p-values are both near 0.2. A difference of this size is not unusual for shuffled feeds, so the data do not show that the feeds differ.
+
+# Chapter 18: More Than Two
+
+## Exercise 18.1
+
+::: question
+A die is rolled 120 times. The faces from 1 to 6 appear (15 25 18 22 28 12) times.
+
+(a) What counts do you expect from a fair die?
+(b) Find the value of chi-squared and the degrees of freedom.
+(c) Is the die fair? Use the 5% level.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) 20 of each.
+(b) $(25 + 25 + 4 + 4 + 64 + 64)/20 = 186/20 = 9.3$, with 5 degrees of freedom.
+(c) The value in the table is 11.07, and 9.3 is less, so we do not reject fairness. The p-value is about 0.10. The die is a little suspicious, and it would be worthwhile to roll it more.
+
+## Exercise 18.2
+
+::: question
+A theory of genetics says that four kinds of plant should appear in the proportions 9 : 3 : 3 : 1. Of 160 plants, there were (95 28 30 7).
+
+(a) Find the expected counts.
+(b) Test the theory.
+(c) Do the data prove that the theory is right?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $160/16 = 10$, so the counts are (90 30 30 10).
+(b) $25/90 + 4/30 + 0 + 9/10$, about 1.31, with 3 degrees of freedom. The value in the table is 7.81, so the data agree well with the theory.
+(c) No. They are compatible with it, but they would be compatible with slightly different proportions as well.
+
+## Exercise 18.3
+
+::: question
+100 people at two campuses were asked how they travel.
+
+| | Walk | Bus | Car |
+|---|---|---|---|
+| North | 25 | 15 | 10 |
+| South | 15 | 15 | 20 |
+
+(a) Find the expected counts if travel is independent of campus.
+(b) Find chi-squared and the degrees of freedom.
+(c) State your conclusion.
+(d) Which cells contribute the most?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Each row has half of the people, so each expected count is half of its column: (20 15 15) in both rows.
+(b) $25/20 + 0 + 25/15$ for each row, so $\chi^2$ is about 5.83, with $(2 - 1)(3 - 1) = 2$ degrees of freedom.
+(c) The value in the table is 5.99, and ours is a little less. The p-value is about 0.054. The data suggest a difference between the campuses, but they are not strong enough to establish it at the 5% level.
+(d) The two for cars, with $25/15$ each. North has fewer cars than expected and South has more.
+
+## Exercise 18.4
+
+::: question
+How many degrees of freedom does chi-squared have for
+
+(a) a test of whether births are equally common on the 7 days of the week
+(b) a table with 4 rows and 5 columns
+(c) a table with 2 rows and 2 columns?
+(d) Explain the answer to (c), if the totals of the rows and the columns are known.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) 6.
+(b) $3 \times 4 = 12$.
+(c) $1 \times 1 = 1$.
+(d) As soon as one of the four numbers is written down, the totals force the other three.
+
+## Exercise 18.5
+
+::: question
+The table in Exercise 18.3 is changed in two ways.
+
+(a) Every count is multiplied by 10. What happens to the percentages, to chi-squared, and to the conclusion?
+(b) Somebody replaces the counts by percentages of each row, and calculates chi-squared from the percentages. Why is that wrong?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The percentages do not change. Chi-squared is 10 times as large, about 58.3, and now the difference is overwhelming. The same pattern in 1000 people is much stronger evidence than in 100.
+(b) Chi-squared needs to know how many people there were. Percentages pretend that each row had exactly 100, however many there really were.
+
+## Exercise 18.6
+
+::: question
+A chi-squared test is made with the expected counts (22 14 3.1 0.9).
+
+(a) Why is the usual p-value doubtful?
+(b) What could you do?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The chi-squared curve is only an approximation, and it is poor when expected counts are small. The custom asks for at least 5 in each cell.
+(b) Combine the small kinds, if that makes sense: (22 14 4). That is still a little small, so another way is to find the p-value by simulation. Or collect more data.
+
+## Exercise 18.7
+
+::: question
+Three fertilizers were given to three plants each, at random. The yields were
+
+- A: (4 5 6)
+- B: (6 7 8)
+- C: (8 9 10)
+
+(a) Find the mean of each group and the mean of all.
+(b) Find the sum of squares between the groups and the sum of squares within them.
+(c) Find $F$ and its two degrees of freedom.
+(d) What do you conclude?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) 5, 7, and 9. The mean of all is 7.
+(b) Between: $3 \times (4 + 0 + 4) = 24$. Within: $2 + 2 + 2 = 6$.
+(c) The mean squares are $24/2 = 12$ and $6/6 = 1$, so $F = 12$, with 2 and 6 degrees of freedom.
+(d) The groups differ much more than chance within the groups would produce. (The p-value is about 0.008.) The fertilizers do not all have the same effect.
+
+## Exercise 18.8
+
+::: question
+Fill in the table for an analysis of variance with 4 groups of 10.
+
+| | Sum of squares | df | Mean square | $F$ |
+|---|---|---|---|---|
+| Between | 90 | ? | ? | ? |
+| Within | ? | ? | 12 | |
+| Total | ? | ? | | |
+
+How large should $F$ be, roughly, if all of the population means are equal?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+Between: $4 - 1 = 3$ degrees of freedom, and a mean square of $90/3 = 30$. Within: $40 - 4 = 36$ degrees of freedom, and a sum of squares of $36 \times 12 = 432$. $F = 30/12 = 2.5$. The total has 39 degrees of freedom and a sum of squares of 522.
+
+If all of the means are equal, $F$ should be near 1. The p-value for 2.5 is about 0.07, so the evidence is weak.
+
+## Exercise 18.9
+
+::: question
+You have five groups.
+
+(a) How many pairs of groups can be compared?
+(b) Suppose that all five population means are equal. If the tests were independent and each was made at the 5% level, what would be the probability of at least one false alarm?
+(c) How does an analysis of variance avoid this?
+(d) $F$ turns out to be significant. Does that tell you which groups differ?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\binom52 = 10$.
+(b) $1 - 0.95^{10}$, about 0.40. (The tests are not really independent, because they share groups, but the probability is still far above 5%.)
+(c) It asks one question, whether all of the means are equal, with one test at the 5% level.
+(d) No. It says only that they are not all equal. To find out which ones differ you need comparisons that allow for their number.
+
+## Exercise 18.10
+
+::: question
+Two groups of three have the data (1 2 3) and (4 5 6).
+
+(a) Find $t$ for the difference of the means.
+(b) Find $F$ from an analysis of variance.
+(c) How are the two related?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The means are 2 and 5, and both variances are 1. $t = \dfrac{3}{\sqrt{1/3 + 1/3}}$, about 3.67.
+(b) The mean of all is 3.5. Between: $3 \times (1.5^2 + 1.5^2) = 13.5$, with 1 degree of freedom. Within: 4, with 4 degrees of freedom. $F = 13.5/1 = 13.5$.
+(c) $F = t^2$. For two groups the two tests are the same.
+
+## Exercise 18.11
+
+::: question
+Return to the three fertilizers of Exercise 18.7. For 3 groups and 6 degrees of freedom, luck alone takes Tukey's $q$ past 4.34 only 5% of the time.
+
+(a) Find Tukey's honestly significant difference.
+(b) Which pairs of fertilizers differ?
+(c) Find an interval for the difference between C and A.
+(d) A and B do not differ significantly, and neither do B and C, but A and C do. Is that a contradiction?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The mean square within is 1 and there are 3 plants in each group, so it is $4.34 \times \sqrt{1/3}$, about 2.5.
+(b) The means are 5, 7, and 9. Only A and C, which are 4 apart, differ by more than 2.5.
+(c) $4 \pm 2.5$, from 1.5 to 6.5.
+(d) No. "Not significant" does not mean "equal". The data cannot separate B from either neighbour, but they can separate the two ends.
+
+## Exercise 18.12 (R)
+
+::: question
+The data frame `PlantGrowth` has the weights of 30 plants in a control group (`ctrl`) and two treatments.
+
+(a) Draw the data, and find the mean of each group.
+(b) Make an analysis of variance.
+(c) Which groups differ? Use `TukeyHSD`, which allows for the number of comparisons.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+#| fig-alt: "Dots for the weights of plants in the control group and two treatment groups."
+library(tidyverse)
+PlantGrowth |>
+  ggplot(aes(x = group, y = weight)) +
+  geom_jitter(width = 0.1, size = 2,
+              colour = "#d81e5b")
+PlantGrowth |>
+  group_by(group) |>
+  summarise(n = n(), mean = mean(weight),
+            sd = sd(weight))
+fit <- aov(weight ~ group, data = PlantGrowth)
+summary(fit)
+TukeyHSD(fit)$group
+```
+
+$F$ is about 4.8, with a p-value of about 0.016, so the means are not all equal. Only the two treatments differ clearly from each other. Neither one differs significantly from the control.
+
+## Exercise 18.13 (R)
+
+::: question
+`Titanic` is a table of the 2201 people on board the ship, by class, sex, age, and survival.
+
+(a) Make a data frame with `as_tibble`, and find the proportion that survived in each class.
+(b) Test whether survival was independent of class.
+(c) These are all of the people on board, and not a sample. What does the test mean here?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+library(tidyverse)
+ship <- as_tibble(Titanic)
+ship |>
+  group_by(Class) |>
+  summarise(
+    people = sum(n),
+    survived = sum(n[Survived == "Yes"]) /
+      people)
+counts <- xtabs(n ~ Class + Survived,
+                data = ship)
+chisq.test(counts)
+```
+
+(b) Chi-squared is about 190 with 3 degrees of freedom, and the p-value is almost zero. Survival depended strongly on class.
+(c) The table is what happened, so nothing needs to be estimated. The test says that such differences would hardly ever arise if the survivors had been picked at random, without regard to class. It does not say why they arose. For example, more women and children were saved, and they were not spread evenly among the classes.
+
+## Exercise 18.14 (R)
+
+::: question
+The data frame `InsectSprays` has the number of insects found on 72 plots of land, after each plot was treated with one of six sprays.
+
+(a) Draw the data. Which condition of the analysis of variance looks doubtful?
+(b) Use the Kruskal–Wallis test.
+(c) What does the result not tell you?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+#| fig-alt: "Box plots of insect counts for six sprays. A, B and F have high, widely spread counts, and C, D and E have low counts with little spread."
+library(tidyverse)
+InsectSprays |>
+  ggplot(aes(x = spray, y = count)) +
+  geom_boxplot()
+kruskal.test(count ~ spray, data = InsectSprays)
+```
+
+(a) The spreads are not equal. The sprays with high counts vary much more than those with low counts.
+(b) The p-value is almost zero, so the sprays do not all work equally well.
+(c) Which sprays differ. The picture suggests two groups: C, D, and E leave few insects, and A, B, and F leave many.
+
+# Chapter 19: The Best Straight Line
+
+## Exercise 19.1
+
+::: question
+Five plants were watered for $x$ days and grew $y$ cm.
+
+| $x$ | 1 | 2 | 4 | 5 | 8 |
+|---|---|---|---|---|---|
+| $y$ | 2 | 3 | 6 | 6 | 8 |
+
+(a) Draw a scatterplot.
+(b) Find the correlation $r$.
+(c) Find the least squares line.
+(d) Find the five residuals, and check that they add up to 0.
+(e) What does the line predict for 6 days?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The dots rise from left to right, close to a line.
+(b) $\bar{x} = 4$ and $\bar{y} = 5$. The distances from the means are (−3 −2 0 1 4) and (−3 −2 1 1 3). The sum of their products is $9 + 4 + 0 + 1 + 12 = 26$. The sums of squares are 30 and 24. So $r = 26/\sqrt{30 \times 24}$, about 0.97.
+(c) $b = 26/30$, about 0.867, and $a = 5 - 4b$, about 1.533. The line is $\hat{y} = 1.53 + 0.87x$.
+(d) About (−0.40 −0.27 1.00 0.13 −0.47). They add up to 0, apart from rounding.
+(e) $1.53 + 0.87 \times 6$, about 6.7 cm.
+
+## Exercise 19.2
+
+::: question
+For used cars of one model, a line predicts the price in dollars from the age in years: $\hat{y} = 24{,}000 - 1800x$. The data had ages from 1 to 9 years.
+
+(a) What does 1800 mean?
+(b) What does 24,000 mean? Should you trust it?
+(c) Predict the price of a car that is 5 years old. One such car was sold for 16,200 dollars. Find its residual.
+(d) Predict the price of a car that is 15 years old. What is wrong?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Cars that are one year older cost 1800 dollars less on average.
+(b) It is the predicted price at age 0. No car in the data was that new, so do not trust it much.
+(c) $24{,}000 - 9000 = 15{,}000$ dollars. The residual is 1200 dollars: the car was more expensive than predicted.
+(d) $24{,}000 - 27{,}000 = -3000$ dollars. Nobody pays you to take the car. The line was made from cars of 1 to 9 years, and it says nothing about 15.
+
+## Exercise 19.3
+
+::: question
+In a class, the mark in the midterm has mean 70 and standard deviation 10. The mark in the final has mean 65 and standard deviation 12. The correlation is 0.6.
+
+(a) Find the line that predicts the final from the midterm.
+(b) Predict the final mark of a student with 85 in the midterm.
+(c) What proportion of the variation in the final marks does the line explain?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $b = 0.6 \times 12/10 = 0.72$ and $a = 65 - 0.72 \times 70 = 14.6$. So $\hat{y} = 14.6 + 0.72x$.
+(b) $14.6 + 0.72 \times 85 = 75.8$.
+(c) $r^2 = 0.36$, or 36%.
+
+## Exercise 19.4
+
+::: question
+True or false? Explain.
+
+(a) If $r = 0$, there is no relation between $x$ and $y$.
+(b) If $r = 0.9$, the slope is 0.9.
+(c) If $x$ is changed from metres to centimetres, $r$ does not change.
+(d) A correlation of −0.8 is stronger than one of 0.5.
+(e) If $r = 1$, all of the dots are on a line.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) False. There is no *straight* relation. The dots could be on a circle or on a parabola.
+(b) False. The slope is $r s_y/s_x$, so it equals $r$ only if the two spreads are equal.
+(c) True. $r$ has no units.
+(d) True. The sign gives the direction, and the distance from 0 gives the strength.
+(e) True, and the line slopes upward.
+
+## Exercise 19.5
+
+::: question
+Describe what a plot of the residuals against $x$ would look like in each case, and say whether the line is a good summary.
+
+(a) The relation is straight, with the same spread everywhere.
+(b) The true relation is a curve.
+(c) The relation is straight, but large $x$ have a much larger spread.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) A shapeless cloud around 0. The line is a good summary.
+(b) The residuals make a curve: for example, positive at both ends and negative in the middle. The line misses the pattern.
+(c) A fan that opens to the right. The line describes the averages, but its predictions are much less certain for large $x$.
+
+## Exercise 19.6
+
+::: question
+The students with the ten lowest marks in the first test were sent to a special class. In the second test their mean was 8 marks higher, although the mean of the whole group had not changed.
+
+(a) Give an explanation that has nothing to do with the special class.
+(b) How could you find out whether the class helped?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Regression to the mean. Some of the ten had bad luck in the first test, and bad luck does not usually repeat. A group that is picked because it did worst will usually do better next time.
+(b) Take the lowest 20, send 10 of them to the class at random, and compare the two groups of ten. Both regress to the mean by about the same amount, so a difference between them comes from the class or from luck, and a test can judge the luck.
+
+## Exercise 19.7
+
+::: question
+Suggest a likely explanation for each correlation other than "$x$ causes $y$".
+
+(a) Children with bigger feet read better.
+(b) In towns with more fire engines, fires do more damage.
+(c) Patients who take more medicine are more ill.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) Older children have bigger feet and also read better. Age is the third thing.
+(b) Large towns have more fire engines and also more and bigger fires. The size of the town is the third thing.
+(c) The arrow goes the other way. People take more medicine because they are more ill.
+
+## Exercise 19.8
+
+::: question
+A scatterplot shows 20 dots in a shapeless cloud with $r = 0.05$. One more dot is added, far above and to the right of the others. Now $r = 0.7$.
+
+(a) How can one dot do that?
+(b) What do you do with it?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) It is far from the means in both directions, so its product of distances is larger than all of the others together. It pulls the line toward itself.
+(b) Check whether it is a mistake. If it is right, report the results with it and without it, and say that the relation depends on one case. Never remove it in silence.
+
+## Exercise 19.9
+
+::: question
+Use the data of Exercise 19.1.
+
+(a) Find the least squares line that predicts $x$ from $y$.
+(b) Turn that line around, so that it has the form $y = \dots$. Is it the same as the first line?
+(c) Multiply the two slopes of the least squares lines. What do you get?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The slope is $26/24$, about 1.083, and the intercept is $4 - 5 \times 26/24$, about −1.42. So $\hat{x} = -1.42 + 1.08y$.
+(b) It becomes $y = 1.31 + 0.92x$. The first line had a slope of 0.87, so it is not the same. One line makes the vertical mistakes small, and the other the horizontal ones.
+(c) $\dfrac{26}{30} \times \dfrac{26}{24} = r^2$, about 0.94.
+
+## Exercise 19.10
+
+::: question
+Use the data of Exercise 19.1 again.
+
+(a) Find the sum of the squared residuals.
+(b) Find the sum of the squared distances of $y$ from its mean.
+(c) Use them to find $r^2$, and check it with your value of $r$.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) About 1.47.
+(b) 24.
+(c) $1 - 1.47/24$, about 0.94, and $0.97^2$ is the same, apart from rounding. The line explains about 94% of the variation.
+
+## Exercise 19.11 (calculus)
+
+::: question
+A line through the origin has the form $\hat{y} = bx$.
+
+(a) Use calculus to find the $b$ that makes $S(b) = \sum (y - bx)^2$ smallest.
+(b) Find it for the data of Exercise 19.1.
+(c) Do the residuals add up to 0?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $S'(b) = -2\sum x(y - bx) = 0$ gives $b = \sum xy / \sum x^2$. $S''(b) = 2\sum x^2 > 0$, so this is a minimum.
+(b) $\sum xy = 2 + 6 + 24 + 30 + 64 = 126$ and $\sum x^2 = 110$, so $b = 126/110$, about 1.145.
+(c) No. Their sum is $25 - 20b$, about 2.09. There is no intercept, so nothing forces the sum to be 0.
+
+## Exercise 19.12 (R)
+
+::: question
+The data frame `cars` has the speeds of 50 cars from the 1920s, in miles per hour, and the distances that they needed to stop, in feet.
+
+(a) Draw the data with the least squares line.
+(b) Find the line and $r^2$.
+(c) Plot the residuals against the speed. What do you see?
+(d) What does the line predict for a car that is standing still?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+#| fig-alt: "Stopping distance rises with speed, with a fitted line. A second plot shows the residuals, spread wider at high speeds."
+library(tidyverse)
+cars |>
+  ggplot(aes(x = speed, y = dist)) +
+  geom_point(colour = "#d81e5b") +
+  geom_smooth(method = "lm", se = FALSE,
+              formula = y ~ x)
+fit <- lm(dist ~ speed, data = cars)
+coef(fit)
+summary(fit)$r.squared
+cars |>
+  mutate(residual = residuals(fit)) |>
+  ggplot(aes(x = speed, y = residual)) +
+  geom_hline(yintercept = 0) +
+  geom_point(colour = "#d81e5b")
+```
+
+(b) The line is about $\hat{y} = -17.6 + 3.93x$, and $r^2$ is about 0.65.
+(c) The spread grows with the speed, and there is a hint of a curve.
+(d) A distance of −17.6 feet, which is nonsense. There were no cars slower than 4 miles per hour, and physics suggests a curve through the origin.
+
+## Appendix: the line in matrices {.appendix}
+
+## Exercise 19.13 (calculus)
+
+::: question
+Fit a line to the three points (0, 1), (1, 3), and (2, 4) with matrices.
+
+(a) Write $X$ and $\mathbf{y}$, and find $X^{\mathsf T}X$ and $X^{\mathsf T}\mathbf{y}$.
+(b) Solve the normal equations.
+(c) Find the residuals $\mathbf{e}$, and check that $X^{\mathsf T}\mathbf{e} = \mathbf{0}$.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $X = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}$ and $\mathbf{y} = \begin{pmatrix} 1 \\ 3 \\ 4 \end{pmatrix}$, so $X^{\mathsf T}X = \begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix}$ and $X^{\mathsf T}\mathbf{y} = \begin{pmatrix} 8 \\ 11 \end{pmatrix}$.
+(b) The determinant is 6, so $\mathbf{b} = \dfrac16 \begin{pmatrix} 5 & -3 \\ -3 & 3 \end{pmatrix} \begin{pmatrix} 8 \\ 11 \end{pmatrix} = \dfrac16 \begin{pmatrix} 7 \\ 9 \end{pmatrix}$. The line is $\hat{y} = \frac76 + \frac32 x$.
+(c) The guesses are $\frac76$, $\frac{16}{6}$, and $\frac{25}{6}$, so the residuals are $-\frac16$, $\frac26$, and $-\frac16$. Their sum is 0. With the second column, $0 + \frac26 - \frac26 = 0$.
+
+## Exercise 19.14 (calculus)
+
+::: question
+Let $H = X(X^{\mathsf T}X)^{-1}X^{\mathsf T}$. Show that
+
+(a) $HX = X$
+(b) $H\mathbf{e} = \mathbf{0}$, where $\mathbf{e} = \mathbf{y} - H\mathbf{y}$
+(c) the entries on the diagonal of $H$ add up to $p$, the number of columns of $X$. You may use $\operatorname{tr}(AB) = \operatorname{tr}(BA)$.
+
+What does (a) say about shadows?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $HX = X(X^{\mathsf T}X)^{-1}X^{\mathsf T}X = X$. A vector that is already in the plane is its own shadow.
+(b) $H\mathbf{e} = H\mathbf{y} - H^2\mathbf{y} = H\mathbf{y} - H\mathbf{y} = \mathbf{0}$. The residuals are perpendicular to the plane, so they cast no shadow on it.
+(c) $\operatorname{tr}(H) = \operatorname{tr}\left(X (X^{\mathsf T}X)^{-1}X^{\mathsf T}\right) = \operatorname{tr}\left((X^{\mathsf T}X)^{-1}X^{\mathsf T}X\right) = \operatorname{tr}(I_p) = p$.
+
+## Exercise 19.15 (calculus)
+
+::: question
+Suppose that $\mathbf{y} = X\boldsymbol\beta + \boldsymbol\varepsilon$, where the noises are independent with mean 0 and variance $\sigma^2$. If $\mathbf{u} = M\boldsymbol\varepsilon$, the variances of the entries of $\mathbf{u}$ are on the diagonal of $\sigma^2MM^{\mathsf T}$.
+
+(a) Show that the variance of the guess $\hat{y}_i$ is $\sigma^2h_{ii}$.
+(b) Show that the variance of the residual $e_i$ is $\sigma^2(1 - h_{ii})$.
+(c) Show that the expected value of $\sum e_i^2$ is $\sigma^2(n - p)$. What does this say about dividing by $n - 2$ for a line?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\hat{\mathbf{y}} = H\mathbf{y} = X\boldsymbol\beta + H\boldsymbol\varepsilon$, because $HX = X$. So $M = H$, and $HH^{\mathsf T} = H^2 = H$, because $H$ is symmetric. The variance is $\sigma^2h_{ii}$.
+(b) $\mathbf{e} = (I - H)\mathbf{y} = (I - H)\boldsymbol\varepsilon$, and $(I - H)(I - H)^{\mathsf T} = I - 2H + H^2 = I - H$. The variance is $\sigma^2(1 - h_{ii})$.
+(c) Each $e_i$ has mean 0, so $E(e_i^2) = \sigma^2(1 - h_{ii})$. The sum is $\sigma^2(n - \operatorname{tr}H) = \sigma^2(n - p)$. A line has $p = 2$ columns, so $\sum e_i^2/(n - 2)$ is right on average as an estimate of $\sigma^2$.
+
+## Exercise 19.16 (calculus)
+
+::: question
+There are two groups. The column $x$ is 0 for the $n_0$ cases of the first group and 1 for the $n_1$ cases of the second.
+
+(a) Find $X^{\mathsf T}X$ and $X^{\mathsf T}\mathbf{y}$, in terms of $n_0$, $n_1$, and the group means $\bar{y}_0$ and $\bar{y}_1$.
+(b) Show that the least squares line has intercept $\bar{y}_0$ and slope $\bar{y}_1 - \bar{y}_0$.
+(c) Which test of an earlier chapter is the test of this slope?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $X^{\mathsf T}X = \begin{pmatrix} n_0 + n_1 & n_1 \\ n_1 & n_1 \end{pmatrix}$ and $X^{\mathsf T}\mathbf{y} = \begin{pmatrix} n_0\bar{y}_0 + n_1\bar{y}_1 \\ n_1\bar{y}_1 \end{pmatrix}$.
+(b) The normal equations are $(n_0 + n_1)a + n_1b = n_0\bar{y}_0 + n_1\bar{y}_1$ and $n_1a + n_1b = n_1\bar{y}_1$. Subtract the second from the first: $n_0a = n_0\bar{y}_0$, so $a = \bar{y}_0$. Then the second gives $b = \bar{y}_1 - \bar{y}_0$.
+(c) The comparison of two means in Chapter 17. The only difference is that the regression supposes the same $\sigma$ in both groups, and makes one estimate of it from all of the cases.
+
+## Exercise 19.17 (R)
+
+::: question
+Use the data of Exercise 19.1 to find these in R with matrices, and check them with `lm`.
+
+(a) the coefficients
+(b) the leverages, and their sum
+(c) the estimate of $\sigma^2$, and the standard error of the slope
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+x <- c(1, 2, 4, 5, 8)
+y <- c(2, 3, 6, 6, 8)
+X <- cbind(1, x)
+b <- solve(t(X) %*% X, t(X) %*% y)
+as.vector(b)
+H <- X %*% solve(t(X) %*% X) %*% t(X)
+round(diag(H), 3)
+sum(diag(H))
+e <- y - X %*% b
+s2 <- sum(e^2) / (length(y) - 2)
+V <- s2 * solve(t(X) %*% X)
+c(s2 = s2, se = sqrt(V[2, 2]))
+round(summary(lm(y ~ x))$coefficients, 4)
+```
+
+The last plant, at $x = 8$, has the largest leverage, because it is the farthest from the mean of 4. The standard error agrees with `lm`.
+
+# Chapter 20: Is the Line Really There?
+
+## Exercise 20.1
+
+::: question
+A regression with 22 cases gives a slope of 1.8 with a standard error of 0.6.
+
+(a) Test the hypothesis that the true slope is 0.
+(b) Find a 95% confidence interval for the slope.
+(c) Is it plausible that the true slope is 1? And 3.5?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $t = 1.8/0.6 = 3$, with 20 degrees of freedom. The table gives 2.086, so we reject it. The p-value is about 0.007.
+(b) $1.8 \pm 2.086 \times 0.6$, from about 0.55 to 3.05.
+(c) 1 is in the interval, so it is plausible. 3.5 is not.
+
+## Exercise 20.2
+
+::: question
+For the five plants of Exercise 19.1, the line was $\hat{y} = 1.53 + 0.87x$, the sum of the squared residuals was about 1.47, and $\sum (x - \bar{x})^2 = 30$.
+
+(a) Estimate the standard deviation of the noise.
+(b) Find the standard error of the slope.
+(c) Test whether the slope is 0, and find a 95% confidence interval.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\sqrt{1.47/(5 - 2)}$, about 0.70.
+(b) $0.70/\sqrt{30}$, about 0.128.
+(c) $t = 0.867/0.128$, about 6.8, with 3 degrees of freedom. The table gives 3.182, so the slope is clearly not 0, even with five plants. The interval is $0.87 \pm 3.182 \times 0.128$, from about 0.46 to 1.27.
+
+## Exercise 20.3
+
+::: question
+A line predicts the weight of a person from height. At a height of 170 cm, a computer gives the intervals 68 to 72 kg and 50 to 90 kg.
+
+(a) Which one is the confidence interval for the mean, and which one is the prediction interval for one person?
+(b) The sample becomes 100 times as large. What happens to each?
+(c) A shop wants to know what one customer of 170 cm may weigh. Which interval does it need?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The narrow one is for the mean weight of all people of 170 cm. The wide one is for one person.
+(b) The first becomes about 10 times as narrow. The second hardly changes, because people of the same height really do differ in weight.
+(c) The prediction interval.
+
+## Exercise 20.4
+
+::: question
+You may choose the ten values of $x$ in an experiment. Compare the standard errors of the slope, if the noise has the same $\sigma$, for
+
+(a) five at 4 and five at 6
+(b) five at 0 and five at 10
+(c) all ten at 5.
+(d) Why might you still want some values in the middle?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+The standard error is $\sigma/\sqrt{\sum (x - \bar{x})^2}$, and the mean is 5 in each case.
+
+(a) The sum of squares is 10, so it is $\sigma/\sqrt{10}$, about $0.32\sigma$.
+(b) The sum is 250, so it is $\sigma/\sqrt{250}$, about $0.063\sigma$, five times as small.
+(c) The sum is 0. We learn nothing at all about the slope.
+(d) With values at the two ends only, we could not see that the relation is a curve.
+
+## Exercise 20.5
+
+::: question
+The selling price of houses, in thousands of dollars, was predicted from the area in square metres and the age in years, for 60 houses.
+
+| | Estimate | Standard error |
+|---|---|---|
+| Intercept | 45 | 20 |
+| Area | 2.1 | 0.25 |
+| Age | −1.4 | 0.5 |
+
+(a) Write the equation, and predict the price of a house of 120 square metres that is 10 years old.
+(b) Say in words what −1.4 means.
+(c) Which slopes are clearly different from 0?
+(d) How many degrees of freedom are there?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\hat{y} = 45 + 2.1 \times \text{area} - 1.4 \times \text{age}$. It is $45 + 252 - 14 = 283$ thousand dollars.
+(b) Of two houses with the same area, the one that is a year older costs 1400 dollars less on average.
+(c) $2.1/0.25 = 8.4$ and $-1.4/0.5 = -2.8$. Both are more than 2 standard errors from 0, so both.
+(d) $60 - 3 = 57$, because three numbers were estimated.
+
+## Exercise 20.6
+
+::: question
+When the price of ice cream sold is predicted from the number of swimmers on the beach, the slope is large and its p-value is tiny. When the temperature is added to the model, the slope for swimmers is close to 0.
+
+(a) Explain what happened.
+(b) Which of the two slopes is "the right one"?
+(c) Suppose that the temperature had never been measured. What should the report say?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) On hot days there are more swimmers and also more ice cream. The first model gives swimmers the credit that belongs to the weather. The second compares days of the same temperature, and among those the number of swimmers makes little difference.
+(b) They answer different questions. If you know only the number of swimmers and want to predict sales, the first is useful. If you want to know what more swimmers would do on a day like this one, the second is better.
+(c) That the two are associated, that this need not be a cause, and that the weather is a likely explanation which was not measured.
+
+## Exercise 20.7
+
+::: question
+Name the condition for inference about a line that is broken in each case.
+
+(a) The residuals make a U when they are plotted against $x$.
+(b) The data are the daily temperatures at one place, for 100 days in a row.
+(c) The residuals are small on the left and large on the right.
+(d) With 8 cases, one residual is ten times as large as all of the others.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The relation is not straight.
+(b) The cases are not independent, because a warm day usually follows a warm day.
+(c) The noise does not have the same spread everywhere.
+(d) The noise is not normal, and with only 8 cases that matters.
+
+## Exercise 20.8
+
+::: question
+A regression with 5 cases gives $r^2 = 0.70$ and a p-value of 0.08 for the slope. Another, with 500 cases, gives $r^2 = 0.03$ and a p-value below 0.001.
+
+(a) How can the weaker relation have the smaller p-value?
+(b) Which one is more useful for predicting a single case, if the relation is real?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The p-value depends on the number of cases as well as on the strength of the relation. With 5 cases a strong pattern can easily be luck. With 500, even a weak one is hard to explain by luck.
+(b) The first, if it is real, but we do not know that. The second surely exists, but it explains only 3% of the variation, so its predictions for one case are poor.
+
+## Exercise 20.9
+
+::: question
+A student has 20 cases and tries models with 1, 2, 5, and 15 variables. $r^2$ is 0.40, 0.45, 0.60, and 0.97.
+
+(a) Why does $r^2$ never fall when a variable is added?
+(b) Why is the last model probably the worst one for new cases?
+(c) How could the student choose among the models honestly?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The larger model can always give the new variable a slope of 0 and be as good as before. Least squares does that or better.
+(b) With 16 numbers estimated from 20 cases, it follows the noise of these cases. New cases have different noise.
+(c) Set some of the cases aside, fit the models to the rest, and compare their mistakes on the cases that were set aside. With only 20 cases, do this in turn with a few cases at a time.
+
+## Exercise 20.10
+
+::: question
+For 27 trees, a line predicts the height in metres from the diameter in centimetres: $\hat{y} = 4 + 0.5x$. The mean diameter is 30 cm, $\sum (x - \bar{x})^2 = 900$, and the noise has $s = 3$ m.
+
+(a) The standard error of the *mean* height at $x$ is $s\sqrt{\dfrac1n + \dfrac{(x - \bar{x})^2}{\sum (x - \bar{x})^2}}$. Find it for $x = 30$ and for $x = 50$.
+(b) For *one* tree there is another 1 under the square root. Find a rough 95% prediction interval for a tree of 30 cm, with 2 standard errors.
+(c) Where is the mean height known best?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) At 30 cm it is $3\sqrt{1/27}$, about 0.58 m. At 50 cm it is $3\sqrt{1/27 + 400/900}$, about 2.08 m.
+(b) The prediction is 19 m, and the standard error is $3\sqrt{1 + 1/27}$, about 3.06 m. The interval is from about 13 to 25 m.
+(c) At the mean diameter. The farther from it, the more an error in the slope matters.
+
+## Exercise 20.11 (R)
+
+::: question
+The data frame `mtcars` has 32 cars, with the distance they go on a gallon (`mpg`), their weight in thousands of pounds (`wt`), and their horsepower (`hp`).
+
+(a) Predict `mpg` from `hp` alone, and find a 95% confidence interval for the slope.
+(b) Add `wt` to the model. What happens to the slope for `hp`, and why?
+(c) For the second model, find a prediction interval for a car of 3000 pounds with 120 horsepower.
+(d) Plot the residuals against the fitted values.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+#| fig-alt: "Residuals against fitted values for the two-variable model: scattered around zero, with a slight curve."
+library(tidyverse)
+one <- lm(mpg ~ hp, data = mtcars)
+two <- lm(mpg ~ hp + wt, data = mtcars)
+confint(one)
+round(summary(two)$coefficients, 4)
+predict(two, tibble(hp = 120, wt = 3),
+        interval = "prediction")
+tibble(fitted = fitted(two),
+       residual = residuals(two)) |>
+  ggplot(aes(x = fitted, y = residual)) +
+  geom_hline(yintercept = 0) +
+  geom_point(colour = "#d81e5b")
+round(coef(one), 4)
+```
+
+(b) The slope shrinks from about −0.068 to about −0.032. Powerful cars are also heavy, and the first model gave horsepower the credit for the weight too. The second compares cars of the same weight.
+(c) From about 16 to 27 miles per gallon.
+(d) There is a slight curve, with positive residuals at both ends, so the straight model is not quite right.
+
+# Chapter 21: The Whole Meal
+
+## Exercise 21.1
+
+::: question
+Choose a method for each question, and say which picture you would draw first.
+
+(a) Do men and women differ in the proportion who are left-handed?
+(b) Does a diet lower blood pressure? 25 people are measured before and after.
+(c) How is the yield of wheat related to the amount of rain?
+(d) Do four brands of battery have the same mean life?
+(e) What is the mean income in a town, to within 500 dollars?
+(f) Is the kind of pet that people have related to where they live (city, suburb, farm)?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) A test or an interval for two proportions (or chi-squared for a 2 by 2 table). A bar chart of the two proportions.
+(b) A $t$ test for pairs, on the 25 differences. A dot plot or a histogram of the differences.
+(c) A regression line and its slope. A scatterplot.
+(d) An analysis of variance. Boxplots or dots side by side.
+(e) A confidence interval for a mean, with the size of the sample chosen in advance. A histogram.
+(f) Chi-squared for a table of counts. A bar chart of proportions for each place.
+
+## Exercise 21.2
+
+::: question
+Read this invented summary.
+
+> We tested 14 students who volunteered for our course on memory. After the course their mean score rose from 61 to 70 (p = 0.04). We also measured mood, sleep, and stress, but these did not change significantly and are not discussed. We conclude that the course improves memory in adults.
+
+Name at least four problems.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+There are several.
+
+1. There was no control group. The students may have improved by taking the test twice, or by luck.
+2. They were volunteers, who may be keener than others.
+3. They were students, so the conclusion about "adults" goes too far.
+4. Four things were measured, and only the significant one is discussed. With four tries, a p-value of 0.04 is weaker evidence than it seems.
+5. There is no interval for the gain, and no spread, so we cannot judge how large the effect is.
+6. The sample was small.
+
+## Exercise 21.3
+
+::: question
+The data (2 4 9) are a random sample. Here is the bootstrap by hand.
+
+(a) How many samples of 3 can be drawn from these data with replacement, if the order counts?
+(b) In how many of them is the median 2? 4? 9?
+(c) What are the smallest and the largest bootstrap means, and how likely is each?
+(d) Find the bootstrap standard error of the mean, which is the standard deviation of the data (dividing by $n$) over $\sqrt n$.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $3^3 = 27$.
+(b) The median is 2 when at least two of the three are 2: $3 \times 2 + 1 = 7$ samples. It is 9 in 7 samples for the same reason, and 4 in the other 13.
+(c) 2 and 9, from (2 2 2) and (9 9 9). Each has probability $1/27$.
+(d) The mean is 5, and the squared distances are (9 1 16), so the variance is $26/3$ and the standard error is $\sqrt{26/9}$, about 1.70.
+
+## Exercise 21.4
+
+::: question
+Many methods in this book use the pattern "(estimate − supposed value) / standard error". Write down the estimate, the supposed value, and the standard error for a test of
+
+(a) one mean
+(b) one proportion
+(c) a difference of two independent means
+(d) a slope.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) $\bar{x}$, $\mu_0$, and $s/\sqrt n$.
+(b) $\hat{p}$, $p_0$, and $\sqrt{p_0(1 - p_0)/n}$.
+(c) $\bar{x}_1 - \bar{x}_2$, usually 0, and $\sqrt{s_1^2/n_1 + s_2^2/n_2}$.
+(d) $b$, usually 0, and $s/\sqrt{\sum (x - \bar{x})^2}$, where $s$ is the standard deviation of the noise, estimated from the residuals.
+
+## Exercise 21.5
+
+::: question
+A library wants to know whether a text message reminds people to return their books on time. Plan a study. Say
+
+(a) what a case is
+(b) who is in the study, and how they are divided
+(c) what will be measured
+(d) which method you will use
+(e) what you must decide before you look at the data.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+This is one of many good plans.
+
+(a) One borrower. (If each *book* were a case, the books of one borrower would not be independent.)
+(b) All of the borrowers who take out a book in March, for example. A computer assigns half of them at random to get a message two days before the date.
+(c) Whether all of the borrower's books came back on time, yes or no.
+(d) A comparison of two proportions, with a confidence interval for the difference.
+(e) The size of the sample, the main question, the method, and which borrowers will be left out, such as those without a telephone.
+
+## Exercise 21.6
+
+::: question
+What is wrong with each sentence? Write a better one.
+
+(a) "The p-value was 0.20, which proves that the drug has no effect."
+(b) "The result was significant (p = 0.04), so there is a 96% chance that the theory is true."
+(c) "The difference was highly significant (p < 0.0001), and therefore very large."
+(d) "The p-value was 0.06, so there was a trend toward significance."
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) A large p-value does not prove $H_0$. Better: "The data do not show an effect. The 95% interval for the difference is from … to …, so an effect of that size is not ruled out."
+(b) The p-value is not the probability of a theory. Better: "If there were no effect, a result this far from it would occur about 4% of the time."
+(c) The p-value does not measure size. Better: "The difference was 1.2 units, with a 95% interval from … to …."
+(d) The word "trend" pretends that more data would surely help. Better: give the estimate, the interval, and p = 0.06, and say that the evidence is weak.
+
+## Exercise 21.7
+
+::: question
+A study compared 40 plants in the sun with 40 in the shade, assigned at random. The mean heights were 31.2 cm in the sun and 27.8 cm in the shade. The difference was 3.4 cm, with a standard error of 1.1 cm. Write two or three sentences that report the result to a reader who does not know statistics.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+For example: "Plants in the sun grew 3.4 cm taller on average than plants in the shade. Allowing for luck, the true difference is probably between about 1.2 and 5.6 cm. The places were assigned at random, so the difference was very likely caused by the light." (Here $t = 3.4/1.1$, about 3.1, and the p-value is about 0.003. The reader does not need to see them.)
+
+## Exercise 21.8
+
+::: question
+A famous study with 20 people found a large effect with p = 0.04. Another team repeats it with 200 people and finds a small effect with p = 0.35.
+
+(a) Which study should you trust more?
+(b) How can small studies that are published show effects that are too large, even if nobody cheats?
+(c) What would help to prevent this?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) The second. It is ten times as large, and it was planned to answer one question.
+(b) In a small study the estimates vary a great deal, and only the large ones are significant. If journals print only the significant results, the ones we read are the ones that luck made too large.
+(c) Larger studies, plans that are registered in advance, journals that print all well-made studies whatever they found, and repeated studies.
+
+## Exercise 21.9
+
+::: question
+Return to the first chapters. For each number, say what kind of average or spread it is, and what it hides.
+
+(a) "The average person here has 1.7 cars."
+(b) "Half of the houses sold for more than 400,000 dollars."
+(c) "The treatment cuts the risk by 50%."
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+(a) A mean. Nobody has 1.7 cars, and a few people with many cars may have raised it. It hides the spread and the shape.
+(b) A median. It hides how expensive the most expensive houses are, and how cheap the cheapest are.
+(c) A relative risk. It hides the risk itself. Half of 40% is a great change, and half of 0.002% is almost none.
+
+## Exercise 21.10 (R)
+
+::: question
+The ozone levels in `airquality` are strongly skewed, so the median is a better summary than the mean.
+
+(a) Find the median, leaving out the missing values.
+(b) Use the bootstrap with 10,000 samples to find a 95% interval for the median.
+(c) What does the bootstrap suppose about the days? Is it true?
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+library(tidyverse)
+ozone <- airquality |>
+  drop_na(Ozone) |>
+  pull(Ozone)
+length(ozone)
+median(ozone)
+set.seed(21)
+boot <- replicate(10000,
+  median(sample(ozone, replace = TRUE)))
+quantile(boot, c(0.025, 0.975))
+```
+
+(a) The median is 31.5 parts per billion, from the 116 days that were measured.
+(b) From about 23 to 38 parts per billion.
+(c) It supposes that the days are independent cases from one population. They are days in a row in one summer, and a day with much ozone often follows another. So the true uncertainty is probably larger than this interval says.
+
+## Exercise 21.11 (R)
+
+::: question
+**A small project.** The data frame `penguins` comes with R from version 4.5 on. It has the species, the island, the sex, the body mass in grams (`body_mass`), and other measurements of 344 penguins.
+
+(a) Say what a case is. Which values are missing?
+(b) Draw the body mass by species and sex.
+(c) Do males and females of the species Adelie differ in mean body mass? Give an interval.
+(d) How is the body mass related to the length of the flippers (`flipper_len`)? Does the answer change if you allow for the species?
+(e) Write a short paragraph about what you found, and how sure you are.
+:::
+
+```{=typst}
+#block(sticky: true, above: 1.1em)[*Solution.*]
+```
+
+```{r}
+#| fig-alt: "Dots of body mass for three penguin species, split by sex. Males are heavier in each species, and Gentoo penguins are the heaviest."
+library(tidyverse)
+colSums(is.na(penguins))
+birds <- drop_na(penguins, sex, body_mass,
+                 flipper_len)
+birds |>
+  ggplot(aes(x = species, y = body_mass,
+             colour = sex)) +
+  geom_point(alpha = 0.5,
+    position = position_jitterdodge(
+      jitter.width = 0.2))
+adelie <- filter(birds, species == "Adelie")
+t.test(body_mass ~ sex, data = adelie)
+alone <- lm(body_mass ~ flipper_len,
+            data = birds)
+with_species <- lm(
+  body_mass ~ flipper_len + species,
+  data = birds)
+coef(alone)["flipper_len"]
+confint(with_species)["flipper_len", ]
+```
+
+(a) A case is one penguin. Two penguins have no measurements, and for a few more the sex is unknown.
+(e) For example: "Male Adelie penguins were about 675 g heavier than females on average (95% interval about 570 to 780 g). Over all of the penguins, each extra millimetre of flipper went with about 50 g more mass, but among penguins of the same species it was only about 41 g, because one species, the Gentoo, has both long flippers and a large body. The penguins were observed, not assigned, and they come from three islands, so these results describe such penguins and do not show causes."

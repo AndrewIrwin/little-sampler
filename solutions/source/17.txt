@@ -1,0 +1,172 @@
+@
+Should the data be treated as pairs or as two independent samples?
+(a) The pulse of 20 people is measured before and after they climb the stairs.
+(b) The pulse of 20 people who smoke is compared with that of 20 others who do not.
+(c) Two kinds of tire are tested by putting one of each kind on the rear wheels of 12 cars.
+(d) 15 plants get fertilizer and 18 plants do not.
+=
+(a) Pairs. Each person is measured twice.
+(b) Two independent samples. No smoker belongs with any particular nonsmoker.
+(c) Pairs. The two tires on one car share the same driver and the same roads.
+(d) Two independent samples. The numbers are not even equal.
+@
+Forty students were assigned at random to two methods of learning. The 20 with method A had mean mark 72 and standard deviation 8. The 20 with method B had mean 67 and standard deviation 9.
+(a) Find the standard error of the difference.
+(b) Find $t$. Use 19 degrees of freedom, as a careful person would, to say something about the p-value. (The table has no row for 19, so use 15 or 20.)
+(c) Find a rough 95% confidence interval for the difference.
+(d) What do you conclude?
+=
+% se <- sqrt(64/20+81/20); nu <- (64/20+81/20)^2/((64/20)^2/19+(81/20)^2/19)
+(a) $\sqrt{8^2/20 + 9^2/20} = \sqrt{7.25}$, about {{se|2}}.
+(b) $t = 5/{{se|2}}$, about {{5/se|2}}. The value in the table is about 2.09 to 2.13, so the p-value is a little greater than 0.05. (A computer uses about {{nu|0}} degrees of freedom and gives {{2*pt(-5/se,nu)|2}}.)
+(c) $5 \pm 2.1 \times {{se|2}}$, from about {{5-2.1*se|1}} to {{5+2.1*se|1}} marks.
+(d) The data lean toward method A, but they do not settle the matter. The true difference could be as large as 10 marks, or nearly nothing.
+@
+Six people were tested before and after a course. Their gains were (4 −1 3 5 2 5).
+(a) Find the mean and the standard deviation of the gains.
+(b) Test the hypothesis that the course has no effect on average.
+(c) There was no control group. What else could explain the gain?
+=
+% d <- c(4,-1,3,5,2,5)
+(a) The mean is $18/6 = 3$. The squared distances are (1 16 0 4 1 4), and their sum is 26, so $s = \sqrt{26/5}$, about {{sd(d)|2}}.
+(b) $t = \dfrac{3}{{{sd(d)|2}}/\sqrt6}$, about {{mean(d)/(sd(d)/sqrt(6))|2}}, with 5 degrees of freedom. The table gives {{qt(.975,5)|3}}, so the p-value is less than 0.05 (about {{t.test(d)$p.value|2}}). We reject the hypothesis of no change.
+(c) People may do better simply because they have seen the test before, or because time has passed. The test shows that there was a change, and not that the course caused it.
+@
+Two plants were given music and three were not, at random. They grew (9 12) cm with music and (5 6 10) cm without.
+(a) Find the difference of the means.
+(b) How many ways are there to choose which two of the five plants get music?
+(c) List the sums of all the possible pairs. In how many of them is the sum at least as large as the one observed?
+(d) Find the one-sided permutation p-value. Could an experiment of this size ever give a p-value below 0.05?
+=
+(a) $10.5 - 7 = 3.5$ cm.
+(b) $\binom52 = 10$.
+(c) The data are (5 6 9 10 12). The sums are 11, 14, 15, 17, 15, 16, 18, 19, 21, and 22. The observed sum is $9 + 12 = 21$, and only 21 and 22 are as large. A larger sum always means a larger difference, so 2 of the 10 count.
+(d) $2/10 = 0.2$. No. The smallest possible p-value is $1/10$, so the experiment was too small to convince anybody.
+@
+In an experiment, 45 of 150 patients who were given a placebo became ill, and so did 30 of 150 who were given a vaccine.
+(a) Test the hypothesis that the vaccine makes no difference.
+(b) Find a 95% confidence interval for the difference between the proportions.
+=
+% se0 <- sqrt(.25*.75*2/150); se1 <- sqrt(.3*.7/150+.2*.8/150)
+(a) The proportions are 0.30 and 0.20. Under $H_0$ they estimate the same thing, and the pooled proportion is $75/300 = 0.25$. The standard error is $\sqrt{0.25 \times 0.75 \times (1/150 + 1/150)} = {{se0|2}}$, so $z = 0.10/0.05 = 2.0$, and the p-value is about {{2*pnorm(-2)|3}}. This is some evidence that the vaccine helps.
+(b) For the interval we do not suppose that the two are equal. The standard error is $\sqrt{0.3 \times 0.7/150 + 0.2 \times 0.8/150}$, about {{se1|4}}, and the interval is $0.10 \pm {{1.96*se1|3}}$, from about {{.1-1.96*se1|3}} to {{.1+1.96*se1|3}}.
+@
+Use the data of Exercise 17.5.
+(a) By how many percentage points did the vaccine lower the risk?
+(b) By what percentage of the original risk did it lower it?
+(c) How many people must be given the vaccine to prevent one illness?
+(d) If the risk without the vaccine were 0.3% instead of 30%, and the vaccine lowered it to 0.2%, which of your answers would be the same?
+=
+(a) By 10 percentage points, from 30% to 20%.
+(b) By $10/30$, about 33%.
+(c) $1/0.10 = 10$.
+(d) Only (b). The risk would fall by just 0.1 percentage points, and 1000 people would need the vaccine to prevent one illness. A report that gives only the relative change hides this.
+@
+The 95% confidence interval for the mean of group A is from 10 to 16, and the one for group B is from 15 to 21. The samples are large and independent.
+(a) Find the two standard errors, and the standard error of the difference.
+(b) Test whether the means are equal.
+(c) "The intervals overlap, so there is no significant difference," says a friend. What do you say?
+=
+% se <- 3/1.96
+(a) Each margin is 3, so each standard error is $3/1.96$, about {{se|2}}. The standard error of the difference is $\sqrt{{{se|2}}^2 + {{se|2}}^2}$, about {{se*sqrt(2)|2}}.
+(b) The means are 13 and 18, so $z = 5/{{se*sqrt(2)|2}}$, about {{5/(se*sqrt(2))|2}}, and the p-value is about {{2*pnorm(-5/(se*sqrt(2)))|2}}. They differ significantly at the 5% level.
+(c) Two intervals may overlap a little even though the difference is significant. The question is about the difference, so make one interval for the difference and see whether 0 is in it.
+@
+A student measured 12 people before and after a treatment, and used a test for two independent samples. The p-value was 0.4. A test for pairs gave 0.01.
+(a) Which test is right?
+(b) Why are the results so different?
+(c) The student had tried both, and says, "I shall report whichever is smaller." What is wrong with that rule?
+=
+(a) The one for pairs. Each person was measured twice, so the two samples are not independent.
+(b) People differ a great deal from one another, and those differences are in the standard error of the first test. In the second, each person is compared with himself or herself, and the differences between people cancel.
+(c) The test should follow from the design and be chosen before looking at the results. Whoever picks the smallest p-value will find "effects" too often.
+@
+A study finds that people who own a piano live longer on average than those who do not. The difference has a p-value of 0.001.
+(a) Does this show that a piano makes you live longer?
+(b) Suggest another explanation.
+(c) Describe an experiment that would answer the question. Is it practical?
+=
+(a) No. The p-value says only that the difference is unlikely to be luck.
+(b) People who own a piano are richer on average, and richer people live longer for many other reasons.
+(c) Choose many households, flip a coin for each to decide which will get a piano, and wait for some decades. It is fair, but expensive and very slow, and some people would sell the piano.
+@
+You want to know whether a new running shoe makes people faster. You have 30 runners and both kinds of shoe. Describe a design with two independent groups and a design with pairs. Which one do you prefer? Where do you use a coin in each?
+=
+*Two groups.* Choose 15 runners at random to wear the new shoe. The other 15 wear the old one. Compare the means of the groups.
+*Pairs.* Every runner runs twice, once in each shoe, on different days. A coin decides for each runner which shoe comes first. Analyse the 30 differences.
+The design with pairs is better here. Runners differ greatly in speed, and those differences cancel. Without the coin, the second run could be slower because of tiredness or faster because of practice, and we could not tell that from an effect of the shoe.
+@
+Three patients took a new medicine and three took the old one, at random. The days until they were well were (2 3 5) with the new and (6 9 30) with the old.
+(a) Rank all six numbers, and find the sum of the ranks for the new medicine.
+(b) In how many ways can three of the six ranks be chosen? In how many is the sum as small as this one?
+(c) Find the two-sided p-value of the rank-sum test.
+(d) What would change if the 30 were 300?
+(e) Could any result with three patients in each group be significant at the 5% level?
+=
+(a) The ranks are (1 2 3) for the new medicine and (4 5 6) for the old. The sum is 6.
+(b) $\binom63 = 20$ ways. Only (1 2 3) has a sum of 6.
+(c) (4 5 6) is just as far the other way, so it is $2/20 = 0.10$.
+(d) Nothing. Its rank would still be 6. A $t$ test would change a great deal.
+(e) No. The new medicine did as well as it possibly could, and the p-value was 0.10. The experiment was too small.
+@
+Choose between a $t$ test, a rank-sum test, and a signed-rank test. Give a reason.
+(a) The incomes of 8 people in one town and 9 in another. One of them is a millionaire.
+(b) The weights of 60 apples from each of two orchards.
+(c) The pain of 10 patients on a scale from 0 to 10, before and after a treatment. The changes are very uneven.
+(d) Customers of two shops choose "poor", "fair", "good", or "excellent".
+=
+(a) A rank-sum test. The samples are small and independent, and one income would dominate the means.
+(b) A $t$ test for two samples. The samples are large, and weights of apples are not likely to have wild values.
+(c) A signed-rank test. The data are pairs, the sample is small, and the changes do not look normal. (It supposes that the changes would be symmetric around 0 if the treatment did nothing.)
+(d) A rank-sum test. The answers have an order, but no distances. There will be many ties, so let the computer do it.
+@
+Seven people tried a new keyboard and their old one, in random order. With the new one they typed more words in a minute by (6 −2 9 4 12 −1 7).
+(a) Rank the sizes of the differences.
+(b) Find the sum of the ranks for the minus signs.
+(c) There are $2^7 = 128$ patterns of signs. List those in which the sum is 3 or less, and find the two-sided p-value.
+=
+% d <- c(6,-2,9,4,12,-1,7)
+(a) The sizes (6 2 9 4 12 1 7) have ranks (4 2 6 3 7 1 5).
+(b) The −2 has rank 2 and the −1 has rank 1, so the sum is 3.
+(c) The minus signs could belong to no ranks at all, to (1), to (2), to (3), or to (1 2). That is 5 patterns. Counting both sides, the p-value is $10/128$, about {{wilcox.test(d)$p.value|3}}. This is weak evidence that the new keyboard is faster.
+@ computing
+The data frame `sleep` has the extra hours of sleep that 10 patients had with each of two drugs. The column `ID` names the patient, and `group` names the drug.
+(a) Make a table with one row for each patient, and add the difference.
+(b) Test whether the drugs differ. Compare the result with that of the wrong test, which ignores the pairs.
+=
+```{r}
+library(tidyverse)
+wide <- sleep |>
+  pivot_wider(names_from = group,
+              values_from = extra,
+              names_prefix = "drug") |>
+  mutate(diff = drug2 - drug1)
+wide
+c(right = t.test(wide$diff)$p.value,
+  wrong = t.test(wide$drug1,
+                 wide$drug2)$p.value)
+t.test(wide$diff)$conf.int
+```
+The second drug gave about 1.6 hours more on average, and the test for pairs is convincing. The wrong test misses the difference, because some patients slept much more than others with either drug.
+@ computing
+Use a permutation test to compare the weights of the chicks in `chickwts` that were fed `linseed` with those that were fed `soybean`.
+(a) Find the observed difference of the means.
+(b) Shuffle the feeds 10,000 times, and find the two-sided p-value.
+(c) Compare it with the result of `t.test`.
+=
+```{r}
+library(tidyverse)
+two <- chickwts |>
+  filter(feed %in% c("linseed", "soybean"))
+gap <- function(w, f)
+  mean(w[f == "soybean"]) -
+    mean(w[f == "linseed"])
+seen <- gap(two$weight, two$feed)
+seen
+set.seed(17)
+shuffled <- replicate(10000,
+  gap(two$weight, sample(two$feed)))
+mean(abs(shuffled) >= abs(seen))
+t.test(weight ~ feed, data = two)$p.value
+```
+The difference is about 28 g, and the two p-values are both near 0.2. A difference of this size is not unusual for shuffled feeds, so the data do not show that the feeds differ.

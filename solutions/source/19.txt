@@ -1,0 +1,141 @@
+@
+Five plants were watered for $x$ days and grew $y$ cm.
+
+| $x$ | 1 | 2 | 4 | 5 | 8 |
+|---|---|---|---|---|---|
+| $y$ | 2 | 3 | 6 | 6 | 8 |
+
+(a) Draw a scatterplot.
+(b) Find the correlation $r$.
+(c) Find the least squares line.
+(d) Find the five residuals, and check that they add up to 0.
+(e) What does the line predict for 6 days?
+=
+% x <- c(1,2,4,5,8); y <- c(2,3,6,6,8); m <- lm(y~x); e <- resid(m)
+(a) The dots rise from left to right, close to a line.
+(b) $\bar{x} = 4$ and $\bar{y} = 5$. The distances from the means are (−3 −2 0 1 4) and (−3 −2 1 1 3). The sum of their products is $9 + 4 + 0 + 1 + 12 = 26$. The sums of squares are 30 and 24. So $r = 26/\sqrt{30 \times 24}$, about {{cor(x,y)|2}}.
+(c) $b = 26/30$, about {{26/30|3}}, and $a = 5 - 4b$, about {{coef(m)[1]|3}}. The line is $\hat{y} = {{coef(m)[1]|2}} + {{coef(m)[2]|2}}x$.
+(d) About ({{e[1]|2}} {{e[2]|2}} {{e[3]|2}} {{e[4]|2}} {{e[5]|2}}). They add up to 0, apart from rounding.
+(e) ${{coef(m)[1]|2}} + {{coef(m)[2]|2}} \times 6$, about {{sum(coef(m)*c(1,6))|1}} cm.
+@
+For used cars of one model, a line predicts the price in dollars from the age in years: $\hat{y} = 24{,}000 - 1800x$. The data had ages from 1 to 9 years.
+(a) What does 1800 mean?
+(b) What does 24,000 mean? Should you trust it?
+(c) Predict the price of a car that is 5 years old. One such car was sold for 16,200 dollars. Find its residual.
+(d) Predict the price of a car that is 15 years old. What is wrong?
+=
+(a) Cars that are one year older cost 1800 dollars less on average.
+(b) It is the predicted price at age 0. No car in the data was that new, so do not trust it much.
+(c) $24{,}000 - 9000 = 15{,}000$ dollars. The residual is 1200 dollars: the car was more expensive than predicted.
+(d) $24{,}000 - 27{,}000 = -3000$ dollars. Nobody pays you to take the car. The line was made from cars of 1 to 9 years, and it says nothing about 15.
+@
+In a class, the mark in the midterm has mean 70 and standard deviation 10. The mark in the final has mean 65 and standard deviation 12. The correlation is 0.6.
+(a) Find the line that predicts the final from the midterm.
+(b) Predict the final mark of a student with 85 in the midterm.
+(c) What proportion of the variation in the final marks does the line explain?
+=
+(a) $b = 0.6 \times 12/10 = 0.72$ and $a = 65 - 0.72 \times 70 = 14.6$. So $\hat{y} = 14.6 + 0.72x$.
+(b) $14.6 + 0.72 \times 85 = {{14.6+.72*85|1}}$.
+(c) $r^2 = 0.36$, or 36%.
+@
+True or false? Explain.
+(a) If $r = 0$, there is no relation between $x$ and $y$.
+(b) If $r = 0.9$, the slope is 0.9.
+(c) If $x$ is changed from metres to centimetres, $r$ does not change.
+(d) A correlation of −0.8 is stronger than one of 0.5.
+(e) If $r = 1$, all of the dots are on a line.
+=
+(a) False. There is no *straight* relation. The dots could be on a circle or on a parabola.
+(b) False. The slope is $r s_y/s_x$, so it equals $r$ only if the two spreads are equal.
+(c) True. $r$ has no units.
+(d) True. The sign gives the direction, and the distance from 0 gives the strength.
+(e) True, and the line slopes upward.
+@
+Describe what a plot of the residuals against $x$ would look like in each case, and say whether the line is a good summary.
+(a) The relation is straight, with the same spread everywhere.
+(b) The true relation is a curve.
+(c) The relation is straight, but large $x$ have a much larger spread.
+=
+(a) A shapeless cloud around 0. The line is a good summary.
+(b) The residuals make a curve: for example, positive at both ends and negative in the middle. The line misses the pattern.
+(c) A fan that opens to the right. The line describes the averages, but its predictions are much less certain for large $x$.
+@
+The students with the ten lowest marks in the first test were sent to a special class. In the second test their mean was 8 marks higher, although the mean of the whole group had not changed.
+(a) Give an explanation that has nothing to do with the special class.
+(b) How could you find out whether the class helped?
+=
+(a) Regression to the mean. Some of the ten had bad luck in the first test, and bad luck does not usually repeat. A group that is picked because it did worst will usually do better next time.
+(b) Take the lowest 20, send 10 of them to the class at random, and compare the two groups of ten. Both regress to the mean by about the same amount, so a difference between them comes from the class or from luck, and a test can judge the luck.
+@
+Suggest a likely explanation for each correlation other than "$x$ causes $y$".
+(a) Children with bigger feet read better.
+(b) In towns with more fire engines, fires do more damage.
+(c) Patients who take more medicine are more ill.
+=
+(a) Older children have bigger feet and also read better. Age is the third thing.
+(b) Large towns have more fire engines and also more and bigger fires. The size of the town is the third thing.
+(c) The arrow goes the other way. People take more medicine because they are more ill.
+@
+A scatterplot shows 20 dots in a shapeless cloud with $r = 0.05$. One more dot is added, far above and to the right of the others. Now $r = 0.7$.
+(a) How can one dot do that?
+(b) What do you do with it?
+=
+(a) It is far from the means in both directions, so its product of distances is larger than all of the others together. It pulls the line toward itself.
+(b) Check whether it is a mistake. If it is right, report the results with it and without it, and say that the relation depends on one case. Never remove it in silence.
+@
+Use the data of Exercise 19.1.
+(a) Find the least squares line that predicts $x$ from $y$.
+(b) Turn that line around, so that it has the form $y = \dots$. Is it the same as the first line?
+(c) Multiply the two slopes of the least squares lines. What do you get?
+=
+% x <- c(1,2,4,5,8); y <- c(2,3,6,6,8); k <- coef(lm(x~y))
+(a) The slope is $26/24$, about {{26/24|3}}, and the intercept is $4 - 5 \times 26/24$, about {{k[1]|2}}. So $\hat{x} = {{k[1]|2}} + {{k[2]|2}}y$.
+(b) It becomes $y = {{-k[1]/k[2]|2}} + {{1/k[2]|2}}x$. The first line had a slope of {{26/30|2}}, so it is not the same. One line makes the vertical mistakes small, and the other the horizontal ones.
+(c) $\dfrac{26}{30} \times \dfrac{26}{24} = r^2$, about {{26^2/720|2}}.
+@
+Use the data of Exercise 19.1 again.
+(a) Find the sum of the squared residuals.
+(b) Find the sum of the squared distances of $y$ from its mean.
+(c) Use them to find $r^2$, and check it with your value of $r$.
+=
+% x <- c(1,2,4,5,8); y <- c(2,3,6,6,8); S <- sum(resid(lm(y~x))^2)
+(a) About {{S|2}}.
+(b) 24.
+(c) $1 - {{S|2}}/24$, about {{1-S/24|2}}, and ${{cor(x,y)|2}}^2$ is the same, apart from rounding. The line explains about 94% of the variation.
+@ calculus
+A line through the origin has the form $\hat{y} = bx$.
+(a) Use calculus to find the $b$ that makes $S(b) = \sum (y - bx)^2$ smallest.
+(b) Find it for the data of Exercise 19.1.
+(c) Do the residuals add up to 0?
+=
+% x <- c(1,2,4,5,8); y <- c(2,3,6,6,8); b <- sum(x*y)/sum(x^2)
+(a) $S'(b) = -2\sum x(y - bx) = 0$ gives $b = \sum xy / \sum x^2$. $S''(b) = 2\sum x^2 > 0$, so this is a minimum.
+(b) $\sum xy = 2 + 6 + 24 + 30 + 64 = 126$ and $\sum x^2 = 110$, so $b = 126/110$, about {{b|3}}.
+(c) No. Their sum is $25 - 20b$, about {{25-20*b|2}}. There is no intercept, so nothing forces the sum to be 0.
+@ computing
+The data frame `cars` has the speeds of 50 cars from the 1920s, in miles per hour, and the distances that they needed to stop, in feet.
+(a) Draw the data with the least squares line.
+(b) Find the line and $r^2$.
+(c) Plot the residuals against the speed. What do you see?
+(d) What does the line predict for a car that is standing still?
+=
+```{r}
+#| fig-alt: "Stopping distance rises with speed, with a fitted line. A second plot shows the residuals, spread wider at high speeds."
+library(tidyverse)
+cars |>
+  ggplot(aes(x = speed, y = dist)) +
+  geom_point(colour = "#d81e5b") +
+  geom_smooth(method = "lm", se = FALSE,
+              formula = y ~ x)
+fit <- lm(dist ~ speed, data = cars)
+coef(fit)
+summary(fit)$r.squared
+cars |>
+  mutate(residual = residuals(fit)) |>
+  ggplot(aes(x = speed, y = residual)) +
+  geom_hline(yintercept = 0) +
+  geom_point(colour = "#d81e5b")
+```
+(b) The line is about $\hat{y} = -17.6 + 3.93x$, and $r^2$ is about 0.65.
+(c) The spread grows with the speed, and there is a hint of a curve.
+(d) A distance of −17.6 feet, which is nonsense. There were no cars slower than 4 miles per hour, and physics suggests a curve through the origin.

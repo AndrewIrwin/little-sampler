@@ -1,0 +1,106 @@
+@
+$Z$ has the standard normal distribution. Sketch the area, and then find it.
+(a) $P(Z < 1.25)$
+(b) $P(Z > -0.6)$
+(c) $P(-1 < Z < 2)$
+=
+(a) About {{pnorm(1.25)|3}}.
+(b) By symmetry it is the same as $P(Z < 0.6)$, about {{pnorm(.6)|3}}.
+(c) $P(Z < 2) - P(Z < -1)$, which is ${{pnorm(2)|4}} - {{pnorm(-1)|4}}$, about {{pnorm(2)-pnorm(-1)|3}}.
+@
+Find $z$ so that
+(a) 10% of the standard normal curve is above $z$
+(b) 90% of it is between $-z$ and $z$.
+=
+(a) 90% is below $z$, so $z$ is about {{qnorm(.9)|2}}.
+(b) 5% is in each tail, so 95% is below $z$, and $z$ is about {{qnorm(.95)|3}}. In the table it lies between 1.64 and 1.65.
+@
+The heights of the men in a country are nearly normal, with mean 175 cm and standard deviation 7 cm.
+(a) What proportion are taller than 185 cm?
+(b) What proportion are between 168 and 182 cm?
+(c) How tall must a doorway be for 99% of them to walk through without ducking?
+=
+(a) $z = 10/7$, about {{10/7|2}}, so about {{1-pnorm(10/7)|3}}.
+(b) These are 1 standard deviation from the mean, so about 68%.
+(c) $z = {{qnorm(.99)|2}}$, so the height is $175 + {{qnorm(.99)|2}} \times 7$, about {{175+qnorm(.99)*7|0}} cm.
+@
+Scores on a test are normal with mean 100 and standard deviation 15. Use only the 68–95–99.7 rule.
+(a) What percentage of people score above 130?
+(b) What percentage score between 85 and 130?
+(c) Between which two scores are the middle 99.7%?
+=
+(a) 130 is 2 standard deviations above the mean. 5% are outside of 2 standard deviations, and half of those are above, so about 2.5%.
+(b) From 85 to 100 is half of 68%, or 34%. From 100 to 130 is half of 95%, or 47.5%. Together, about 81.5%.
+(c) $100 \pm 45$, from 55 to 145.
+@
+A machine fills bottles. The amounts are normal with mean 505 mL and standard deviation 6 mL.
+(a) What proportion of the bottles hold less than 500 mL?
+(b) What should the mean be, if only 1% are to hold less than 500 mL?
+(c) If the mean stays at 505 mL, what should the standard deviation be?
+=
+(a) $z = -5/6$, about {{-5/6|2}}, so about {{pnorm(-5/6)|3}}.
+(b) 500 must be {{qnorm(.99)|2}} standard deviations below the mean, so the mean is $500 + {{qnorm(.99)|2}} \times 6$, about {{500+6*qnorm(.99)|0}} mL.
+(c) 5 mL must be {{qnorm(.99)|2}} standard deviations, so $\sigma = 5/{{qnorm(.99)|2}}$, about {{5/qnorm(.99)|2}} mL.
+@
+The marks on a large examination are nearly normal, with mean 62 and standard deviation 12.
+(a) The top 15% get an A. What is the lowest mark that gets an A?
+(b) A student is told, "80% of the students had a lower mark than you." What was the student's mark?
+=
+(a) 85% are below, so $z$ is about {{qnorm(.85)|2}}, and the mark is $62 + {{qnorm(.85)|2}} \times 12$, about {{62+12*qnorm(.85)|1}}. The lowest whole mark is 75.
+(b) $z$ is about {{qnorm(.8)|2}}, so the mark was about {{62+12*qnorm(.8)|0}}.
+@
+Apples have weights that are normal with mean 150 g and standard deviation 10 g. A bag holds 4 apples, picked independently. The total weight of independent normal variables is also normal.
+(a) Find the mean and the standard deviation of the weight of a bag.
+(b) Find the probability that a bag weighs more than 630 g.
+=
+(a) The mean is 600 g. The variance is $4 \times 100 = 400$, so the standard deviation is 20 g.
+(b) $z = 30/20 = 1.5$, so about {{1-pnorm(1.5)|3}}.
+@
+The lengths of stay at a hospital have mean 5 days and standard deviation 6 days.
+(a) If the lengths were normal, what proportion of the stays would be negative?
+(b) What do you conclude about the shape of the distribution?
+=
+(a) $z = -5/6$, so about {{pnorm(-5/6)|2}}. One stay in five would end before it began.
+(b) It cannot be normal. No stay is negative, so the distribution must be skewed to the right, with a few very long stays. When the standard deviation of a positive variable is as large as its mean, suspect a long tail.
+@
+Describe what you would see in a normal quantile plot of
+(a) 300 data from a normal distribution
+(b) 300 data that are strongly skewed to the right
+(c) 300 data from a normal distribution, with one value typed ten times too large.
+=
+(a) The dots lie close to a straight line, with a little wandering at the ends.
+(b) The dots make a curve that bends upward at the right, because the largest data are farther out than normal data would be. At the left the smallest data are too close together, so the curve is flat there.
+(c) A straight line, and one dot far above it at the right-hand end.
+@
+In one country the winning time for a race was 2.5 standard deviations faster than the mean, and a rainfall record was 5 standard deviations above the mean. If both variables were normal, about how often would each be as extreme as that, in one direction? Why should you doubt the second answer?
+=
+$P(Z > 2.5)$ is about {{1-pnorm(2.5)|4}}, or about 1 in {{1/(1-pnorm(2.5))|0}}. $P(Z > 5)$ is about 0.0000003, or 1 in {{signif(1/(1-pnorm(5)),2)|0c}}. Daily rainfall is strongly skewed to the right, so very large amounts are far more common than the normal curve says. The bell is least reliable in its tails.
+@ calculus
+The normal density is $f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\, e^{-(x - \mu)^2/2\sigma^2}$. Show that
+(a) its greatest height is at $x = \mu$
+(b) the curve changes its bending at $x = \mu - \sigma$ and $x = \mu + \sigma$.
+=
+(a) $f'(x) = -\dfrac{x - \mu}{\sigma^2} f(x)$. Since $f(x) > 0$, the derivative is zero only at $x = \mu$. It is positive before and negative after, so this is a maximum.
+(b) $f''(x) = \left[\dfrac{(x - \mu)^2}{\sigma^4} - \dfrac{1}{\sigma^2}\right] f(x)$. It is zero when $(x - \mu)^2 = \sigma^2$, which is at $x = \mu \pm \sigma$, and it changes sign there.
+@ computing
+The data frame `airquality` has the daily wind speed (`Wind`) and ozone level (`Ozone`) for 153 days in New York.
+(a) Draw a normal quantile plot of each.
+(b) Which of the two is nearly normal?
+(c) For the variable that is nearly normal, compare the proportion of days within 1 standard deviation of the mean with what the normal curve says.
+=
+```{r}
+#| fig-alt: "Two normal quantile plots: wind follows its line closely, and ozone bends upward at the right."
+#| warning: false
+library(tidyverse)
+airquality |>
+  select(Wind, Ozone) |>
+  pivot_longer(everything()) |>
+  ggplot(aes(sample = value)) +
+  geom_qq(colour = "#d81e5b") +
+  geom_qq_line() +
+  facet_wrap(~name, scales = "free")
+w <- airquality$Wind
+mean(abs(w - mean(w)) < sd(w))
+```
+(b) Wind speed follows its line closely. Ozone bends upward at the right, because it has a long right tail.
+(c) The proportion is {{mean(abs(airquality$Wind-mean(airquality$Wind))<sd(airquality$Wind))|2}}, close to 0.68.

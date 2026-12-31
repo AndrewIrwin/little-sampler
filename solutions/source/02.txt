@@ -1,0 +1,87 @@
+@
+The times, in minutes, that seven people took to travel to work were (12 18 25 15 40 22 15). Find the mean, the median, and the mode.
+=
+% x <- c(12,18,25,15,40,22,15)
+The mean is ${{sum(x)|0}}/7 = {{mean(x)|0}}$ minutes. In order, the data are (12 15 15 18 22 25 40), so the median is the fourth, {{median(x)|0}} minutes. The mode is 15 minutes.
+@
+For the data (4 7 7 10 12), find the mean and the five deviations from the mean, and check that the deviations add up to 0.
+=
+The mean is $40/5 = 8$. The deviations are (−4 −1 −1 2 4), and $-4 - 1 - 1 + 2 + 4 = 0$.
+@
+Six newborn babies weighed (3.1 2.8 4.0 3.5 3.3 2.9) kg. Find the median. Why is it not one of the weights?
+=
+In order, the weights are (2.8 2.9 3.1 3.3 3.5 4.0). With an even number of cases there are two in the middle, 3.1 and 3.3, and the median is halfway between them, {{median(c(3.1,2.8,4,3.5,3.3,2.9))|1}} kg.
+@
+Nine employees of a small firm earn 40 thousand dollars a year each, and the owner earns 400 thousand.
+(a) Find the mean and the median salary.
+(b) How many of the ten people earn less than the mean?
+(c) The owner says in an advertisement that "the average salary here is 76 thousand dollars". Is that false? Is it honest?
+=
+(a) The mean is $(9 \times 40 + 400)/10 = {{(9*40+400)/10|0}}$ thousand dollars. The median is 40 thousand.
+(b) Nine of the ten.
+(c) It is true if "average" means the mean, but it misleads, because no one earns anything close to 76 thousand. The median describes the typical employee.
+@
+The mean mark of 24 students on a test was 72. A 25th student then wrote the test and got 92. What is the new mean?
+=
+The total was $24 \times 72 = {{24*72|0}}$. The new total is {{24*72+92|0}}, and the new mean is ${{24*72+92|0}}/25 = {{(24*72+92)/25|1}}$.
+@
+A course grade is made of assignments (20%), a midterm (30%), and a final examination (50%). A student has 85 on the assignments, 70 on the midterm, and 78 on the final.
+(a) Find the course grade.
+(b) What mark on the final would have given a course grade of 80?
+=
+(a) $0.2 \times 85 + 0.3 \times 70 + 0.5 \times 78 = {{.2*85+.3*70+.5*78|0}}$.
+(b) The assignments and the midterm gave $17 + 21 = 38$. The final must give the other 42, so the mark needed is $42/0.5 = {{42/.5|0}}$.
+@
+Let the data be (2 5 1 4). Find each of these.
+(a) $\sum x$
+(b) $\sum x^2$
+(c) $\left(\sum x\right)^2$
+(d) $\sum (x - 3)$
+=
+(a) $2 + 5 + 1 + 4 = 12$.
+(b) $4 + 25 + 1 + 16 = 46$.
+(c) $12^2 = 144$. It is not the same as (b), so the order of squaring and adding matters.
+(d) $-1 + 2 - 2 + 1 = 0$, because the mean is 3.
+@
+Would you use the mean, the median, or the mode? Give a reason.
+(a) To describe the price of a typical house in a city that has a few mansions.
+(b) To work out how much bread to order for 200 guests, from the amounts eaten by guests at an earlier dinner.
+(c) To describe the favourite colour of a class.
+=
+(a) The median, because the mansions pull the mean up.
+(b) The mean, because the total is what matters, and the total is 200 times the mean.
+(c) The mode. Colours cannot be added or put in order.
+@
+The mean of five numbers is 14. Four of them are 10, 12, 15, and 16. What is the fifth?
+=
+The total must be $5 \times 14 = 70$. The four add up to 53, so the fifth is {{70-53|0}}.
+@
+Forty households were asked how many children they have.
+
+| children | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| households | 12 | 9 | 15 | 3 | 1 |
+
+Find the mean, the median, and the mode of the number of children per household.
+=
+% k <- rep(0:4, c(12,9,15,3,1))
+There are $0 \times 12 + 1 \times 9 + 2 \times 15 + 3 \times 3 + 4 \times 1 = {{sum(k)|0}}$ children, so the mean is ${{sum(k)|0}}/40 = {{mean(k)|1}}$. The median is between the 20th and the 21st household. The first 12 have none and the next 9 have one, so both of them have 1 child, and the median is {{median(k)|0}}. The mode is 2.
+@ calculus
+Let $w_1, \dots, w_n$ be positive weights. Show that the number $c$ that makes $\sum w_i (x_i - c)^2$ as small as possible is the weighted mean $\sum w_i x_i / \sum w_i$.
+=
+Let $f(c) = \sum w_i (x_i - c)^2$. Then $f'(c) = -2 \sum w_i (x_i - c)$. It is zero when $\sum w_i x_i = c \sum w_i$, so $c = \sum w_i x_i / \sum w_i$. The second derivative is $2\sum w_i$, which is positive, so this is a minimum. With equal weights it is the ordinary mean.
+@ computing
+The data frame `airquality` is built into R. It holds daily air measurements made in New York in 1973.
+(a) Try `mean(airquality$Ozone)`. What happens, and why?
+(b) Add `na.rm = TRUE`. What are the mean and the median?
+(c) What does the difference between them suggest about the shape of the data?
+=
+```{r}
+mean(airquality$Ozone)
+sum(is.na(airquality$Ozone))
+mean(airquality$Ozone, na.rm = TRUE)
+median(airquality$Ozone, na.rm = TRUE)
+```
+(a) R answers `NA`, "not available", because ozone was not recorded on 37 of the days, and R will not guess the missing values.
+(b) `na.rm = TRUE` removes the missing values first. The mean is about 42.1 and the median is 31.5 parts per billion.
+(c) The mean is well above the median, so there is probably a long tail of days with very high ozone.

@@ -1,0 +1,130 @@
+@
+A regression with 22 cases gives a slope of 1.8 with a standard error of 0.6.
+(a) Test the hypothesis that the true slope is 0.
+(b) Find a 95% confidence interval for the slope.
+(c) Is it plausible that the true slope is 1? And 3.5?
+=
+(a) $t = 1.8/0.6 = 3$, with 20 degrees of freedom. The table gives {{qt(.975,20)|3}}, so we reject it. The p-value is about {{2*pt(-3,20)|3}}.
+(b) $1.8 \pm {{qt(.975,20)|3}} \times 0.6$, from about {{1.8-qt(.975,20)*.6|2}} to {{1.8+qt(.975,20)*.6|2}}.
+(c) 1 is in the interval, so it is plausible. 3.5 is not.
+@
+For the five plants of Exercise 19.1, the line was $\hat{y} = 1.53 + 0.87x$, the sum of the squared residuals was about 1.47, and $\sum (x - \bar{x})^2 = 30$.
+(a) Estimate the standard deviation of the noise.
+(b) Find the standard error of the slope.
+(c) Test whether the slope is 0, and find a 95% confidence interval.
+=
+% x <- c(1,2,4,5,8); y <- c(2,3,6,6,8); k <- summary(lm(y~x)); s <- k$sigma; se <- k$coef[2,2]; b <- 26/30
+(a) $\sqrt{1.47/(5 - 2)}$, about {{s|2}}.
+(b) ${{s|2}}/\sqrt{30}$, about {{se|3}}.
+(c) $t = {{b|3}}/{{se|3}}$, about {{b/se|1}}, with 3 degrees of freedom. The table gives {{qt(.975,3)|3}}, so the slope is clearly not 0, even with five plants. The interval is ${{b|2}} \pm {{qt(.975,3)|3}} \times {{se|3}}$, from about {{b-qt(.975,3)*se|2}} to {{b+qt(.975,3)*se|2}}.
+@
+A line predicts the weight of a person from height. At a height of 170 cm, a computer gives the intervals 68 to 72 kg and 50 to 90 kg.
+(a) Which one is the confidence interval for the mean, and which one is the prediction interval for one person?
+(b) The sample becomes 100 times as large. What happens to each?
+(c) A shop wants to know what one customer of 170 cm may weigh. Which interval does it need?
+=
+(a) The narrow one is for the mean weight of all people of 170 cm. The wide one is for one person.
+(b) The first becomes about 10 times as narrow. The second hardly changes, because people of the same height really do differ in weight.
+(c) The prediction interval.
+@
+You may choose the ten values of $x$ in an experiment. Compare the standard errors of the slope, if the noise has the same $\sigma$, for
+(a) five at 4 and five at 6
+(b) five at 0 and five at 10
+(c) all ten at 5.
+(d) Why might you still want some values in the middle?
+=
+The standard error is $\sigma/\sqrt{\sum (x - \bar{x})^2}$, and the mean is 5 in each case.
+(a) The sum of squares is 10, so it is $\sigma/\sqrt{10}$, about ${{1/sqrt(10)|2}}\sigma$.
+(b) The sum is 250, so it is $\sigma/\sqrt{250}$, about ${{1/sqrt(250)|3}}\sigma$, five times as small.
+(c) The sum is 0. We learn nothing at all about the slope.
+(d) With values at the two ends only, we could not see that the relation is a curve.
+@
+The selling price of houses, in thousands of dollars, was predicted from the area in square metres and the age in years, for 60 houses.
+
+| | Estimate | Standard error |
+|---|---|---|
+| Intercept | 45 | 20 |
+| Area | 2.1 | 0.25 |
+| Age | −1.4 | 0.5 |
+
+(a) Write the equation, and predict the price of a house of 120 square metres that is 10 years old.
+(b) Say in words what −1.4 means.
+(c) Which slopes are clearly different from 0?
+(d) How many degrees of freedom are there?
+=
+(a) $\hat{y} = 45 + 2.1 \times \text{area} - 1.4 \times \text{age}$. It is $45 + 252 - 14 = 283$ thousand dollars.
+(b) Of two houses with the same area, the one that is a year older costs 1400 dollars less on average.
+(c) $2.1/0.25 = 8.4$ and $-1.4/0.5 = -2.8$. Both are more than 2 standard errors from 0, so both.
+(d) $60 - 3 = 57$, because three numbers were estimated.
+@
+When the price of ice cream sold is predicted from the number of swimmers on the beach, the slope is large and its p-value is tiny. When the temperature is added to the model, the slope for swimmers is close to 0.
+(a) Explain what happened.
+(b) Which of the two slopes is "the right one"?
+(c) Suppose that the temperature had never been measured. What should the report say?
+=
+(a) On hot days there are more swimmers and also more ice cream. The first model gives swimmers the credit that belongs to the weather. The second compares days of the same temperature, and among those the number of swimmers makes little difference.
+(b) They answer different questions. If you know only the number of swimmers and want to predict sales, the first is useful. If you want to know what more swimmers would do on a day like this one, the second is better.
+(c) That the two are associated, that this need not be a cause, and that the weather is a likely explanation which was not measured.
+@
+Name the condition for inference about a line that is broken in each case.
+(a) The residuals make a U when they are plotted against $x$.
+(b) The data are the daily temperatures at one place, for 100 days in a row.
+(c) The residuals are small on the left and large on the right.
+(d) With 8 cases, one residual is ten times as large as all of the others.
+=
+(a) The relation is not straight.
+(b) The cases are not independent, because a warm day usually follows a warm day.
+(c) The noise does not have the same spread everywhere.
+(d) The noise is not normal, and with only 8 cases that matters.
+@
+A regression with 5 cases gives $r^2 = 0.70$ and a p-value of {{2*pt(-sqrt(.7*3/.3),3)|2}} for the slope. Another, with 500 cases, gives $r^2 = 0.03$ and a p-value below 0.001.
+(a) How can the weaker relation have the smaller p-value?
+(b) Which one is more useful for predicting a single case, if the relation is real?
+=
+(a) The p-value depends on the number of cases as well as on the strength of the relation. With 5 cases a strong pattern can easily be luck. With 500, even a weak one is hard to explain by luck.
+(b) The first, if it is real, but we do not know that. The second surely exists, but it explains only 3% of the variation, so its predictions for one case are poor.
+@
+A student has 20 cases and tries models with 1, 2, 5, and 15 variables. $r^2$ is 0.40, 0.45, 0.60, and 0.97.
+(a) Why does $r^2$ never fall when a variable is added?
+(b) Why is the last model probably the worst one for new cases?
+(c) How could the student choose among the models honestly?
+=
+(a) The larger model can always give the new variable a slope of 0 and be as good as before. Least squares does that or better.
+(b) With 16 numbers estimated from 20 cases, it follows the noise of these cases. New cases have different noise.
+(c) Set some of the cases aside, fit the models to the rest, and compare their mistakes on the cases that were set aside. With only 20 cases, do this in turn with a few cases at a time.
+@
+For 27 trees, a line predicts the height in metres from the diameter in centimetres: $\hat{y} = 4 + 0.5x$. The mean diameter is 30 cm, $\sum (x - \bar{x})^2 = 900$, and the noise has $s = 3$ m.
+(a) The standard error of the *mean* height at $x$ is $s\sqrt{\dfrac1n + \dfrac{(x - \bar{x})^2}{\sum (x - \bar{x})^2}}$. Find it for $x = 30$ and for $x = 50$.
+(b) For *one* tree there is another 1 under the square root. Find a rough 95% prediction interval for a tree of 30 cm, with 2 standard errors.
+(c) Where is the mean height known best?
+=
+% s0 <- 3*sqrt(1/27); s1 <- 3*sqrt(1/27+400/900); s2 <- 3*sqrt(1+1/27)
+(a) At 30 cm it is $3\sqrt{1/27}$, about {{s0|2}} m. At 50 cm it is $3\sqrt{1/27 + 400/900}$, about {{s1|2}} m.
+(b) The prediction is 19 m, and the standard error is $3\sqrt{1 + 1/27}$, about {{s2|2}} m. The interval is from about {{19-2*s2|0}} to {{19+2*s2|0}} m.
+(c) At the mean diameter. The farther from it, the more an error in the slope matters.
+@ computing
+The data frame `mtcars` has 32 cars, with the distance they go on a gallon (`mpg`), their weight in thousands of pounds (`wt`), and their horsepower (`hp`).
+(a) Predict `mpg` from `hp` alone, and find a 95% confidence interval for the slope.
+(b) Add `wt` to the model. What happens to the slope for `hp`, and why?
+(c) For the second model, find a prediction interval for a car of 3000 pounds with 120 horsepower.
+(d) Plot the residuals against the fitted values.
+=
+```{r}
+#| fig-alt: "Residuals against fitted values for the two-variable model: scattered around zero, with a slight curve."
+library(tidyverse)
+one <- lm(mpg ~ hp, data = mtcars)
+two <- lm(mpg ~ hp + wt, data = mtcars)
+confint(one)
+round(summary(two)$coefficients, 4)
+predict(two, tibble(hp = 120, wt = 3),
+        interval = "prediction")
+tibble(fitted = fitted(two),
+       residual = residuals(two)) |>
+  ggplot(aes(x = fitted, y = residual)) +
+  geom_hline(yintercept = 0) +
+  geom_point(colour = "#d81e5b")
+round(coef(one), 4)
+```
+(b) The slope shrinks from about −0.068 to about −0.032. Powerful cars are also heavy, and the first model gave horsepower the credit for the weight too. The second compares cars of the same weight.
+(c) From about {{predict(lm(mpg~hp+wt,mtcars),data.frame(hp=120,wt=3),interval="prediction")[2]|0}} to {{predict(lm(mpg~hp+wt,mtcars),data.frame(hp=120,wt=3),interval="prediction")[3]|0}} miles per gallon.
+(d) There is a slight curve, with positive residuals at both ends, so the straight model is not quite right.

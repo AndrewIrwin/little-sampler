@@ -1,0 +1,154 @@
+@
+Choose a method for each question, and say which picture you would draw first.
+(a) Do men and women differ in the proportion who are left-handed?
+(b) Does a diet lower blood pressure? 25 people are measured before and after.
+(c) How is the yield of wheat related to the amount of rain?
+(d) Do four brands of battery have the same mean life?
+(e) What is the mean income in a town, to within 500 dollars?
+(f) Is the kind of pet that people have related to where they live (city, suburb, farm)?
+=
+(a) A test or an interval for two proportions (or chi-squared for a 2 by 2 table). A bar chart of the two proportions.
+(b) A $t$ test for pairs, on the 25 differences. A dot plot or a histogram of the differences.
+(c) A regression line and its slope. A scatterplot.
+(d) An analysis of variance. Boxplots or dots side by side.
+(e) A confidence interval for a mean, with the size of the sample chosen in advance. A histogram.
+(f) Chi-squared for a table of counts. A bar chart of proportions for each place.
+@
+Read this invented summary.
+
+> We tested 14 students who volunteered for our course on memory. After the course their mean score rose from 61 to 70 (p = 0.04). We also measured mood, sleep, and stress, but these did not change significantly and are not discussed. We conclude that the course improves memory in adults.
+
+Name at least four problems.
+=
+There are several.
+
+1. There was no control group. The students may have improved by taking the test twice, or by luck.
+2. They were volunteers, who may be keener than others.
+3. They were students, so the conclusion about "adults" goes too far.
+4. Four things were measured, and only the significant one is discussed. With four tries, a p-value of 0.04 is weaker evidence than it seems.
+5. There is no interval for the gain, and no spread, so we cannot judge how large the effect is.
+6. The sample was small.
+@
+The data (2 4 9) are a random sample. Here is the bootstrap by hand.
+(a) How many samples of 3 can be drawn from these data with replacement, if the order counts?
+(b) In how many of them is the median 2? 4? 9?
+(c) What are the smallest and the largest bootstrap means, and how likely is each?
+(d) Find the bootstrap standard error of the mean, which is the standard deviation of the data (dividing by $n$) over $\sqrt n$.
+=
+% g <- as.matrix(expand.grid(c(2,4,9),c(2,4,9),c(2,4,9))); m <- apply(g,1,median)
+(a) $3^3 = 27$.
+(b) The median is 2 when at least two of the three are 2: $3 \times 2 + 1 = {{sum(m==2)|0}}$ samples. It is 9 in {{sum(m==9)|0}} samples for the same reason, and 4 in the other {{sum(m==4)|0}}.
+(c) 2 and 9, from (2 2 2) and (9 9 9). Each has probability $1/27$.
+(d) The mean is 5, and the squared distances are (9 1 16), so the variance is $26/3$ and the standard error is $\sqrt{26/9}$, about {{sqrt(26/9)|2}}.
+@
+Many methods in this book use the pattern "(estimate − supposed value) / standard error". Write down the estimate, the supposed value, and the standard error for a test of
+(a) one mean
+(b) one proportion
+(c) a difference of two independent means
+(d) a slope.
+=
+(a) $\bar{x}$, $\mu_0$, and $s/\sqrt n$.
+(b) $\hat{p}$, $p_0$, and $\sqrt{p_0(1 - p_0)/n}$.
+(c) $\bar{x}_1 - \bar{x}_2$, usually 0, and $\sqrt{s_1^2/n_1 + s_2^2/n_2}$.
+(d) $b$, usually 0, and $s/\sqrt{\sum (x - \bar{x})^2}$, where $s$ is the standard deviation of the noise, estimated from the residuals.
+@
+A library wants to know whether a text message reminds people to return their books on time. Plan a study. Say
+(a) what a case is
+(b) who is in the study, and how they are divided
+(c) what will be measured
+(d) which method you will use
+(e) what you must decide before you look at the data.
+=
+This is one of many good plans.
+(a) One borrower. (If each *book* were a case, the books of one borrower would not be independent.)
+(b) All of the borrowers who take out a book in March, for example. A computer assigns half of them at random to get a message two days before the date.
+(c) Whether all of the borrower's books came back on time, yes or no.
+(d) A comparison of two proportions, with a confidence interval for the difference.
+(e) The size of the sample, the main question, the method, and which borrowers will be left out, such as those without a telephone.
+@
+What is wrong with each sentence? Write a better one.
+(a) "The p-value was 0.20, which proves that the drug has no effect."
+(b) "The result was significant (p = 0.04), so there is a 96% chance that the theory is true."
+(c) "The difference was highly significant (p < 0.0001), and therefore very large."
+(d) "The p-value was 0.06, so there was a trend toward significance."
+=
+(a) A large p-value does not prove $H_0$. Better: "The data do not show an effect. The 95% interval for the difference is from … to …, so an effect of that size is not ruled out."
+(b) The p-value is not the probability of a theory. Better: "If there were no effect, a result this far from it would occur about 4% of the time."
+(c) The p-value does not measure size. Better: "The difference was 1.2 units, with a 95% interval from … to …."
+(d) The word "trend" pretends that more data would surely help. Better: give the estimate, the interval, and p = 0.06, and say that the evidence is weak.
+@
+A study compared 40 plants in the sun with 40 in the shade, assigned at random. The mean heights were 31.2 cm in the sun and 27.8 cm in the shade. The difference was 3.4 cm, with a standard error of 1.1 cm. Write two or three sentences that report the result to a reader who does not know statistics.
+=
+% z <- 3.4/1.1; ci <- 3.4+c(-2,2)*1.1
+For example: "Plants in the sun grew 3.4 cm taller on average than plants in the shade. Allowing for luck, the true difference is probably between about {{ci[1]|1}} and {{ci[2]|1}} cm. The places were assigned at random, so the difference was very likely caused by the light." (Here $t = 3.4/1.1$, about {{z|1}}, and the p-value is about {{2*pt(-z,78)|3}}. The reader does not need to see them.)
+@
+A famous study with 20 people found a large effect with p = 0.04. Another team repeats it with 200 people and finds a small effect with p = 0.35.
+(a) Which study should you trust more?
+(b) How can small studies that are published show effects that are too large, even if nobody cheats?
+(c) What would help to prevent this?
+=
+(a) The second. It is ten times as large, and it was planned to answer one question.
+(b) In a small study the estimates vary a great deal, and only the large ones are significant. If journals print only the significant results, the ones we read are the ones that luck made too large.
+(c) Larger studies, plans that are registered in advance, journals that print all well-made studies whatever they found, and repeated studies.
+@
+Return to the first chapters. For each number, say what kind of average or spread it is, and what it hides.
+(a) "The average person here has 1.7 cars."
+(b) "Half of the houses sold for more than 400,000 dollars."
+(c) "The treatment cuts the risk by 50%."
+=
+(a) A mean. Nobody has 1.7 cars, and a few people with many cars may have raised it. It hides the spread and the shape.
+(b) A median. It hides how expensive the most expensive houses are, and how cheap the cheapest are.
+(c) A relative risk. It hides the risk itself. Half of 40% is a great change, and half of 0.002% is almost none.
+@ computing
+The ozone levels in `airquality` are strongly skewed, so the median is a better summary than the mean.
+(a) Find the median, leaving out the missing values.
+(b) Use the bootstrap with 10,000 samples to find a 95% interval for the median.
+(c) What does the bootstrap suppose about the days? Is it true?
+=
+```{r}
+library(tidyverse)
+ozone <- airquality |>
+  drop_na(Ozone) |>
+  pull(Ozone)
+length(ozone)
+median(ozone)
+set.seed(21)
+boot <- replicate(10000,
+  median(sample(ozone, replace = TRUE)))
+quantile(boot, c(0.025, 0.975))
+```
+(a) The median is 31.5 parts per billion, from the 116 days that were measured.
+(b) From about 23 to 38 parts per billion.
+(c) It supposes that the days are independent cases from one population. They are days in a row in one summer, and a day with much ozone often follows another. So the true uncertainty is probably larger than this interval says.
+@ computing
+**A small project.** The data frame `penguins` comes with R from version 4.5 on. It has the species, the island, the sex, the body mass in grams (`body_mass`), and other measurements of 344 penguins.
+(a) Say what a case is. Which values are missing?
+(b) Draw the body mass by species and sex.
+(c) Do males and females of the species Adelie differ in mean body mass? Give an interval.
+(d) How is the body mass related to the length of the flippers (`flipper_len`)? Does the answer change if you allow for the species?
+(e) Write a short paragraph about what you found, and how sure you are.
+=
+```{r}
+#| fig-alt: "Dots of body mass for three penguin species, split by sex. Males are heavier in each species, and Gentoo penguins are the heaviest."
+library(tidyverse)
+colSums(is.na(penguins))
+birds <- drop_na(penguins, sex, body_mass,
+                 flipper_len)
+birds |>
+  ggplot(aes(x = species, y = body_mass,
+             colour = sex)) +
+  geom_point(alpha = 0.5,
+    position = position_jitterdodge(
+      jitter.width = 0.2))
+adelie <- filter(birds, species == "Adelie")
+t.test(body_mass ~ sex, data = adelie)
+alone <- lm(body_mass ~ flipper_len,
+            data = birds)
+with_species <- lm(
+  body_mass ~ flipper_len + species,
+  data = birds)
+coef(alone)["flipper_len"]
+confint(with_species)["flipper_len", ]
+```
+(a) A case is one penguin. Two penguins have no measurements, and for a few more the sex is unknown.
+(e) For example: "Male Adelie penguins were about {{with(subset(penguins,species=="Adelie"&!is.na(sex)),mean(body_mass[sex=="male"])-mean(body_mass[sex=="female"]))|0}} g heavier than females on average (95% interval about 570 to 780 g). Over all of the penguins, each extra millimetre of flipper went with about 50 g more mass, but among penguins of the same species it was only about 41 g, because one species, the Gentoo, has both long flippers and a large body. The penguins were observed, not assigned, and they come from three islands, so these results describe such penguins and do not show causes."

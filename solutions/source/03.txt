@@ -1,0 +1,75 @@
+@
+Find the range, the variance, and the standard deviation of (2 4 4 6 9).
+=
+% x <- c(2,4,4,6,9)
+The range is $9 - 2 = 7$. The mean is 5, and the deviations are (−3 −1 −1 1 4). Their squares add up to $9 + 1 + 1 + 1 + 16 = 28$. The variance is $28/4 = {{var(x)|0}}$, and $s = \sqrt{7}$, about {{sd(x)|2}}.
+@
+Eleven students waited (12 14 15 18 19 21 22 25 28 30 47) minutes for a bus.
+(a) Find the five-number summary, leaving the median out of both halves.
+(b) Find the interquartile range.
+(c) Is 47 an outlier by the usual rule of 1.5 interquartile ranges?
+(d) Describe the box plot.
+=
+(a) The median is the sixth, 21. The lower half is (12 14 15 18 19), with median 15, and the upper half is (22 25 28 30 47), with median 28. The summary is (12 15 21 28 47).
+(b) $28 - 15 = 13$ minutes.
+(c) The upper fence is at $28 + 1.5 \times 13 = {{28+1.5*13|1}}$. Since 47 is just inside it, it is not marked as an outlier, although it is far from the rest. The lower fence is at $15 - 19.5 = -4.5$, and nothing is below that.
+(d) The box goes from 15 to 28 with a line at 21. One whisker reaches down to 12 and the other, much longer, reaches up to 47, so the data are skewed to the right.
+@
+Put these three lists in order, from the smallest standard deviation to the largest, without calculating. Then calculate to check.
+
+A: (5 5 5 5)  B: (1 1 9 9)  C: (1 5 5 9)
+=
+All three have mean 5. In A nothing differs from the mean, so $s = 0$. In C two of the four values are at the mean, and in B all four are far away. The order is A, C, B. For C, $s = \sqrt{32/3}$, about {{sd(c(1,5,5,9))|2}}, and for B, $s = \sqrt{64/3}$, about {{sd(c(1,1,9,9))|2}}.
+@
+The daily high temperatures in a town in June had mean 20 °C and standard deviation 4 °C. A Fahrenheit temperature is $1.8$ times the Celsius temperature, plus 32. Find the mean, the standard deviation, and the variance in Fahrenheit.
+=
+The mean is $1.8 \times 20 + 32 = 68$ °F. Adding 32 does not change the spread, so the standard deviation is $1.8 \times 4 = 7.2$ °F. The variance is $7.2^2 = {{7.2^2|2}}$, which is $1.8^2$ times the old variance of 16.
+@
+Maya got 82 on a test with mean 70 and standard deviation 8. Leo got 88 on a test with mean 80 and standard deviation 10. Who did better, compared with their own class?
+=
+Maya's z-score is $(82 - 70)/8 = {{12/8|1}}$, and Leo's is $(88 - 80)/10 = {{.8|1}}$. Maya did better compared with her class, although her mark was lower.
+@
+The birth weights of babies at a hospital have mean 3400 g and standard deviation 500 g.
+(a) A baby has a z-score of −1.2. What does the baby weigh?
+(b) What is the z-score of a baby of 4500 g?
+=
+(a) $3400 - 1.2 \times 500 = {{3400-600|0}}$ g.
+(b) $(4500 - 3400)/500 = {{1100/500|1}}$.
+@
+In the data (2 4 4 6 9), somebody types 90 instead of 9. Which of these change, and which do not: the mean, the median, the range, the standard deviation, the interquartile range?
+=
+% x <- c(2,4,4,6,9); y <- c(2,4,4,6,90)
+The mean rises from 5 to {{mean(y)|1}}, the range from 7 to 88, and the standard deviation from {{sd(x)|2}} to {{sd(y)|1}}. The median stays at 4. If the quartiles are found by leaving out the median, the upper half was (6 9), with median 7.5, and is now (6 90), with median 48, so the interquartile range changes too. Here the upper half has only two values, so each of them matters a great deal. In a larger set of data, changing only the largest value would not move the quartiles.
+@
+Waiting times at a clinic have mean 50 minutes and standard deviation 5 minutes. Nothing else is known about their shape. At least what proportion of the waits are between 35 and 65 minutes?
+=
+35 and 65 are 3 standard deviations from the mean. By Chebyshev's inequality at most $1/3^2 = 1/9$ of the data are that far away or farther. So at least $8/9$, about {{8/9|2}}, are between them.
+@
+Five data have deviations from their mean. Four of the deviations are 3, −1, 2, and −6.
+(a) Find the fifth.
+(b) Find the variance.
+(c) Explain why we say that there are 4 degrees of freedom.
+=
+(a) The deviations must add up to 0. The four add up to −2, so the fifth is 2.
+(b) $(9 + 1 + 4 + 36 + 4)/4 = {{54/4|1}}$.
+(c) Once four of the deviations are known, the fifth is decided. Only four are free to vary.
+@
+Can the standard deviation be larger than the range? Can it be zero? Can it be negative? Explain.
+=
+It cannot be larger than the range, because the standard deviation is a sort of typical distance from the mean, and no distance from the mean is larger than the range. (Dividing by $n - 1$ makes $s$ a little larger, but even for two values it is only $\text{range}/\sqrt2$.) It is zero when all of the data are equal. It is never negative, because it is the square root of a mean of squares.
+@ computing
+The data frame `faithful` is built into R. It holds the lengths of eruptions of the Old Faithful geyser (`eruptions`) and the waits until the next one (`waiting`), in minutes.
+(a) Find the mean, the standard deviation, and the five-number summary of `waiting`.
+(b) What proportion of the waits are within 2 standard deviations of the mean?
+(c) Compare your answer to (b) with what Chebyshev's inequality promises.
+=
+```{r}
+w <- faithful$waiting
+c(mean = mean(w), sd = sd(w))
+fivenum(w)
+z <- (w - mean(w)) / sd(w)
+mean(abs(z) < 2)
+```
+(a) The mean is about 70.9 minutes and $s$ is about 13.6 minutes. `fivenum` gives (43 58 76 82 96).
+(b) About 0.996, which is all but one of the 272 waits.
+(c) Chebyshev promises only that at least $1 - 1/4 = 0.75$ are within 2 standard deviations. The promise holds for all data, so for most data it is very cautious.

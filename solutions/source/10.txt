@@ -1,0 +1,107 @@
+@
+The number $X$ of telephone calls that a small office receives in ten minutes has this distribution.
+
+| $x$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $P(X = x)$ | 0.1 | 0.3 | 0.4 | 0.2 |
+
+(a) Check that this is a probability distribution.
+(b) Find $P(X \ge 2)$.
+(c) Find $E(X)$, the variance, and the standard deviation.
+=
+% x <- 0:3; p <- c(.1,.3,.4,.2); m <- sum(x*p)
+(a) The probabilities are all between 0 and 1, and $0.1 + 0.3 + 0.4 + 0.2 = 1$.
+(b) $0.4 + 0.2 = 0.6$.
+(c) $E(X) = 0 \times 0.1 + 1 \times 0.3 + 2 \times 0.4 + 3 \times 0.2 = {{m|1}}$. $E(X^2) = 0.3 + 1.6 + 1.8 = {{sum(x^2*p)|1}}$, so the variance is ${{sum(x^2*p)|1}} - 1.7^2 = {{sum(x^2*p)-m^2|2}}$, and the standard deviation is {{sqrt(sum(x^2*p)-m^2)|1}}.
+@
+A random variable takes the values 1, 2, 3, and 4 with probabilities 0.20, 0.35, $c$, and 0.15. Find $c$ and the expected value.
+=
+$c = 1 - 0.20 - 0.35 - 0.15 = 0.30$. The expected value is $0.20 + 0.70 + 0.90 + 0.60 = {{.2+.7+.9+.6|1}}$.
+@
+A club sells 1000 raffle tickets at 2 dollars each. There is one prize of 500 dollars, and there are five prizes of 50 dollars.
+(a) Find the expected amount that one ticket wins.
+(b) Find the expected gain of a person who buys one ticket.
+(c) How much money does the club make?
+=
+(a) $500 \times 0.001 + 50 \times 0.005 = 0.50 + 0.25 = 0.75$ dollars.
+(b) $0.75 - 2 = -1.25$ dollars. On average a buyer loses 1.25 dollars.
+(c) 1250 dollars, if every ticket is sold. That is 1000 times what one buyer expects to lose.
+@
+An insurance company charges 120 dollars a year. In a year a customer makes a claim of 8000 dollars with probability 0.01, and otherwise makes no claim.
+(a) Find the expected profit from one customer.
+(b) Find the standard deviation of the profit from one customer.
+(c) The company has 10,000 independent customers. Find the mean and the standard deviation of its total profit.
+(d) Why is this a safe business for the company, and a dangerous one for a person with a single customer?
+=
+% s <- 8000*sqrt(.01*.99)
+(a) $120 - 0.01 \times 8000 = 40$ dollars.
+(b) The profit is 120 minus the claim, so its spread is the spread of the claim. The variance is $8000^2 \times 0.01 - 80^2 = {{s^2|0c}}$, and the standard deviation is about {{s|0}} dollars.
+(c) The mean is $10{,}000 \times 40 = 400{,}000$ dollars. The standard deviation is $\sqrt{10{,}000} \times {{s|0}}$, about {{round(100*s,-2)|0c}} dollars.
+(d) For one customer the spread is about 20 times the expected profit. For 10,000 customers the spread is only a fifth of the expected profit, so a loss is very unlikely. The mean grows like $n$, and the spread grows only like $\sqrt n$.
+@
+$X$ has mean 20 and standard deviation 3. Find the mean and the standard deviation of
+(a) $X + 7$
+(b) $4X$
+(c) $5 - 2X$.
+=
+(a) Mean 27, standard deviation 3.
+(b) Mean 80, standard deviation 12.
+(c) Mean $5 - 40 = -35$, standard deviation 6. The minus sign turns the distribution over, but does not change its spread.
+@
+A task has two stages. The first takes 30 minutes on average, with standard deviation 4. The second takes 45 minutes on average, with standard deviation 3. The two times are independent.
+(a) Find the mean and the standard deviation of the total time.
+(b) Find the mean and the standard deviation of the difference, second minus first.
+(c) Which of your answers would change if the two times were not independent?
+=
+(a) The mean is 75 minutes. The variance is $16 + 9 = 25$, so the standard deviation is 5 minutes.
+(b) The mean is 15 minutes. The variance is again $16 + 9 = 25$, and the standard deviation is 5 minutes.
+(c) Only the standard deviations. Expected values add whether or not the variables are independent.
+@
+The weights of apples have mean 150 g and standard deviation 20 g.
+(a) Find the mean and the standard deviation of the total weight of 25 apples, picked independently.
+(b) One apple is weighed, and the result is multiplied by 25. Find the mean and the standard deviation of that number.
+(c) Why are the two standard deviations different?
+=
+(a) Mean $25 \times 150 = 3750$ g, and standard deviation $\sqrt{25} \times 20 = 100$ g.
+(b) Mean 3750 g, and standard deviation $25 \times 20 = 500$ g.
+(c) With 25 separate apples, some are heavy and some are light, and the errors partly cancel. When one apple is multiplied by 25 its error is multiplied too, and nothing cancels it.
+@
+You must choose between a gift of 50 dollars and a ticket that pays 220 dollars with probability 0.25 and nothing otherwise.
+(a) Which has the greater expected value?
+(b) Find the standard deviation of the ticket's value.
+(c) Is it foolish to take the 50 dollars?
+=
+(a) The ticket: $0.25 \times 220 = 55$ dollars.
+(b) $220 \times \sqrt{0.25 \times 0.75}$, about {{220*sqrt(.1875)|1}} dollars.
+(c) No. The expected value is what you would get on average over many tickets, and you have only one. Three times out of four it pays nothing. Someone who needs the 50 dollars is right to take it.
+@
+There are 20 students in a class. Suppose that each pair of students shares a birthday with probability $1/365$. Find the expected number of pairs that share a birthday. Do you need the pairs to be independent?
+=
+There are $\binom{20}{2} = 190$ pairs. Let each pair count 1 if they share a birthday and 0 if not. Each has expected value $1/365$, and expected values always add, so the answer is $190/365$, about {{190/365|2}}. Independence is not needed.
+@
+$X$ and $Y$ are the results of two rolls of a fair die. Compare $X + Y$ with $2X$.
+(a) Do they have the same expected value?
+(b) Do they have the same variance? The variance of one roll is $35/12$.
+(c) List the values that each can take.
+=
+(a) Yes. Both have expected value 7.
+(b) No. The variance of $X + Y$ is $35/12 + 35/12 = 35/6$, about {{35/6|2}}. The variance of $2X$ is $4 \times 35/12 = 35/3$, about {{35/3|2}}.
+(c) $X + Y$ can be any whole number from 2 to 12, and it favours the middle. $2X$ can be only 2, 4, 6, 8, 10, or 12, all equally likely.
+@ computing
+Use R to simulate the distribution in Exercise 10.1.
+(a) Draw 100,000 values, and compare their mean and standard deviation with your answers.
+(b) An hour has six periods of ten minutes. Suppose that they are independent. Find the mean and the standard deviation of the number of calls in an hour, by rules and by simulation.
+=
+```{r}
+x <- 0:3
+p <- c(0.1, 0.3, 0.4, 0.2)
+set.seed(10)
+calls <- sample(x, 100000, replace = TRUE,
+                prob = p)
+c(mean = mean(calls), sd = sd(calls))
+hour <- replicate(20000,
+  sum(sample(x, 6, replace = TRUE, prob = p)))
+c(mean = mean(hour), sd = sd(hour))
+```
+(a) They are close to 1.7 and 0.9.
+(b) By the rules, the mean is $6 \times 1.7 = 10.2$ and the standard deviation is $\sqrt6 \times 0.9$, about {{sqrt(6)*.9|2}}. The simulation agrees.

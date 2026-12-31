@@ -1,0 +1,122 @@
+@
+The weights of the bags filled by a machine have a known standard deviation of 12 g. A random sample of 64 bags has mean weight 503 g.
+(a) Find a 95% confidence interval for the mean weight of all the bags.
+(b) Find a 99% confidence interval.
+(c) Which one is wider? Why must it be?
+=
+The standard error is $12/\sqrt{64} = 1.5$ g.
+(a) $503 \pm 1.96 \times 1.5$, from about {{503-1.96*1.5|1}} to {{503+1.96*1.5|1}} g.
+(b) $503 \pm 2.576 \times 1.5$, from about {{503-2.576*1.5|1}} to {{503+2.576*1.5|1}} g.
+(c) The 99% interval. To catch the truth more often with the same data, we need a wider net.
+@
+Ten seedlings have mean height 14.2 cm and standard deviation 2.5 cm. The heights are nearly normal.
+(a) Find a 95% confidence interval for the mean height of all such seedlings.
+(b) What would the interval be if you used 1.96 instead of the value of $t$? What is wrong with it?
+=
+% se <- 2.5/sqrt(10)
+There are 9 degrees of freedom, so $t = {{qt(.975,9)|3}}$. The standard error is $2.5/\sqrt{10}$, about {{se|3}} cm.
+(a) $14.2 \pm {{qt(.975,9)|3}} \times {{se|3}}$, from about {{14.2-qt(.975,9)*se|1}} to {{14.2+qt(.975,9)*se|1}} cm.
+(b) From about {{14.2-1.96*se|2}} to {{14.2+1.96*se|2}} cm. It is too narrow, because it ignores the fact that $s$ is only an estimate of $\sigma$. It would catch the truth less than 95% of the time.
+@
+A 95% confidence interval for the mean time that students at a college sleep is 6.8 to 7.4 hours. Which of these statements are correct?
+(a) 95% of the students sleep between 6.8 and 7.4 hours.
+(b) If the college took many samples and made an interval from each, about 95% of the intervals would contain the true mean.
+(c) The sample mean is between 6.8 and 7.4 hours with probability 95%.
+(d) The sample mean was 7.1 hours.
+=
+(a) Wrong. The interval is about the mean and not about single students, who vary much more.
+(b) Correct. That is what 95% means.
+(c) Wrong. The sample mean is certainly in the interval, because it is in the middle.
+(d) Correct. It is halfway between the two ends.
+@
+In a random sample of 400 adults, 156 have a dog.
+(a) Find a 95% confidence interval for the proportion of all adults who have a dog.
+(b) A newspaper writes, "Half of all adults have a dog." Is that plausible?
+=
+% p <- 156/400; se <- sqrt(p*(1-p)/400)
+(a) $\hat{p} = 0.39$, and the standard error is $\sqrt{0.39 \times 0.61/400}$, about {{se|4}}. The interval is $0.39 \pm {{1.96*se|3}}$, from about {{p-1.96*se|2}} to {{p+1.96*se|2}}.
+(b) No. 0.50 is far outside of the interval.
+@
+How large a sample is needed for a 95% confidence interval with a margin of error of
+(a) 2 units for a mean, when $\sigma = 15$
+(b) 0.03 for a proportion, when nothing is known about $p$
+(c) 0.03 for a proportion, when $p$ is known to be near 0.1?
+=
+(a) $n = (1.96 \times 15/2)^2$, about {{(1.96*7.5)^2|1}}, so {{ceiling((1.96*7.5)^2)|0}}.
+(b) Use $p = 0.5$, the worst case: $n = (1.96/0.03)^2 \times 0.25$, about {{(1.96/.03)^2*.25|1}}, so {{ceiling((1.96/.03)^2*.25)|0}}.
+(c) $n = (1.96/0.03)^2 \times 0.09$, about {{(1.96/.03)^2*.09|1}}, so {{ceiling((1.96/.03)^2*.09)|0}}.
+@
+A paper reports a mean of 48.0 with a 95% confidence interval from 46.0 to 50.0, from a sample of 100. It does not report the standard deviation.
+(a) Find the standard error and the standard deviation, roughly.
+(b) Would it be right to say that most of the data are between 46 and 50?
+=
+(a) The margin is 2.0, and it is about 2 standard errors, so the standard error is about 1.0. Then $s$ is about $1.0 \times \sqrt{100} = 10$.
+(b) No. The data spread by about 10 on each side of the mean. The interval is about the mean only.
+@
+What happens to the width of a 95% confidence interval for a mean when
+(a) the sample is four times as large
+(b) the standard deviation is twice as large
+(c) the confidence is raised to 99%
+(d) the population is ten times as large, but the sample is not?
+=
+(a) It is about half as wide.
+(b) It is twice as wide.
+(c) It is wider, by a factor of about $2.576/1.96$, or {{2.576/1.96|2}}.
+(d) Almost nothing. The width depends on the size of the sample and not on that of the population, as long as the sample is a small part of it.
+@
+A new treatment was given to 150 patients, and none of them had a serious reaction.
+(a) What does the usual interval for a proportion give? Why is it useless here?
+(b) Suppose that the true probability of a reaction is $p$. For which $p$ would "none in 150" have a probability of 5%?
+(c) A common rule says that the upper limit is about $3/n$. Does it agree?
+=
+(a) $\hat{p} = 0$, so the standard error is 0, and the interval is from 0 to 0. It claims certainty after only 150 patients. We have no reactions, and the custom asks for at least 10 of each kind.
+(b) $(1 - p)^{150} = 0.05$ gives $p = 1 - 0.05^{1/150}$, about {{1-.05^(1/150)|4}}. A true rate of up to about 2% would still be compatible with the data.
+(c) Yes: $3/150 = 0.02$.
+@
+A poll of 1000 adults reports that 52% support a new law, "with a margin of error of 3 percentage points".
+(a) Give the 95% confidence interval. Can we be sure that a majority supports the law?
+(b) The poll was made on a news website, where any reader could answer. What does the margin of error say about that problem?
+=
+(a) From 49% to 55%. It includes values below 50%, so we cannot be sure.
+(b) Nothing. The margin measures only the luck of random sampling. Readers who choose to answer may differ from other adults, and a larger sample of them would not help.
+@
+For each case say whether the $t$ interval for a mean is reasonable.
+(a) 12 data, nearly symmetric, with no outliers
+(b) 12 data with one enormous value
+(c) 200 data that are skewed to the right
+(d) 200 data from volunteers
+=
+(a) Yes.
+(b) No. The outlier has a strong effect on both $\bar{x}$ and $s$, and the data do not look normal. Find out whether the value is a mistake.
+(c) Yes. With 200 data the mean is nearly normal, unless the skew is extreme. (First ask whether the mean is what you want to know.)
+(d) The arithmetic is fine, but the interval describes people who volunteer, and nobody knows how they differ from the others.
+@ calculus
+Waiting times $x_1, \dots, x_n$ come from an exponential distribution with density $f(x) = \lambda e^{-\lambda x}$.
+(a) Write the likelihood $L(\lambda)$ and its logarithm.
+(b) Find the value of $\lambda$ that makes the likelihood greatest.
+(c) Check that it is a maximum.
+(d) Find the estimate for the data (2 7 3 8).
+=
+(a) $L(\lambda) = \lambda^n e^{-\lambda \sum x}$, and $\ln L = n \ln\lambda - \lambda \sum x$.
+(b) The derivative is $\dfrac{n}{\lambda} - \sum x$. It is zero at $\hat\lambda = n/\sum x = 1/\bar{x}$.
+(c) The second derivative is $-n/\lambda^2$, which is negative everywhere.
+(d) $\bar{x} = 5$, so $\hat\lambda = 0.2$.
+@ computing
+The data frame `chickwts` has the weights in grams of chicks that were given different feeds.
+(a) Find a 95% confidence interval for the mean weight of chicks that were fed casein, step by step.
+(b) Check your interval with `t.test`.
+=
+```{r}
+library(tidyverse)
+chickwts |>
+  filter(feed == "casein") |>
+  summarise(n = n(), mean = mean(weight),
+            se = sd(weight) / sqrt(n),
+            t = qt(0.975, n - 1),
+            lower = mean - t * se,
+            upper = mean + t * se)
+casein <- filter(chickwts, feed == "casein")
+t.test(casein$weight)$conf.int
+```
+% w <- chickwts$weight[chickwts$feed=="casein"]; ci <- t.test(w)$conf.int
+We are 95% confident that the mean for all such chicks is between {{ci[1]|0}} and {{ci[2]|0}} g.

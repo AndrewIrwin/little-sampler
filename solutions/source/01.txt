@@ -1,0 +1,102 @@
+@
+For each study, say what one case is, give $n$, and list the variables.
+(a) A biologist measures the length and records the sex of each of 48 lobsters.
+(b) A weather station records the high temperature, and whether it rained, on each day of April.
+(c) A school board reports the number of pupils, and the percentage who walk to school, for each of its 35 schools.
+=
+(a) One case is a lobster, so $n = 48$. The variables are length and sex.
+(b) One case is a day, so $n = 30$. The variables are high temperature and whether it rained.
+(c) One case is a school, and not a pupil, so $n = 35$. The variables are the number of pupils and the percentage who walk. A percentage can be a variable when each case has its own.
+@
+Classify each variable as quantitative or categorical. If it is quantitative, say whether it is discrete or continuous. If it is categorical, say whether it is ordinal.
+(a) number of siblings
+(b) postal code
+(c) time to run 5 km
+(d) T-shirt size (S, M, L, XL)
+(e) blood type
+(f) temperature of a cup of tea
+=
+(a) Quantitative and discrete.
+(b) Categorical and not ordinal. Even a postal code made of digits is only a label, because adding two of them means nothing.
+(c) Quantitative and continuous.
+(d) Categorical and ordinal.
+(e) Categorical and not ordinal.
+(f) Quantitative and continuous.
+@
+The table describes some library books.
+
+| book | pages | subject | times borrowed | condition |
+|---|---|---|---|---|
+| 1 | 312 | history | 4 | good |
+| 2 | 188 | poetry | 0 | new |
+| 3 | 540 | history | 11 | worn |
+| 4 | 275 | science | 7 | good |
+| 5 | 96 | poetry | 2 | good |
+| 6 | 410 | science | 15 | worn |
+
+(a) What is $n$?
+(b) How many variables are there, not counting the book number? Classify each one.
+(c) What proportion of the books are in good condition?
+(d) What proportion of the history books are worn?
+=
+(a) $n = 6$.
+(b) Four. Pages and times borrowed are quantitative and discrete. Subject is categorical, and condition is categorical and ordinal (new, good, worn).
+(c) $3/6 = 0.5$.
+(d) $1/2 = 0.5$. The bottom number is now the 2 history books, and not all 6.
+@
+Forty commuters were asked how they travel to work: 14 take the bus, 10 drive, 9 cycle, and 7 walk.
+(a) Find the proportion for each answer.
+(b) What should the four proportions add up to? Check it.
+(c) What percentage do not drive?
+=
+(a) Bus $14/40 = {{14/40|3}}$, drive $10/40 = {{10/40|3}}$, cycle $9/40 = {{9/40|3}}$, walk $7/40 = {{7/40|3}}$.
+(b) They add up to 1, because everybody is in exactly one group: $0.350 + 0.250 + 0.225 + 0.175 = 1$.
+(c) $30/40$, which is 75%.
+@
+Last year 30 of the 2000 patients at Hospital A died, and 12 of the 400 patients at Hospital B died.
+(a) Which hospital had more deaths?
+(b) Which had the higher proportion of deaths?
+(c) What else would you want to know before choosing a hospital?
+=
+(a) Hospital A, with 30 against 12.
+(b) Hospital B. The proportions are $30/2000 = {{30/2000|3}}$ and $12/400 = {{12/400|3}}$, so B's is twice as large.
+(c) How ill the patients were when they arrived. A hospital that takes the most serious cases will have more deaths even if its care is excellent. (Chapter 7 returns to this.)
+@
+(a) In a sample of 240 voters, 35% support a new bridge. How many voters is that?
+(b) In another sample, 45 people are left-handed, and they make up 12.5% of the sample. How large is the sample?
+=
+(a) $0.35 \times 240 = {{.35*240|0}}$.
+(b) $45/0.125 = {{45/.125|0}}$.
+@
+Support for a party rose from 40% to 46%. One newspaper says that support rose by 6%, and another says 15%. Explain how each number was found, and suggest a clearer way to say it.
+=
+The first subtracted: $46 - 40 = 6$. The second divided the change by the starting value: $6/40 = {{6/40|2}}$, or 15%. A difference between two percentages is best given in *percentage points*, so "support rose by 6 percentage points, from 40% to 46%" is clear.
+@
+A school reports that 45% of its students play a sport, 30% play music, 15% act in plays, and 35% do none of these. A reader complains that this adds up to 125%, so there must be a mistake. Is the reader right?
+=
+Not necessarily. A student can play a sport *and* play music, so the first three groups may overlap. Proportions must add up to 1 only when every case falls into exactly one category. Here 65% of students do at least one activity, and $45 + 30 + 15 = 90$, so there must be some overlap.
+@
+In one class 18 of 24 students passed a test, and in another class 21 of 30 passed.
+(a) Find the proportion who passed in each class.
+(b) Find the proportion who passed in the two classes together.
+(c) Why is the answer to (b) not exactly halfway between the answers to (a)?
+=
+(a) $18/24 = {{18/24|2}}$ and $21/30 = {{21/30|2}}$.
+(b) $39/54$, about {{39/54|3}}.
+(c) Halfway would be 0.725. The second class is larger, so it counts for more, and it pulls the combined proportion toward its own 0.70.
+@ computing
+The data frame `mtcars` is built into R. It describes some car models from the 1970s. Type `mtcars` to see it, and `?mtcars` to read about it.
+(a) How many cases and how many variables are there?
+(b) Count the cars with 4, 6, and 8 cylinders (`cyl`), and find the proportion of each.
+(c) The variable `am` is 0 or 1. Is it quantitative?
+=
+```{r}
+library(tidyverse)
+dim(mtcars)
+mtcars |>
+  count(cyl) |>
+  mutate(proportion = n / sum(n))
+```
+(a) There are 32 cases (car models) and 11 variables.
+(b) The proportions are about 0.34, 0.22, and 0.44.
+(c) No. It is categorical. The help page says that 0 means an automatic transmission and 1 means a manual one, so the numbers are only labels.

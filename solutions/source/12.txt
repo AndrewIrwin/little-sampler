@@ -1,0 +1,119 @@
+@
+A bus comes every 20 minutes, and you arrive at a random time. Your wait $X$ is uniform between 0 and 20 minutes.
+(a) What is the height of the density?
+(b) Find $P(X < 5)$ and $P(8 < X < 14)$.
+(c) Find the mean and the median wait.
+=
+(a) $1/20 = 0.05$ per minute.
+(b) $5 \times 0.05 = 0.25$, and $6 \times 0.05 = 0.30$.
+(c) Both are 10 minutes, by symmetry.
+@
+$X$ is uniform between 0 and 0.5.
+(a) What is the height of its density?
+(b) How can a density be greater than 1, when a probability cannot?
+(c) What is $P(X = 0.2)$?
+=
+(a) 2, because the area must be $0.5 \times 2 = 1$.
+(b) The height is not a probability. Only areas are probabilities, and no area here is greater than 1.
+(c) 0. The area above a single point has no width.
+@
+A random variable has density $f(x) = x/8$ for $x$ between 0 and 4, and 0 elsewhere. Use the areas of triangles.
+(a) Check that the total area is 1.
+(b) Find $P(X < 2)$.
+(c) Find $P(X > 3)$.
+(d) Find the median.
+=
+(a) The triangle has base 4 and height $4/8 = 0.5$, so its area is $\frac12 \times 4 \times 0.5 = 1$.
+(b) The triangle up to 2 has height $2/8$, so its area is $\frac12 \times 2 \times \frac28 = \frac14$.
+(c) The triangle up to 3 has area $\frac12 \times 3 \times \frac38 = \frac{9}{16}$, so $P(X > 3) = \frac{7}{16}$, about {{7/16|3}}.
+(d) Up to $m$ the area is $m^2/16$. That is a half when $m = \sqrt8$, about {{sqrt(8)|2}}.
+@
+A density has height 0.3 from 0 to 2 and height 0.1 from 2 to 6.
+(a) Check that the total area is 1.
+(b) Find $P(1 < X < 4)$.
+(c) Find the median.
+=
+(a) $2 \times 0.3 + 4 \times 0.1 = 0.6 + 0.4 = 1$.
+(b) $1 \times 0.3 + 2 \times 0.1 = 0.5$.
+(c) The median is before 2, because the area up to 2 is already 0.6. We need $0.3m = 0.5$, so $m$ is about {{5/3|2}}.
+@
+The time between customers at a shop is exponential with mean 8 minutes, so $P(X > t) = e^{-t/8}$. Find
+(a) the probability of waiting more than 10 minutes
+(b) the probability that the next customer comes within 4 minutes
+(c) the median time.
+=
+(a) $e^{-10/8}$, about {{exp(-1.25)|3}}.
+(b) $1 - e^{-4/8}$, about {{1-exp(-.5)|3}}.
+(c) $e^{-m/8} = 0.5$ when $m = 8 \ln 2$, about {{8*log(2)|2}} minutes. It is less than the mean, because the distribution is skewed to the right.
+@
+At the shop of Exercise 12.5, nobody has come for 10 minutes. Find the probability that nobody comes for another 10 minutes. What property of the exponential distribution did you use?
+=
+$P(X > 20 \mid X > 10) = e^{-20/8}/e^{-10/8} = e^{-10/8}$, about {{exp(-1.25)|3}}, the same as before. The exponential distribution has no memory.
+@
+Would an exponential distribution be a reasonable model for each of these? Think about memory.
+(a) the length of a human life
+(b) the time until the next small earthquake somewhere in the world
+(c) the time until the next train, when trains run every 15 minutes
+=
+(a) No. An old person is more likely to die in the next year than a young adult, so the future depends on how long one has already lived.
+(b) Yes, roughly. Many places could have one, and none of them is waiting its turn. (After a large earthquake there are many aftershocks, and then the model is poor.)
+(c) No. If you have waited 14 minutes, you know that the train will come within a minute.
+@
+Two buses both have a mean wait of 10 minutes. For the first, the wait is uniform from 0 to 20 minutes. For the second, it is exponential.
+(a) For each bus find the probability of a wait of more than 15 minutes.
+(b) For each bus find the probability of a wait of more than 25 minutes.
+(c) For each bus find the probability of a wait of less than 2 minutes.
+=
+(a) Uniform: $5/20 = 0.25$. Exponential: $e^{-1.5}$, about {{exp(-1.5)|3}}.
+(b) Uniform: 0. Exponential: $e^{-2.5}$, about {{exp(-2.5)|3}}.
+(c) Uniform: $2/20 = 0.1$. Exponential: $1 - e^{-0.2}$, about {{1-exp(-.2)|3}}. The exponential has more very short waits and more very long ones.
+@
+A town's buses come after gaps of 5 minutes and 25 minutes, taking turns.
+(a) What is the mean gap between buses?
+(b) You arrive at a random time. What is the probability that you land in a long gap?
+(c) What is your mean wait?
+(d) The bus company says that the mean wait is half of the mean gap, 7.5 minutes. What did it forget?
+=
+(a) $(5 + 25)/2 = 15$ minutes.
+(b) Of every 30 minutes, 25 belong to a long gap, so $25/30 = 5/6$.
+(c) In a long gap the mean wait is 12.5 minutes, and in a short one 2.5 minutes. The mean is $\frac56 \times 12.5 + \frac16 \times 2.5$, about {{5/6*12.5+2.5/6|1}} minutes.
+(d) People are more likely to arrive in the long gaps, because they take up more of the time.
+@ calculus
+A random variable has density $f(x) = c\,x(1 - x)$ for $0 < x < 1$. Find
+(a) $c$
+(b) the mean
+(c) the variance
+(d) $P(X < 1/4)$.
+=
+(a) $\int_0^1 (x - x^2)\,dx = \frac12 - \frac13 = \frac16$, so $c = 6$.
+(b) $\int_0^1 6(x^2 - x^3)\,dx = 6\left(\frac13 - \frac14\right) = \frac12$, as the symmetry suggests.
+(c) $E(X^2) = \int_0^1 6(x^3 - x^4)\,dx = 6\left(\frac14 - \frac15\right) = \frac{3}{10}$. The variance is $\frac{3}{10} - \frac14 = \frac{1}{20}$.
+(d) $\left[3x^2 - 2x^3\right]_0^{1/4} = \frac{3}{16} - \frac{2}{64} = \frac{5}{32}$, about {{5/32|3}}.
+@ calculus
+For $x \ge 1$, let $F(x) = P(X \le x) = 1 - 1/x^2$.
+(a) Find the density.
+(b) Find the median.
+(c) Find the mean.
+(d) Try to find the variance. What happens?
+=
+(a) $f(x) = F'(x) = 2/x^3$ for $x \ge 1$.
+(b) $1 - 1/m^2 = 1/2$ gives $m = \sqrt2$, about {{sqrt(2)|2}}.
+(c) $\int_1^\infty x \cdot \dfrac{2}{x^3}\,dx = \left[-\dfrac2x\right]_1^\infty = 2$.
+(d) $E(X^2) = \int_1^\infty \dfrac{2}{x}\,dx$, which grows without limit. The variance is infinite. The tail is so long that the usual rules about spread do not apply.
+@ computing
+(a) Simulate 100,000 of the waits in Exercise 12.5, with `rexp`, and check your three answers.
+(b) Simulate Exercise 12.9. Give each of 100,000 people an arrival time that is uniform between 0 and 30, when buses leave at 5 and at 30.
+=
+```{r}
+set.seed(12)
+x <- rexp(100000, rate = 1/8)
+c(more_10 = mean(x > 10),
+  within_4 = mean(x < 4),
+  median = median(x))
+arrive <- runif(100000, 0, 30)
+wait <- ifelse(arrive < 5, 5 - arrive,
+               30 - arrive)
+c(long_gap = mean(arrive > 5),
+  mean_wait = mean(wait))
+```
+The results are close to 0.287, 0.393, and 5.55, and then to $5/6$ and 10.8.

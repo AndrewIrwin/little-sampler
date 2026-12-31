@@ -1,0 +1,85 @@
+@
+A disease affects 2% of a population. A test is positive for 95% of the people who have it, and for 10% of the people who do not.
+(a) Imagine 10,000 people. How many test positive?
+(b) A person tests positive. Find the probability that they have the disease.
+(c) A person tests negative. Find the probability that they do *not* have it.
+=
+(a) 200 people have the disease, and 190 of them test positive. 9800 do not, and 980 of them test positive. In all, 1170 test positive.
+(b) $190/1170$, about {{190/1170|3}}.
+(c) 10 ill people and $9800 - 980 = 8820$ healthy people test negative, so it is $8820/8830$, about {{8820/8830|4}}.
+@
+Of the messages that reach a mailbox, 40% are junk. The word "winner" appears in 30% of the junk and in 1% of the rest. A message contains the word "winner". Find the probability that it is junk.
+=
+$\dfrac{0.4 \times 0.3}{0.4 \times 0.3 + 0.6 \times 0.01} = \dfrac{0.12}{0.126}$, about {{.12/.126|3}}.
+@
+A company makes light bulbs in three factories. Factory A makes 50% of them, and 2% of its bulbs are defective. Factory B makes 30%, and 3% are defective. Factory C makes 20%, and 5% are defective.
+(a) Find the probability that a bulb is defective.
+(b) A bulb is defective. Find the probability that it came from each factory.
+=
+(a) By the law of total probability, $0.5 \times 0.02 + 0.3 \times 0.03 + 0.2 \times 0.05 = 0.010 + 0.009 + 0.010 = {{.029|3}}$.
+(b) A: $0.010/0.029$, about {{.01/.029|3}}. B: $0.009/0.029$, about {{.009/.029|3}}. C: $0.010/0.029$, about {{.01/.029|3}}. Factory C makes only a fifth of the bulbs, but a third of the defective ones.
+@
+The person who tested positive in Exercise 8.1 takes a second test. Suppose that the two results are independent, given whether the person is ill.
+(a) The second test is positive too. Find the new probability that the person has the disease.
+(b) Why might the results of the two tests not be independent?
+=
+% p1 <- 190/1170; p2 <- p1*.95/(p1*.95+(1-p1)*.1)
+(a) Today's answer is tomorrow's prior. The prior is now {{p1|3}}, so the probability is $\dfrac{{{p1|3}} \times 0.95}{{{p1|3}} \times 0.95 + {{1-p1|3}} \times 0.10}$, about {{p2|3}}.
+(b) Something about the person may cause the false alarm, such as another illness or a medicine. Then the same thing would probably happen again.
+@
+The test of Exercise 8.1 is used in a clinic where 20% of the patients have the disease. Find the probability that a patient who tests positive has it. Why is the answer so different?
+=
+$\dfrac{0.2 \times 0.95}{0.2 \times 0.95 + 0.8 \times 0.10} = \dfrac{0.19}{0.27}$, about {{.19/.27|3}}. The test is the same, but the base rate is ten times as high, so many more of the positive results come from people who are ill.
+@
+"This test gives a false alarm for only 10% of healthy people," says a friend. "I tested positive, so there is a 90% chance that I am ill." Explain the mistake in two or three sentences.
+=
+The 10% is $P(\text{positive} \mid \text{healthy})$, and the friend wants $P(\text{healthy} \mid \text{positive})$. These are different questions, and the second one also depends on how common the illness is. If it is rare, most of the positive results come from the many healthy people.
+@
+In a city 85% of the taxis are green and 15% are blue. A taxi leaves the scene of an accident at night. A witness says that it was blue. Tests show that the witness names the colour correctly 80% of the time, for either colour. Find the probability that the taxi was blue.
+=
+$\dfrac{0.15 \times 0.80}{0.15 \times 0.80 + 0.85 \times 0.20} = \dfrac{0.12}{0.29}$, about {{.12/.29|3}}. In spite of the witness, the taxi was more likely to be green, because there are so many more green ones.
+@
+A bag holds two coins. One is fair, and the other has heads on both sides. You take one without looking and flip it.
+(a) It shows heads. Find the probability that it is the two-headed coin.
+(b) You flip the same coin twice more, and it shows heads both times. Find the probability now.
+(c) How many heads in a row would make the probability greater than 0.99?
+=
+(a) $\dfrac{0.5 \times 1}{0.5 \times 1 + 0.5 \times 0.5} = \dfrac23$.
+(b) The fair coin gives three heads with probability $1/8$, so it is $\dfrac{1}{1 + 1/8} = \dfrac89$.
+(c) After $n$ heads it is $\dfrac{1}{1 + 1/2^n}$. That is greater than 0.99 when $1/2^n < 1/99$, which first happens at $n = 7$, because $2^7 = 128$.
+@
+A trace left at a crime matches a suspect. Only 1 person in 10,000 would match by chance, and the person who left the trace is certain to match. The city has 500,000 people, and there is no other evidence.
+(a) About how many innocent people in the city would match?
+(b) Find the probability that the suspect left the trace, if each person in the city was equally likely to have done so.
+(c) The prosecutor says, "The probability that the suspect is innocent is 1 in 10,000." What is wrong?
+=
+(a) About $500{,}000/10{,}000 = 50$.
+(b) About 1 of the 51 people who match, so about {{1/51|2}}.
+(c) The prosecutor has turned the condition around. 1 in 10,000 is $P(\text{match} \mid \text{innocent})$, and not $P(\text{innocent} \mid \text{match})$.
+@
+A game has four doors, with a cake behind one of them and turnips behind the others. You pick a door. The host, who knows where the cake is, always opens one of the other doors to show a turnip. You may stay with your door, or switch to one of the two that are still closed.
+(a) What is the probability of winning if you stay?
+(b) What is it if you switch to one of the other two, picked at random?
+=
+(a) $1/4$. The host can always find a turnip to show, so opening a door tells you nothing about your own.
+(b) The cake is behind one of the other two with probability $3/4$, and they are alike, so each has probability $3/8$. Switching is better.
+@ computing
+(a) Write a function in R that takes the prior probability, the probability of a positive test for an ill person, and the probability of a positive test for a healthy person, and gives the probability of illness after a positive test.
+(b) Use it to check Exercises 8.1, 8.4, and 8.5.
+(c) Check Exercise 8.1 by simulating a million people.
+=
+```{r}
+posterior <- function(prior, ill, healthy)
+  prior * ill /
+    (prior * ill + (1 - prior) * healthy)
+first <- posterior(0.02, 0.95, 0.10)
+first
+posterior(first, 0.95, 0.10)
+posterior(0.20, 0.95, 0.10)
+
+set.seed(8)
+ill <- runif(1e6) < 0.02
+positive <- runif(1e6) < ifelse(ill, 0.95, 0.10)
+mean(ill[positive])
+```
+`runif(1e6) < 0.02` is true for about 2% of the people. The last line looks only at those who tested positive, which is what "given" means.

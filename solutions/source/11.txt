@@ -1,0 +1,119 @@
+@
+Does $X$ have a binomial distribution? If so, give $n$ and $p$. If not, say which condition fails.
+(a) $X$ is the number of sixes in 10 rolls of a fair die.
+(b) $X$ is the number of rolls of a fair die until the first six.
+(c) $X$ is the number of hearts in 5 cards dealt from a deck of 52.
+(d) $X$ is the number of rainy days next week, if the chance of rain is 30% each day.
+=
+(a) Yes, with $n = 10$ and $p = 1/6$.
+(b) No. The number of trials is not fixed. This is a geometric distribution.
+(c) No. The cards are not replaced, so the draws are not independent.
+(d) Probably not. Rainy days tend to come together, so the days are not independent.
+@
+$X$ has a binomial distribution with $n = 8$ and $p = 0.25$. Find
+(a) $P(X = 2)$
+(b) $P(X \ge 1)$
+(c) the mean and the standard deviation.
+=
+(a) $\binom82 (0.25)^2 (0.75)^6$, about {{dbinom(2,8,.25)|3}}.
+(b) $1 - 0.75^8$, about {{1-.75^8|3}}.
+(c) The mean is $8 \times 0.25 = 2$, and the standard deviation is $\sqrt{8 \times 0.25 \times 0.75} = \sqrt{1.5}$, about {{sqrt(1.5)|2}}.
+@
+A machine makes parts, and 5% of them are defective, independently of one another. A box holds 20 parts. Find the probability that a box has
+(a) no defective parts
+(b) exactly one
+(c) two or more.
+=
+(a) $0.95^{20}$, about {{.95^20|3}}.
+(b) $20 \times 0.05 \times 0.95^{19}$, about {{dbinom(1,20,.05)|3}}.
+(c) 1 minus the other two answers, about {{1-pbinom(1,20,.05)|3}}.
+@
+A test has 12 questions, each with 4 possible answers. A student guesses every answer.
+(a) Find the expected number of correct answers and the standard deviation.
+(b) Is a score of 6 or more surprising for a guesser? Use a computer, or add up the binomial probabilities, to find how likely it is.
+=
+(a) $12 \times 0.25 = 3$, and $\sqrt{12 \times 0.25 \times 0.75} = \sqrt{2.25} = 1.5$.
+(b) 6 is 2 standard deviations above the mean. The probability of 6 or more is about {{1-pbinom(5,12,.25)|3}}, so about one guesser in 18 would do it.
+@
+An aircraft has 50 seats. The airline sells 52 tickets, because each passenger, independently, arrives with probability 0.95.
+(a) Find the probability that more passengers arrive than there are seats.
+(b) Why might the passengers not be independent?
+=
+(a) There are too many if 51 or 52 arrive: $52 \times 0.95^{51} \times 0.05 + 0.95^{52}$, which is about ${{dbinom(51,52,.95)|3}} + {{dbinom(52,52,.95)|3}} = {{1-pbinom(50,52,.95)|3}}$.
+(b) Families travel together, and either all arrive or none do. Bad traffic could also delay many of them at once.
+@
+A salesperson makes a sale at each house with probability 0.1, independently.
+(a) Find the probability that the first sale is at the fourth house.
+(b) Find the expected number of houses up to and including the first sale.
+(c) Find the probability of no sale at the first 10 houses.
+(d) There has been no sale at 10 houses. How many more houses do you expect it to take?
+=
+(a) $0.9^3 \times 0.1 = {{.9^3*.1|4}}$.
+(b) $1/0.1 = 10$.
+(c) $0.9^{10}$, about {{.9^10|3}}.
+(d) 10. The geometric distribution has no memory.
+@
+A help desk receives 4 calls an hour on average, and the calls follow a Poisson distribution. Find the probability of
+(a) no calls in an hour
+(b) at most 2 calls in an hour
+(c) no calls in half an hour.
+=
+(a) $e^{-4}$, about {{exp(-4)|3}}.
+(b) $e^{-4}(1 + 4 + 8) = 13e^{-4}$, about {{ppois(2,4)|3}}.
+(c) The mean for half an hour is 2, so it is $e^{-2}$, about {{exp(-2)|3}}.
+@
+A mutation occurs in 1 cell out of 2000. A sample has 3000 cells.
+(a) Explain why a Poisson distribution is a good approximation, and give its mean.
+(b) Use it to find the probability of at least one mutation in the sample.
+(c) Compare with the exact binomial answer.
+=
+(a) There are many cells, each has a small chance, and we suppose that they are independent. The mean is $3000/2000 = 1.5$.
+(b) $1 - e^{-1.5}$, about {{1-exp(-1.5)|4}}.
+(c) $1 - (1999/2000)^{3000}$, about {{1-(1999/2000)^3000|4}}. They agree to three decimal places.
+@
+An ecologist counts the snails in 100 squares of the same size on a beach. The mean count is 3 per square, and the variance is 12.
+(a) What would the variance be, roughly, if the counts were Poisson?
+(b) What does the large variance suggest about how the snails are placed?
+=
+(a) About 3, because the variance of a Poisson distribution equals its mean.
+(b) The snails are probably clumped. Many squares have few or none, and a few squares have many. Snails that settled independently, anywhere on the beach, would not vary so much.
+@
+In a game you win with probability 0.3 each time, independently.
+(a) Find the probability that you win exactly once in 5 games.
+(b) Find the probability that your first win is in the fifth game.
+(c) Both answers have $0.7^4 \times 0.3$ in them. Why is one of them 5 times the other?
+=
+(a) $5 \times 0.3 \times 0.7^4$, about {{dbinom(1,5,.3)|3}}.
+(b) $0.7^4 \times 0.3$, about {{.7^4*.3|3}}.
+(c) In (a) the single win may be in any of the 5 games. In (b) it must be in the last.
+@ calculus
+Let $X$ have the Poisson distribution with mean $\lambda$, so that $P(X = k) = e^{-\lambda}\lambda^k/k!$ for $k = 0, 1, 2, \dots$. Use the series $e^\lambda = \sum \lambda^k/k!$ to show that
+(a) $E(X) = \lambda$
+(b) $E\left(X(X - 1)\right) = \lambda^2$
+(c) the variance is $\lambda$.
+=
+(a) The term for $k = 0$ is zero. So $E(X) = \sum_{k \ge 1} k e^{-\lambda} \dfrac{\lambda^k}{k!} = \lambda e^{-\lambda} \sum_{k \ge 1} \dfrac{\lambda^{k-1}}{(k-1)!} = \lambda e^{-\lambda} e^\lambda = \lambda$.
+(b) In the same way, $\sum_{k \ge 2} k(k-1) e^{-\lambda}\dfrac{\lambda^k}{k!} = \lambda^2 e^{-\lambda} \sum_{k \ge 2} \dfrac{\lambda^{k-2}}{(k-2)!} = \lambda^2$.
+(c) $E(X^2) = \lambda^2 + \lambda$, so the variance is $\lambda^2 + \lambda - \lambda^2 = \lambda$.
+@ computing
+Go back to the test of Exercise 11.4.
+(a) Draw a bar chart of the distribution of a guesser's score.
+(b) What is the lowest pass mark that a guesser reaches with probability less than 0.01?
+(c) Suppose that the test had 48 questions instead of 12. What proportion of the questions would the pass mark be now?
+=
+```{r}
+#| fig-alt: "Bar chart of the binomial distribution with n = 12 and p = 0.25, highest at 3."
+library(tidyverse)
+tibble(score = 0:12,
+       p = dbinom(score, 12, 0.25)) |>
+  ggplot(aes(x = score, y = p)) +
+  geom_col(fill = "#d81e5b")
+lowest <- function(n)
+  min(which(1 - pbinom((0:n) - 1, n, 0.25)
+            < 0.01)) - 1
+lowest(12)
+lowest(48)
+```
+(b) The probability of a score of $k$ or more is `1 - pbinom(k - 1, 12, 0.25)`. The first $k$ that makes it less than 0.01 is {{min(which(1-pbinom((0:12)-1,12,.25)<.01))-1|0}}.
+% L <- min(which(1-pbinom((0:48)-1,48,.25)<.01))-1
+(c) It is {{L|0}} out of 48, or {{L/48*100|0}}%, instead of {{8/12*100|0}}%. A longer test makes it harder to do well by luck.

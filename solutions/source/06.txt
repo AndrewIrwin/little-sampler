@@ -1,0 +1,95 @@
+@
+Two fair dice are rolled. Find the probability that
+(a) the sum is 5
+(b) the sum is 10 or more
+(c) the two dice show the same number.
+=
+There are 36 equally likely outcomes.
+(a) (1, 4), (2, 3), (3, 2), and (4, 1): $4/36 = 1/9$, about {{4/36|3}}.
+(b) Three ways to make 10, two to make 11, and one to make 12: $6/36 = 1/6$, about {{1/6|3}}.
+(c) Six ways: $6/36 = 1/6$.
+@
+A fair die is rolled four times. Find the probability of at least one six.
+=
+The probability of no six on one roll is $5/6$. On four independent rolls it is $(5/6)^4$, about {{(5/6)^4|3}}. So the probability of at least one six is $1 - {{(5/6)^4|3}} = {{1-(5/6)^4|3}}$.
+@
+In a town, 40% of the workers ever take the bus to work, 25% ever cycle, and 10% do both. A worker is chosen at random. Find the probability that the worker
+(a) takes the bus or cycles, or both
+(b) does neither
+(c) does exactly one of the two.
+=
+(a) $0.40 + 0.25 - 0.10 = 0.55$.
+(b) $1 - 0.55 = 0.45$.
+(c) $0.55 - 0.10 = 0.45$.
+@
+An experiment has three outcomes, $a$, $b$, and $c$, and no others. Which of these could be their probabilities?
+(a) 0.2, 0.5, 0.3
+(b) 0.6, 0.6, −0.2
+(c) 0.3, 0.3, 0.3
+(d) 0, 1, 0
+=
+(a) Yes. They are all between 0 and 1, and they add up to 1.
+(b) No. A probability cannot be negative.
+(c) No. They add up to only 0.9.
+(d) Yes. It is dull, but it is allowed. The outcome $b$ always happens.
+@
+One card is drawn from a well-shuffled deck of 52. Find the probability that it is a heart or a face card (jack, queen, or king).
+=
+There are 13 hearts and 12 face cards, and 3 cards are both. So the probability is $(13 + 12 - 3)/52 = 22/52$, about {{22/52|3}}.
+@
+A couple has three children. Suppose that each child is equally likely to be a girl or a boy, independently of the others.
+(a) List the sample space.
+(b) Find the probability of exactly two girls.
+(c) Find the probability of at least one girl.
+=
+(a) GGG, GGB, GBG, BGG, GBB, BGB, BBG, BBB. The 8 outcomes are equally likely.
+(b) GGB, GBG, and BGG: $3/8$.
+(c) Everything but BBB: $1 - 1/8 = 7/8$.
+@
+A roulette wheel has 37 pockets, of which 18 are red. Red has come up on the last five spins.
+(a) What is the probability of red on the next spin?
+(b) A gambler says that black is now "due". What do you say?
+(c) What was the probability, before any of the spins, of five reds in a row?
+=
+(a) $18/37$, about {{18/37|3}}, as always.
+(b) The wheel has no memory. The five reds do not change the next spin.
+(c) $(18/37)^5$, about {{(18/37)^5|3}}. That is small, but any other particular list of five results is about as unlikely.
+@
+Nina is a quiet person who loves poetry. Which is more probable: that Nina is a bank teller, or that Nina is a bank teller who writes poems in the evening? Explain with a rule of probability.
+=
+That Nina is a bank teller. Everyone who is a bank teller and writes poems is also a bank teller, so $P(A \text{ and } B)$ cannot be greater than $P(A)$. The second description sounds more like Nina, but a story with more details is never more probable.
+@
+What is wrong with each argument?
+(a) "Tomorrow it will rain or it will not. There are two possibilities, so the probability of rain is 1/2."
+(b) "Two coins can show 0, 1, or 2 heads. So the probability of one head is 1/3."
+=
+(a) Counting outcomes works only when they are equally likely, and there is no reason to think that rain and no rain are.
+(b) The three results are not equally likely. The equally likely outcomes are HH, HT, TH, and TT, and two of the four give one head. The probability is 1/2.
+@
+Suppose that $P(A) = 0.5$ and $P(B) = 0.6$.
+(a) Can $A$ and $B$ be disjoint?
+(b) What is the smallest that $P(A \text{ and } B)$ can be?
+(c) What is the largest?
+=
+(a) No. If they were, $P(A \text{ or } B)$ would be 1.1.
+(b) $P(A \text{ or } B) = 1.1 - P(A \text{ and } B)$ cannot be more than 1, so $P(A \text{ and } B)$ is at least 0.1.
+(c) It cannot be more than $P(A)$, so it is at most 0.5. That happens when $B$ happens every time that $A$ does.
+@ computing
+A gambler of the 1600s wondered which is more likely: at least one six in 4 rolls of one die, or at least one double six in 24 rolls of two dice.
+(a) Find both probabilities exactly.
+(b) Check them by simulating each game 100,000 times.
+(c) How many games would the gambler have to watch to notice the difference?
+=
+```{r}
+1 - (5/6)^4
+1 - (35/36)^24
+set.seed(6)
+one <- replicate(100000,
+  any(sample(1:6, 4, replace = TRUE) == 6))
+two <- replicate(100000,
+  any(sample(1:36, 24, replace = TRUE) == 36))
+c(mean(one), mean(two))
+```
+(a) They are about 0.518 and 0.491, so the first is a good bet and the second is a bad one.
+(b) The simulation agrees. We let the number 36 stand for a double six, because it is one outcome of 36.
+(c) A great many. The two differ by less than 0.03. After 100 games the proportion of wins still wobbles by about 0.05, so it would take thousands of games to see it. Chapter 14 shows how to work this out.

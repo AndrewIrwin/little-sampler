@@ -1,0 +1,34 @@
+---
+title: "The Little Sampler: exercises with solutions"
+author: "Andrew Irwin"
+date: "2026-12-31"
+lang: en
+toc: true
+toc-depth: 1
+format:
+  typst:
+    papersize: us-letter
+    margin: {x: 1in, y: 0.9in}
+    mainfont: "Libertinus Serif"
+    fontsize: 10.5pt
+    fig-width: 5
+    fig-height: 3
+    fig-format: svg
+    include-in-header:
+      text: |
+        #set enum(spacing: 0.95em)
+        #show heading.where(level: 1): it => { block(below: 1em, text(size: 1.5em, fill: rgb("#c2134b"), it.body)) }
+        #show heading.where(level: 2): it => block(above: 1.8em, below: .8em, sticky: true, text(size: 1.12em, it.body))
+filters:
+  - solutions.lua
+knitr:
+  opts_chunk:
+    comment: "#>"
+    results: hold
+    message: false
+    R.options:
+      width: 60
+---
+
+This document repeats every exercise in *The Little Sampler* and gives a solution. Exercises marked "calculus" need derivatives and integrals, and those marked "R" need a computer. Many numbers are rounded, so a last digit may differ from yours. Data are invented unless the exercise names a data set that comes with R.
+
