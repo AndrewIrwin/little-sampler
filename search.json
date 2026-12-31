@@ -1554,7 +1554,7 @@
     "href": "functions.html#getting-started",
     "title": "The R functions, all together",
     "section": "Getting started",
-    "text": "Getting started\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\nlibrary\nMakes the functions of an installed package available.\nCh. 1\n\n\ninstall.packages\nDownloads and installs a package. You need it only once.\nStart\n\n\npackageVersion\nTells which version of a package you have.\nCh. 21\n\n\nfunction\nMakes a new function. \\(x) is a short way to write it.\nCh. 7\n\n\nset.seed\nStarts the random numbers at a chosen place, so that you can repeat them.\nCh. 4\n\n\ntry\nRuns something that may fail, and carries on if it does.\nCh. 1\n\n\ncat\nPrints values as plain text.\nCh. 9",
+    "text": "Getting started\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\nlibrary\nMakes the functions of an installed package available.\nCh. 1\n\n\ninstall.packages\nDownloads and installs a package. You need it only once.\nStart\n\n\npackageVersion\nTells which version of a package you have.\nCh. 21\n\n\nfunction\nMakes a new function. \\(x) is a short way to write it.\nCh. 7\n\n\nset.seed\nStarts the random numbers at a chosen place, so that you can repeat them.\nCh. 4\n\n\ntry\nRuns something that may fail, and carries on if it does.\nCh. 1\n\n\ncat\nPrints values as plain text.\nCh. 9\n\n\nsprintf\nWrites numbers in a chosen format, as text.\nTables\n\n\nkable\nMakes a table look neat. It is in the knitr package.\nTables",
     "crumbs": [
       "The R functions, all together"
     ]
@@ -1614,7 +1614,7 @@
     "href": "functions.html#distributions",
     "title": "The R functions, all together",
     "section": "Distributions",
-    "text": "Distributions\nThe first letter says what you get: d for a probability or a density, p for the area up to a value, q for the value with a given area below it, and r for random numbers. The list of distributions says when to use each.\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\ndbinom, pbinom, rbinom\nThe binomial distribution.\nCh. 11\n\n\nrgeom\nThe geometric distribution. It counts the failures before the first success.\nCh. 11\n\n\ndpois, rpois\nThe Poisson distribution.\nCh. 11\n\n\ndunif, punif, runif\nThe uniform distribution.\nCh. 12\n\n\npexp, qexp, rexp\nThe exponential distribution.\nCh. 12\n\n\npnorm, qnorm, rnorm\nThe normal distribution.\nCh. 4\n\n\nrlnorm\nRandom numbers with a long right tail. Their logarithms are normal.\nCh. 4\n\n\npt, qt\nStudent’s t distribution.\nCh. 15\n\n\nqtukey\nThe distribution of Tukey’s q.\nCh. 18",
+    "text": "Distributions\nThe first letter says what you get: d for a probability or a density, p for the area up to a value, q for the value with a given area below it, and r for random numbers. The list of distributions says when to use each.\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\ndbinom, pbinom, rbinom\nThe binomial distribution.\nCh. 11\n\n\nrgeom\nThe geometric distribution. It counts the failures before the first success.\nCh. 11\n\n\ndpois, rpois\nThe Poisson distribution.\nCh. 11\n\n\ndunif, punif, runif\nThe uniform distribution.\nCh. 12\n\n\npexp, qexp, rexp\nThe exponential distribution.\nCh. 12\n\n\npnorm, qnorm, rnorm\nThe normal distribution.\nCh. 4\n\n\nrlnorm\nRandom numbers with a long right tail. Their logarithms are normal.\nCh. 4\n\n\npt, qt\nStudent’s t distribution.\nCh. 15\n\n\nqchisq\nThe \\chi^2 distribution.\nTables\n\n\nqtukey\nThe distribution of Tukey’s q.\nCh. 18",
     "crumbs": [
       "The R functions, all together"
     ]
@@ -1634,7 +1634,7 @@
     "href": "functions.html#lines-and-matrices",
     "title": "The R functions, all together",
     "section": "Lines and matrices",
-    "text": "Lines and matrices\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\nlm\nFits a line, or a model with several variables, by least squares.\nCh. 18\n\n\ncoef\nTakes the coefficients out of a fitted model.\nCh. 19\n\n\nresiduals\nTakes out the residuals.\nCh. 19\n\n\nconfint\nMakes confidence intervals for the coefficients.\nCh. 20\n\n\npredict\nPredicts for new cases, with an interval if you ask for one.\nCh. 19\n\n\nI\nTells a formula to take an expression literally, as in I(hours^2).\nCh. 19\n\n\nmodel.matrix\nShows the design matrix that R built.\nCh. 19\n\n\nmatrix\nArranges numbers in rows and columns.\nCh. 18\n\n\ncbind\nPuts columns side by side.\nCh. 19\n\n\nt\nTransposes a matrix.\nCh. 19\n\n\ndiag\nTakes the diagonal of a matrix.\nCh. 19\n\n\nsolve\nSolves linear equations, or finds an inverse.\nCh. 19\n\n\napply\nDoes something to each row or each column.\nCh. 18\n\n\ncolMeans\nThe mean of each column.\nCh. 18\n\n\nas.vector\nTurns a matrix into a plain vector.\nCh. 19\n\n\nall.equal\nAsks whether two things are equal, apart from rounding.\nCh. 19",
+    "text": "Lines and matrices\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\nlm\nFits a line, or a model with several variables, by least squares.\nCh. 18\n\n\ncoef\nTakes the coefficients out of a fitted model.\nCh. 19\n\n\nresiduals\nTakes out the residuals.\nCh. 19\n\n\nconfint\nMakes confidence intervals for the coefficients.\nCh. 20\n\n\npredict\nPredicts for new cases, with an interval if you ask for one.\nCh. 19\n\n\nI\nTells a formula to take an expression literally, as in I(hours^2).\nCh. 19\n\n\nmodel.matrix\nShows the design matrix that R built.\nCh. 19\n\n\nmatrix\nArranges numbers in rows and columns.\nCh. 18\n\n\ncbind\nPuts columns side by side.\nCh. 19\n\n\nouter\nCombines every value of one list with every value of another.\nTables\n\n\ncolnames\nReads or changes the names of the columns.\nTables\n\n\nt\nTransposes a matrix.\nCh. 19\n\n\ndiag\nTakes the diagonal of a matrix.\nCh. 19\n\n\nsolve\nSolves linear equations, or finds an inverse.\nCh. 19\n\n\napply\nDoes something to each row or each column.\nCh. 18\n\n\ncolMeans\nThe mean of each column.\nCh. 18\n\n\nas.vector\nTurns a matrix into a plain vector.\nCh. 19\n\n\nall.equal\nAsks whether two things are equal, apart from rounding.\nCh. 19",
     "crumbs": [
       "The R functions, all together"
     ]
@@ -1654,7 +1654,7 @@
     "href": "tables.html",
     "title": "Three small tables",
     "section": "",
-    "text": "The bell: area to the left of z\nR made these tables, and it can make larger ones.\nFor a negative z, find the area for the positive one and take it away from 1.",
+    "text": "The bell: area to the left of z\nR made these tables, and it can make larger ones. The code is at the bottom of the page.\nFor a negative z, find the area for the positive one and take it away from 1.",
     "crumbs": [
       "Three small tables"
     ]
@@ -1674,7 +1674,7 @@
     "href": "tables.html#students-t-how-far-to-reach-on-both-sides",
     "title": "Three small tables",
     "section": "Student’s t: how far to reach on both sides",
-    "text": "Student’s t: how far to reach on both sides\n\n\n\n\n\n\ndf\n90%\n95%\n99%\n\n\n\n\n1\n6.314\n12.706\n63.657\n\n\n2\n2.920\n4.303\n9.925\n\n\n3\n2.353\n3.182\n5.841\n\n\n4\n2.132\n2.776\n4.604\n\n\n5\n2.015\n2.571\n4.032\n\n\n6\n1.943\n2.447\n3.707\n\n\n7\n1.895\n2.365\n3.499\n\n\n8\n1.860\n2.306\n3.355\n\n\n9\n1.833\n2.262\n3.250\n\n\n10\n1.812\n2.228\n3.169\n\n\n12\n1.782\n2.179\n3.055\n\n\n15\n1.753\n2.131\n2.947\n\n\n20\n1.725\n2.086\n2.845\n\n\n24\n1.711\n2.064\n2.797\n\n\n30\n1.697\n2.042\n2.750\n\n\n40\n1.684\n2.021\n2.704\n\n\n60\n1.671\n2.000\n2.660\n\n\n99\n1.660\n1.984\n2.626\n\n\ninfinite\n1.645\n1.960\n2.576",
+    "text": "Student’s t: how far to reach on both sides\n\n\n\n\n\n\ndf\n90%\n95%\n99%\n\n\n\n\n1\n6.314\n12.706\n63.657\n\n\n2\n2.920\n4.303\n9.925\n\n\n3\n2.353\n3.182\n5.841\n\n\n4\n2.132\n2.776\n4.604\n\n\n5\n2.015\n2.571\n4.032\n\n\n6\n1.943\n2.447\n3.707\n\n\n7\n1.895\n2.365\n3.499\n\n\n8\n1.860\n2.306\n3.355\n\n\n9\n1.833\n2.262\n3.250\n\n\n10\n1.812\n2.228\n3.169\n\n\n12\n1.782\n2.179\n3.055\n\n\n15\n1.753\n2.131\n2.947\n\n\n20\n1.725\n2.086\n2.845\n\n\n24\n1.711\n2.064\n2.797\n\n\n30\n1.697\n2.042\n2.750\n\n\n40\n1.684\n2.021\n2.704\n\n\n60\n1.671\n2.000\n2.660\n\n\n99\n1.660\n1.984\n2.626\n\n\nInf\n1.645\n1.960\n2.576",
     "crumbs": [
       "Three small tables"
     ]
@@ -1685,6 +1685,16 @@
     "title": "Three small tables",
     "section": "Chi-squared: the value with this much area to its right",
     "text": "Chi-squared: the value with this much area to its right\n\n\n\n\n\n\ndf\n0.10\n0.05\n0.01\n\n\n\n\n1\n2.71\n3.84\n6.63\n\n\n2\n4.61\n5.99\n9.21\n\n\n3\n6.25\n7.81\n11.34\n\n\n4\n7.78\n9.49\n13.28\n\n\n5\n9.24\n11.07\n15.09\n\n\n6\n10.64\n12.59\n16.81\n\n\n7\n12.02\n14.07\n18.48\n\n\n8\n13.36\n15.51\n20.09\n\n\n9\n14.68\n16.92\n21.67\n\n\n10\n15.99\n18.31\n23.21",
+    "crumbs": [
+      "Three small tables"
+    ]
+  },
+  {
+    "objectID": "tables.html#the-code",
+    "href": "tables.html#the-code",
+    "title": "Three small tables",
+    "section": "The code",
+    "text": "The code\nThis is the code that made the three tables. Change the numbers to make your own, with more rows or other areas. kable only makes a table look neat. It is in the knitr package, which you install once with install.packages(\"knitr\"). Leave out the kable lines, and type the name of a table to see it plainly.\nThe bell. outer adds every column heading to every z, and pnorm finds the area to the left of each sum.\n\nlibrary(knitr)\nz &lt;- seq(0, 3, by = 0.1)\nsecond &lt;- seq(0, 0.09, by = 0.01)\narea &lt;- outer(z, second,\n              function(a, b) pnorm(a + b))\ncolnames(area) &lt;- sprintf(\".%02d\", 0:9)\nbell &lt;- data.frame(z = z, area,\n                   check.names = FALSE)\nkable(bell, digits = 3)\n\nStudent’s t. For 95% in the middle, 2.5% is left over on each side, so we ask qt for the value with 0.975 of the area below it. Inf is infinity, where t becomes the bell.\n\ndf &lt;- c(1:10, 12, 15, 20, 24, 30, 40, 60,\n        99, Inf)\nstudent &lt;- data.frame(\n  df = df,\n  \"90%\" = qt(0.95, df),\n  \"95%\" = qt(0.975, df),\n  \"99%\" = qt(0.995, df),\n  check.names = FALSE)\nkable(student, digits = 3)\n\nChi-squared. All of the leftover area is on the right, so an area of 0.05 on the right means 0.95 below.\n\ndf &lt;- 1:10\nchi_squared &lt;- data.frame(\n  df = df,\n  \"0.10\" = qchisq(0.90, df),\n  \"0.05\" = qchisq(0.95, df),\n  \"0.01\" = qchisq(0.99, df),\n  check.names = FALSE)\nkable(chi_squared, digits = 2)",
     "crumbs": [
       "Three small tables"
     ]

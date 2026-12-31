@@ -26,6 +26,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -361,7 +396,7 @@ window.Quarto = {
 </header>
 
 
-<p>R made these tables, and it can make larger ones.</p>
+<p>R made these tables, and it can make larger ones. The code is <a href="#the-code">at the bottom of the page</a>.</p>
 <section id="the-bell-area-to-the-left-of-z" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="the-bell-area-to-the-left-of-z">The bell: area to the left of <span class="math inline">z</span></h2>
 <p>For a negative <span class="math inline">z</span>, find the area for the positive one and take it away from 1.</p>
@@ -931,7 +966,7 @@ window.Quarto = {
 <td style="text-align: right;">2.626</td>
 </tr>
 <tr class="odd">
-<td style="text-align: right;">infinite</td>
+<td style="text-align: right;">Inf</td>
 <td style="text-align: right;">1.645</td>
 <td style="text-align: right;">1.960</td>
 <td style="text-align: right;">2.576</td>
@@ -1021,6 +1056,45 @@ window.Quarto = {
 </table>
 </div>
 </div>
+</div>
+</section>
+<section id="the-code" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="the-code">The code</h2>
+<p>This is the code that made the three tables. Change the numbers to make your own, with more rows or other areas. <code>kable</code> only makes a table look neat. It is in the knitr package, which you install once with <code>install.packages("knitr")</code>. Leave out the <code>kable</code> lines, and type the name of a table to see it plainly.</p>
+<p><strong>The bell.</strong> <code>outer</code> adds every column heading to every <span class="math inline">z</span>, and <code>pnorm</code> finds the area to the left of each sum.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(knitr)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>z <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">3</span>, <span class="at">by =</span> <span class="fl">0.1</span>)</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>second <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="fl">0.09</span>, <span class="at">by =</span> <span class="fl">0.01</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>area <span class="ot">&lt;-</span> <span class="fu">outer</span>(z, second,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>              <span class="cf">function</span>(a, b) <span class="fu">pnorm</span>(a <span class="sc">+</span> b))</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(area) <span class="ot">&lt;-</span> <span class="fu">sprintf</span>(<span class="st">".%02d"</span>, <span class="dv">0</span><span class="sc">:</span><span class="dv">9</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>bell <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">z =</span> z, area,</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                   <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(bell, <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Student’s t.</strong> For 95% in the middle, 2.5% is left over on each side, so we ask <code>qt</code> for the value with 0.975 of the area below it. <code>Inf</code> is infinity, where <span class="math inline">t</span> becomes the bell.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">1</span><span class="sc">:</span><span class="dv">10</span>, <span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">20</span>, <span class="dv">24</span>, <span class="dv">30</span>, <span class="dv">40</span>, <span class="dv">60</span>,</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>        <span class="dv">99</span>, <span class="cn">Inf</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>student <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">df =</span> df,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"90%"</span> <span class="ot">=</span> <span class="fu">qt</span>(<span class="fl">0.95</span>, df),</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"95%"</span> <span class="ot">=</span> <span class="fu">qt</span>(<span class="fl">0.975</span>, df),</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"99%"</span> <span class="ot">=</span> <span class="fu">qt</span>(<span class="fl">0.995</span>, df),</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(student, <span class="at">digits =</span> <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p><strong>Chi-squared.</strong> All of the leftover area is on the right, so an area of 0.05 on the right means 0.95 below.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">10</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>chi_squared <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">df =</span> df,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"0.10"</span> <span class="ot">=</span> <span class="fu">qchisq</span>(<span class="fl">0.90</span>, df),</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="st">"0.05"</span> <span class="ot">=</span> <span class="fu">qchisq</span>(<span class="fl">0.95</span>, df),</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>  <span class="st">"0.01"</span> <span class="ot">=</span> <span class="fu">qchisq</span>(<span class="fl">0.99</span>, df),</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="fu">kable</span>(chi_squared, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 
