@@ -43,6 +43,7 @@ book:
     - 21-the-whole-meal.qmd
     - laws.qmd
     - distributions.qmd
+    - functions.qmd
     - tables.qmd
 
 license: "CC BY-NC"

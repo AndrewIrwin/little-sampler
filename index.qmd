@@ -22,7 +22,7 @@ At the top of every chapter there are three buttons, and your choices are rememb
 
 ## If you want to compute {.unnumbered}
 
-R is free, from [r-project.org](https://www.r-project.org), and many people use it through [RStudio](https://posit.co/download/rstudio-desktop/). Most of the examples use only what comes with R. Those that handle tables of data or draw pictures use the [tidyverse](https://www.tidyverse.org), a set of packages that you install once, by typing `install.packages("tidyverse")`. After that, `library(tidyverse)` fetches it each time you start R, and each chapter does so where it is first needed. Type the examples yourself, in order within a chapter, because later ones may use what earlier ones made. Where there is a call to `set.seed`, your random numbers should match the ones printed here.
+R is free, from [r-project.org](https://www.r-project.org), and many people use it through [RStudio](https://posit.co/download/rstudio-desktop/). Most of the examples use only what comes with R. Those that handle tables of data or draw pictures use the [tidyverse](https://www.tidyverse.org), a set of packages that you install once, by typing `install.packages("tidyverse")`. After that, `library(tidyverse)` fetches it each time you start R, and each chapter does so where it is first needed. Type the examples yourself, in order within a chapter, because later ones may use what earlier ones made. Where there is a call to `set.seed`, your random numbers should match the ones printed here. Every function is listed, with a link to its documentation, [at the end of the book](functions.qmd).
 
 ## What is real {.unnumbered}
 

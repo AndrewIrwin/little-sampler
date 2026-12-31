@@ -251,7 +251,7 @@ The book covers the usual first course in statistics and probability, in roughly
 ::::
 :::
 
-At the end of the book, [a list of distributions](distributions.qmd) gathers every probability distribution in one place, with a short summary of each and a link to where it is introduced.
+At the end of the book, [a list of distributions](distributions.qmd) gathers every probability distribution in one place, with a short summary of each and a link to where it is introduced. [A list of R functions](functions.qmd) does the same for the computing examples, with links to the standard documentation.
 
 ## The calculus questions {.unnumbered}
 

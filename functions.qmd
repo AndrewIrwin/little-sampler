@@ -1,0 +1,225 @@
+# The R functions, all together {.unnumbered}
+
+This page lists every R function that the examples and exercises ask for, with one line on what it does. Each name is a link to its standard documentation: the R manual for functions that come with R, and the package's own site for the tidyverse. The last column says where the book first uses it.
+
+R can show you the same help without a browser. Type a question mark before the name, as in `?median`. The functions marked "tidyverse" need `library(tidyverse)` first. A few examples also make small functions of their own, such as `bayes` in chapter 8. Those are explained where they are made and are not listed here.
+
+## Symbols {.unnumbered}
+
+These are functions too, although they do not look like it.
+
+::: functions
+| Function | What it does | First used |
+|:---|:---|:---|
+| [`<-`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/assignOps.html) | Gives a name to a value. | [Ch. 1](01-toys.qmd) |
+| [`$`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Extract.html) | Picks one column or part by its name. | [Ch. 1](01-toys.qmd) |
+| [`[ ]`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Extract.html) | Picks elements by position or by condition; a minus sign leaves them out. | [Ch. 1](01-toys.qmd) |
+| [`:`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Colon.html) | Counts from one whole number to another, as in `1:6`. | [Ch. 5](05-whom-did-you-ask.qmd) |
+| [`+`, `-`, `*`, `/`, `^`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Arithmetic.html) | Ordinary arithmetic, element by element. `^` is a power. | [Ch. 1](01-toys.qmd) |
+| [`%%`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Arithmetic.html) | The remainder after a division. | [Ch. 6](06-shake-the-bag.qmd) |
+| [`==`, `!=`, `<`, `<=`, `>`, `>=`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Comparison.html) | Compare values, and answer `TRUE` or `FALSE`. | [Ch. 5](05-whom-did-you-ask.qmd) |
+| [`&`, <code>&#124;</code>](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Logic.html) | "And" and "or", element by element. | [Ch. 6](06-shake-the-bag.qmd) |
+| [`%in%`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/match.html) | Asks whether each value is found in a list. | [Ch. 6](06-shake-the-bag.qmd) |
+| [<code>&#124;&gt;</code>](https://stat.ethz.ch/R-manual/R-devel/library/base/html/pipeOp.html) | Passes the result on the left to the function on the right. Read it as "and then". | [Ch. 1](01-toys.qmd) |
+| [`~`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/tilde.html) | Makes a formula. Read it as "by", as in `raisins ~ bakery`. | [Ch. 7](07-given-what.qmd) |
+| [`%*%`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/matmult.html) | Multiplies matrices. | [Ch. 19](19-the-best-straight-line.qmd) |
+:::
+
+## Getting started {.unnumbered}
+
+::: functions
+| Function | What it does | First used |
+|:---|:---|:---|
+| [`library`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/library.html) | Makes the functions of an installed package available. | [Ch. 1](01-toys.qmd) |
+| [`install.packages`](https://stat.ethz.ch/R-manual/R-devel/library/utils/html/install.packages.html) | Downloads and installs a package. You need it only once. | [Start](index.qmd) |
+| [`packageVersion`](https://stat.ethz.ch/R-manual/R-devel/library/utils/html/packageDescription.html) | Tells which version of a package you have. | [Ch. 21](21-the-whole-meal.qmd) |
+| [`function`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/function.html) | Makes a new function. `\(x)` is a short way to write it. | [Ch. 7](07-given-what.qmd) |
+| [`set.seed`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Random.html) | Starts the random numbers at a chosen place, so that you can repeat them. | [Ch. 4](04-draw-it-first.qmd) |
+| [`try`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/try.html) | Runs something that may fail, and carries on if it does. | [Ch. 1](01-toys.qmd) |
+| [`cat`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/cat.html) | Prints values as plain text. | [Ch. 9](09-counting-without-fingers.qmd) |
+:::
+
+## Making lists and tables of data {.unnumbered}
+
+::: functions
+| Function | What it does | First used |
+|:---|:---|:---|
+| [`c`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/c.html) | Combines values into a vector, which this book calls a list. | [Ch. 1](01-toys.qmd) |
+| [`seq`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/seq.html) | Makes evenly spaced numbers. | [Ch. 8](08-turning-it-around.qmd) |
+| [`rep`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/rep.html) | Repeats values. | [Ch. 4](04-draw-it-first.qmd) |
+| [`list`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/list.html) | Holds things of different kinds together. | [Ch. 18](18-more-than-two.qmd) |
+| [`factor`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/factor.html) | Turns values into categories, in an order you choose. | [Ch. 18](18-more-than-two.qmd) |
+| [`names`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/names.html) | Reads or changes the names of the parts. | [Ch. 20](20-is-the-line-really-there.qmd) |
+| [`length`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/length.html) | Counts the values in a vector. | [Ch. 1](01-toys.qmd) |
+| [`nrow`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/nrow.html) | Counts the rows of a table. | [Ch. 6](06-shake-the-bag.qmd) |
+| [`tibble`](https://tibble.tidyverse.org/reference/tibble.html) *tidyverse* | Makes a table of data, column by column. | [Ch. 1](01-toys.qmd) |
+| [`tribble`](https://tibble.tidyverse.org/reference/tribble.html) *tidyverse* | Makes a small table, typed row by row. | [Ch. 7](07-given-what.qmd) |
+| [`as_tibble`](https://tibble.tidyverse.org/reference/as_tibble.html) *tidyverse* | Turns another kind of table into a tibble. | [Ch. 7](07-given-what.qmd) |
+| [`data.frame`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/data.frame.html) | R's own kind of data table. | [Ch. 20](20-is-the-line-really-there.qmd) |
+| [`expand_grid`](https://tidyr.tidyverse.org/reference/expand_grid.html) *tidyverse* | Makes a row for every combination of values. | [Ch. 6](06-shake-the-bag.qmd) |
+:::
+
+## Working with tables {.unnumbered}
+
+::: functions
+| Function | What it does | First used |
+|:---|:---|:---|
+| [`filter`](https://dplyr.tidyverse.org/reference/filter.html) *tidyverse* | Keeps the rows that meet a condition. | [Ch. 6](06-shake-the-bag.qmd) |
+| [`select`](https://dplyr.tidyverse.org/reference/select.html) *tidyverse* | Keeps the columns that you name. | [Ch. 6](06-shake-the-bag.qmd) |
+| [`mutate`](https://dplyr.tidyverse.org/reference/mutate.html) *tidyverse* | Adds or changes columns. | [Ch. 1](01-toys.qmd) |
+| [`count`](https://dplyr.tidyverse.org/reference/count.html) *tidyverse* | Counts the rows of each kind. | [Ch. 1](01-toys.qmd) |
+| [`group_by`](https://dplyr.tidyverse.org/reference/group_by.html) *tidyverse* | Splits a table into groups, so that the next step works on each. | [Ch. 5](05-whom-did-you-ask.qmd) |
+| [`summarise`](https://dplyr.tidyverse.org/reference/summarise.html) *tidyverse* | Boils each group down to one row. | [Ch. 4](04-draw-it-first.qmd) |
+| [`n`](https://dplyr.tidyverse.org/reference/context.html) *tidyverse* | The number of rows in the current group. | [Ch. 8](08-turning-it-around.qmd) |
+| [`slice`](https://dplyr.tidyverse.org/reference/slice.html) *tidyverse* | Picks rows by their position. | [Ch. 20](20-is-the-line-really-there.qmd) |
+| [`slice_max`](https://dplyr.tidyverse.org/reference/slice.html) *tidyverse* | Picks the rows with the largest values. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`lag`](https://dplyr.tidyverse.org/reference/lead-lag.html) *tidyverse* | Shifts a column down, to compare each row with the one before. | [Ch. 12](12-between-any-two-numbers.qmd) |
+| [`left_join`](https://dplyr.tidyverse.org/reference/mutate-joins.html) *tidyverse* | Adds columns from a second table by matching rows. | [Ch. 12](12-between-any-two-numbers.qmd) |
+| [`join_by`, `closest`](https://dplyr.tidyverse.org/reference/join_by.html) *tidyverse* | Say how the rows should match. `closest` takes the nearest one. | [Ch. 12](12-between-any-two-numbers.qmd) |
+| [`pivot_longer`](https://tidyr.tidyverse.org/reference/pivot_longer.html) *tidyverse* | Stacks several columns into one. | [Ch. 13](13-the-bell.qmd) |
+| [`everything`](https://tidyselect.r-lib.org/reference/everything.html) *tidyverse* | Chooses all of the columns. | [Ch. 13](13-the-bell.qmd) |
+| [`table`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/table.html) | Counts how often each value, or each pair of values, occurs. | [Ch. 7](07-given-what.qmd) |
+:::
+
+## Drawing {.unnumbered}
+
+All of these belong to ggplot2, which is part of the tidyverse. Add the pieces together with `+`.
+
+::: functions
+| Function | What it does | First used |
+|:---|:---|:---|
+| [`ggplot`](https://ggplot2.tidyverse.org/reference/ggplot.html) *tidyverse* | Starts a picture from a table of data. | [Ch. 3](03-how-far-from-home.qmd) |
+| [`aes`](https://ggplot2.tidyverse.org/reference/aes.html) *tidyverse* | Says which variable goes where: across, up, or as colour. | [Ch. 3](03-how-far-from-home.qmd) |
+| [`geom_point`](https://ggplot2.tidyverse.org/reference/geom_point.html) *tidyverse* | Draws dots, as in a scatterplot. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`geom_line`](https://ggplot2.tidyverse.org/reference/geom_path.html) *tidyverse* | Joins the points with a line. | [Ch. 7](07-given-what.qmd) |
+| [`geom_hline`](https://ggplot2.tidyverse.org/reference/geom_abline.html) *tidyverse* | Draws a horizontal line. | [Ch. 7](07-given-what.qmd) |
+| [`geom_histogram`](https://ggplot2.tidyverse.org/reference/geom_histogram.html) *tidyverse* | Draws a histogram. | [Ch. 4](04-draw-it-first.qmd) |
+| [`geom_dotplot`](https://ggplot2.tidyverse.org/reference/geom_dotplot.html) *tidyverse* | Draws a dot plot, with one dot for each case. | [Ch. 4](04-draw-it-first.qmd) |
+| [`geom_boxplot`](https://ggplot2.tidyverse.org/reference/geom_boxplot.html) *tidyverse* | Draws box plots. | [Ch. 3](03-how-far-from-home.qmd) |
+| [`geom_qq`, `geom_qq_line`](https://ggplot2.tidyverse.org/reference/geom_qq.html) *tidyverse* | Draw a normal quantile plot, and its line. | [Ch. 13](13-the-bell.qmd) |
+| [`geom_smooth`](https://ggplot2.tidyverse.org/reference/geom_smooth.html) *tidyverse* | Draws a fitted line or curve through the dots. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`facet_wrap`](https://ggplot2.tidyverse.org/reference/facet_wrap.html) *tidyverse* | Draws one small picture for each group. | [Ch. 13](13-the-bell.qmd) |
+| [`cut_width`](https://ggplot2.tidyverse.org/reference/cut_interval.html) *tidyverse* | Puts numbers into bins of equal width. | [Ch. 4](04-draw-it-first.qmd) |
+| [`labs`](https://ggplot2.tidyverse.org/reference/labs.html) *tidyverse* | Writes the labels and the title. | [Ch. 4](04-draw-it-first.qmd) |
+| [`scale_y_continuous`](https://ggplot2.tidyverse.org/reference/scale_continuous.html) *tidyverse* | Controls the vertical axis: its limits, marks, and labels. | [Ch. 4](04-draw-it-first.qmd) |
+| [`ylim`](https://ggplot2.tidyverse.org/reference/lims.html) *tidyverse* | Sets the limits of the vertical axis. | [Ch. 19](19-the-best-straight-line.qmd) |
+:::
+
+## Arithmetic and summaries {.unnumbered}
+
+::: functions
+| Function | What it does | First used |
+|:---|:---|:---|
+| [`sum`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/sum.html) | Adds. | [Ch. 1](01-toys.qmd) |
+| [`prod`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/prod.html) | Multiplies. | [Ch. 7](07-given-what.qmd) |
+| [`cumsum`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/cumsum.html) | Keeps a running total. | [Ch. 6](06-shake-the-bag.qmd) |
+| [`sqrt`, `abs`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/MathFun.html) | The square root, and the size without its sign. | [Ch. 3](03-how-far-from-home.qmd) |
+| [`round`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Round.html) | Rounds to a number of decimal places. | [Ch. 5](05-whom-did-you-ask.qmd) |
+| [`min`, `max`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Extremes.html) | The smallest value, and the largest. | [Ch. 12](12-between-any-two-numbers.qmd) |
+| [`range`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/range.html) | The smallest and the largest value together. | [Ch. 18](18-more-than-two.qmd) |
+| [`diff`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/diff.html) | Subtracts each value from the next one. | [Ch. 18](18-more-than-two.qmd) |
+| [`rank`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/rank.html) | Replaces values by their ranks. Ties share. | [Ch. 17](17-two-bowls.qmd) |
+| [`mean`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/mean.html) | The mean. Of `TRUE` and `FALSE`, it gives the proportion that are true. | [Ch. 2](02-the-middle-of-things.qmd) |
+| [`weighted.mean`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/weighted.mean.html) | A mean in which some values count for more. | [Ch. 2](02-the-middle-of-things.qmd) |
+| [`median`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/median.html) | The median. | [Ch. 2](02-the-middle-of-things.qmd) |
+| [`var`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html) | The variance, dividing by $n - 1$. | [Ch. 3](03-how-far-from-home.qmd) |
+| [`sd`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/sd.html) | The standard deviation, dividing by $n - 1$. | [Ch. 3](03-how-far-from-home.qmd) |
+| [`quantile`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/quantile.html) | The values with given proportions of the data below them. | [Ch. 3](03-how-far-from-home.qmd) |
+| [`fivenum`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/fivenum.html) | The five-number summary. | [Ch. 3](03-how-far-from-home.qmd) |
+| [`IQR`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/IQR.html) | The interquartile range. | [Ch. 3](03-how-far-from-home.qmd) |
+| [`cor`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cor.html) | The correlation. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`summary`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/summary.html) | Describes almost anything, such as data or a fitted model. | [Ch. 18](18-more-than-two.qmd) |
+:::
+
+## Counting and chance {.unnumbered}
+
+::: functions
+| Function | What it does | First used |
+|:---|:---|:---|
+| [`factorial`, `choose`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Special.html) | $n!$, and the number of ways to choose $k$ things from $n$. | [Ch. 9](09-counting-without-fingers.qmd) |
+| [`combn`](https://stat.ethz.ch/R-manual/R-devel/library/utils/html/combn.html) | Lists every way to choose, and can do something with each. | [Ch. 9](09-counting-without-fingers.qmd) |
+| [`setdiff`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/sets.html) | Finds what is in one list and not in another. | [Ch. 8](08-turning-it-around.qmd) |
+| [`sample`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/sample.html) | Draws at random or shuffles, with or without replacement. | [Ch. 5](05-whom-did-you-ask.qmd) |
+| [`replicate`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/lapply.html) | Does something again and again, and collects the results. | [Ch. 5](05-whom-did-you-ask.qmd) |
+| [`map_dbl`, `map_int`](https://purrr.tidyverse.org/reference/map.html) *tidyverse* | Do something to each value, and collect the numbers. | [Ch. 7](07-given-what.qmd) |
+| [`integrate`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/integrate.html) | Finds the area under a curve. | [Ch. 12](12-between-any-two-numbers.qmd) |
+:::
+
+## Distributions {.unnumbered}
+
+The first letter says what you get: `d` for a probability or a density, `p` for the area up to a value, `q` for the value with a given area below it, and `r` for random numbers. [The list of distributions](distributions.qmd) says when to use each.
+
+::: functions
+| Function | What it does | First used |
+|:---|:---|:---|
+| [`dbinom`, `pbinom`, `rbinom`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Binomial.html) | The binomial distribution. | [Ch. 11](11-do-it-again-and-again-and-again.qmd) |
+| [`rgeom`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Geometric.html) | The geometric distribution. It counts the failures before the first success. | [Ch. 11](11-do-it-again-and-again-and-again.qmd) |
+| [`dpois`, `rpois`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Poisson.html) | The Poisson distribution. | [Ch. 11](11-do-it-again-and-again-and-again.qmd) |
+| [`dunif`, `punif`, `runif`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Uniform.html) | The uniform distribution. | [Ch. 12](12-between-any-two-numbers.qmd) |
+| [`pexp`, `qexp`, `rexp`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Exponential.html) | The exponential distribution. | [Ch. 12](12-between-any-two-numbers.qmd) |
+| [`pnorm`, `qnorm`, `rnorm`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html) | The normal distribution. | [Ch. 4](04-draw-it-first.qmd) |
+| [`rlnorm`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Lognormal.html) | Random numbers with a long right tail. Their logarithms are normal. | [Ch. 4](04-draw-it-first.qmd) |
+| [`pt`, `qt`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html) | Student's t distribution. | [Ch. 15](15-how-sure-are-you.qmd) |
+| [`qtukey`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Tukey.html) | The distribution of Tukey's $q$. | [Ch. 18](18-more-than-two.qmd) |
+:::
+
+## Intervals and tests {.unnumbered}
+
+::: functions
+| Function | What it does | First used |
+|:---|:---|:---|
+| [`t.test`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/t.test.html) | Tests and intervals for one mean, for pairs, or for two means. | [Ch. 15](15-how-sure-are-you.qmd) |
+| [`binom.test`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/binom.test.html) | An exact test and interval for one proportion. | [Ch. 15](15-how-sure-are-you.qmd) |
+| [`prop.test`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/prop.test.html) | A test and an interval for proportions, one or more. | [Ch. 15](15-how-sure-are-you.qmd) |
+| [`power.t.test`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/power.t.test.html) | Finds the power of a $t$ test, or the sample size it needs. | [Ch. 16](16-suppose-nothing-is-going-on.qmd) |
+| [`wilcox.test`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/wilcox.test.html) | The rank-sum test, and the signed-rank test for pairs. | [Ch. 17](17-two-bowls.qmd) |
+| [`kruskal.test`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/kruskal.test.html) | The Kruskal–Wallis test, which compares three or more groups by ranks. | [Ch. 18](18-more-than-two.qmd) |
+| [`chisq.test`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/chisq.test.html) | The $\chi^2$ tests, for counts and for tables. | [Ch. 18](18-more-than-two.qmd) |
+| [`aov`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/aov.html) | Fits an analysis of variance. Use `summary` to see the table. | [Ch. 18](18-more-than-two.qmd) |
+| [`anova`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/anova.html) | Shows the analysis of variance table of a fitted model. | [Ch. 18](18-more-than-two.qmd) |
+| [`TukeyHSD`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TukeyHSD.html) | Compares every pair of means after `aov`, honestly. | [Ch. 18](18-more-than-two.qmd) |
+:::
+
+## Lines and matrices {.unnumbered}
+
+::: functions
+| Function | What it does | First used |
+|:---|:---|:---|
+| [`lm`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/lm.html) | Fits a line, or a model with several variables, by least squares. | [Ch. 18](18-more-than-two.qmd) |
+| [`coef`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/coef.html) | Takes the coefficients out of a fitted model. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`residuals`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/residuals.html) | Takes out the residuals. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`confint`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/confint.html) | Makes confidence intervals for the coefficients. | [Ch. 20](20-is-the-line-really-there.qmd) |
+| [`predict`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/predict.html) | Predicts for new cases, with an interval if you ask for one. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`I`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/AsIs.html) | Tells a formula to take an expression literally, as in `I(hours^2)`. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`model.matrix`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/model.matrix.html) | Shows the design matrix that R built. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`matrix`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/matrix.html) | Arranges numbers in rows and columns. | [Ch. 18](18-more-than-two.qmd) |
+| [`cbind`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/cbind.html) | Puts columns side by side. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`t`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/t.html) | Transposes a matrix. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`diag`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/diag.html) | Takes the diagonal of a matrix. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`solve`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/solve.html) | Solves linear equations, or finds an inverse. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`apply`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/apply.html) | Does something to each row or each column. | [Ch. 18](18-more-than-two.qmd) |
+| [`colMeans`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/colSums.html) | The mean of each column. | [Ch. 18](18-more-than-two.qmd) |
+| [`as.vector`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/vector.html) | Turns a matrix into a plain vector. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`all.equal`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/all.equal.html) | Asks whether two things are equal, apart from rounding. | [Ch. 19](19-the-best-straight-line.qmd) |
+:::
+
+## Data sets {.unnumbered}
+
+These are not functions, but the examples and exercises use them, and they come with R.
+
+::: functions
+| Data | What it holds | First used |
+|:---|:---|:---|
+| [`mtcars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/mtcars.html) | Fuel use and design of 32 cars from the 1970s. | [Ch. 1](01-toys.qmd) |
+| [`airquality`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/airquality.html) | Daily air measurements in New York, 1973. | [Ch. 2](02-the-middle-of-things.qmd) |
+| [`faithful`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/faithful.html) | Eruptions of the Old Faithful geyser. | [Ch. 3](03-how-far-from-home.qmd) |
+| [`UCBAdmissions`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/UCBAdmissions.html) | Admissions to a university, by department and gender. | [Ch. 7](07-given-what.qmd) |
+| [`chickwts`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/chickwts.html) | Weights of chicks given six feeds. | [Ch. 15](15-how-sure-are-you.qmd) |
+| [`sleep`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/sleep.html) | Extra sleep of ten patients with two drugs. | [Ch. 17](17-two-bowls.qmd) |
+| [`PlantGrowth`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/PlantGrowth.html) | Weights of plants under three conditions. | [Ch. 18](18-more-than-two.qmd) |
+| [`InsectSprays`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/InsectSprays.html) | Insects counted after six sprays. | [Ch. 18](18-more-than-two.qmd) |
+| [`Titanic`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/Titanic.html) | Who survived the sinking, by class, sex, and age. | [Ch. 18](18-more-than-two.qmd) |
+| [`anscombe`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/anscombe.html) | Four sets of data with the same line and very different pictures. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`cars`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/cars.html) | Speeds and stopping distances of cars, 1920s. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`penguins`](https://stat.ethz.ch/R-manual/R-devel/library/datasets/html/penguins.html) | Measurements of 344 penguins of three species. | [Ch. 21](21-the-whole-meal.qmd) |
+:::

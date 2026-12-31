@@ -83,6 +83,17 @@ h2 { font-size: 1.45rem; border-bottom: 0; margin-top: 2.6rem; }
 }
 .num > span[id] { scroll-margin-top: 90px; }
 
+// The list of R functions
+.functions table {
+  font-size: .92em; table-layout: fixed; width: 100%;
+  th, td { padding: 7px 14px 7px 0; vertical-align: top; overflow-wrap: anywhere; }
+  th:nth-child(1) { width: 30%; } th:nth-child(3) { width: 6.2em; }
+  em { font-size: .85em; color: $soft; }
+}
+@media (max-width: 700px) {
+  .functions table { font-size: .85em; th, td { padding-right: 8px; } th:nth-child(1) { width: 36%; } th:nth-child(3) { width: 3.6em; } }
+}
+
 // The list of distributions
 .distributions {
   .entry { padding: 16px 0; }
