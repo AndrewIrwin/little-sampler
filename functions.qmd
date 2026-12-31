@@ -37,6 +37,8 @@ These are functions too, although they do not look like it.
 | [`set.seed`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/Random.html) | Starts the random numbers at a chosen place, so that you can repeat them. | [Ch. 4](04-draw-it-first.qmd) |
 | [`try`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/try.html) | Runs something that may fail, and carries on if it does. | [Ch. 1](01-toys.qmd) |
 | [`cat`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/cat.html) | Prints values as plain text. | [Ch. 9](09-counting-without-fingers.qmd) |
+| [`sprintf`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/sprintf.html) | Writes numbers in a chosen format, as text. | [Tables](tables.qmd#the-code) |
+| [`kable`](https://rdrr.io/cran/knitr/man/kable.html) | Makes a table look neat. It is in the knitr package. | [Tables](tables.qmd#the-code) |
 :::
 
 ## Making lists and tables of data {.unnumbered}
@@ -160,6 +162,7 @@ The first letter says what you get: `d` for a probability or a density, `p` for 
 | [`pnorm`, `qnorm`, `rnorm`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Normal.html) | The normal distribution. | [Ch. 4](04-draw-it-first.qmd) |
 | [`rlnorm`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Lognormal.html) | Random numbers with a long right tail. Their logarithms are normal. | [Ch. 4](04-draw-it-first.qmd) |
 | [`pt`, `qt`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/TDist.html) | Student's t distribution. | [Ch. 15](15-how-sure-are-you.qmd) |
+| [`qchisq`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Chisquare.html) | The $\chi^2$ distribution. | [Tables](tables.qmd#the-code) |
 | [`qtukey`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/Tukey.html) | The distribution of Tukey's $q$. | [Ch. 18](18-more-than-two.qmd) |
 :::
 
@@ -194,6 +197,8 @@ The first letter says what you get: `d` for a probability or a density, `p` for 
 | [`model.matrix`](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/model.matrix.html) | Shows the design matrix that R built. | [Ch. 19](19-the-best-straight-line.qmd) |
 | [`matrix`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/matrix.html) | Arranges numbers in rows and columns. | [Ch. 18](18-more-than-two.qmd) |
 | [`cbind`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/cbind.html) | Puts columns side by side. | [Ch. 19](19-the-best-straight-line.qmd) |
+| [`outer`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/outer.html) | Combines every value of one list with every value of another. | [Tables](tables.qmd#the-code) |
+| [`colnames`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/colnames.html) | Reads or changes the names of the columns. | [Tables](tables.qmd#the-code) |
 | [`t`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/t.html) | Transposes a matrix. | [Ch. 19](19-the-best-straight-line.qmd) |
 | [`diag`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/diag.html) | Takes the diagonal of a matrix. | [Ch. 19](19-the-best-straight-line.qmd) |
 | [`solve`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/solve.html) | Solves linear equations, or finds an inverse. | [Ch. 19](19-the-best-straight-line.qmd) |

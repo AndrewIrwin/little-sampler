@@ -1,6 +1,6 @@
 # Three small tables {.unnumbered}
 
-R made these tables, and it can make larger ones.
+R made these tables, and it can make larger ones. The code is [at the bottom of the page](#the-code).
 
 ## The bell: area to the left of $z$ {.unnumbered}
 
@@ -8,12 +8,17 @@ For a negative $z$, find the area for the positive one and take it away from 1.
 
 ::: normal-table
 ```{r}
+#| label: bell
 #| echo: false
-z <- outer(seq(0, 3, 0.1), seq(0, 0.09, 0.01), "+")
-tab <- cbind(sprintf("%.1f", z[, 1]),
-             matrix(sprintf("%.3f", pnorm(z)), nrow(z)))
-knitr::kable(tab, col.names = c("z", sprintf(".%02d", 0:9)),
-             align = "r")
+library(knitr)
+z <- seq(0, 3, by = 0.1)
+second <- seq(0, 0.09, by = 0.01)
+area <- outer(z, second,
+              function(a, b) pnorm(a + b))
+colnames(area) <- sprintf(".%02d", 0:9)
+bell <- data.frame(z = z, area,
+                   check.names = FALSE)
+kable(bell, digits = 3)
 ```
 :::
 
@@ -21,13 +26,17 @@ knitr::kable(tab, col.names = c("z", sprintf(".%02d", 0:9)),
 
 ::: normal-table
 ```{r}
+#| label: student
 #| echo: false
-df <- c(1:10, 12, 15, 20, 24, 30, 40, 60, 99, Inf)
-tab <- cbind(ifelse(is.finite(df), df, "infinite"),
-             sapply(c(0.95, 0.975, 0.995),
-                    \(p) sprintf("%.3f", qt(p, df))))
-knitr::kable(tab, col.names = c("df", "90%", "95%", "99%"),
-             align = "r")
+df <- c(1:10, 12, 15, 20, 24, 30, 40, 60,
+        99, Inf)
+student <- data.frame(
+  df = df,
+  "90%" = qt(0.95, df),
+  "95%" = qt(0.975, df),
+  "99%" = qt(0.995, df),
+  check.names = FALSE)
+kable(student, digits = 3)
 ```
 :::
 
@@ -35,10 +44,40 @@ knitr::kable(tab, col.names = c("df", "90%", "95%", "99%"),
 
 ::: normal-table
 ```{r}
+#| label: chi-squared
 #| echo: false
-tab <- cbind(1:10, sapply(c(0.10, 0.05, 0.01),
-             \(a) sprintf("%.2f", qchisq(1 - a, 1:10))))
-knitr::kable(tab, col.names = c("df", "0.10", "0.05", "0.01"),
-             align = "r")
+df <- 1:10
+chi_squared <- data.frame(
+  df = df,
+  "0.10" = qchisq(0.90, df),
+  "0.05" = qchisq(0.95, df),
+  "0.01" = qchisq(0.99, df),
+  check.names = FALSE)
+kable(chi_squared, digits = 2)
 ```
 :::
+
+## The code {#the-code .unnumbered}
+
+This is the code that made the three tables. Change the numbers to make your own, with more rows or other areas. `kable` only makes a table look neat. It is in the knitr package, which you install once with `install.packages("knitr")`. Leave out the `kable` lines, and type the name of a table to see it plainly.
+
+**The bell.** `outer` adds every column heading to every $z$, and `pnorm` finds the area to the left of each sum.
+
+```{r}
+#| ref-label: bell
+#| eval: false
+```
+
+**Student's t.** For 95% in the middle, 2.5% is left over on each side, so we ask `qt` for the value with 0.975 of the area below it. `Inf` is infinity, where $t$ becomes the bell.
+
+```{r}
+#| ref-label: student
+#| eval: false
+```
+
+**Chi-squared.** All of the leftover area is on the right, so an area of 0.05 on the right means 0.95 below.
+
+```{r}
+#| ref-label: chi-squared
+#| eval: false
+```
