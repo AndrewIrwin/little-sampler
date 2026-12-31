@@ -412,11 +412,11 @@ No. What was the weather?
 :::
 
 ::: {.frame}
-Hot.
+Those were hot days. How could hot weather explain both the ice cream and the drownings?
 
 ---
 
-Then the heat sells ice cream, and the heat fills the lakes.
+Heat sells ice cream, and it also sends people into the water. More swimmers means more drownings.
 :::
 
 ::: {.frame}
