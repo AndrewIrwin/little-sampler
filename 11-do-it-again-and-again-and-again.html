@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7d985bfe3c4ab93370680d6f2ac04590.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e83d435a8614df6c6afb459636ce97de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1230,6 +1230,141 @@ The answer had itself inside it!</p>
 <section id="what-you-have-learned" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-you-have-learned">What you have learned</h2>
 <p>Three distributions describe things that happen again and again. The <em>binomial</em> counts successes in a fixed number <span class="math inline">n</span> of independent tries with the same <span class="math inline">p</span>, with mean <span class="math inline">np</span> and variance <span class="math inline">np(1-p)</span>. The <em>geometric</em> counts how many tries it takes until the first success, with mean <span class="math inline">1/p</span>, and it does not remember how long you have waited. The <em>Poisson</em> counts events that have many chances to happen, each of them small, and its variance equals its mean. Before using the binomial, check its four conditions.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="ex-11-1" class="exercise">
+<div class="num">
+<a href="#ex-11-1">Exercise 11.1</a>
+</div>
+<p>Does <span class="math inline">X</span> have a binomial distribution? If so, give <span class="math inline">n</span> and <span class="math inline">p</span>. If not, say which condition fails.</p>
+<ol type="a">
+<li><span class="math inline">X</span> is the number of sixes in 10 rolls of a fair die.</li>
+<li><span class="math inline">X</span> is the number of rolls of a fair die until the first six.</li>
+<li><span class="math inline">X</span> is the number of hearts in 5 cards dealt from a deck of 52.</li>
+<li><span class="math inline">X</span> is the number of rainy days next week, if the chance of rain is 30% each day.</li>
+</ol>
+</div>
+<div id="ex-11-2" class="exercise">
+<div class="num">
+<a href="#ex-11-2">Exercise 11.2</a>
+</div>
+<p><span class="math inline">X</span> has a binomial distribution with <span class="math inline">n = 8</span> and <span class="math inline">p = 0.25</span>. Find</p>
+<ol type="a">
+<li><span class="math inline">P(X = 2)</span></li>
+<li><span class="math inline">P(X \ge 1)</span></li>
+<li>the mean and the standard deviation.</li>
+</ol>
+</div>
+<div id="ex-11-3" class="exercise">
+<div class="num">
+<a href="#ex-11-3">Exercise 11.3</a>
+</div>
+<p>A machine makes parts, and 5% of them are defective, independently of one another. A box holds 20 parts. Find the probability that a box has</p>
+<ol type="a">
+<li>no defective parts</li>
+<li>exactly one</li>
+<li>two or more.</li>
+</ol>
+</div>
+<div id="ex-11-4" class="exercise">
+<div class="num">
+<a href="#ex-11-4">Exercise 11.4</a>
+</div>
+<p>A test has 12 questions, each with 4 possible answers. A student guesses every answer.</p>
+<ol type="a">
+<li>Find the expected number of correct answers and the standard deviation.</li>
+<li>Is a score of 6 or more surprising for a guesser? Use a computer, or add up the binomial probabilities, to find how likely it is.</li>
+</ol>
+</div>
+<div id="ex-11-5" class="exercise">
+<div class="num">
+<a href="#ex-11-5">Exercise 11.5</a>
+</div>
+<p>An aircraft has 50 seats. The airline sells 52 tickets, because each passenger, independently, arrives with probability 0.95.</p>
+<ol type="a">
+<li>Find the probability that more passengers arrive than there are seats.</li>
+<li>Why might the passengers not be independent?</li>
+</ol>
+</div>
+<div id="ex-11-6" class="exercise">
+<div class="num">
+<a href="#ex-11-6">Exercise 11.6</a>
+</div>
+<p>A salesperson makes a sale at each house with probability 0.1, independently.</p>
+<ol type="a">
+<li>Find the probability that the first sale is at the fourth house.</li>
+<li>Find the expected number of houses up to and including the first sale.</li>
+<li>Find the probability of no sale at the first 10 houses.</li>
+<li>There has been no sale at 10 houses. How many more houses do you expect it to take?</li>
+</ol>
+</div>
+<div id="ex-11-7" class="exercise">
+<div class="num">
+<a href="#ex-11-7">Exercise 11.7</a>
+</div>
+<p>A help desk receives 4 calls an hour on average, and the calls follow a Poisson distribution. Find the probability of</p>
+<ol type="a">
+<li>no calls in an hour</li>
+<li>at most 2 calls in an hour</li>
+<li>no calls in half an hour.</li>
+</ol>
+</div>
+<div id="ex-11-8" class="exercise">
+<div class="num">
+<a href="#ex-11-8">Exercise 11.8</a>
+</div>
+<p>A mutation occurs in 1 cell out of 2000. A sample has 3000 cells.</p>
+<ol type="a">
+<li>Explain why a Poisson distribution is a good approximation, and give its mean.</li>
+<li>Use it to find the probability of at least one mutation in the sample.</li>
+<li>Compare with the exact binomial answer.</li>
+</ol>
+</div>
+<div id="ex-11-9" class="exercise">
+<div class="num">
+<a href="#ex-11-9">Exercise 11.9</a>
+</div>
+<p>An ecologist counts the snails in 100 squares of the same size on a beach. The mean count is 3 per square, and the variance is 12.</p>
+<ol type="a">
+<li>What would the variance be, roughly, if the counts were Poisson?</li>
+<li>What does the large variance suggest about how the snails are placed?</li>
+</ol>
+</div>
+<div id="ex-11-10" class="exercise">
+<div class="num">
+<a href="#ex-11-10">Exercise 11.10</a>
+</div>
+<p>In a game you win with probability 0.3 each time, independently.</p>
+<ol type="a">
+<li>Find the probability that you win exactly once in 5 games.</li>
+<li>Find the probability that your first win is in the fifth game.</li>
+<li>Both answers have <span class="math inline">0.7^4 \times 0.3</span> in them. Why is one of them 5 times the other?</li>
+</ol>
+</div>
+<div id="ex-11-11" class="exercise calculus">
+<div class="num">
+<a href="#ex-11-11">Exercise 11.11 ∫</a>
+</div>
+<p>Let <span class="math inline">X</span> have the Poisson distribution with mean <span class="math inline">\lambda</span>, so that <span class="math inline">P(X = k) = e^{-\lambda}\lambda^k/k!</span> for <span class="math inline">k = 0, 1, 2, \dots</span>. Use the series <span class="math inline">e^\lambda = \sum \lambda^k/k!</span> to show that</p>
+<ol type="a">
+<li><span class="math inline">E(X) = \lambda</span></li>
+<li><span class="math inline">E\left(X(X - 1)\right) = \lambda^2</span></li>
+<li>the variance is <span class="math inline">\lambda</span>.</li>
+</ol>
+</div>
+<div id="ex-11-12" class="exercise computing">
+<div class="num">
+<a href="#ex-11-12">Exercise 11.12 R</a>
+</div>
+<p>Go back to the test of Exercise 11.4.</p>
+<ol type="a">
+<li>Draw a bar chart of the distribution of a guesser’s score.</li>
+<li>What is the lowest pass mark that a guesser reaches with probability less than 0.01?</li>
+<li>Suppose that the test had 48 questions instead of 12. What proportion of the questions would the pass mark be now?</li>
+</ol>
+</div>
+<!-- end of exercises -->
 
 
 </section>

@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7d985bfe3c4ab93370680d6f2ac04590.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e83d435a8614df6c6afb459636ce97de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1324,6 +1324,97 @@ One odd muffin has spoiled both of them.</p>
 <section id="what-you-have-learned" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-you-have-learned">What you have learned</h2>
 <p>A middle without a spread tells half the story. The <em>standard deviation</em> <span class="math inline">s</span> is the typical distance from the mean: square the deviations, add them, divide by <span class="math inline">n - 1</span>, and take the square root. The <em>interquartile range</em> is the width of the middle half of the data, and like the median it does not mind outliers. Shifting the data leaves a spread alone, and stretching the data stretches it. A <em>z-score</em> tells how many standard deviations a value is from the mean, and so lets us compare things measured on different scales.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="ex-3-1" class="exercise">
+<div class="num">
+<a href="#ex-3-1">Exercise 3.1</a>
+</div>
+<p>Find the range, the variance, and the standard deviation of <span class="data">(2 4 4 6 9).</span></p>
+</div>
+<div id="ex-3-2" class="exercise">
+<div class="num">
+<a href="#ex-3-2">Exercise 3.2</a>
+</div>
+<p>Eleven students waited (12 14 15 18 19 21 22 25 28 30 47) minutes for a bus.</p>
+<ol type="a">
+<li>Find the five-number summary, leaving the median out of both halves.</li>
+<li>Find the interquartile range.</li>
+<li>Is 47 an outlier by the usual rule of 1.5 interquartile ranges?</li>
+<li>Describe the box plot.</li>
+</ol>
+</div>
+<div id="ex-3-3" class="exercise">
+<div class="num">
+<a href="#ex-3-3">Exercise 3.3</a>
+</div>
+<p>Put these three lists in order, from the smallest standard deviation to the largest, without calculating. Then calculate to check.</p>
+<p>A: <span class="data">(5 5 5 5)</span> B: <span class="data">(1 1 9 9)</span> C: <span class="data">(1 5 5 9)</span></p>
+</div>
+<div id="ex-3-4" class="exercise">
+<div class="num">
+<a href="#ex-3-4">Exercise 3.4</a>
+</div>
+<p>The daily high temperatures in a town in June had mean 20 °C and standard deviation 4 °C. A Fahrenheit temperature is <span class="math inline">1.8</span> times the Celsius temperature, plus 32. Find the mean, the standard deviation, and the variance in Fahrenheit.</p>
+</div>
+<div id="ex-3-5" class="exercise">
+<div class="num">
+<a href="#ex-3-5">Exercise 3.5</a>
+</div>
+<p>Maya got 82 on a test with mean 70 and standard deviation 8. Leo got 88 on a test with mean 80 and standard deviation 10. Who did better, compared with their own class?</p>
+</div>
+<div id="ex-3-6" class="exercise">
+<div class="num">
+<a href="#ex-3-6">Exercise 3.6</a>
+</div>
+<p>The birth weights of babies at a hospital have mean 3400 g and standard deviation 500 g.</p>
+<ol type="a">
+<li>A baby has a z-score of −1.2. What does the baby weigh?</li>
+<li>What is the z-score of a baby of 4500 g?</li>
+</ol>
+</div>
+<div id="ex-3-7" class="exercise">
+<div class="num">
+<a href="#ex-3-7">Exercise 3.7</a>
+</div>
+<p>In the data <span class="data">(2 4 4 6 9),</span> somebody types 90 instead of 9. Which of these change, and which do not: the mean, the median, the range, the standard deviation, the interquartile range?</p>
+</div>
+<div id="ex-3-8" class="exercise">
+<div class="num">
+<a href="#ex-3-8">Exercise 3.8</a>
+</div>
+<p>Waiting times at a clinic have mean 50 minutes and standard deviation 5 minutes. Nothing else is known about their shape. At least what proportion of the waits are between 35 and 65 minutes?</p>
+</div>
+<div id="ex-3-9" class="exercise">
+<div class="num">
+<a href="#ex-3-9">Exercise 3.9</a>
+</div>
+<p>Five data have deviations from their mean. Four of the deviations are 3, −1, 2, and −6.</p>
+<ol type="a">
+<li>Find the fifth.</li>
+<li>Find the variance.</li>
+<li>Explain why we say that there are 4 degrees of freedom.</li>
+</ol>
+</div>
+<div id="ex-3-10" class="exercise">
+<div class="num">
+<a href="#ex-3-10">Exercise 3.10</a>
+</div>
+<p>Can the standard deviation be larger than the range? Can it be zero? Can it be negative? Explain.</p>
+</div>
+<div id="ex-3-11" class="exercise computing">
+<div class="num">
+<a href="#ex-3-11">Exercise 3.11 R</a>
+</div>
+<p>The data frame <code>faithful</code> is built into R. It holds the lengths of eruptions of the Old Faithful geyser (<code>eruptions</code>) and the waits until the next one (<code>waiting</code>), in minutes.</p>
+<ol type="a">
+<li>Find the mean, the standard deviation, and the five-number summary of <code>waiting</code>.</li>
+<li>What proportion of the waits are within 2 standard deviations of the mean?</li>
+<li>Compare your answer to (b) with what Chebyshev’s inequality promises.</li>
+</ol>
+</div>
+<!-- end of exercises -->
 
 
 </section>

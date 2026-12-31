@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7d985bfe3c4ab93370680d6f2ac04590.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e83d435a8614df6c6afb459636ce97de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1380,6 +1380,144 @@ window.Quarto = {
 <section id="what-you-have-learned" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-you-have-learned">What you have learned</h2>
 <p>A <em>hypothesis test</em> supposes that nothing is going on, which is the null hypothesis <span class="math inline">H_0</span>, and asks how surprising the data would then be. The <em>p-value</em> is the probability, if <span class="math inline">H_0</span> is true, of data at least as surprising as ours. It is not the probability that <span class="math inline">H_0</span> is true. A large p-value is not proof of <span class="math inline">H_0</span>, and a small one says nothing about whether the effect is large enough to matter, so report an interval too. A false alarm is a Type I error, and a missed discovery is a Type II error. Think about power before collecting data, and confess how many tests you tried.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="ex-16-1" class="exercise">
+<div class="num">
+<a href="#ex-16-1">Exercise 16.1</a>
+</div>
+<p>Write the null hypothesis and the alternative for each question, and say what the parameter is.</p>
+<ol type="a">
+<li>A label says that a bottle holds 750 mL. Does the mean content differ from that?</li>
+<li>In the past 20% of the visitors to a website signed up. Has a new design changed that?</li>
+<li>Is a coin fair?</li>
+</ol>
+</div>
+<div id="ex-16-2" class="exercise">
+<div class="num">
+<a href="#ex-16-2">Exercise 16.2</a>
+</div>
+<p>A sample of 25 has mean 52 and standard deviation 6. Test the hypothesis that the population mean is 50, against the two-sided alternative.</p>
+<ol type="a">
+<li>Find the value of <span class="math inline">t</span> and the degrees of freedom.</li>
+<li>What can you say about the p-value from the table of <span class="math inline">t</span>?</li>
+<li>State your conclusion, at the 5% level.</li>
+</ol>
+</div>
+<div id="ex-16-3" class="exercise">
+<div class="num">
+<a href="#ex-16-3">Exercise 16.3</a>
+</div>
+<p>The sample in Exercise 16.2 is replaced by one of 100, and again <span class="math inline">\bar{x} = 52</span> and <span class="math inline">s = 6</span>.</p>
+<ol type="a">
+<li>Find the new value of <span class="math inline">t</span> and your conclusion.</li>
+<li>The difference between 52 and 50 did not change. Why did the conclusion change?</li>
+</ol>
+</div>
+<div id="ex-16-4" class="exercise">
+<div class="num">
+<a href="#ex-16-4">Exercise 16.4</a>
+</div>
+<p>A 95% confidence interval for a mean is from 3.1 to 7.9. What is the result of a two-sided test at the 5% level of</p>
+<ol type="a">
+<li><span class="math inline">H_0: \mu = 5</span></li>
+<li><span class="math inline">H_0: \mu = 8</span></li>
+<li><span class="math inline">H_0: \mu = 0</span>?</li>
+<li>Can you tell the result of (b) at the 1% level?</li>
+</ol>
+</div>
+<div id="ex-16-5" class="exercise">
+<div class="num">
+<a href="#ex-16-5">Exercise 16.5</a>
+</div>
+<p>In a blind test, 20 people taste two drinks, and 14 of them prefer the first.</p>
+<ol type="a">
+<li>If the drinks were equally good, how likely is it that 14 or more would prefer the first?</li>
+<li>Find the two-sided p-value.</li>
+<li>State your conclusion.</li>
+</ol>
+</div>
+<div id="ex-16-6" class="exercise">
+<div class="num">
+<a href="#ex-16-6">Exercise 16.6</a>
+</div>
+<p>A test gives a p-value of 0.03. Which of these statements are correct?</p>
+<ol type="a">
+<li>The probability that <span class="math inline">H_0</span> is true is 0.03.</li>
+<li>If <span class="math inline">H_0</span> were true, results at least as far from it as ours would occur about 3% of the time.</li>
+<li>The probability that the result was caused by chance is 3%.</li>
+<li>The effect is large.</li>
+<li><span class="math inline">H_0</span> is rejected at the 5% level, but not at the 1% level.</li>
+</ol>
+</div>
+<div id="ex-16-7" class="exercise">
+<div class="num">
+<a href="#ex-16-7">Exercise 16.7</a>
+</div>
+<p>A smoke alarm must decide between “no fire”, the null hypothesis, and “fire”.</p>
+<ol type="a">
+<li>What is a type I error here, and what is a type II error?</li>
+<li>Which one is worse?</li>
+<li>If the alarm is made less sensitive, what happens to the probability of each?</li>
+</ol>
+</div>
+<div id="ex-16-8" class="exercise">
+<div class="num">
+<a href="#ex-16-8">Exercise 16.8</a>
+</div>
+<p>A population has standard deviation 12. You will take a sample of 36 to test <span class="math inline">H_0: \mu = 100</span> at the 5% level.</p>
+<ol type="a">
+<li>Which values of <span class="math inline">\bar{x}</span> lead you to reject <span class="math inline">H_0</span>?</li>
+<li>Suppose that <span class="math inline">\mu</span> is really 106. Find the power of the test.</li>
+<li>Suppose that <span class="math inline">\mu</span> is really 102. Find the power.</li>
+<li>Give two ways to increase the power.</li>
+</ol>
+</div>
+<div id="ex-16-9" class="exercise">
+<div class="num">
+<a href="#ex-16-9">Exercise 16.9</a>
+</div>
+<p>A student makes 10 independent tests at the 5% level. In every one the null hypothesis is true.</p>
+<ol type="a">
+<li>Find the probability of at least one significant result.</li>
+<li>What level should each test have, to bring that probability down to about 5%?</li>
+<li>The student reports only the one significant result. What is wrong with that?</li>
+</ol>
+</div>
+<div id="ex-16-10" class="exercise">
+<div class="num">
+<a href="#ex-16-10">Exercise 16.10</a>
+</div>
+<p>In a field of research, 500 hypotheses are tested. In 50 of them there is a real effect. The tests have a power of 80% and are made at the 5% level.</p>
+<ol type="a">
+<li>How many real effects do you expect to be found?</li>
+<li>How many false ones?</li>
+<li>What proportion of the significant results is false? Why is it not 5%?</li>
+</ol>
+</div>
+<div id="ex-16-11" class="exercise">
+<div class="num">
+<a href="#ex-16-11">Exercise 16.11</a>
+</div>
+<p>A study of a million people finds that those who take a certain vitamin sleep 0.4 minutes longer each night, with a p-value of 0.001.</p>
+<ol type="a">
+<li>What does the p-value show?</li>
+<li>Would you advise a friend to take the vitamin in order to sleep longer?</li>
+<li>What would you like to see in the report instead of the p-value alone?</li>
+</ol>
+</div>
+<div id="ex-16-12" class="exercise computing">
+<div class="num">
+<a href="#ex-16-12">Exercise 16.12 R</a>
+</div>
+<ol type="a">
+<li>Take 10,000 samples of 15 from a normal population with mean 100 and standard deviation 10. Test the true hypothesis <span class="math inline">\mu = 100</span> with each sample, and draw a histogram of the p-values.</li>
+<li>What proportion of them is below 0.05?</li>
+<li>Repeat with a population whose mean is 105. What is the proportion below 0.05 called now?</li>
+</ol>
+</div>
+<!-- end of exercises -->
 
 
 </section>

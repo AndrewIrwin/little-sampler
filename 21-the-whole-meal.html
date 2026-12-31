@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7d985bfe3c4ab93370680d6f2ac04590.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e83d435a8614df6c6afb459636ce97de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -954,6 +954,135 @@ window.Quarto = {
 <section id="what-you-have-learned" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-you-have-learned">What you have learned</h2>
 <p>Before choosing a tool, ask what one case is, how the cases were chosen, whether anyone flipped a coin, and what you want to know. Then draw a picture. Nearly every test in this book is what we saw, minus what we supposed, divided by its usual wobble, and nearly every interval is the estimate, give or take a few wobbles. When no formula exists, the <em>bootstrap</em> lets the sample stand in for the population. Above all, say what you did, all of what you did, and how sure you are. That is as much as statistics can promise, and it is a good deal.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="ex-21-1" class="exercise">
+<div class="num">
+<a href="#ex-21-1">Exercise 21.1</a>
+</div>
+<p>Choose a method for each question, and say which picture you would draw first.</p>
+<ol type="a">
+<li>Do men and women differ in the proportion who are left-handed?</li>
+<li>Does a diet lower blood pressure? 25 people are measured before and after.</li>
+<li>How is the yield of wheat related to the amount of rain?</li>
+<li>Do four brands of battery have the same mean life?</li>
+<li>What is the mean income in a town, to within 500 dollars?</li>
+<li>Is the kind of pet that people have related to where they live (city, suburb, farm)?</li>
+</ol>
+</div>
+<div id="ex-21-2" class="exercise">
+<div class="num">
+<a href="#ex-21-2">Exercise 21.2</a>
+</div>
+<p>Read this invented summary.</p>
+<blockquote class="blockquote">
+<p>We tested 14 students who volunteered for our course on memory. After the course their mean score rose from 61 to 70 (p = 0.04). We also measured mood, sleep, and stress, but these did not change significantly and are not discussed. We conclude that the course improves memory in adults.</p>
+</blockquote>
+<p>Name at least four problems.</p>
+</div>
+<div id="ex-21-3" class="exercise">
+<div class="num">
+<a href="#ex-21-3">Exercise 21.3</a>
+</div>
+<p>The data <span class="data">(2 4 9)</span> are a random sample. Here is the bootstrap by hand.</p>
+<ol type="a">
+<li>How many samples of 3 can be drawn from these data with replacement, if the order counts?</li>
+<li>In how many of them is the median 2? 4? 9?</li>
+<li>What are the smallest and the largest bootstrap means, and how likely is each?</li>
+<li>Find the bootstrap standard error of the mean, which is the standard deviation of the data (dividing by <span class="math inline">n</span>) over <span class="math inline">\sqrt n</span>.</li>
+</ol>
+</div>
+<div id="ex-21-4" class="exercise">
+<div class="num">
+<a href="#ex-21-4">Exercise 21.4</a>
+</div>
+<p>Many methods in this book use the pattern “(estimate − supposed value) / standard error”. Write down the estimate, the supposed value, and the standard error for a test of</p>
+<ol type="a">
+<li>one mean</li>
+<li>one proportion</li>
+<li>a difference of two independent means</li>
+<li>a slope.</li>
+</ol>
+</div>
+<div id="ex-21-5" class="exercise">
+<div class="num">
+<a href="#ex-21-5">Exercise 21.5</a>
+</div>
+<p>A library wants to know whether a text message reminds people to return their books on time. Plan a study. Say</p>
+<ol type="a">
+<li>what a case is</li>
+<li>who is in the study, and how they are divided</li>
+<li>what will be measured</li>
+<li>which method you will use</li>
+<li>what you must decide before you look at the data.</li>
+</ol>
+</div>
+<div id="ex-21-6" class="exercise">
+<div class="num">
+<a href="#ex-21-6">Exercise 21.6</a>
+</div>
+<p>What is wrong with each sentence? Write a better one.</p>
+<ol type="a">
+<li>“The p-value was 0.20, which proves that the drug has no effect.”</li>
+<li>“The result was significant (p = 0.04), so there is a 96% chance that the theory is true.”</li>
+<li>“The difference was highly significant (p &lt; 0.0001), and therefore very large.”</li>
+<li>“The p-value was 0.06, so there was a trend toward significance.”</li>
+</ol>
+</div>
+<div id="ex-21-7" class="exercise">
+<div class="num">
+<a href="#ex-21-7">Exercise 21.7</a>
+</div>
+<p>A study compared 40 plants in the sun with 40 in the shade, assigned at random. The mean heights were 31.2 cm in the sun and 27.8 cm in the shade. The difference was 3.4 cm, with a standard error of 1.1 cm. Write two or three sentences that report the result to a reader who does not know statistics.</p>
+</div>
+<div id="ex-21-8" class="exercise">
+<div class="num">
+<a href="#ex-21-8">Exercise 21.8</a>
+</div>
+<p>A famous study with 20 people found a large effect with p = 0.04. Another team repeats it with 200 people and finds a small effect with p = 0.35.</p>
+<ol type="a">
+<li>Which study should you trust more?</li>
+<li>How can small studies that are published show effects that are too large, even if nobody cheats?</li>
+<li>What would help to prevent this?</li>
+</ol>
+</div>
+<div id="ex-21-9" class="exercise">
+<div class="num">
+<a href="#ex-21-9">Exercise 21.9</a>
+</div>
+<p>Return to the first chapters. For each number, say what kind of average or spread it is, and what it hides.</p>
+<ol type="a">
+<li>“The average person here has 1.7 cars.”</li>
+<li>“Half of the houses sold for more than 400,000 dollars.”</li>
+<li>“The treatment cuts the risk by 50%.”</li>
+</ol>
+</div>
+<div id="ex-21-10" class="exercise computing">
+<div class="num">
+<a href="#ex-21-10">Exercise 21.10 R</a>
+</div>
+<p>The ozone levels in <code>airquality</code> are strongly skewed, so the median is a better summary than the mean.</p>
+<ol type="a">
+<li>Find the median, leaving out the missing values.</li>
+<li>Use the bootstrap with 10,000 samples to find a 95% interval for the median.</li>
+<li>What does the bootstrap suppose about the days? Is it true?</li>
+</ol>
+</div>
+<div id="ex-21-11" class="exercise computing">
+<div class="num">
+<a href="#ex-21-11">Exercise 21.11 R</a>
+</div>
+<p><strong>A small project.</strong> The data frame <code>penguins</code> comes with R from version 4.5 on. It has the species, the island, the sex, the body mass in grams (<code>body_mass</code>), and other measurements of 344 penguins.</p>
+<ol type="a">
+<li>Say what a case is. Which values are missing?</li>
+<li>Draw the body mass by species and sex.</li>
+<li>Do males and females of the species Adelie differ in mean body mass? Give an interval.</li>
+<li>How is the body mass related to the length of the flippers (<code>flipper_len</code>)? Does the answer change if you allow for the species?</li>
+<li>Write a short paragraph about what you found, and how sure you are.</li>
+</ol>
+</div>
+<!-- end of exercises -->
 
 
 </section>

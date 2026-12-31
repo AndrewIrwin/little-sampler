@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7d985bfe3c4ab93370680d6f2ac04590.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e83d435a8614df6c6afb459636ce97de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1289,6 +1289,141 @@ window.Quarto = {
 <section id="what-you-have-learned" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-you-have-learned">What you have learned</h2>
 <p>An honest estimate comes with a margin of error. A <em>confidence interval</em> is the estimate, give or take a number of standard errors: <span class="math inline">\bar{x} \pm t^* s/\sqrt{n}</span> for a mean, and <span class="math inline">\hat{p} \pm 1.96\sqrt{\hat{p}(1-\hat{p})/n}</span> for a proportion. We use Student’s <span class="math inline">t</span> for means because <span class="math inline">s</span> is itself an estimate. “95%” describes how often the method catches the truth, and not the chance that one finished interval is right. More confidence means a wider interval, and more data a narrower one. No margin of error covers a biased sample.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="ex-15-1" class="exercise">
+<div class="num">
+<a href="#ex-15-1">Exercise 15.1</a>
+</div>
+<p>The weights of the bags filled by a machine have a known standard deviation of 12 g. A random sample of 64 bags has mean weight 503 g.</p>
+<ol type="a">
+<li>Find a 95% confidence interval for the mean weight of all the bags.</li>
+<li>Find a 99% confidence interval.</li>
+<li>Which one is wider? Why must it be?</li>
+</ol>
+</div>
+<div id="ex-15-2" class="exercise">
+<div class="num">
+<a href="#ex-15-2">Exercise 15.2</a>
+</div>
+<p>Ten seedlings have mean height 14.2 cm and standard deviation 2.5 cm. The heights are nearly normal.</p>
+<ol type="a">
+<li>Find a 95% confidence interval for the mean height of all such seedlings.</li>
+<li>What would the interval be if you used 1.96 instead of the value of <span class="math inline">t</span>? What is wrong with it?</li>
+</ol>
+</div>
+<div id="ex-15-3" class="exercise">
+<div class="num">
+<a href="#ex-15-3">Exercise 15.3</a>
+</div>
+<p>A 95% confidence interval for the mean time that students at a college sleep is 6.8 to 7.4 hours. Which of these statements are correct?</p>
+<ol type="a">
+<li>95% of the students sleep between 6.8 and 7.4 hours.</li>
+<li>If the college took many samples and made an interval from each, about 95% of the intervals would contain the true mean.</li>
+<li>The sample mean is between 6.8 and 7.4 hours with probability 95%.</li>
+<li>The sample mean was 7.1 hours.</li>
+</ol>
+</div>
+<div id="ex-15-4" class="exercise">
+<div class="num">
+<a href="#ex-15-4">Exercise 15.4</a>
+</div>
+<p>In a random sample of 400 adults, 156 have a dog.</p>
+<ol type="a">
+<li>Find a 95% confidence interval for the proportion of all adults who have a dog.</li>
+<li>A newspaper writes, “Half of all adults have a dog.” Is that plausible?</li>
+</ol>
+</div>
+<div id="ex-15-5" class="exercise">
+<div class="num">
+<a href="#ex-15-5">Exercise 15.5</a>
+</div>
+<p>How large a sample is needed for a 95% confidence interval with a margin of error of</p>
+<ol type="a">
+<li>2 units for a mean, when <span class="math inline">\sigma = 15</span></li>
+<li>0.03 for a proportion, when nothing is known about <span class="math inline">p</span></li>
+<li>0.03 for a proportion, when <span class="math inline">p</span> is known to be near 0.1?</li>
+</ol>
+</div>
+<div id="ex-15-6" class="exercise">
+<div class="num">
+<a href="#ex-15-6">Exercise 15.6</a>
+</div>
+<p>A paper reports a mean of 48.0 with a 95% confidence interval from 46.0 to 50.0, from a sample of 100. It does not report the standard deviation.</p>
+<ol type="a">
+<li>Find the standard error and the standard deviation, roughly.</li>
+<li>Would it be right to say that most of the data are between 46 and 50?</li>
+</ol>
+</div>
+<div id="ex-15-7" class="exercise">
+<div class="num">
+<a href="#ex-15-7">Exercise 15.7</a>
+</div>
+<p>What happens to the width of a 95% confidence interval for a mean when</p>
+<ol type="a">
+<li>the sample is four times as large</li>
+<li>the standard deviation is twice as large</li>
+<li>the confidence is raised to 99%</li>
+<li>the population is ten times as large, but the sample is not?</li>
+</ol>
+</div>
+<div id="ex-15-8" class="exercise">
+<div class="num">
+<a href="#ex-15-8">Exercise 15.8</a>
+</div>
+<p>A new treatment was given to 150 patients, and none of them had a serious reaction.</p>
+<ol type="a">
+<li>What does the usual interval for a proportion give? Why is it useless here?</li>
+<li>Suppose that the true probability of a reaction is <span class="math inline">p</span>. For which <span class="math inline">p</span> would “none in 150” have a probability of 5%?</li>
+<li>A common rule says that the upper limit is about <span class="math inline">3/n</span>. Does it agree?</li>
+</ol>
+</div>
+<div id="ex-15-9" class="exercise">
+<div class="num">
+<a href="#ex-15-9">Exercise 15.9</a>
+</div>
+<p>A poll of 1000 adults reports that 52% support a new law, “with a margin of error of 3 percentage points”.</p>
+<ol type="a">
+<li>Give the 95% confidence interval. Can we be sure that a majority supports the law?</li>
+<li>The poll was made on a news website, where any reader could answer. What does the margin of error say about that problem?</li>
+</ol>
+</div>
+<div id="ex-15-10" class="exercise">
+<div class="num">
+<a href="#ex-15-10">Exercise 15.10</a>
+</div>
+<p>For each case say whether the <span class="math inline">t</span> interval for a mean is reasonable.</p>
+<ol type="a">
+<li>12 data, nearly symmetric, with no outliers</li>
+<li>12 data with one enormous value</li>
+<li>200 data that are skewed to the right</li>
+<li>200 data from volunteers</li>
+</ol>
+</div>
+<div id="ex-15-11" class="exercise calculus">
+<div class="num">
+<a href="#ex-15-11">Exercise 15.11 ∫</a>
+</div>
+<p>Waiting times <span class="math inline">x_1, \dots, x_n</span> come from an exponential distribution with density <span class="math inline">f(x) = \lambda e^{-\lambda x}</span>.</p>
+<ol type="a">
+<li>Write the likelihood <span class="math inline">L(\lambda)</span> and its logarithm.</li>
+<li>Find the value of <span class="math inline">\lambda</span> that makes the likelihood greatest.</li>
+<li>Check that it is a maximum.</li>
+<li>Find the estimate for the data <span class="data">(2 7 3 8).</span></li>
+</ol>
+</div>
+<div id="ex-15-12" class="exercise computing">
+<div class="num">
+<a href="#ex-15-12">Exercise 15.12 R</a>
+</div>
+<p>The data frame <code>chickwts</code> has the weights in grams of chicks that were given different feeds.</p>
+<ol type="a">
+<li>Find a 95% confidence interval for the mean weight of chicks that were fed casein, step by step.</li>
+<li>Check your interval with <code>t.test</code>.</li>
+</ol>
+</div>
+<!-- end of exercises -->
 
 
 </section>

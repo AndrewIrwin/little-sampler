@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7d985bfe3c4ab93370680d6f2ac04590.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e83d435a8614df6c6afb459636ce97de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1192,6 +1192,177 @@ Together they are <span class="math inline">\frac{42}{90}</span>, about 0.467.</
 <section id="what-you-have-learned" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-you-have-learned">What you have learned</h2>
 <p>The conditional probability <span class="math inline">P(A \mid B)</span> asks about <span class="math inline">A</span> among only those cases where <span class="math inline">B</span> happened, so <span class="math inline">B</span> becomes the bottom of the fraction. It is not the same as <span class="math inline">P(B \mid A)</span>. For both to happen we multiply: <span class="math inline">P(A \text{ and } B) = P(B) \times P(A \mid B)</span>. When knowing <span class="math inline">B</span> tells us nothing about <span class="math inline">A</span>, the two are <em>independent</em>, and only then may we multiply <span class="math inline">P(A)</span> by <span class="math inline">P(B)</span>. In Simpson’s paradox a comparison reverses when the cases are split by a hidden third variable, so always ask what else differs between the groups.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="ex-7-1" class="exercise">
+<div class="num">
+<a href="#ex-7-1">Exercise 7.1</a>
+</div>
+<p>A library asked 200 people what they last borrowed.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>e-book</th>
+<th>printed book</th>
+<th>total</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>student</td>
+<td>70</td>
+<td>50</td>
+<td>120</td>
+</tr>
+<tr class="even">
+<td>not a student</td>
+<td>20</td>
+<td>60</td>
+<td>80</td>
+</tr>
+<tr class="odd">
+<td>total</td>
+<td>90</td>
+<td>110</td>
+<td>200</td>
+</tr>
+</tbody>
+</table>
+<p>One of the 200 is chosen at random. Find</p>
+<ol type="a">
+<li><span class="math inline">P(\text{e-book})</span></li>
+<li><span class="math inline">P(\text{e-book} \mid \text{student})</span></li>
+<li><span class="math inline">P(\text{student} \mid \text{e-book})</span></li>
+<li><span class="math inline">P(\text{student and e-book})</span>.</li>
+<li>Are “student” and “e-book” independent?</li>
+</ol>
+</div>
+<div id="ex-7-2" class="exercise">
+<div class="num">
+<a href="#ex-7-2">Exercise 7.2</a>
+</div>
+<p>Suppose that <span class="math inline">P(A) = 0.4</span>, <span class="math inline">P(B) = 0.5</span>, and <span class="math inline">P(A \text{ and } B) = 0.2</span>.</p>
+<ol type="a">
+<li>Find <span class="math inline">P(A \mid B)</span>.</li>
+<li>Are <span class="math inline">A</span> and <span class="math inline">B</span> independent?</li>
+<li>Find <span class="math inline">P(A \text{ or } B)</span>.</li>
+</ol>
+</div>
+<div id="ex-7-3" class="exercise">
+<div class="num">
+<a href="#ex-7-3">Exercise 7.3</a>
+</div>
+<p>A box holds 5 good batteries and 3 dead ones. You take two without looking. Find the probability that</p>
+<ol type="a">
+<li>both are good</li>
+<li>at least one is dead</li>
+<li>exactly one is dead.</li>
+</ol>
+</div>
+<div id="ex-7-4" class="exercise">
+<div class="num">
+<a href="#ex-7-4">Exercise 7.4</a>
+</div>
+<p>A machine has three parts that fail independently. In a year they keep working with probabilities 0.95, 0.90, and 0.99.</p>
+<ol type="a">
+<li>The machine works only if all three parts work. Find the probability that it works all year.</li>
+<li>A second copy of the weakest part is added, and only one of the two copies has to work. Find the new probability.</li>
+</ol>
+</div>
+<div id="ex-7-5" class="exercise">
+<div class="num">
+<a href="#ex-7-5">Exercise 7.5</a>
+</div>
+<p>Events <span class="math inline">A</span> and <span class="math inline">B</span> each have probability 0.3. Find <span class="math inline">P(A \text{ or } B)</span> if</p>
+<ol type="a">
+<li>they are disjoint</li>
+<li>they are independent.</li>
+<li>Can they be both disjoint and independent?</li>
+</ol>
+</div>
+<div id="ex-7-6" class="exercise">
+<div class="num">
+<a href="#ex-7-6">Exercise 7.6</a>
+</div>
+<p>It rains on 30% of the days in a town. Sam carries an umbrella on 90% of the rainy days and on 20% of the dry days.</p>
+<ol type="a">
+<li>Draw a tree with the four possibilities, and find the probability of each.</li>
+<li>On what proportion of days does Sam carry an umbrella?</li>
+</ol>
+</div>
+<div id="ex-7-7" class="exercise">
+<div class="num">
+<a href="#ex-7-7">Exercise 7.7</a>
+</div>
+<p>Suppose that people are equally likely to be born in each of the 12 months. Find the probability that at least two people in a group of five were born in the same month.</p>
+</div>
+<div id="ex-7-8" class="exercise">
+<div class="num">
+<a href="#ex-7-8">Exercise 7.8</a>
+</div>
+<p>Two surgeons keep records of their operations.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>easy operations</th>
+<th>hard operations</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Dr.&nbsp;Ash</td>
+<td>19 of 20 succeed</td>
+<td>56 of 80 succeed</td>
+</tr>
+<tr class="even">
+<td>Dr.&nbsp;Birch</td>
+<td>72 of 80 succeed</td>
+<td>12 of 20 succeed</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Find each surgeon’s success rate for easy operations and for hard ones.</li>
+<li>Find each surgeon’s overall success rate.</li>
+<li>Explain what happened, and say which surgeon you would choose.</li>
+</ol>
+</div>
+<div id="ex-7-9" class="exercise">
+<div class="num">
+<a href="#ex-7-9">Exercise 7.9</a>
+</div>
+<p>Suppose that an illness kills one baby in 8500. Two babies in one family died, and an expert told a court that the probability of this was <span class="math inline">1/8500 \times 1/8500</span>, about 1 in 72 million, so the parents must have harmed them.</p>
+<ol type="a">
+<li>What did the expert assume when multiplying? Why might it be false?</li>
+<li>Suppose that the number were correct. Is it the probability that the parents are innocent?</li>
+</ol>
+</div>
+<div id="ex-7-10" class="exercise">
+<div class="num">
+<a href="#ex-7-10">Exercise 7.10</a>
+</div>
+<p>Which is larger in each pair, or are they equal?</p>
+<ol type="a">
+<li><span class="math inline">P(\text{is a dog} \mid \text{is a mammal})</span> or <span class="math inline">P(\text{is a mammal} \mid \text{is a dog})</span></li>
+<li><span class="math inline">P(\text{has a fever} \mid \text{has malaria})</span> or <span class="math inline">P(\text{has malaria} \mid \text{has a fever})</span>, in a cold country</li>
+</ol>
+</div>
+<div id="ex-7-11" class="exercise computing">
+<div class="num">
+<a href="#ex-7-11">Exercise 7.11 R</a>
+</div>
+<p>R has a table called <code>UCBAdmissions</code>. It counts the applicants to the six largest departments of a university in 1973, by gender and by whether they were admitted. Begin with</p>
+<p><code>ucb &lt;- as_tibble(UCBAdmissions)</code></p>
+<ol type="a">
+<li>Find the proportion admitted for each gender, over all departments. The counts are in the column <code>n</code>.</li>
+<li>Find it again for each gender in each department.</li>
+<li>Explain the difference.</li>
+</ol>
+</div>
+<!-- end of exercises -->
 
 
 </section>

@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7d985bfe3c4ab93370680d6f2ac04590.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e83d435a8614df6c6afb459636ce97de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -984,6 +984,139 @@ window.Quarto = {
 <section id="what-you-have-learned" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-you-have-learned">What you have learned</h2>
 <p>A continuous random variable can fall anywhere in an interval, so any single exact value has probability 0 and only intervals have probability. We describe it by a <em>density</em>, a curve that is never negative and has total area 1, and probability is the area under it. The <em>uniform</em> distribution spreads probability evenly. The <em>exponential</em> describes waits that have no memory, and because it is skewed its mean is larger than its median. With calculus the areas are integrals, and without it many of them are rectangles and triangles.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="ex-12-1" class="exercise">
+<div class="num">
+<a href="#ex-12-1">Exercise 12.1</a>
+</div>
+<p>A bus comes every 20 minutes, and you arrive at a random time. Your wait <span class="math inline">X</span> is uniform between 0 and 20 minutes.</p>
+<ol type="a">
+<li>What is the height of the density?</li>
+<li>Find <span class="math inline">P(X &lt; 5)</span> and <span class="math inline">P(8 &lt; X &lt; 14)</span>.</li>
+<li>Find the mean and the median wait.</li>
+</ol>
+</div>
+<div id="ex-12-2" class="exercise">
+<div class="num">
+<a href="#ex-12-2">Exercise 12.2</a>
+</div>
+<p><span class="math inline">X</span> is uniform between 0 and 0.5.</p>
+<ol type="a">
+<li>What is the height of its density?</li>
+<li>How can a density be greater than 1, when a probability cannot?</li>
+<li>What is <span class="math inline">P(X = 0.2)</span>?</li>
+</ol>
+</div>
+<div id="ex-12-3" class="exercise">
+<div class="num">
+<a href="#ex-12-3">Exercise 12.3</a>
+</div>
+<p>A random variable has density <span class="math inline">f(x) = x/8</span> for <span class="math inline">x</span> between 0 and 4, and 0 elsewhere. Use the areas of triangles.</p>
+<ol type="a">
+<li>Check that the total area is 1.</li>
+<li>Find <span class="math inline">P(X &lt; 2)</span>.</li>
+<li>Find <span class="math inline">P(X &gt; 3)</span>.</li>
+<li>Find the median.</li>
+</ol>
+</div>
+<div id="ex-12-4" class="exercise">
+<div class="num">
+<a href="#ex-12-4">Exercise 12.4</a>
+</div>
+<p>A density has height 0.3 from 0 to 2 and height 0.1 from 2 to 6.</p>
+<ol type="a">
+<li>Check that the total area is 1.</li>
+<li>Find <span class="math inline">P(1 &lt; X &lt; 4)</span>.</li>
+<li>Find the median.</li>
+</ol>
+</div>
+<div id="ex-12-5" class="exercise">
+<div class="num">
+<a href="#ex-12-5">Exercise 12.5</a>
+</div>
+<p>The time between customers at a shop is exponential with mean 8 minutes, so <span class="math inline">P(X &gt; t) = e^{-t/8}</span>. Find</p>
+<ol type="a">
+<li>the probability of waiting more than 10 minutes</li>
+<li>the probability that the next customer comes within 4 minutes</li>
+<li>the median time.</li>
+</ol>
+</div>
+<div id="ex-12-6" class="exercise">
+<div class="num">
+<a href="#ex-12-6">Exercise 12.6</a>
+</div>
+<p>At the shop of Exercise 12.5, nobody has come for 10 minutes. Find the probability that nobody comes for another 10 minutes. What property of the exponential distribution did you use?</p>
+</div>
+<div id="ex-12-7" class="exercise">
+<div class="num">
+<a href="#ex-12-7">Exercise 12.7</a>
+</div>
+<p>Would an exponential distribution be a reasonable model for each of these? Think about memory.</p>
+<ol type="a">
+<li>the length of a human life</li>
+<li>the time until the next small earthquake somewhere in the world</li>
+<li>the time until the next train, when trains run every 15 minutes</li>
+</ol>
+</div>
+<div id="ex-12-8" class="exercise">
+<div class="num">
+<a href="#ex-12-8">Exercise 12.8</a>
+</div>
+<p>Two buses both have a mean wait of 10 minutes. For the first, the wait is uniform from 0 to 20 minutes. For the second, it is exponential.</p>
+<ol type="a">
+<li>For each bus find the probability of a wait of more than 15 minutes.</li>
+<li>For each bus find the probability of a wait of more than 25 minutes.</li>
+<li>For each bus find the probability of a wait of less than 2 minutes.</li>
+</ol>
+</div>
+<div id="ex-12-9" class="exercise">
+<div class="num">
+<a href="#ex-12-9">Exercise 12.9</a>
+</div>
+<p>A town’s buses come after gaps of 5 minutes and 25 minutes, taking turns.</p>
+<ol type="a">
+<li>What is the mean gap between buses?</li>
+<li>You arrive at a random time. What is the probability that you land in a long gap?</li>
+<li>What is your mean wait?</li>
+<li>The bus company says that the mean wait is half of the mean gap, 7.5 minutes. What did it forget?</li>
+</ol>
+</div>
+<div id="ex-12-10" class="exercise calculus">
+<div class="num">
+<a href="#ex-12-10">Exercise 12.10 ∫</a>
+</div>
+<p>A random variable has density <span class="math inline">f(x) = c\,x(1 - x)</span> for <span class="math inline">0 &lt; x &lt; 1</span>. Find</p>
+<ol type="a">
+<li><span class="math inline">c</span></li>
+<li>the mean</li>
+<li>the variance</li>
+<li><span class="math inline">P(X &lt; 1/4)</span>.</li>
+</ol>
+</div>
+<div id="ex-12-11" class="exercise calculus">
+<div class="num">
+<a href="#ex-12-11">Exercise 12.11 ∫</a>
+</div>
+<p>For <span class="math inline">x \ge 1</span>, let <span class="math inline">F(x) = P(X \le x) = 1 - 1/x^2</span>.</p>
+<ol type="a">
+<li>Find the density.</li>
+<li>Find the median.</li>
+<li>Find the mean.</li>
+<li>Try to find the variance. What happens?</li>
+</ol>
+</div>
+<div id="ex-12-12" class="exercise computing">
+<div class="num">
+<a href="#ex-12-12">Exercise 12.12 R</a>
+</div>
+<ol type="a">
+<li>Simulate 100,000 of the waits in Exercise 12.5, with <code>rexp</code>, and check your three answers.</li>
+<li>Simulate Exercise 12.9. Give each of 100,000 people an arrival time that is uniform between 0 and 30, when buses leave at 5 and at 30.</li>
+</ol>
+</div>
+<!-- end of exercises -->
 
 
 </section>

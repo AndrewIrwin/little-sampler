@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7d985bfe3c4ab93370680d6f2ac04590.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e83d435a8614df6c6afb459636ce97de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1023,11 +1023,337 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>If the data come in pairs, subtract first. Then there is only one sample.</p>
 </div>
 </section>
-<section id="two-proportions" class="level2 unnumbered">
-<h2 class="unnumbered anchored" data-anchor-id="two-proportions">Two proportions</h2>
+<section id="only-the-order" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="only-the-order">Only the order</h2>
 <div id="q-17-47" class="frame">
 <div class="num">
 <a href="#q-17-47">17.47</a>
+</div>
+<div class="question">
+<p>Two taverns, four visits to each. Here are the minutes we waited for soup.</p>
+<p>old: <span class="data">(4 6 7 8)</span></p>
+<p>new: <span class="data">(9 12 15 95)</span></p>
+<p>Which tavern is slower?</p>
+</div>
+<div class="answer">
+<p>The new one. Every wait there was longer than every wait at the old one!</p>
+</div>
+</div>
+<div id="q-17-48" class="frame">
+<div class="num">
+<a href="#q-17-48">17.48</a>
+</div>
+<div class="question">
+<p>The means are 6.25 and 32.75. Welch’s test gives a p-value of 0.29. Why is it not impressed?</p>
+</div>
+<div class="answer">
+<p>Because of the 95. It stretched the mean of the new tavern, but it stretched <span class="math inline">s</span> even more.</p>
+</div>
+</div>
+<div id="q-17-49" class="frame">
+<div class="num">
+<a href="#q-17-49">17.49</a>
+</div>
+<div class="question">
+<p>What if we throw the 95 away?</p>
+</div>
+<div class="answer">
+<p>We may not. It happened, and I was hungry.</p>
+</div>
+</div>
+<div id="q-17-50" class="frame">
+<div class="num">
+<a href="#q-17-50">17.50</a>
+</div>
+<div class="question">
+<p>Then let us keep it, but listen only to the <em>order</em>. Put all eight waits in a row, from the shortest to the longest, and number them. Those numbers are called <em>ranks</em>.</p>
+</div>
+<div class="answer">
+<p><span class="data">(4 6 7 8 9 12 15 95)</span> become <span class="data">(1 2 3 4 5 6 7 8).</span></p>
+</div>
+</div>
+<div id="q-17-51" class="frame">
+<div class="num">
+<a href="#q-17-51">17.51</a>
+</div>
+<div class="question">
+<p>What are the ranks of the new tavern, and what is their sum?</p>
+</div>
+<div class="answer">
+<p><span class="data">(5 6 7 8),</span> and the sum is 26.</p>
+</div>
+</div>
+<div id="q-17-52" class="frame">
+<div class="num">
+<a href="#q-17-52">17.52</a>
+</div>
+<div class="question">
+<p>Suppose that we had waited 950 minutes instead of 95. What would its rank be?</p>
+</div>
+<div class="answer">
+<p>Still 8. Ranks do not care how far away the last one is.</p>
+</div>
+</div>
+<div id="q-17-53" class="frame">
+<div class="num">
+<a href="#q-17-53">17.53</a>
+</div>
+<div class="question">
+<p>If nothing is going on, what may we do with the ranks?</p>
+</div>
+<div class="answer">
+<p>Shuffle them! Any 4 of the 8 ranks could have gone to the new tavern, and all <span class="math inline">\binom{8}{4} = 70</span> choices are equally likely.</p>
+</div>
+</div>
+<div id="q-17-54" class="frame">
+<div class="num">
+<a href="#q-17-54">17.54</a>
+</div>
+<div class="question">
+<p>How many of the 70 choices have a sum of 26 or more?</p>
+</div>
+<div class="answer">
+<p>Only <span class="data">(5 6 7 8).</span> So 1.</p>
+</div>
+</div>
+<div id="q-17-55" class="frame">
+<div class="num">
+<a href="#q-17-55">17.55</a>
+</div>
+<div class="question">
+<p>And counting both sides?</p>
+</div>
+<div class="answer">
+<p><span class="data">(1 2 3 4)</span> is as far the other way. So the p-value is <span class="math inline">2/70</span>, about 0.029.</p>
+</div>
+</div>
+<div id="q-17-56" class="frame">
+<div class="num">
+<a href="#q-17-56">17.56</a>
+</div>
+<div class="question">
+<p>This is the <em>Wilcoxon rank-sum test</em>. What is it, really?</p>
+</div>
+<div class="answer">
+<p>It is the shuffle from the start of the chapter, done with ranks instead of heights.</p>
+</div>
+</div>
+<div id="q-17-57" class="frame">
+<div class="num">
+<a href="#q-17-57">17.57</a>
+</div>
+<div class="question">
+<p>Some people call it the <em>Mann–Whitney test</em>, and they count pairs. There are <span class="math inline">4 \times 4 = 16</span> ways to match a new wait with an old one. In how many is the new wait longer?</p>
+</div>
+<div class="answer">
+<p>All 16. If nothing were going on, I would expect about half of them.</p>
+</div>
+</div>
+<div id="q-17-58" class="frame">
+<div class="num">
+<a href="#q-17-58">17.58</a>
+</div>
+<div class="question">
+<p>The sum of ranks was 26, and the smallest sum it could have been is <span class="math inline">1 + 2 + 3 + 4 = 10</span>. Subtract.</p>
+</div>
+<div class="answer">
+<p><span class="math inline">26 - 10 = 16</span>. It is the same count, so it is the same test with two names.</p>
+</div>
+</div>
+<div id="q-17-59" class="frame computing">
+<div class="num">
+<a href="#q-17-59">17.59 R</a>
+</div>
+<div class="question">
+<p>Ask R.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>old <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">4</span>, <span class="dv">6</span>, <span class="dv">7</span>, <span class="dv">8</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>new <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">9</span>, <span class="dv">12</span>, <span class="dv">15</span>, <span class="dv">95</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">rank</span>(<span class="fu">c</span>(old, new))</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(new, old)</span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a><span class="fu">t.test</span>(new, old)<span class="sc">$</span>p.value</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="answer">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; [1] 1 2 3 4 5 6 7 8
+#&gt; 
+#&gt;  Wilcoxon rank sum exact test
+#&gt; 
+#&gt; data:  new and old
+#&gt; W = 16, p-value = 0.02857
+#&gt; alternative hypothesis: true location shift is not equal to 0
+#&gt; 
+#&gt; [1] 0.2921867</code></pre>
+</div>
+</div>
+<p>R calls the count of pairs <code>W</code>. The p-value is 0.029, and Welch’s test is still at 0.29.</p>
+</div>
+</div>
+<div id="q-17-60" class="frame">
+<div class="num">
+<a href="#q-17-60">17.60</a>
+</div>
+<div class="question">
+<p>What if two numbers are equal? Rank the four quiet loaves, <span class="data">(8 9 10 9).</span></p>
+</div>
+<div class="answer">
+<p>The two 9s are in places 2 and 3, so they share, and each gets 2.5. The ranks are <span class="data">(1 2.5 4 2.5).</span></p>
+</div>
+</div>
+<div id="q-17-61" class="frame">
+<div class="num">
+<a href="#q-17-61">17.61</a>
+</div>
+<div class="question">
+<p>What do we lose when we keep only the ranks?</p>
+</div>
+<div class="answer">
+<p>How far apart the numbers are. If the data are nearly normal, the <span class="math inline">t</span> test uses that and notices a little more.</p>
+</div>
+</div>
+<div id="q-17-62" class="frame">
+<div class="num">
+<a href="#q-17-62">17.62</a>
+</div>
+<div class="question">
+<p>And what do we gain?</p>
+</div>
+<div class="answer">
+<p>One wild number cannot spoil everything, and we need no bell.</p>
+</div>
+</div>
+<div id="q-17-63" class="frame">
+<div class="num">
+<a href="#q-17-63">17.63</a>
+</div>
+<div class="question">
+<p>The rank-sum test says that something differs. Does it say by how much the <em>means</em> differ?</p>
+</div>
+<div class="answer">
+<p>No, it never looked at the means. It says that waits at one tavern tend to be longer than at the other.</p>
+</div>
+</div>
+<div id="q-17-64" class="frame">
+<div class="num">
+<a href="#q-17-64">17.64</a>
+</div>
+<div class="question">
+<p>Must the cases still be independent?</p>
+</div>
+<div class="answer">
+<p>Yes. Ranks forgive a strange shape. They do not forgive a bad sample.</p>
+</div>
+</div>
+<div id="q-17-65" class="frame">
+<div class="num">
+<a href="#q-17-65">17.65</a>
+</div>
+<div class="question">
+<p>Can we use ranks when the data come in pairs?</p>
+</div>
+<div class="answer">
+<p>Subtract first! That is the Law of the Partner.</p>
+</div>
+</div>
+<div id="q-17-66" class="frame">
+<div class="num">
+<a href="#q-17-66">17.66</a>
+</div>
+<div class="question">
+<p>Six people drink warm milk on one night and not on another. A coin decides which night comes first. With milk they sleep longer by <span class="data">(10 25 −5 40 15 90)</span> minutes. Rank the <em>sizes</em> of the differences, and forget the minus sign for a moment.</p>
+</div>
+<div class="answer">
+<p><span class="data">(2 4 1 5 3 6)</span></p>
+</div>
+</div>
+<div id="q-17-67" class="frame">
+<div class="num">
+<a href="#q-17-67">17.67</a>
+</div>
+<div class="question">
+<p>Now add up the ranks that belong to minus signs.</p>
+</div>
+<div class="answer">
+<p>Only the −5 has one, and its rank is 1. So the sum is 1.</p>
+</div>
+</div>
+<div id="q-17-68" class="frame">
+<div class="num">
+<a href="#q-17-68">17.68</a>
+</div>
+<div class="question">
+<p>If milk does nothing, each difference could as well have had the other sign. How many patterns of signs are there?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">2^6 = 64</span>, all equally likely.</p>
+</div>
+</div>
+<div id="q-17-69" class="frame">
+<div class="num">
+<a href="#q-17-69">17.69</a>
+</div>
+<div class="question">
+<p>In how many of them is the sum of the minus ranks 1 or less?</p>
+</div>
+<div class="answer">
+<p>Two. Either there is no minus sign at all, or only the smallest difference has one.</p>
+</div>
+</div>
+<div id="q-17-70" class="frame">
+<div class="num">
+<a href="#q-17-70">17.70</a>
+</div>
+<div class="question">
+<p>What is the p-value, counting both sides?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">4/64</span>, about 0.06. It is suggestive, and I would like more sleepers.</p>
+</div>
+</div>
+<div id="q-17-71" class="frame computing">
+<div class="num">
+<a href="#q-17-71">17.71 R</a>
+</div>
+<div class="question">
+<p>That was the <em>Wilcoxon signed-rank test</em>. Does R agree?</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>milk <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="dv">25</span>, <span class="sc">-</span><span class="dv">5</span>, <span class="dv">40</span>, <span class="dv">15</span>, <span class="dv">90</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">wilcox.test</span>(milk)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="answer">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; 
+#&gt;  Wilcoxon signed rank exact test
+#&gt; 
+#&gt; data:  milk
+#&gt; V = 20, p-value = 0.0625
+#&gt; alternative hypothesis: true location is not equal to 0</code></pre>
+</div>
+</div>
+<p><code>V</code> is the sum of the ranks that belong to plus signs, <span class="math inline">21 - 1 = 20</span>. With the times themselves in two lists, we would add <code>paired = TRUE</code>.</p>
+</div>
+</div>
+<div id="q-17-72" class="frame">
+<div class="num">
+<a href="#q-17-72">17.72</a>
+</div>
+<div class="question">
+<p>When will you choose ranks?</p>
+</div>
+<div class="answer">
+<p>When the samples are small and I do not trust the bell, when there may be wild numbers, or when the data are only an order to begin with, such as “bad, fair, good”. And I will choose before I see the p-value.</p>
+</div>
+</div>
+</section>
+<section id="two-proportions" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="two-proportions">Two proportions</h2>
+<div id="q-17-73" class="frame">
+<div class="num">
+<a href="#q-17-73">17.73</a>
 </div>
 <div class="question">
 <p>200 people got a new recipe, and 120 liked it. 200 others got the old recipe, and 100 liked it. What are the proportions?</p>
@@ -1036,9 +1362,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>0.60 and 0.50.</p>
 </div>
 </div>
-<div id="q-17-48" class="frame">
+<div id="q-17-74" class="frame">
 <div class="num">
-<a href="#q-17-48">17.48</a>
+<a href="#q-17-74">17.74</a>
 </div>
 <div class="question">
 <p>What is <span class="math inline">H_0</span>?</p>
@@ -1047,9 +1373,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p><span class="math inline">H_0</span>: <span class="math inline">p_1 = p_2</span>. The recipes are equally liked.</p>
 </div>
 </div>
-<div id="q-17-49" class="frame">
+<div id="q-17-75" class="frame">
 <div class="num">
-<a href="#q-17-49">17.49</a>
+<a href="#q-17-75">17.75</a>
 </div>
 <div class="question">
 <p>If <span class="math inline">H_0</span> is true, there is only one <span class="math inline">p</span>. What is your best estimate of it?</p>
@@ -1058,9 +1384,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>Everybody together: <span class="math inline">220/400 = 0.55</span>.</p>
 </div>
 </div>
-<div id="q-17-50" class="frame">
+<div id="q-17-76" class="frame">
 <div class="num">
-<a href="#q-17-50">17.50</a>
+<a href="#q-17-76">17.76</a>
 </div>
 <div class="question">
 <p>Use it to find the standard error of the difference.</p>
@@ -1069,9 +1395,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p><span class="math inline">\sqrt{0.55 \times 0.45 \times \left(\frac{1}{200} + \frac{1}{200}\right)}</span>, about 0.0497.</p>
 </div>
 </div>
-<div id="q-17-51" class="frame">
+<div id="q-17-77" class="frame">
 <div class="num">
-<a href="#q-17-51">17.51</a>
+<a href="#q-17-77">17.77</a>
 </div>
 <div class="question">
 <p>And <span class="math inline">z</span>?</p>
@@ -1080,9 +1406,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p><span class="math inline">0.10/0.0497</span>, about 2.01.</p>
 </div>
 </div>
-<div id="q-17-52" class="frame">
+<div id="q-17-78" class="frame">
 <div class="num">
-<a href="#q-17-52">17.52</a>
+<a href="#q-17-78">17.78</a>
 </div>
 <div class="question">
 <p>Before we use the bell, what must be true?</p>
@@ -1091,9 +1417,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>The people must be random samples, or given their recipes by a coin. Their answers must be independent. And each group needs enough people who liked it and enough who did not, by custom at least 10 of each. Our smallest count is 80.</p>
 </div>
 </div>
-<div id="q-17-53" class="frame">
+<div id="q-17-79" class="frame">
 <div class="num">
-<a href="#q-17-53">17.53</a>
+<a href="#q-17-79">17.79</a>
 </div>
 <div class="question">
 <p>What is the p-value?</p>
@@ -1102,9 +1428,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>A little under 0.05. The machine says 0.044.</p>
 </div>
 </div>
-<div id="q-17-54" class="frame">
+<div id="q-17-80" class="frame">
 <div class="num">
-<a href="#q-17-54">17.54</a>
+<a href="#q-17-80">17.80</a>
 </div>
 <div class="question">
 <p>For an interval we no longer suppose that <span class="math inline">p_1 = p_2</span>. What is the standard error then?</p>
@@ -1113,9 +1439,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>Each keeps its own: <span class="math inline">\sqrt{\frac{0.6 \times 0.4}{200} + \frac{0.5 \times 0.5}{200}}</span>, about 0.0495.</p>
 </div>
 </div>
-<div id="q-17-55" class="frame">
+<div id="q-17-81" class="frame">
 <div class="num">
-<a href="#q-17-55">17.55</a>
+<a href="#q-17-81">17.81</a>
 </div>
 <div class="question">
 <p>And the 95% interval?</p>
@@ -1124,15 +1450,15 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p><span class="math inline">0.10 \pm 0.097</span>, from about 0.003 to 0.197.</p>
 </div>
 </div>
-<div id="q-17-56" class="frame computing">
+<div id="q-17-82" class="frame computing">
 <div class="num">
-<a href="#q-17-56">17.56 R</a>
+<a href="#q-17-82">17.82 R</a>
 </div>
 <div class="question">
 <p>Is there one command for two proportions?</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.test</span>(<span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">100</span>), <span class="fu">c</span>(<span class="dv">200</span>, <span class="dv">200</span>),</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>          <span class="at">correct =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.test</span>(<span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">100</span>), <span class="fu">c</span>(<span class="dv">200</span>, <span class="dv">200</span>),</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>          <span class="at">correct =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </div>
 <div class="answer">
@@ -1156,9 +1482,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p><code>prop.test</code> gives the same p-value of 0.044 and the same interval. It reports <span class="math inline">z^2</span> where we had <span class="math inline">z</span>, and calls it X-squared. We shall see why in the next chapter.</p>
 </div>
 </div>
-<div id="q-17-57" class="frame">
+<div id="q-17-83" class="frame">
 <div class="num">
-<a href="#q-17-57">17.57</a>
+<a href="#q-17-83">17.83</a>
 </div>
 <div class="question">
 <p>How would you say it to the cook?</p>
@@ -1167,9 +1493,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>“The new recipe pleased more people. The data are consistent with a gain of anything from almost nothing to 20 points in a hundred.”</p>
 </div>
 </div>
-<div id="q-17-58" class="frame">
+<div id="q-17-84" class="frame">
 <div class="num">
-<a href="#q-17-58">17.58</a>
+<a href="#q-17-84">17.84</a>
 </div>
 <div class="question">
 <p>An advertisement says that a pill doubles your risk of hiccups. What do you ask?</p>
@@ -1178,9 +1504,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>“Doubles it from what?”</p>
 </div>
 </div>
-<div id="q-17-59" class="frame">
+<div id="q-17-85" class="frame">
 <div class="num">
-<a href="#q-17-59">17.59</a>
+<a href="#q-17-85">17.85</a>
 </div>
 <div class="question">
 <p>From 1 in a million to 2 in a million.</p>
@@ -1189,9 +1515,9 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 <p>Then I shall risk it. That is the Law of the Bottom Number again.</p>
 </div>
 </div>
-<div id="q-17-60" class="frame">
+<div id="q-17-86" class="frame">
 <div class="num">
-<a href="#q-17-60">17.60</a>
+<a href="#q-17-86">17.86</a>
 </div>
 <div class="question">
 <p>You have two bowls. What are the three questions?</p>
@@ -1206,7 +1532,176 @@ It is what we saw, minus nothing, divided by the usual wobble.</p>
 </section>
 <section id="what-you-have-learned" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-you-have-learned">What you have learned</h2>
-<p>To compare two groups, ask whether the difference between them is large beside its usual wobble. A <em>permutation test</em> shuffles the labels to see what luck alone would do. The two-sample <span class="math inline">t</span> test uses the standard error <span class="math inline">\sqrt{s_1^2/n_1 + s_2^2/n_2}</span> instead. When data come in natural pairs, subtract first, and you have a single sample of differences. For two proportions, pool the groups to test and keep them apart to make an interval. How the groups were made still decides whether the difference can be called an effect.</p>
+<p>To compare two groups, ask whether the difference between them is large beside its usual wobble. A <em>permutation test</em> shuffles the labels to see what luck alone would do. The two-sample <span class="math inline">t</span> test uses the standard error <span class="math inline">\sqrt{s_1^2/n_1 + s_2^2/n_2}</span> instead. When data come in natural pairs, subtract first, and you have a single sample of differences. When a few wild numbers or a strange shape make means a poor summary, replace the data by their <em>ranks</em>, and use the <em>rank-sum</em> test for two samples or the <em>signed-rank</em> test for pairs. For two proportions, pool the groups to test and keep them apart to make an interval. How the groups were made still decides whether the difference can be called an effect.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="ex-17-1" class="exercise">
+<div class="num">
+<a href="#ex-17-1">Exercise 17.1</a>
+</div>
+<p>Should the data be treated as pairs or as two independent samples?</p>
+<ol type="a">
+<li>The pulse of 20 people is measured before and after they climb the stairs.</li>
+<li>The pulse of 20 people who smoke is compared with that of 20 others who do not.</li>
+<li>Two kinds of tire are tested by putting one of each kind on the rear wheels of 12 cars.</li>
+<li>15 plants get fertilizer and 18 plants do not.</li>
+</ol>
+</div>
+<div id="ex-17-2" class="exercise">
+<div class="num">
+<a href="#ex-17-2">Exercise 17.2</a>
+</div>
+<p>Forty students were assigned at random to two methods of learning. The 20 with method A had mean mark 72 and standard deviation 8. The 20 with method B had mean 67 and standard deviation 9.</p>
+<ol type="a">
+<li>Find the standard error of the difference.</li>
+<li>Find <span class="math inline">t</span>. Use 19 degrees of freedom, as a careful person would, to say something about the p-value. (The table has no row for 19, so use 15 or 20.)</li>
+<li>Find a rough 95% confidence interval for the difference.</li>
+<li>What do you conclude?</li>
+</ol>
+</div>
+<div id="ex-17-3" class="exercise">
+<div class="num">
+<a href="#ex-17-3">Exercise 17.3</a>
+</div>
+<p>Six people were tested before and after a course. Their gains were <span class="data">(4 −1 3 5 2 5).</span></p>
+<ol type="a">
+<li>Find the mean and the standard deviation of the gains.</li>
+<li>Test the hypothesis that the course has no effect on average.</li>
+<li>There was no control group. What else could explain the gain?</li>
+</ol>
+</div>
+<div id="ex-17-4" class="exercise">
+<div class="num">
+<a href="#ex-17-4">Exercise 17.4</a>
+</div>
+<p>Two plants were given music and three were not, at random. They grew <span class="data">(9 12)</span> cm with music and <span class="data">(5 6 10)</span> cm without.</p>
+<ol type="a">
+<li>Find the difference of the means.</li>
+<li>How many ways are there to choose which two of the five plants get music?</li>
+<li>List the sums of all the possible pairs. In how many of them is the sum at least as large as the one observed?</li>
+<li>Find the one-sided permutation p-value. Could an experiment of this size ever give a p-value below 0.05?</li>
+</ol>
+</div>
+<div id="ex-17-5" class="exercise">
+<div class="num">
+<a href="#ex-17-5">Exercise 17.5</a>
+</div>
+<p>In an experiment, 45 of 150 patients who were given a placebo became ill, and so did 30 of 150 who were given a vaccine.</p>
+<ol type="a">
+<li>Test the hypothesis that the vaccine makes no difference.</li>
+<li>Find a 95% confidence interval for the difference between the proportions.</li>
+</ol>
+</div>
+<div id="ex-17-6" class="exercise">
+<div class="num">
+<a href="#ex-17-6">Exercise 17.6</a>
+</div>
+<p>Use the data of Exercise 17.5.</p>
+<ol type="a">
+<li>By how many percentage points did the vaccine lower the risk?</li>
+<li>By what percentage of the original risk did it lower it?</li>
+<li>How many people must be given the vaccine to prevent one illness?</li>
+<li>If the risk without the vaccine were 0.3% instead of 30%, and the vaccine lowered it to 0.2%, which of your answers would be the same?</li>
+</ol>
+</div>
+<div id="ex-17-7" class="exercise">
+<div class="num">
+<a href="#ex-17-7">Exercise 17.7</a>
+</div>
+<p>The 95% confidence interval for the mean of group A is from 10 to 16, and the one for group B is from 15 to 21. The samples are large and independent.</p>
+<ol type="a">
+<li>Find the two standard errors, and the standard error of the difference.</li>
+<li>Test whether the means are equal.</li>
+<li>“The intervals overlap, so there is no significant difference,” says a friend. What do you say?</li>
+</ol>
+</div>
+<div id="ex-17-8" class="exercise">
+<div class="num">
+<a href="#ex-17-8">Exercise 17.8</a>
+</div>
+<p>A student measured 12 people before and after a treatment, and used a test for two independent samples. The p-value was 0.4. A test for pairs gave 0.01.</p>
+<ol type="a">
+<li>Which test is right?</li>
+<li>Why are the results so different?</li>
+<li>The student had tried both, and says, “I shall report whichever is smaller.” What is wrong with that rule?</li>
+</ol>
+</div>
+<div id="ex-17-9" class="exercise">
+<div class="num">
+<a href="#ex-17-9">Exercise 17.9</a>
+</div>
+<p>A study finds that people who own a piano live longer on average than those who do not. The difference has a p-value of 0.001.</p>
+<ol type="a">
+<li>Does this show that a piano makes you live longer?</li>
+<li>Suggest another explanation.</li>
+<li>Describe an experiment that would answer the question. Is it practical?</li>
+</ol>
+</div>
+<div id="ex-17-10" class="exercise">
+<div class="num">
+<a href="#ex-17-10">Exercise 17.10</a>
+</div>
+<p>You want to know whether a new running shoe makes people faster. You have 30 runners and both kinds of shoe. Describe a design with two independent groups and a design with pairs. Which one do you prefer? Where do you use a coin in each?</p>
+</div>
+<div id="ex-17-11" class="exercise">
+<div class="num">
+<a href="#ex-17-11">Exercise 17.11</a>
+</div>
+<p>Three patients took a new medicine and three took the old one, at random. The days until they were well were <span class="data">(2 3 5)</span> with the new and <span class="data">(6 9 30)</span> with the old.</p>
+<ol type="a">
+<li>Rank all six numbers, and find the sum of the ranks for the new medicine.</li>
+<li>In how many ways can three of the six ranks be chosen? In how many is the sum as small as this one?</li>
+<li>Find the two-sided p-value of the rank-sum test.</li>
+<li>What would change if the 30 were 300?</li>
+<li>Could any result with three patients in each group be significant at the 5% level?</li>
+</ol>
+</div>
+<div id="ex-17-12" class="exercise">
+<div class="num">
+<a href="#ex-17-12">Exercise 17.12</a>
+</div>
+<p>Choose between a <span class="math inline">t</span> test, a rank-sum test, and a signed-rank test. Give a reason.</p>
+<ol type="a">
+<li>The incomes of 8 people in one town and 9 in another. One of them is a millionaire.</li>
+<li>The weights of 60 apples from each of two orchards.</li>
+<li>The pain of 10 patients on a scale from 0 to 10, before and after a treatment. The changes are very uneven.</li>
+<li>Customers of two shops choose “poor”, “fair”, “good”, or “excellent”.</li>
+</ol>
+</div>
+<div id="ex-17-13" class="exercise">
+<div class="num">
+<a href="#ex-17-13">Exercise 17.13</a>
+</div>
+<p>Seven people tried a new keyboard and their old one, in random order. With the new one they typed more words in a minute by <span class="data">(6 −2 9 4 12 −1 7).</span></p>
+<ol type="a">
+<li>Rank the sizes of the differences.</li>
+<li>Find the sum of the ranks for the minus signs.</li>
+<li>There are <span class="math inline">2^7 = 128</span> patterns of signs. List those in which the sum is 3 or less, and find the two-sided p-value.</li>
+</ol>
+</div>
+<div id="ex-17-14" class="exercise computing">
+<div class="num">
+<a href="#ex-17-14">Exercise 17.14 R</a>
+</div>
+<p>The data frame <code>sleep</code> has the extra hours of sleep that 10 patients had with each of two drugs. The column <code>ID</code> names the patient, and <code>group</code> names the drug.</p>
+<ol type="a">
+<li>Make a table with one row for each patient, and add the difference.</li>
+<li>Test whether the drugs differ. Compare the result with that of the wrong test, which ignores the pairs.</li>
+</ol>
+</div>
+<div id="ex-17-15" class="exercise computing">
+<div class="num">
+<a href="#ex-17-15">Exercise 17.15 R</a>
+</div>
+<p>Use a permutation test to compare the weights of the chicks in <code>chickwts</code> that were fed <code>linseed</code> with those that were fed <code>soybean</code>.</p>
+<ol type="a">
+<li>Find the observed difference of the means.</li>
+<li>Shuffle the feeds 10,000 times, and find the two-sided p-value.</li>
+<li>Compare it with the result of <code>t.test</code>.</li>
+</ol>
+</div>
+<!-- end of exercises -->
 
 
 </section>

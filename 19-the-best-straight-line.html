@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7d985bfe3c4ab93370680d6f2ac04590.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e83d435a8614df6c6afb459636ce97de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1377,6 +1377,168 @@ window.Quarto = {
 <h2 class="unnumbered anchored" data-anchor-id="what-you-have-learned">What you have learned</h2>
 <p>Draw the dots first. <em>Correlation</em> <span class="math inline">r</span>, between −1 and 1, says how closely the dots follow a straight line, and nothing about curves or causes. The <em>least squares</em> line <span class="math inline">\hat{y} = a + bx</span> makes the sum of squared residuals as small as possible, passes through the point of means, and has slope <span class="math inline">b = r\,s_y/s_x</span>. The number <span class="math inline">r^2</span> is the proportion by which the line reduces the squared mistakes. Look at the residuals for patterns, do not follow the line beyond the data, and expect extreme cases to be followed by more ordinary ones.</p>
 </section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="ex-19-1" class="exercise">
+<div class="num">
+<a href="#ex-19-1">Exercise 19.1</a>
+</div>
+<p>Five plants were watered for <span class="math inline">x</span> days and grew <span class="math inline">y</span> cm.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">x</span></th>
+<th>1</th>
+<th>2</th>
+<th>4</th>
+<th>5</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">y</span></td>
+<td>2</td>
+<td>3</td>
+<td>6</td>
+<td>6</td>
+<td>8</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Draw a scatterplot.</li>
+<li>Find the correlation <span class="math inline">r</span>.</li>
+<li>Find the least squares line.</li>
+<li>Find the five residuals, and check that they add up to 0.</li>
+<li>What does the line predict for 6 days?</li>
+</ol>
+</div>
+<div id="ex-19-2" class="exercise">
+<div class="num">
+<a href="#ex-19-2">Exercise 19.2</a>
+</div>
+<p>For used cars of one model, a line predicts the price in dollars from the age in years: <span class="math inline">\hat{y} = 24{,}000 - 1800x</span>. The data had ages from 1 to 9 years.</p>
+<ol type="a">
+<li>What does 1800 mean?</li>
+<li>What does 24,000 mean? Should you trust it?</li>
+<li>Predict the price of a car that is 5 years old. One such car was sold for 16,200 dollars. Find its residual.</li>
+<li>Predict the price of a car that is 15 years old. What is wrong?</li>
+</ol>
+</div>
+<div id="ex-19-3" class="exercise">
+<div class="num">
+<a href="#ex-19-3">Exercise 19.3</a>
+</div>
+<p>In a class, the mark in the midterm has mean 70 and standard deviation 10. The mark in the final has mean 65 and standard deviation 12. The correlation is 0.6.</p>
+<ol type="a">
+<li>Find the line that predicts the final from the midterm.</li>
+<li>Predict the final mark of a student with 85 in the midterm.</li>
+<li>What proportion of the variation in the final marks does the line explain?</li>
+</ol>
+</div>
+<div id="ex-19-4" class="exercise">
+<div class="num">
+<a href="#ex-19-4">Exercise 19.4</a>
+</div>
+<p>True or false? Explain.</p>
+<ol type="a">
+<li>If <span class="math inline">r = 0</span>, there is no relation between <span class="math inline">x</span> and <span class="math inline">y</span>.</li>
+<li>If <span class="math inline">r = 0.9</span>, the slope is 0.9.</li>
+<li>If <span class="math inline">x</span> is changed from metres to centimetres, <span class="math inline">r</span> does not change.</li>
+<li>A correlation of −0.8 is stronger than one of 0.5.</li>
+<li>If <span class="math inline">r = 1</span>, all of the dots are on a line.</li>
+</ol>
+</div>
+<div id="ex-19-5" class="exercise">
+<div class="num">
+<a href="#ex-19-5">Exercise 19.5</a>
+</div>
+<p>Describe what a plot of the residuals against <span class="math inline">x</span> would look like in each case, and say whether the line is a good summary.</p>
+<ol type="a">
+<li>The relation is straight, with the same spread everywhere.</li>
+<li>The true relation is a curve.</li>
+<li>The relation is straight, but large <span class="math inline">x</span> have a much larger spread.</li>
+</ol>
+</div>
+<div id="ex-19-6" class="exercise">
+<div class="num">
+<a href="#ex-19-6">Exercise 19.6</a>
+</div>
+<p>The students with the ten lowest marks in the first test were sent to a special class. In the second test their mean was 8 marks higher, although the mean of the whole group had not changed.</p>
+<ol type="a">
+<li>Give an explanation that has nothing to do with the special class.</li>
+<li>How could you find out whether the class helped?</li>
+</ol>
+</div>
+<div id="ex-19-7" class="exercise">
+<div class="num">
+<a href="#ex-19-7">Exercise 19.7</a>
+</div>
+<p>Suggest a likely explanation for each correlation other than “<span class="math inline">x</span> causes <span class="math inline">y</span>”.</p>
+<ol type="a">
+<li>Children with bigger feet read better.</li>
+<li>In towns with more fire engines, fires do more damage.</li>
+<li>Patients who take more medicine are more ill.</li>
+</ol>
+</div>
+<div id="ex-19-8" class="exercise">
+<div class="num">
+<a href="#ex-19-8">Exercise 19.8</a>
+</div>
+<p>A scatterplot shows 20 dots in a shapeless cloud with <span class="math inline">r = 0.05</span>. One more dot is added, far above and to the right of the others. Now <span class="math inline">r = 0.7</span>.</p>
+<ol type="a">
+<li>How can one dot do that?</li>
+<li>What do you do with it?</li>
+</ol>
+</div>
+<div id="ex-19-9" class="exercise">
+<div class="num">
+<a href="#ex-19-9">Exercise 19.9</a>
+</div>
+<p>Use the data of Exercise 19.1.</p>
+<ol type="a">
+<li>Find the least squares line that predicts <span class="math inline">x</span> from <span class="math inline">y</span>.</li>
+<li>Turn that line around, so that it has the form <span class="math inline">y = \dots</span>. Is it the same as the first line?</li>
+<li>Multiply the two slopes of the least squares lines. What do you get?</li>
+</ol>
+</div>
+<div id="ex-19-10" class="exercise">
+<div class="num">
+<a href="#ex-19-10">Exercise 19.10</a>
+</div>
+<p>Use the data of Exercise 19.1 again.</p>
+<ol type="a">
+<li>Find the sum of the squared residuals.</li>
+<li>Find the sum of the squared distances of <span class="math inline">y</span> from its mean.</li>
+<li>Use them to find <span class="math inline">r^2</span>, and check it with your value of <span class="math inline">r</span>.</li>
+</ol>
+</div>
+<div id="ex-19-11" class="exercise calculus">
+<div class="num">
+<a href="#ex-19-11">Exercise 19.11 ∫</a>
+</div>
+<p>A line through the origin has the form <span class="math inline">\hat{y} = bx</span>.</p>
+<ol type="a">
+<li>Use calculus to find the <span class="math inline">b</span> that makes <span class="math inline">S(b) = \sum (y - bx)^2</span> smallest.</li>
+<li>Find it for the data of Exercise 19.1.</li>
+<li>Do the residuals add up to 0?</li>
+</ol>
+</div>
+<div id="ex-19-12" class="exercise computing">
+<div class="num">
+<a href="#ex-19-12">Exercise 19.12 R</a>
+</div>
+<p>The data frame <code>cars</code> has the speeds of 50 cars from the 1920s, in miles per hour, and the distances that they needed to stop, in feet.</p>
+<ol type="a">
+<li>Draw the data with the least squares line.</li>
+<li>Find the line and <span class="math inline">r^2</span>.</li>
+<li>Plot the residuals against the speed. What do you see?</li>
+<li>What does the line predict for a car that is standing still?</li>
+</ol>
+</div>
+<!-- end of exercises -->
+</section>
 <section id="appendix-the-line-in-matrices" class="level2 unnumbered calculus">
 <h2 class="unnumbered calculus anchored" data-anchor-id="appendix-the-line-in-matrices">Appendix: the line in matrices</h2>
 <p>This appendix finds the same line again, for readers who know both calculus and linear algebra. You need partial derivatives, matrix products, transposes, inverses, and the dot product. A vector is a column here, <span class="math inline">\mathbf{u}^{\mathsf T}\mathbf{v}</span> is a dot product, and <span class="math inline">\lVert\mathbf{u}\rVert^2 = \mathbf{u}^{\mathsf T}\mathbf{u}</span> is a squared length. Nothing later in the book depends on it, and the <em>Hide calculus</em> button puts it all away.</p>
@@ -2060,6 +2222,66 @@ window.Quarto = {
 <section id="what-the-appendix-added" class="level3 unnumbered">
 <h3 class="unnumbered anchored" data-anchor-id="what-the-appendix-added">What the appendix added</h3>
 <p>Stack the cases into a vector <span class="math inline">\mathbf{y}</span> and a <em>design matrix</em> <span class="math inline">X</span>, and a line, a parabola, or a model with many variables is all one equation, <span class="math inline">\hat{\mathbf{y}} = X\mathbf{b}</span>. Setting the gradient of <span class="math inline">\lVert\mathbf{y} - X\mathbf{b}\rVert^2</span> to zero gives the <em>normal equations</em>, <span class="math inline">X^{\mathsf T}X\mathbf{b} = X^{\mathsf T}\mathbf{y}</span>. So does asking for residuals perpendicular to the columns of <span class="math inline">X</span>, because the fit is the shadow of <span class="math inline">\mathbf{y}</span> on the plane that the columns make. The <em>hat matrix</em> casts that shadow, its diagonal holds the <em>leverages</em>, and Pythagoras turns the triangle into <span class="math inline">r^2</span>. If the columns are multiples of each other the slopes cannot be told apart. If the noise is independent with variance <span class="math inline">\sigma^2</span>, the variances of the coefficients are on the diagonal of <span class="math inline">\sigma^2(X^{\mathsf T}X)^{-1}</span>.</p>
+</section>
+<section id="exercises-1" class="level3 unnumbered calculus">
+<h3 class="unnumbered calculus anchored" data-anchor-id="exercises-1">Exercises</h3>
+<div id="ex-19-13" class="exercise calculus">
+<div class="num">
+<a href="#ex-19-13">Exercise 19.13 ∫</a>
+</div>
+<p>Fit a line to the three points (0, 1), (1, 3), and (2, 4) with matrices.</p>
+<ol type="a">
+<li>Write <span class="math inline">X</span> and <span class="math inline">\mathbf{y}</span>, and find <span class="math inline">X^{\mathsf T}X</span> and <span class="math inline">X^{\mathsf T}\mathbf{y}</span>.</li>
+<li>Solve the normal equations.</li>
+<li>Find the residuals <span class="math inline">\mathbf{e}</span>, and check that <span class="math inline">X^{\mathsf T}\mathbf{e} = \mathbf{0}</span>.</li>
+</ol>
+</div>
+<div id="ex-19-14" class="exercise calculus">
+<div class="num">
+<a href="#ex-19-14">Exercise 19.14 ∫</a>
+</div>
+<p>Let <span class="math inline">H = X(X^{\mathsf T}X)^{-1}X^{\mathsf T}</span>. Show that</p>
+<ol type="a">
+<li><span class="math inline">HX = X</span></li>
+<li><span class="math inline">H\mathbf{e} = \mathbf{0}</span>, where <span class="math inline">\mathbf{e} = \mathbf{y} - H\mathbf{y}</span></li>
+<li>the entries on the diagonal of <span class="math inline">H</span> add up to <span class="math inline">p</span>, the number of columns of <span class="math inline">X</span>. You may use <span class="math inline">\operatorname{tr}(AB) = \operatorname{tr}(BA)</span>.</li>
+</ol>
+<p>What does (a) say about shadows?</p>
+</div>
+<div id="ex-19-15" class="exercise calculus">
+<div class="num">
+<a href="#ex-19-15">Exercise 19.15 ∫</a>
+</div>
+<p>Suppose that <span class="math inline">\mathbf{y} = X\boldsymbol\beta + \boldsymbol\varepsilon</span>, where the noises are independent with mean 0 and variance <span class="math inline">\sigma^2</span>. If <span class="math inline">\mathbf{u} = M\boldsymbol\varepsilon</span>, the variances of the entries of <span class="math inline">\mathbf{u}</span> are on the diagonal of <span class="math inline">\sigma^2MM^{\mathsf T}</span>.</p>
+<ol type="a">
+<li>Show that the variance of the guess <span class="math inline">\hat{y}_i</span> is <span class="math inline">\sigma^2h_{ii}</span>.</li>
+<li>Show that the variance of the residual <span class="math inline">e_i</span> is <span class="math inline">\sigma^2(1 - h_{ii})</span>.</li>
+<li>Show that the expected value of <span class="math inline">\sum e_i^2</span> is <span class="math inline">\sigma^2(n - p)</span>. What does this say about dividing by <span class="math inline">n - 2</span> for a line?</li>
+</ol>
+</div>
+<div id="ex-19-16" class="exercise calculus">
+<div class="num">
+<a href="#ex-19-16">Exercise 19.16 ∫</a>
+</div>
+<p>There are two groups. The column <span class="math inline">x</span> is 0 for the <span class="math inline">n_0</span> cases of the first group and 1 for the <span class="math inline">n_1</span> cases of the second.</p>
+<ol type="a">
+<li>Find <span class="math inline">X^{\mathsf T}X</span> and <span class="math inline">X^{\mathsf T}\mathbf{y}</span>, in terms of <span class="math inline">n_0</span>, <span class="math inline">n_1</span>, and the group means <span class="math inline">\bar{y}_0</span> and <span class="math inline">\bar{y}_1</span>.</li>
+<li>Show that the least squares line has intercept <span class="math inline">\bar{y}_0</span> and slope <span class="math inline">\bar{y}_1 - \bar{y}_0</span>.</li>
+<li>Which test of an earlier chapter is the test of this slope?</li>
+</ol>
+</div>
+<div id="ex-19-17" class="exercise computing">
+<div class="num">
+<a href="#ex-19-17">Exercise 19.17 R</a>
+</div>
+<p>Use the data of Exercise 19.1 to find these in R with matrices, and check them with <code>lm</code>.</p>
+<ol type="a">
+<li>the coefficients</li>
+<li>the leverages, and their sum</li>
+<li>the estimate of <span class="math inline">\sigma^2</span>, and the standard error of the slope</li>
+</ol>
+</div>
+<!-- end of exercises -->
 
 
 </section>

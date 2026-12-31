@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7d985bfe3c4ab93370680d6f2ac04590.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e83d435a8614df6c6afb459636ce97de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1239,7 +1239,263 @@ window.Quarto = {
 <p>You would win, if the <span class="math inline">t</span> test supposes that the two spreads are equal. What do we do after <span class="math inline">F</span> says “something”?</p>
 </div>
 <div class="answer">
-<p>We look at the means, and we compare the pairs carefully, remembering how many places we looked.</p>
+<p>We find out which means differ. But I remember how many places we would be looking.</p>
+</div>
+</div>
+</section>
+<section id="which-ones" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="which-ones">Which ones?</h2>
+<div id="q-18-63" class="frame">
+<div class="num">
+<a href="#q-18-63">18.63</a>
+</div>
+<div class="question">
+<p>How many pairs of bakeries are there?</p>
+</div>
+<div class="answer">
+<p>Three: A and B, B and C, A and C.</p>
+</div>
+</div>
+<div id="q-18-64" class="frame">
+<div class="num">
+<a href="#q-18-64">18.64</a>
+</div>
+<div class="question">
+<p>If we use an ordinary <span class="math inline">t</span> test at the 5% level for each pair, what goes wrong?</p>
+</div>
+<div class="answer">
+<p>Each one has its own chance of a false alarm, so the chance of at least one is more than 5%. With ten bakeries there would be 45 pairs!</p>
+</div>
+</div>
+<div id="q-18-65" class="frame">
+<div class="num">
+<a href="#q-18-65">18.65</a>
+</div>
+<div class="question">
+<p>Suppose that nothing is going on. Which pair is the most likely to fool us?</p>
+</div>
+<div class="answer">
+<p>The one with the highest mean and the lowest mean.</p>
+</div>
+</div>
+<div id="q-18-66" class="frame">
+<div class="num">
+<a href="#q-18-66">18.66</a>
+</div>
+<div class="question">
+<p>So how large a gap should we ask for?</p>
+</div>
+<div class="answer">
+<p>One that the highest and the lowest hardly ever reach by luck. Then no other pair will reach it either.</p>
+</div>
+</div>
+<div id="q-18-67" class="frame">
+<div class="num">
+<a href="#q-18-67">18.67</a>
+</div>
+<div class="question">
+<p>That was John Tukey’s idea. He divided the gap between the highest and the lowest mean by <span class="math inline">\sqrt{\text{mean square within}/n}</span>, where <span class="math inline">n</span> is the number in each group, and he called it <span class="math inline">q</span>. What is <span class="math inline">\sqrt{\text{mean square within}/n}</span> for our bakeries?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">\sqrt{1/3}</span>, about 0.577. It is the standard error of one bakery’s mean.</p>
+</div>
+</div>
+<div id="q-18-68" class="frame">
+<div class="num">
+<a href="#q-18-68">18.68</a>
+</div>
+<div class="question">
+<p>For 3 groups and 6 degrees of freedom within, luck alone takes <span class="math inline">q</span> past 4.34 only 5% of the time. How large must a gap be?</p>
+</div>
+<div class="answer">
+<p><span class="math inline">4.34 \times 0.577</span>, about 2.5 raisins.</p>
+</div>
+</div>
+<div id="q-18-69" class="frame">
+<div class="num">
+<a href="#q-18-69">18.69</a>
+</div>
+<div class="question">
+<p>That is Tukey’s <em>honestly significant difference</em>, or HSD. Why “honestly”?</p>
+</div>
+<div class="answer">
+<p>Because it admits that we looked at every pair.</p>
+</div>
+</div>
+<div id="q-18-70" class="frame">
+<div class="num">
+<a href="#q-18-70">18.70</a>
+</div>
+<div class="question">
+<p>The means are <span class="data">(4 7 4).</span> Which gaps are larger than 2.5?</p>
+</div>
+<div class="answer">
+<p>B is 3 above A and 3 above C. A and C do not differ at all.</p>
+</div>
+</div>
+<div id="q-18-71" class="frame">
+<div class="num">
+<a href="#q-18-71">18.71</a>
+</div>
+<div class="question">
+<p>So what do you say?</p>
+</div>
+<div class="answer">
+<p>“B puts more raisins in its muffins than A or C.” Now I know where the something is.</p>
+</div>
+</div>
+<div id="q-18-72" class="frame">
+<div class="num">
+<a href="#q-18-72">18.72</a>
+</div>
+<div class="question">
+<p>Make an interval for how much more B has than A.</p>
+</div>
+<div class="answer">
+<p><span class="math inline">3 \pm 2.5</span>, from 0.5 to 5.5 raisins.</p>
+</div>
+</div>
+<div id="q-18-73" class="frame">
+<div class="num">
+<a href="#q-18-73">18.73</a>
+</div>
+<div class="question">
+<p>An ordinary <span class="math inline">t</span> interval would be <span class="math inline">3 \pm 2.0</span>. Why is Tukey’s wider?</p>
+</div>
+<div class="answer">
+<p>His three intervals must <em>all</em> catch the truth at once, 95% of the time. That takes a wider net.</p>
+</div>
+</div>
+<div id="q-18-74" class="frame">
+<div class="num">
+<a href="#q-18-74">18.74</a>
+</div>
+<div class="question">
+<p>Does this prove that A and C have the same mean?</p>
+</div>
+<div class="answer">
+<p>No.&nbsp;Their interval is <span class="math inline">0 \pm 2.5</span>. They could differ by a raisin or two, and nine muffins would not notice.</p>
+</div>
+</div>
+<div id="q-18-75" class="frame computing">
+<div class="num">
+<a href="#q-18-75">18.75 R</a>
+</div>
+<div class="question">
+<p>Let R do all three.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">aov</span>(raisins <span class="sc">~</span> bakery,</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>           <span class="at">data =</span> batch)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fu">TukeyHSD</span>(fit)<span class="sc">$</span>bakery, <span class="dv">3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="answer">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;     diff    lwr    upr p adj
+#&gt; B-A    3  0.495  5.505 0.024
+#&gt; C-A    0 -2.505  2.505 1.000
+#&gt; C-B   -3 -5.505 -0.495 0.024</code></pre>
+</div>
+</div>
+<p>Each row is a pair, with the difference, the two ends of its interval, and a p-value that has been adjusted for looking at every pair.</p>
+</div>
+</div>
+<div id="q-18-76" class="frame computing">
+<div class="num">
+<a href="#q-18-76">18.76 R</a>
+</div>
+<div class="question">
+<p>Where does 4.34 come from? Make three bakeries that are all alike, many times.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">18</span>)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>q <span class="ot">&lt;-</span> <span class="fu">replicate</span>(<span class="dv">10000</span>, {</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">rnorm</span>(<span class="dv">9</span>), <span class="at">nrow =</span> <span class="dv">3</span>)</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  within <span class="ot">&lt;-</span> <span class="fu">mean</span>(<span class="fu">apply</span>(x, <span class="dv">2</span>, var))</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  gap <span class="ot">&lt;-</span> <span class="fu">diff</span>(<span class="fu">range</span>(<span class="fu">colMeans</span>(x)))</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  gap <span class="sc">/</span> <span class="fu">sqrt</span>(within <span class="sc">/</span> <span class="dv">3</span>)</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>})</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">quantile</span>(q, <span class="fl">0.95</span>)</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a><span class="fu">qtukey</span>(<span class="fl">0.95</span>, <span class="at">nmeans =</span> <span class="dv">3</span>, <span class="at">df =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="answer">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt;      95% 
+#&gt; 4.265515 
+#&gt; [1] 4.339195</code></pre>
+</div>
+</div>
+<p>Each column is a bakery. Luck alone passes about 4.3 one time in twenty. <code>qtukey</code> knows the exact value.</p>
+</div>
+</div>
+<div id="q-18-77" class="frame">
+<div class="num">
+<a href="#q-18-77">18.77</a>
+</div>
+<div class="question">
+<p>What does Tukey’s method assume?</p>
+</div>
+<div class="answer">
+<p>The same as <span class="math inline">F</span>: independent cases, equal spreads, and samples that are roughly normal or large.</p>
+</div>
+</div>
+<div id="q-18-78" class="frame">
+<div class="num">
+<a href="#q-18-78">18.78</a>
+</div>
+<div class="question">
+<p>And if one muffin had 95 raisins?</p>
+</div>
+<div class="answer">
+<p>Then I would not trust the means. I would want ranks.</p>
+</div>
+</div>
+<div id="q-18-79" class="frame">
+<div class="num">
+<a href="#q-18-79">18.79</a>
+</div>
+<div class="question">
+<p>Rank all nine muffins together, and compare the mean ranks of the bakeries. If nothing is going on, what should they look like?</p>
+</div>
+<div class="answer">
+<p>All three should be near 5, the middle of the ranks from 1 to 9.</p>
+</div>
+</div>
+<div id="q-18-80" class="frame computing">
+<div class="num">
+<a href="#q-18-80">18.80 R</a>
+</div>
+<div class="question">
+<p>That is the <em>Kruskal–Wallis test</em>. Try it.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>batch <span class="sc">|&gt;</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">rank =</span> <span class="fu">rank</span>(raisins)) <span class="sc">|&gt;</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(bakery) <span class="sc">|&gt;</span></span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="at">mean_rank =</span> <span class="fu">mean</span>(rank))</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="fu">kruskal.test</span>(raisins <span class="sc">~</span> bakery,</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>             <span class="at">data =</span> batch)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+<div class="answer">
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>#&gt; # A tibble: 3 × 2
+#&gt;   bakery mean_rank
+#&gt;   &lt;chr&gt;      &lt;dbl&gt;
+#&gt; 1 A            3.5
+#&gt; 2 B            8  
+#&gt; 3 C            3.5
+#&gt; 
+#&gt;  Kruskal-Wallis rank sum test
+#&gt; 
+#&gt; data:  raisins by bakery
+#&gt; Kruskal-Wallis chi-squared = 5.5385, df =
+#&gt; 2, p-value = 0.06271</code></pre>
+</div>
+</div>
+<p>The mean ranks are 3.5, 8, and 3.5, and the p-value is 0.06. <span class="math inline">F</span> gave 0.016. With so few muffins, ranks can say less, and this p-value is itself only an approximation.</p>
 </div>
 </div>
 <div class="closing">
@@ -1248,7 +1504,227 @@ window.Quarto = {
 </section>
 <section id="what-you-have-learned" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-you-have-learned">What you have learned</h2>
-<p>With counts in several categories, <span class="math inline">\chi^2</span> adds up the squared differences between observed and expected, each divided by what was expected. It can test whether counts fit a claim, or whether the rows and columns of a table are independent. With several means, <em>analysis of variance</em> compares the variation between the groups with the variation within them, and their ratio <span class="math inline">F</span> is near 1 when nothing is going on. Both tests ask one question about many things at once, so neither says which of them is odd. For that, look at the data again.</p>
+<p>With counts in several categories, <span class="math inline">\chi^2</span> adds up the squared differences between observed and expected, each divided by what was expected. It can test whether counts fit a claim, or whether the rows and columns of a table are independent. With several means, <em>analysis of variance</em> compares the variation between the groups with the variation within them, and their ratio <span class="math inline">F</span> is near 1 when nothing is going on. Both tests ask one question about many things at once, so neither says which of them is odd. After an analysis of variance, <em>Tukey’s honestly significant difference</em> compares every pair of means and keeps the chance of any false alarm at 5%. The <em>Kruskal–Wallis</em> test does the work of <span class="math inline">F</span> with ranks, when a few wild numbers would spoil the means.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="ex-18-1" class="exercise">
+<div class="num">
+<a href="#ex-18-1">Exercise 18.1</a>
+</div>
+<p>A die is rolled 120 times. The faces from 1 to 6 appear <span class="data">(15 25 18 22 28 12)</span> times.</p>
+<ol type="a">
+<li>What counts do you expect from a fair die?</li>
+<li>Find the value of chi-squared and the degrees of freedom.</li>
+<li>Is the die fair? Use the 5% level.</li>
+</ol>
+</div>
+<div id="ex-18-2" class="exercise">
+<div class="num">
+<a href="#ex-18-2">Exercise 18.2</a>
+</div>
+<p>A theory of genetics says that four kinds of plant should appear in the proportions 9 : 3 : 3 : 1. Of 160 plants, there were <span class="data">(95 28 30 7).</span></p>
+<ol type="a">
+<li>Find the expected counts.</li>
+<li>Test the theory.</li>
+<li>Do the data prove that the theory is right?</li>
+</ol>
+</div>
+<div id="ex-18-3" class="exercise">
+<div class="num">
+<a href="#ex-18-3">Exercise 18.3</a>
+</div>
+<p>100 people at two campuses were asked how they travel.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Walk</th>
+<th>Bus</th>
+<th>Car</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>North</td>
+<td>25</td>
+<td>15</td>
+<td>10</td>
+</tr>
+<tr class="even">
+<td>South</td>
+<td>15</td>
+<td>15</td>
+<td>20</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Find the expected counts if travel is independent of campus.</li>
+<li>Find chi-squared and the degrees of freedom.</li>
+<li>State your conclusion.</li>
+<li>Which cells contribute the most?</li>
+</ol>
+</div>
+<div id="ex-18-4" class="exercise">
+<div class="num">
+<a href="#ex-18-4">Exercise 18.4</a>
+</div>
+<p>How many degrees of freedom does chi-squared have for</p>
+<ol type="a">
+<li>a test of whether births are equally common on the 7 days of the week</li>
+<li>a table with 4 rows and 5 columns</li>
+<li>a table with 2 rows and 2 columns?</li>
+<li>Explain the answer to (c), if the totals of the rows and the columns are known.</li>
+</ol>
+</div>
+<div id="ex-18-5" class="exercise">
+<div class="num">
+<a href="#ex-18-5">Exercise 18.5</a>
+</div>
+<p>The table in Exercise 18.3 is changed in two ways.</p>
+<ol type="a">
+<li>Every count is multiplied by 10. What happens to the percentages, to chi-squared, and to the conclusion?</li>
+<li>Somebody replaces the counts by percentages of each row, and calculates chi-squared from the percentages. Why is that wrong?</li>
+</ol>
+</div>
+<div id="ex-18-6" class="exercise">
+<div class="num">
+<a href="#ex-18-6">Exercise 18.6</a>
+</div>
+<p>A chi-squared test is made with the expected counts <span class="data">(22 14 3.1 0.9).</span></p>
+<ol type="a">
+<li>Why is the usual p-value doubtful?</li>
+<li>What could you do?</li>
+</ol>
+</div>
+<div id="ex-18-7" class="exercise">
+<div class="num">
+<a href="#ex-18-7">Exercise 18.7</a>
+</div>
+<p>Three fertilizers were given to three plants each, at random. The yields were</p>
+<ul>
+<li>A: <span class="data">(4 5 6)</span></li>
+<li>B: <span class="data">(6 7 8)</span></li>
+<li>C: <span class="data">(8 9 10)</span></li>
+</ul>
+<ol type="a">
+<li>Find the mean of each group and the mean of all.</li>
+<li>Find the sum of squares between the groups and the sum of squares within them.</li>
+<li>Find <span class="math inline">F</span> and its two degrees of freedom.</li>
+<li>What do you conclude?</li>
+</ol>
+</div>
+<div id="ex-18-8" class="exercise">
+<div class="num">
+<a href="#ex-18-8">Exercise 18.8</a>
+</div>
+<p>Fill in the table for an analysis of variance with 4 groups of 10.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Sum of squares</th>
+<th>df</th>
+<th>Mean square</th>
+<th><span class="math inline">F</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Between</td>
+<td>90</td>
+<td>?</td>
+<td>?</td>
+<td>?</td>
+</tr>
+<tr class="even">
+<td>Within</td>
+<td>?</td>
+<td>?</td>
+<td>12</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Total</td>
+<td>?</td>
+<td>?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>How large should <span class="math inline">F</span> be, roughly, if all of the population means are equal?</p>
+</div>
+<div id="ex-18-9" class="exercise">
+<div class="num">
+<a href="#ex-18-9">Exercise 18.9</a>
+</div>
+<p>You have five groups.</p>
+<ol type="a">
+<li>How many pairs of groups can be compared?</li>
+<li>Suppose that all five population means are equal. If the tests were independent and each was made at the 5% level, what would be the probability of at least one false alarm?</li>
+<li>How does an analysis of variance avoid this?</li>
+<li><span class="math inline">F</span> turns out to be significant. Does that tell you which groups differ?</li>
+</ol>
+</div>
+<div id="ex-18-10" class="exercise">
+<div class="num">
+<a href="#ex-18-10">Exercise 18.10</a>
+</div>
+<p>Two groups of three have the data <span class="data">(1 2 3)</span> and <span class="data">(4 5 6).</span></p>
+<ol type="a">
+<li>Find <span class="math inline">t</span> for the difference of the means.</li>
+<li>Find <span class="math inline">F</span> from an analysis of variance.</li>
+<li>How are the two related?</li>
+</ol>
+</div>
+<div id="ex-18-11" class="exercise">
+<div class="num">
+<a href="#ex-18-11">Exercise 18.11</a>
+</div>
+<p>Return to the three fertilizers of Exercise 18.7. For 3 groups and 6 degrees of freedom, luck alone takes Tukey’s <span class="math inline">q</span> past 4.34 only 5% of the time.</p>
+<ol type="a">
+<li>Find Tukey’s honestly significant difference.</li>
+<li>Which pairs of fertilizers differ?</li>
+<li>Find an interval for the difference between C and A.</li>
+<li>A and B do not differ significantly, and neither do B and C, but A and C do. Is that a contradiction?</li>
+</ol>
+</div>
+<div id="ex-18-12" class="exercise computing">
+<div class="num">
+<a href="#ex-18-12">Exercise 18.12 R</a>
+</div>
+<p>The data frame <code>PlantGrowth</code> has the weights of 30 plants in a control group (<code>ctrl</code>) and two treatments.</p>
+<ol type="a">
+<li>Draw the data, and find the mean of each group.</li>
+<li>Make an analysis of variance.</li>
+<li>Which groups differ? Use <code>TukeyHSD</code>, which allows for the number of comparisons.</li>
+</ol>
+</div>
+<div id="ex-18-13" class="exercise computing">
+<div class="num">
+<a href="#ex-18-13">Exercise 18.13 R</a>
+</div>
+<p><code>Titanic</code> is a table of the 2201 people on board the ship, by class, sex, age, and survival.</p>
+<ol type="a">
+<li>Make a data frame with <code>as_tibble</code>, and find the proportion that survived in each class.</li>
+<li>Test whether survival was independent of class.</li>
+<li>These are all of the people on board, and not a sample. What does the test mean here?</li>
+</ol>
+</div>
+<div id="ex-18-14" class="exercise computing">
+<div class="num">
+<a href="#ex-18-14">Exercise 18.14 R</a>
+</div>
+<p>The data frame <code>InsectSprays</code> has the number of insects found on 72 plots of land, after each plot was treated with one of six sprays.</p>
+<ol type="a">
+<li>Draw the data. Which condition of the analysis of variance looks doubtful?</li>
+<li>Use the Kruskal–Wallis test.</li>
+<li>What does the result not tell you?</li>
+</ol>
+</div>
+<!-- end of exercises -->
 
 
 </section>

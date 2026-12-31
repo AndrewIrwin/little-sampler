@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7d985bfe3c4ab93370680d6f2ac04590.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e83d435a8614df6c6afb459636ce97de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -1200,6 +1200,141 @@ Each value counts as much as its probability.</p>
 <section id="what-you-have-learned" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-you-have-learned">What you have learned</h2>
 <p>A <em>random variable</em> is a number that waits for chance to decide it, and its <em>distribution</em> lists the possible values with their probabilities. The <em>expected value</em> is the weighted mean of the values, with probabilities as weights, and it is the long-run average rather than a forecast of the next result. The <em>variance</em> is the expected squared distance from it, and its square root is <span class="math inline">\sigma</span>. Expected values always add. Variances add when the variables are independent, even when we subtract, and standard deviations do not add. So a total of <span class="math inline">n</span> independent results spreads only like <span class="math inline">\sqrt{n}</span>.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="ex-10-1" class="exercise">
+<div class="num">
+<a href="#ex-10-1">Exercise 10.1</a>
+</div>
+<p>The number <span class="math inline">X</span> of telephone calls that a small office receives in ten minutes has this distribution.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th><span class="math inline">x</span></th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">P(X = x)</span></td>
+<td>0.1</td>
+<td>0.3</td>
+<td>0.4</td>
+<td>0.2</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Check that this is a probability distribution.</li>
+<li>Find <span class="math inline">P(X \ge 2)</span>.</li>
+<li>Find <span class="math inline">E(X)</span>, the variance, and the standard deviation.</li>
+</ol>
+</div>
+<div id="ex-10-2" class="exercise">
+<div class="num">
+<a href="#ex-10-2">Exercise 10.2</a>
+</div>
+<p>A random variable takes the values 1, 2, 3, and 4 with probabilities 0.20, 0.35, <span class="math inline">c</span>, and 0.15. Find <span class="math inline">c</span> and the expected value.</p>
+</div>
+<div id="ex-10-3" class="exercise">
+<div class="num">
+<a href="#ex-10-3">Exercise 10.3</a>
+</div>
+<p>A club sells 1000 raffle tickets at 2 dollars each. There is one prize of 500 dollars, and there are five prizes of 50 dollars.</p>
+<ol type="a">
+<li>Find the expected amount that one ticket wins.</li>
+<li>Find the expected gain of a person who buys one ticket.</li>
+<li>How much money does the club make?</li>
+</ol>
+</div>
+<div id="ex-10-4" class="exercise">
+<div class="num">
+<a href="#ex-10-4">Exercise 10.4</a>
+</div>
+<p>An insurance company charges 120 dollars a year. In a year a customer makes a claim of 8000 dollars with probability 0.01, and otherwise makes no claim.</p>
+<ol type="a">
+<li>Find the expected profit from one customer.</li>
+<li>Find the standard deviation of the profit from one customer.</li>
+<li>The company has 10,000 independent customers. Find the mean and the standard deviation of its total profit.</li>
+<li>Why is this a safe business for the company, and a dangerous one for a person with a single customer?</li>
+</ol>
+</div>
+<div id="ex-10-5" class="exercise">
+<div class="num">
+<a href="#ex-10-5">Exercise 10.5</a>
+</div>
+<p><span class="math inline">X</span> has mean 20 and standard deviation 3. Find the mean and the standard deviation of</p>
+<ol type="a">
+<li><span class="math inline">X + 7</span></li>
+<li><span class="math inline">4X</span></li>
+<li><span class="math inline">5 - 2X</span>.</li>
+</ol>
+</div>
+<div id="ex-10-6" class="exercise">
+<div class="num">
+<a href="#ex-10-6">Exercise 10.6</a>
+</div>
+<p>A task has two stages. The first takes 30 minutes on average, with standard deviation 4. The second takes 45 minutes on average, with standard deviation 3. The two times are independent.</p>
+<ol type="a">
+<li>Find the mean and the standard deviation of the total time.</li>
+<li>Find the mean and the standard deviation of the difference, second minus first.</li>
+<li>Which of your answers would change if the two times were not independent?</li>
+</ol>
+</div>
+<div id="ex-10-7" class="exercise">
+<div class="num">
+<a href="#ex-10-7">Exercise 10.7</a>
+</div>
+<p>The weights of apples have mean 150 g and standard deviation 20 g.</p>
+<ol type="a">
+<li>Find the mean and the standard deviation of the total weight of 25 apples, picked independently.</li>
+<li>One apple is weighed, and the result is multiplied by 25. Find the mean and the standard deviation of that number.</li>
+<li>Why are the two standard deviations different?</li>
+</ol>
+</div>
+<div id="ex-10-8" class="exercise">
+<div class="num">
+<a href="#ex-10-8">Exercise 10.8</a>
+</div>
+<p>You must choose between a gift of 50 dollars and a ticket that pays 220 dollars with probability 0.25 and nothing otherwise.</p>
+<ol type="a">
+<li>Which has the greater expected value?</li>
+<li>Find the standard deviation of the ticket’s value.</li>
+<li>Is it foolish to take the 50 dollars?</li>
+</ol>
+</div>
+<div id="ex-10-9" class="exercise">
+<div class="num">
+<a href="#ex-10-9">Exercise 10.9</a>
+</div>
+<p>There are 20 students in a class. Suppose that each pair of students shares a birthday with probability <span class="math inline">1/365</span>. Find the expected number of pairs that share a birthday. Do you need the pairs to be independent?</p>
+</div>
+<div id="ex-10-10" class="exercise">
+<div class="num">
+<a href="#ex-10-10">Exercise 10.10</a>
+</div>
+<p><span class="math inline">X</span> and <span class="math inline">Y</span> are the results of two rolls of a fair die. Compare <span class="math inline">X + Y</span> with <span class="math inline">2X</span>.</p>
+<ol type="a">
+<li>Do they have the same expected value?</li>
+<li>Do they have the same variance? The variance of one roll is <span class="math inline">35/12</span>.</li>
+<li>List the values that each can take.</li>
+</ol>
+</div>
+<div id="ex-10-11" class="exercise computing">
+<div class="num">
+<a href="#ex-10-11">Exercise 10.11 R</a>
+</div>
+<p>Use R to simulate the distribution in Exercise 10.1.</p>
+<ol type="a">
+<li>Draw 100,000 values, and compare their mean and standard deviation with your answers.</li>
+<li>An hour has six periods of ten minutes. Suppose that they are independent. Find the mean and the standard deviation of the number of calls in an hour, by rules and by simulation.</li>
+</ol>
+</div>
+<!-- end of exercises -->
 
 
 </section>

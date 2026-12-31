@@ -83,7 +83,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-7d985bfe3c4ab93370680d6f2ac04590.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-e83d435a8614df6c6afb459636ce97de.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -970,6 +970,160 @@ window.Quarto = {
 <section id="what-you-have-learned" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="what-you-have-learned">What you have learned</h2>
 <p>The slope we compute is a statistic, so it wobbles from sample to sample, and it has a standard error, an interval, and a test like any other. We estimate the noise from the residuals with <span class="math inline">n - 2</span> degrees of freedom. The mean of many cases can be predicted closely, but one case brings its own noise, so its interval stays wide. <em>Multiple regression</em> compares cases that agree on the other variables we measured, but it cannot adjust for what we did not measure. A good fit to old data proves little until it has been tried on new data.</p>
+</section>
+<section id="exercises" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="exercises">Exercises</h2>
+<div id="ex-20-1" class="exercise">
+<div class="num">
+<a href="#ex-20-1">Exercise 20.1</a>
+</div>
+<p>A regression with 22 cases gives a slope of 1.8 with a standard error of 0.6.</p>
+<ol type="a">
+<li>Test the hypothesis that the true slope is 0.</li>
+<li>Find a 95% confidence interval for the slope.</li>
+<li>Is it plausible that the true slope is 1? And 3.5?</li>
+</ol>
+</div>
+<div id="ex-20-2" class="exercise">
+<div class="num">
+<a href="#ex-20-2">Exercise 20.2</a>
+</div>
+<p>For the five plants of Exercise 19.1, the line was <span class="math inline">\hat{y} = 1.53 + 0.87x</span>, the sum of the squared residuals was about 1.47, and <span class="math inline">\sum (x - \bar{x})^2 = 30</span>.</p>
+<ol type="a">
+<li>Estimate the standard deviation of the noise.</li>
+<li>Find the standard error of the slope.</li>
+<li>Test whether the slope is 0, and find a 95% confidence interval.</li>
+</ol>
+</div>
+<div id="ex-20-3" class="exercise">
+<div class="num">
+<a href="#ex-20-3">Exercise 20.3</a>
+</div>
+<p>A line predicts the weight of a person from height. At a height of 170 cm, a computer gives the intervals 68 to 72 kg and 50 to 90 kg.</p>
+<ol type="a">
+<li>Which one is the confidence interval for the mean, and which one is the prediction interval for one person?</li>
+<li>The sample becomes 100 times as large. What happens to each?</li>
+<li>A shop wants to know what one customer of 170 cm may weigh. Which interval does it need?</li>
+</ol>
+</div>
+<div id="ex-20-4" class="exercise">
+<div class="num">
+<a href="#ex-20-4">Exercise 20.4</a>
+</div>
+<p>You may choose the ten values of <span class="math inline">x</span> in an experiment. Compare the standard errors of the slope, if the noise has the same <span class="math inline">\sigma</span>, for</p>
+<ol type="a">
+<li>five at 4 and five at 6</li>
+<li>five at 0 and five at 10</li>
+<li>all ten at 5.</li>
+<li>Why might you still want some values in the middle?</li>
+</ol>
+</div>
+<div id="ex-20-5" class="exercise">
+<div class="num">
+<a href="#ex-20-5">Exercise 20.5</a>
+</div>
+<p>The selling price of houses, in thousands of dollars, was predicted from the area in square metres and the age in years, for 60 houses.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th></th>
+<th>Estimate</th>
+<th>Standard error</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Intercept</td>
+<td>45</td>
+<td>20</td>
+</tr>
+<tr class="even">
+<td>Area</td>
+<td>2.1</td>
+<td>0.25</td>
+</tr>
+<tr class="odd">
+<td>Age</td>
+<td>−1.4</td>
+<td>0.5</td>
+</tr>
+</tbody>
+</table>
+<ol type="a">
+<li>Write the equation, and predict the price of a house of 120 square metres that is 10 years old.</li>
+<li>Say in words what −1.4 means.</li>
+<li>Which slopes are clearly different from 0?</li>
+<li>How many degrees of freedom are there?</li>
+</ol>
+</div>
+<div id="ex-20-6" class="exercise">
+<div class="num">
+<a href="#ex-20-6">Exercise 20.6</a>
+</div>
+<p>When the price of ice cream sold is predicted from the number of swimmers on the beach, the slope is large and its p-value is tiny. When the temperature is added to the model, the slope for swimmers is close to 0.</p>
+<ol type="a">
+<li>Explain what happened.</li>
+<li>Which of the two slopes is “the right one”?</li>
+<li>Suppose that the temperature had never been measured. What should the report say?</li>
+</ol>
+</div>
+<div id="ex-20-7" class="exercise">
+<div class="num">
+<a href="#ex-20-7">Exercise 20.7</a>
+</div>
+<p>Name the condition for inference about a line that is broken in each case.</p>
+<ol type="a">
+<li>The residuals make a U when they are plotted against <span class="math inline">x</span>.</li>
+<li>The data are the daily temperatures at one place, for 100 days in a row.</li>
+<li>The residuals are small on the left and large on the right.</li>
+<li>With 8 cases, one residual is ten times as large as all of the others.</li>
+</ol>
+</div>
+<div id="ex-20-8" class="exercise">
+<div class="num">
+<a href="#ex-20-8">Exercise 20.8</a>
+</div>
+<p>A regression with 5 cases gives <span class="math inline">r^2 = 0.70</span> and a p-value of 0.08 for the slope. Another, with 500 cases, gives <span class="math inline">r^2 = 0.03</span> and a p-value below 0.001.</p>
+<ol type="a">
+<li>How can the weaker relation have the smaller p-value?</li>
+<li>Which one is more useful for predicting a single case, if the relation is real?</li>
+</ol>
+</div>
+<div id="ex-20-9" class="exercise">
+<div class="num">
+<a href="#ex-20-9">Exercise 20.9</a>
+</div>
+<p>A student has 20 cases and tries models with 1, 2, 5, and 15 variables. <span class="math inline">r^2</span> is 0.40, 0.45, 0.60, and 0.97.</p>
+<ol type="a">
+<li>Why does <span class="math inline">r^2</span> never fall when a variable is added?</li>
+<li>Why is the last model probably the worst one for new cases?</li>
+<li>How could the student choose among the models honestly?</li>
+</ol>
+</div>
+<div id="ex-20-10" class="exercise">
+<div class="num">
+<a href="#ex-20-10">Exercise 20.10</a>
+</div>
+<p>For 27 trees, a line predicts the height in metres from the diameter in centimetres: <span class="math inline">\hat{y} = 4 + 0.5x</span>. The mean diameter is 30 cm, <span class="math inline">\sum (x - \bar{x})^2 = 900</span>, and the noise has <span class="math inline">s = 3</span> m.</p>
+<ol type="a">
+<li>The standard error of the <em>mean</em> height at <span class="math inline">x</span> is <span class="math inline">s\sqrt{\dfrac1n + \dfrac{(x - \bar{x})^2}{\sum (x - \bar{x})^2}}</span>. Find it for <span class="math inline">x = 30</span> and for <span class="math inline">x = 50</span>.</li>
+<li>For <em>one</em> tree there is another 1 under the square root. Find a rough 95% prediction interval for a tree of 30 cm, with 2 standard errors.</li>
+<li>Where is the mean height known best?</li>
+</ol>
+</div>
+<div id="ex-20-11" class="exercise computing">
+<div class="num">
+<a href="#ex-20-11">Exercise 20.11 R</a>
+</div>
+<p>The data frame <code>mtcars</code> has 32 cars, with the distance they go on a gallon (<code>mpg</code>), their weight in thousands of pounds (<code>wt</code>), and their horsepower (<code>hp</code>).</p>
+<ol type="a">
+<li>Predict <code>mpg</code> from <code>hp</code> alone, and find a 95% confidence interval for the slope.</li>
+<li>Add <code>wt</code> to the model. What happens to the slope for <code>hp</code>, and why?</li>
+<li>For the second model, find a prediction interval for a car of 3000 pounds with 120 horsepower.</li>
+<li>Plot the residuals against the fitted values.</li>
+</ol>
+</div>
+<!-- end of exercises -->
 
 
 </section>
