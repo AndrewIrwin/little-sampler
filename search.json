@@ -34,7 +34,7 @@
     "href": "index.html#if-you-want-to-compute",
     "title": "The Little Sampler",
     "section": "If you want to compute",
-    "text": "If you want to compute\nR is free, from r-project.org, and many people use it through RStudio. Most of the examples use only what comes with R. Those that handle tables of data or draw pictures use the tidyverse, a set of packages that you install once, by typing install.packages(\"tidyverse\"). After that, library(tidyverse) fetches it each time you start R, and each chapter does so where it is first needed. Type the examples yourself, in order within a chapter, because later ones may use what earlier ones made. Where there is a call to set.seed, your random numbers should match the ones printed here.",
+    "text": "If you want to compute\nR is free, from r-project.org, and many people use it through RStudio. Most of the examples use only what comes with R. Those that handle tables of data or draw pictures use the tidyverse, a set of packages that you install once, by typing install.packages(\"tidyverse\"). After that, library(tidyverse) fetches it each time you start R, and each chapter does so where it is first needed. Type the examples yourself, in order within a chapter, because later ones may use what earlier ones made. Where there is a call to set.seed, your random numbers should match the ones printed here. Every function is listed, with a link to its documentation, at the end of the book.",
     "crumbs": [
       "How to read this book"
     ]
@@ -74,7 +74,7 @@
     "href": "preface.html#chapter-by-chapter",
     "title": "Preface: the usual names for things",
     "section": "",
-    "text": "Describing data\n\n\n\n1. Toys\n\n\nData and variables. Cases and variables; quantitative and categorical, ordinal, discrete and continuous variables; counts, proportions, and percentages.\n\n\n\n\n2. The Middle of Things\n\n\nMeasures of centre. Mean, median, and mode; weighted mean; summation notation; deviations from the mean; resistance to extreme values.\n\n\n\n\n3. How Far From Home?\n\n\nMeasures of spread and position. Range, variance, and standard deviation; degrees of freedom; quartiles, interquartile range, five-number summary, and box plots; outliers; linear transformations; z-scores; Chebyshev’s inequality.\n\n\n\n\n4. Draw It First\n\n\nGraphical displays. Dot plots, histograms, bar charts, side-by-side box plots, and scatterplots; shape, skewness, and modes; the density scale; misleading graphs.\n\n\n\n\n\nCollecting data\n\n\n\n5. Whom Did You Ask?\n\n\nSampling and experimental design. Populations and samples; parameters and statistics; simple random, stratified, and cluster samples; selection, response, and nonresponse bias; observational studies and randomized experiments; confounding, control groups, placebos, and blinding.\n\n\n\n\n\nProbability\n\n\n\n6. Shake the Bag\n\n\nBasic probability. Sample spaces and events; equally likely outcomes; complement and addition rules; disjoint events; long-run relative frequency; the gambler’s fallacy.\n\n\n\n\n7. Given What?\n\n\nConditional probability and independence. Conditional probability from tables; the multiplication rule; independent events; sampling without replacement; the birthday problem; Simpson’s paradox.\n\n\n\n\n8. Turning It Around\n\n\nBayes’ theorem. Base rates and diagnostic tests; false positives; the law of total probability; prior and posterior probability; the Monty Hall problem.\n\n\n\n\n9. Counting Without Fingers\n\n\nCounting methods, or combinatorics. The multiplication principle; factorials, permutations, and combinations; Pascal’s triangle and binomial coefficients; the lady tasting tea, which is Fisher’s exact test.\n\n\n\n\n\nRandom variables and distributions\n\n\n\n10. Numbers from Chance\n\n\nDiscrete random variables. Probability distributions; expected value, variance, and standard deviation; linear transformations; sums and differences of independent variables.\n\n\n\n\n11. Do It Again, and Again, and Again\n\n\nDiscrete distributions. Bernoulli trials; the binomial, geometric, and Poisson distributions; the memoryless property; the Poisson approximation to the binomial.\n\n\n\n\n12. Between Any Two Numbers\n\n\nContinuous random variables. Probability density; the uniform and exponential distributions; probability as area.\n\n\n\n\n13. The Bell\n\n\nThe normal distribution. The 68–95–99.7 rule; standardizing; the standard normal table; finding a value from a probability; normal quantile (Q–Q) plots.\n\n\n\n\n\nStatistical inference\n\n\n\n14. The Average of Averages\n\n\nSampling distributions. The sampling distribution of a mean and of a proportion; unbiased estimators; standard error; the law of large numbers; the central limit theorem.\n\n\n\n\n15. How Sure Are You?\n\n\nConfidence intervals. Intervals for one mean, with \\sigma known (z) and unknown (t); intervals for one proportion; confidence level and margin of error; choosing a sample size.\n\n\n\n\n16. Suppose Nothing Is Going On\n\n\nHypothesis testing. Null and alternative hypotheses; test statistics and p-values; the one-sample t test; one-sided and two-sided tests; tests and intervals; Type I and Type II errors; power; multiple testing and the Bonferroni correction.\n\n\n\n\n17. Two Bowls\n\n\nComparing two groups. Permutation (randomization) tests; the two-sample (Welch) t test and interval; the paired t test; tests based on ranks, which are the Wilcoxon rank-sum (Mann–Whitney) and signed-rank tests; the two-proportion z test and interval.\n\n\n\n\n18. More Than Two\n\n\nChi-squared tests and analysis of variance. The goodness-of-fit test; the test of independence in a contingency table; one-way ANOVA and the F test; multiple comparisons with Tukey’s HSD; the Kruskal–Wallis test.\n\n\n\n\n\nRegression\n\n\n\n19. The Best Straight Line\n\n\nCorrelation and simple linear regression. Pearson correlation; least squares; residuals and residual plots; r^2; influential points and extrapolation; correlation and causation; regression to the mean. The appendix gives the matrix form, with the normal equations, the hat matrix, and leverage.\n\n\n\n\n20. Is the Line Really There?\n\n\nInference for regression, and multiple regression. The regression model and its conditions; t test and interval for the slope; confidence and prediction intervals; multiple regression and adjusting for confounders; overfitting.\n\n\n\n\n\nPutting it together\n\n\n\n21. The Whole Meal\n\n\nReview, and choosing a method. Matching a question to a test; the common form of tests and intervals; the bootstrap; critical reading and reproducible reporting.\n\n\n\nAt the end of the book, a list of distributions gathers every probability distribution in one place, with a short summary of each and a link to where it is introduced.",
+    "text": "Describing data\n\n\n\n1. Toys\n\n\nData and variables. Cases and variables; quantitative and categorical, ordinal, discrete and continuous variables; counts, proportions, and percentages.\n\n\n\n\n2. The Middle of Things\n\n\nMeasures of centre. Mean, median, and mode; weighted mean; summation notation; deviations from the mean; resistance to extreme values.\n\n\n\n\n3. How Far From Home?\n\n\nMeasures of spread and position. Range, variance, and standard deviation; degrees of freedom; quartiles, interquartile range, five-number summary, and box plots; outliers; linear transformations; z-scores; Chebyshev’s inequality.\n\n\n\n\n4. Draw It First\n\n\nGraphical displays. Dot plots, histograms, bar charts, side-by-side box plots, and scatterplots; shape, skewness, and modes; the density scale; misleading graphs.\n\n\n\n\n\nCollecting data\n\n\n\n5. Whom Did You Ask?\n\n\nSampling and experimental design. Populations and samples; parameters and statistics; simple random, stratified, and cluster samples; selection, response, and nonresponse bias; observational studies and randomized experiments; confounding, control groups, placebos, and blinding.\n\n\n\n\n\nProbability\n\n\n\n6. Shake the Bag\n\n\nBasic probability. Sample spaces and events; equally likely outcomes; complement and addition rules; disjoint events; long-run relative frequency; the gambler’s fallacy.\n\n\n\n\n7. Given What?\n\n\nConditional probability and independence. Conditional probability from tables; the multiplication rule; independent events; sampling without replacement; the birthday problem; Simpson’s paradox.\n\n\n\n\n8. Turning It Around\n\n\nBayes’ theorem. Base rates and diagnostic tests; false positives; the law of total probability; prior and posterior probability; the Monty Hall problem.\n\n\n\n\n9. Counting Without Fingers\n\n\nCounting methods, or combinatorics. The multiplication principle; factorials, permutations, and combinations; Pascal’s triangle and binomial coefficients; the lady tasting tea, which is Fisher’s exact test.\n\n\n\n\n\nRandom variables and distributions\n\n\n\n10. Numbers from Chance\n\n\nDiscrete random variables. Probability distributions; expected value, variance, and standard deviation; linear transformations; sums and differences of independent variables.\n\n\n\n\n11. Do It Again, and Again, and Again\n\n\nDiscrete distributions. Bernoulli trials; the binomial, geometric, and Poisson distributions; the memoryless property; the Poisson approximation to the binomial.\n\n\n\n\n12. Between Any Two Numbers\n\n\nContinuous random variables. Probability density; the uniform and exponential distributions; probability as area.\n\n\n\n\n13. The Bell\n\n\nThe normal distribution. The 68–95–99.7 rule; standardizing; the standard normal table; finding a value from a probability; normal quantile (Q–Q) plots.\n\n\n\n\n\nStatistical inference\n\n\n\n14. The Average of Averages\n\n\nSampling distributions. The sampling distribution of a mean and of a proportion; unbiased estimators; standard error; the law of large numbers; the central limit theorem.\n\n\n\n\n15. How Sure Are You?\n\n\nConfidence intervals. Intervals for one mean, with \\sigma known (z) and unknown (t); intervals for one proportion; confidence level and margin of error; choosing a sample size.\n\n\n\n\n16. Suppose Nothing Is Going On\n\n\nHypothesis testing. Null and alternative hypotheses; test statistics and p-values; the one-sample t test; one-sided and two-sided tests; tests and intervals; Type I and Type II errors; power; multiple testing and the Bonferroni correction.\n\n\n\n\n17. Two Bowls\n\n\nComparing two groups. Permutation (randomization) tests; the two-sample (Welch) t test and interval; the paired t test; tests based on ranks, which are the Wilcoxon rank-sum (Mann–Whitney) and signed-rank tests; the two-proportion z test and interval.\n\n\n\n\n18. More Than Two\n\n\nChi-squared tests and analysis of variance. The goodness-of-fit test; the test of independence in a contingency table; one-way ANOVA and the F test; multiple comparisons with Tukey’s HSD; the Kruskal–Wallis test.\n\n\n\n\n\nRegression\n\n\n\n19. The Best Straight Line\n\n\nCorrelation and simple linear regression. Pearson correlation; least squares; residuals and residual plots; r^2; influential points and extrapolation; correlation and causation; regression to the mean. The appendix gives the matrix form, with the normal equations, the hat matrix, and leverage.\n\n\n\n\n20. Is the Line Really There?\n\n\nInference for regression, and multiple regression. The regression model and its conditions; t test and interval for the slope; confidence and prediction intervals; multiple regression and adjusting for confounders; overfitting.\n\n\n\n\n\nPutting it together\n\n\n\n21. The Whole Meal\n\n\nReview, and choosing a method. Matching a question to a test; the common form of tests and intervals; the bootstrap; critical reading and reproducible reporting.\n\n\n\nAt the end of the book, a list of distributions gathers every probability distribution in one place, with a short summary of each and a link to where it is introduced. A list of R functions does the same for the computing examples, with links to the standard documentation.",
     "crumbs": [
       "Preface: the usual names for things"
     ]
@@ -1527,6 +1527,126 @@
     "text": "Distributions made from the data\nThese have no curve of their own. Find them by listing, shuffling, or resampling.\n\n\n\nSampling distribution\nChapter 14, Let us begin\n\n\nThe distribution of a statistic over all the samples that you might have drawn. Every interval and every test in the book rests on one.\nFor \\bar{x}: mean \\mu, standard deviation \\sigma/\\sqrt n, and nearly normal when n is large.\n\n\n\n\nPermutation distribution\nChapter 17, Let us begin\n\n\nThe values that a statistic takes when the labels are shuffled in every possible way, or in a few thousand random ways. It is what luck does when the labels mean nothing.\n\n\n\n\nRank sums\nChapter 17, Only the order\nSigned ranks, in the same section\n\n\nPermutation distributions for data that have been replaced by their ranks. The rank-sum test shuffles which ranks belong to which group. The signed-rank test tries every pattern of plus and minus signs. For three groups or more, the Kruskal–Wallis test uses ranks and the \\chi^2 curve.\nR: wilcox for rank sums and signrank for signed ranks. In practice, use wilcox.test and kruskal.test.\n\n\n\n\nBootstrap distribution\nChapter 21, One pattern\n\n\nThe values that a statistic takes when you draw many new samples, with replacement, from your own. Its spread estimates the standard error, even for a statistic with no formula, such as a median.",
     "crumbs": [
       "The distributions, all together"
+    ]
+  },
+  {
+    "objectID": "functions.html",
+    "href": "functions.html",
+    "title": "The R functions, all together",
+    "section": "",
+    "text": "Symbols\nThis page lists every R function that the examples and exercises ask for, with one line on what it does. Each name is a link to its standard documentation: the R manual for functions that come with R, and the package’s own site for the tidyverse. The last column says where the book first uses it.\nR can show you the same help without a browser. Type a question mark before the name, as in ?median. The functions marked “tidyverse” need library(tidyverse) first. A few examples also make small functions of their own, such as bayes in chapter 8. Those are explained where they are made and are not listed here.\nThese are functions too, although they do not look like it.",
+    "crumbs": [
+      "The R functions, all together"
+    ]
+  },
+  {
+    "objectID": "functions.html#symbols",
+    "href": "functions.html#symbols",
+    "title": "The R functions, all together",
+    "section": "",
+    "text": "Function\nWhat it does\nFirst used\n\n\n\n\n&lt;-\nGives a name to a value.\nCh. 1\n\n\n$\nPicks one column or part by its name.\nCh. 1\n\n\n[ ]\nPicks elements by position or by condition; a minus sign leaves them out.\nCh. 1\n\n\n:\nCounts from one whole number to another, as in 1:6.\nCh. 5\n\n\n+, -, *, /, ^\nOrdinary arithmetic, element by element. ^ is a power.\nCh. 1\n\n\n%%\nThe remainder after a division.\nCh. 6\n\n\n==, !=, &lt;, &lt;=, &gt;, &gt;=\nCompare values, and answer TRUE or FALSE.\nCh. 5\n\n\n&, |\n“And” and “or”, element by element.\nCh. 6\n\n\n%in%\nAsks whether each value is found in a list.\nCh. 6\n\n\n|&gt;\nPasses the result on the left to the function on the right. Read it as “and then”.\nCh. 1\n\n\n~\nMakes a formula. Read it as “by”, as in raisins ~ bakery.\nCh. 7\n\n\n%*%\nMultiplies matrices.\nCh. 19",
+    "crumbs": [
+      "The R functions, all together"
+    ]
+  },
+  {
+    "objectID": "functions.html#getting-started",
+    "href": "functions.html#getting-started",
+    "title": "The R functions, all together",
+    "section": "Getting started",
+    "text": "Getting started\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\nlibrary\nMakes the functions of an installed package available.\nCh. 1\n\n\ninstall.packages\nDownloads and installs a package. You need it only once.\nStart\n\n\npackageVersion\nTells which version of a package you have.\nCh. 21\n\n\nfunction\nMakes a new function. \\(x) is a short way to write it.\nCh. 7\n\n\nset.seed\nStarts the random numbers at a chosen place, so that you can repeat them.\nCh. 4\n\n\ntry\nRuns something that may fail, and carries on if it does.\nCh. 1\n\n\ncat\nPrints values as plain text.\nCh. 9",
+    "crumbs": [
+      "The R functions, all together"
+    ]
+  },
+  {
+    "objectID": "functions.html#making-lists-and-tables-of-data",
+    "href": "functions.html#making-lists-and-tables-of-data",
+    "title": "The R functions, all together",
+    "section": "Making lists and tables of data",
+    "text": "Making lists and tables of data\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\nc\nCombines values into a vector, which this book calls a list.\nCh. 1\n\n\nseq\nMakes evenly spaced numbers.\nCh. 8\n\n\nrep\nRepeats values.\nCh. 4\n\n\nlist\nHolds things of different kinds together.\nCh. 18\n\n\nfactor\nTurns values into categories, in an order you choose.\nCh. 18\n\n\nnames\nReads or changes the names of the parts.\nCh. 20\n\n\nlength\nCounts the values in a vector.\nCh. 1\n\n\nnrow\nCounts the rows of a table.\nCh. 6\n\n\ntibble tidyverse\nMakes a table of data, column by column.\nCh. 1\n\n\ntribble tidyverse\nMakes a small table, typed row by row.\nCh. 7\n\n\nas_tibble tidyverse\nTurns another kind of table into a tibble.\nCh. 7\n\n\ndata.frame\nR’s own kind of data table.\nCh. 20\n\n\nexpand_grid tidyverse\nMakes a row for every combination of values.\nCh. 6",
+    "crumbs": [
+      "The R functions, all together"
+    ]
+  },
+  {
+    "objectID": "functions.html#working-with-tables",
+    "href": "functions.html#working-with-tables",
+    "title": "The R functions, all together",
+    "section": "Working with tables",
+    "text": "Working with tables\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\nfilter tidyverse\nKeeps the rows that meet a condition.\nCh. 6\n\n\nselect tidyverse\nKeeps the columns that you name.\nCh. 6\n\n\nmutate tidyverse\nAdds or changes columns.\nCh. 1\n\n\ncount tidyverse\nCounts the rows of each kind.\nCh. 1\n\n\ngroup_by tidyverse\nSplits a table into groups, so that the next step works on each.\nCh. 5\n\n\nsummarise tidyverse\nBoils each group down to one row.\nCh. 4\n\n\nn tidyverse\nThe number of rows in the current group.\nCh. 8\n\n\nslice tidyverse\nPicks rows by their position.\nCh. 20\n\n\nslice_max tidyverse\nPicks the rows with the largest values.\nCh. 19\n\n\nlag tidyverse\nShifts a column down, to compare each row with the one before.\nCh. 12\n\n\nleft_join tidyverse\nAdds columns from a second table by matching rows.\nCh. 12\n\n\njoin_by, closest tidyverse\nSay how the rows should match. closest takes the nearest one.\nCh. 12\n\n\npivot_longer tidyverse\nStacks several columns into one.\nCh. 13\n\n\neverything tidyverse\nChooses all of the columns.\nCh. 13\n\n\ntable\nCounts how often each value, or each pair of values, occurs.\nCh. 7",
+    "crumbs": [
+      "The R functions, all together"
+    ]
+  },
+  {
+    "objectID": "functions.html#drawing",
+    "href": "functions.html#drawing",
+    "title": "The R functions, all together",
+    "section": "Drawing",
+    "text": "Drawing\nAll of these belong to ggplot2, which is part of the tidyverse. Add the pieces together with +.\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\nggplot tidyverse\nStarts a picture from a table of data.\nCh. 3\n\n\naes tidyverse\nSays which variable goes where: across, up, or as colour.\nCh. 3\n\n\ngeom_point tidyverse\nDraws dots, as in a scatterplot.\nCh. 19\n\n\ngeom_line tidyverse\nJoins the points with a line.\nCh. 7\n\n\ngeom_hline tidyverse\nDraws a horizontal line.\nCh. 7\n\n\ngeom_histogram tidyverse\nDraws a histogram.\nCh. 4\n\n\ngeom_dotplot tidyverse\nDraws a dot plot, with one dot for each case.\nCh. 4\n\n\ngeom_boxplot tidyverse\nDraws box plots.\nCh. 3\n\n\ngeom_qq, geom_qq_line tidyverse\nDraw a normal quantile plot, and its line.\nCh. 13\n\n\ngeom_smooth tidyverse\nDraws a fitted line or curve through the dots.\nCh. 19\n\n\nfacet_wrap tidyverse\nDraws one small picture for each group.\nCh. 13\n\n\ncut_width tidyverse\nPuts numbers into bins of equal width.\nCh. 4\n\n\nlabs tidyverse\nWrites the labels and the title.\nCh. 4\n\n\nscale_y_continuous tidyverse\nControls the vertical axis: its limits, marks, and labels.\nCh. 4\n\n\nylim tidyverse\nSets the limits of the vertical axis.\nCh. 19",
+    "crumbs": [
+      "The R functions, all together"
+    ]
+  },
+  {
+    "objectID": "functions.html#arithmetic-and-summaries",
+    "href": "functions.html#arithmetic-and-summaries",
+    "title": "The R functions, all together",
+    "section": "Arithmetic and summaries",
+    "text": "Arithmetic and summaries\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\nsum\nAdds.\nCh. 1\n\n\nprod\nMultiplies.\nCh. 7\n\n\ncumsum\nKeeps a running total.\nCh. 6\n\n\nsqrt, abs\nThe square root, and the size without its sign.\nCh. 3\n\n\nround\nRounds to a number of decimal places.\nCh. 5\n\n\nmin, max\nThe smallest value, and the largest.\nCh. 12\n\n\nrange\nThe smallest and the largest value together.\nCh. 18\n\n\ndiff\nSubtracts each value from the next one.\nCh. 18\n\n\nrank\nReplaces values by their ranks. Ties share.\nCh. 17\n\n\nmean\nThe mean. Of TRUE and FALSE, it gives the proportion that are true.\nCh. 2\n\n\nweighted.mean\nA mean in which some values count for more.\nCh. 2\n\n\nmedian\nThe median.\nCh. 2\n\n\nvar\nThe variance, dividing by n - 1.\nCh. 3\n\n\nsd\nThe standard deviation, dividing by n - 1.\nCh. 3\n\n\nquantile\nThe values with given proportions of the data below them.\nCh. 3\n\n\nfivenum\nThe five-number summary.\nCh. 3\n\n\nIQR\nThe interquartile range.\nCh. 3\n\n\ncor\nThe correlation.\nCh. 19\n\n\nsummary\nDescribes almost anything, such as data or a fitted model.\nCh. 18",
+    "crumbs": [
+      "The R functions, all together"
+    ]
+  },
+  {
+    "objectID": "functions.html#counting-and-chance",
+    "href": "functions.html#counting-and-chance",
+    "title": "The R functions, all together",
+    "section": "Counting and chance",
+    "text": "Counting and chance\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\nfactorial, choose\nn!, and the number of ways to choose k things from n.\nCh. 9\n\n\ncombn\nLists every way to choose, and can do something with each.\nCh. 9\n\n\nsetdiff\nFinds what is in one list and not in another.\nCh. 8\n\n\nsample\nDraws at random or shuffles, with or without replacement.\nCh. 5\n\n\nreplicate\nDoes something again and again, and collects the results.\nCh. 5\n\n\nmap_dbl, map_int tidyverse\nDo something to each value, and collect the numbers.\nCh. 7\n\n\nintegrate\nFinds the area under a curve.\nCh. 12",
+    "crumbs": [
+      "The R functions, all together"
+    ]
+  },
+  {
+    "objectID": "functions.html#distributions",
+    "href": "functions.html#distributions",
+    "title": "The R functions, all together",
+    "section": "Distributions",
+    "text": "Distributions\nThe first letter says what you get: d for a probability or a density, p for the area up to a value, q for the value with a given area below it, and r for random numbers. The list of distributions says when to use each.\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\ndbinom, pbinom, rbinom\nThe binomial distribution.\nCh. 11\n\n\nrgeom\nThe geometric distribution. It counts the failures before the first success.\nCh. 11\n\n\ndpois, rpois\nThe Poisson distribution.\nCh. 11\n\n\ndunif, punif, runif\nThe uniform distribution.\nCh. 12\n\n\npexp, qexp, rexp\nThe exponential distribution.\nCh. 12\n\n\npnorm, qnorm, rnorm\nThe normal distribution.\nCh. 4\n\n\nrlnorm\nRandom numbers with a long right tail. Their logarithms are normal.\nCh. 4\n\n\npt, qt\nStudent’s t distribution.\nCh. 15\n\n\nqtukey\nThe distribution of Tukey’s q.\nCh. 18",
+    "crumbs": [
+      "The R functions, all together"
+    ]
+  },
+  {
+    "objectID": "functions.html#intervals-and-tests",
+    "href": "functions.html#intervals-and-tests",
+    "title": "The R functions, all together",
+    "section": "Intervals and tests",
+    "text": "Intervals and tests\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\nt.test\nTests and intervals for one mean, for pairs, or for two means.\nCh. 15\n\n\nbinom.test\nAn exact test and interval for one proportion.\nCh. 15\n\n\nprop.test\nA test and an interval for proportions, one or more.\nCh. 15\n\n\npower.t.test\nFinds the power of a t test, or the sample size it needs.\nCh. 16\n\n\nwilcox.test\nThe rank-sum test, and the signed-rank test for pairs.\nCh. 17\n\n\nkruskal.test\nThe Kruskal–Wallis test, which compares three or more groups by ranks.\nCh. 18\n\n\nchisq.test\nThe \\chi^2 tests, for counts and for tables.\nCh. 18\n\n\naov\nFits an analysis of variance. Use summary to see the table.\nCh. 18\n\n\nanova\nShows the analysis of variance table of a fitted model.\nCh. 18\n\n\nTukeyHSD\nCompares every pair of means after aov, honestly.\nCh. 18",
+    "crumbs": [
+      "The R functions, all together"
+    ]
+  },
+  {
+    "objectID": "functions.html#lines-and-matrices",
+    "href": "functions.html#lines-and-matrices",
+    "title": "The R functions, all together",
+    "section": "Lines and matrices",
+    "text": "Lines and matrices\n\n\n\n\nFunction\nWhat it does\nFirst used\n\n\n\n\nlm\nFits a line, or a model with several variables, by least squares.\nCh. 18\n\n\ncoef\nTakes the coefficients out of a fitted model.\nCh. 19\n\n\nresiduals\nTakes out the residuals.\nCh. 19\n\n\nconfint\nMakes confidence intervals for the coefficients.\nCh. 20\n\n\npredict\nPredicts for new cases, with an interval if you ask for one.\nCh. 19\n\n\nI\nTells a formula to take an expression literally, as in I(hours^2).\nCh. 19\n\n\nmodel.matrix\nShows the design matrix that R built.\nCh. 19\n\n\nmatrix\nArranges numbers in rows and columns.\nCh. 18\n\n\ncbind\nPuts columns side by side.\nCh. 19\n\n\nt\nTransposes a matrix.\nCh. 19\n\n\ndiag\nTakes the diagonal of a matrix.\nCh. 19\n\n\nsolve\nSolves linear equations, or finds an inverse.\nCh. 19\n\n\napply\nDoes something to each row or each column.\nCh. 18\n\n\ncolMeans\nThe mean of each column.\nCh. 18\n\n\nas.vector\nTurns a matrix into a plain vector.\nCh. 19\n\n\nall.equal\nAsks whether two things are equal, apart from rounding.\nCh. 19",
+    "crumbs": [
+      "The R functions, all together"
+    ]
+  },
+  {
+    "objectID": "functions.html#data-sets",
+    "href": "functions.html#data-sets",
+    "title": "The R functions, all together",
+    "section": "Data sets",
+    "text": "Data sets\nThese are not functions, but the examples and exercises use them, and they come with R.\n\n\n\n\nData\nWhat it holds\nFirst used\n\n\n\n\nmtcars\nFuel use and design of 32 cars from the 1970s.\nCh. 1\n\n\nairquality\nDaily air measurements in New York, 1973.\nCh. 2\n\n\nfaithful\nEruptions of the Old Faithful geyser.\nCh. 3\n\n\nUCBAdmissions\nAdmissions to a university, by department and gender.\nCh. 7\n\n\nchickwts\nWeights of chicks given six feeds.\nCh. 15\n\n\nsleep\nExtra sleep of ten patients with two drugs.\nCh. 17\n\n\nPlantGrowth\nWeights of plants under three conditions.\nCh. 18\n\n\nInsectSprays\nInsects counted after six sprays.\nCh. 18\n\n\nTitanic\nWho survived the sinking, by class, sex, and age.\nCh. 18\n\n\nanscombe\nFour sets of data with the same line and very different pictures.\nCh. 19\n\n\ncars\nSpeeds and stopping distances of cars, 1920s.\nCh. 19\n\n\npenguins\nMeasurements of 344 penguins of three species.\nCh. 21",
+    "crumbs": [
+      "The R functions, all together"
     ]
   },
   {
