@@ -409,9 +409,12 @@ Fit five students with four useless variables, and then show the line five new o
 #| label: r20-6
 #| eval: false
 set.seed(16)
-old <- data.frame(matrix(rnorm(25), 5))
-new <- data.frame(matrix(rnorm(25), 5))
-names(old)[5] <- names(new)[5] <- "y"
+strangers <- function() tibble(
+  a = rnorm(5), b = rnorm(5),
+  c = rnorm(5), d = rnorm(5),
+  y = rnorm(5))
+old <- strangers()
+new <- strangers()
 m <- lm(y ~ ., data = old)
 sum(residuals(m)^2)
 sum((new$y - predict(m, new))^2)

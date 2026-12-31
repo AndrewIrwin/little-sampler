@@ -6,15 +6,15 @@ In R, put `d` before the name for a probability or a density, `p` for the area u
 
 ```{r}
 #| include: false
-library(ggplot2)
+library(tidyverse)
 small <- theme_void() +
   theme(axis.line.x = element_line(colour = "#8a7f70", linewidth = .4),
         plot.margin = margin(4, 2, 2, 2))
-bars <- function(x, p) ggplot(data.frame(x, p), aes(x, p)) +
+bars <- function(x, p) ggplot(tibble(x, p), aes(x, p)) +
   geom_col(fill = "#d81e5b", width = .75) + small
 hill <- function(f, from, to) {
   x <- seq(from, to, length.out = 400)
-  ggplot(data.frame(x, y = f(x)), aes(x, y)) +
+  ggplot(tibble(x, y = f(x)), aes(x, y)) +
     geom_area(fill = "#d81e5b", alpha = .25) +
     geom_line(colour = "#d81e5b", linewidth = .8) +
     scale_y_continuous(limits = c(0, NA)) + small

@@ -10,14 +10,14 @@ For a negative $z$, find the area for the positive one and take it away from 1.
 ```{r}
 #| label: bell
 #| echo: false
+library(tidyverse)
 library(knitr)
 z <- seq(0, 3, by = 0.1)
 second <- seq(0, 0.09, by = 0.01)
 area <- outer(z, second,
               function(a, b) pnorm(a + b))
 colnames(area) <- sprintf(".%02d", 0:9)
-bell <- data.frame(z = z, area,
-                   check.names = FALSE)
+bell <- tibble(z = z, as_tibble(area))
 kable(bell, digits = 3)
 ```
 :::
@@ -30,12 +30,11 @@ kable(bell, digits = 3)
 #| echo: false
 df <- c(1:10, 12, 15, 20, 24, 30, 40, 60,
         99, Inf)
-student <- data.frame(
+student <- tibble(
   df = df,
   "90%" = qt(0.95, df),
   "95%" = qt(0.975, df),
-  "99%" = qt(0.995, df),
-  check.names = FALSE)
+  "99%" = qt(0.995, df))
 kable(student, digits = 3)
 ```
 :::
@@ -47,12 +46,11 @@ kable(student, digits = 3)
 #| label: chi-squared
 #| echo: false
 df <- 1:10
-chi_squared <- data.frame(
+chi_squared <- tibble(
   df = df,
   "0.10" = qchisq(0.90, df),
   "0.05" = qchisq(0.95, df),
-  "0.01" = qchisq(0.99, df),
-  check.names = FALSE)
+  "0.01" = qchisq(0.99, df))
 kable(chi_squared, digits = 2)
 ```
 :::
@@ -61,7 +59,7 @@ kable(chi_squared, digits = 2)
 
 This is the code that made the three tables. Change the numbers to make your own, with more rows or other areas. `kable` only makes a table look neat. It is in the knitr package, which you install once with `install.packages("knitr")`. Leave out the `kable` lines, and type the name of a table to see it plainly.
 
-**The bell.** `outer` adds every column heading to every $z$, and `pnorm` finds the area to the left of each sum.
+**The bell.** `outer` adds every column heading to every $z$, and `pnorm` finds the area to the left of each sum. `as_tibble` turns the result into a table of data.
 
 ```{r}
 #| ref-label: bell

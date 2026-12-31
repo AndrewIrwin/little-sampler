@@ -51,13 +51,11 @@ These are functions too, although they do not look like it.
 | [`rep`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/rep.html) | Repeats values. | [Ch. 4](04-draw-it-first.qmd) |
 | [`list`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/list.html) | Holds things of different kinds together. | [Ch. 18](18-more-than-two.qmd) |
 | [`factor`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/factor.html) | Turns values into categories, in an order you choose. | [Ch. 18](18-more-than-two.qmd) |
-| [`names`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/names.html) | Reads or changes the names of the parts. | [Ch. 20](20-is-the-line-really-there.qmd) |
 | [`length`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/length.html) | Counts the values in a vector. | [Ch. 1](01-toys.qmd) |
 | [`nrow`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/nrow.html) | Counts the rows of a table. | [Ch. 6](06-shake-the-bag.qmd) |
 | [`tibble`](https://tibble.tidyverse.org/reference/tibble.html) *tidyverse* | Makes a table of data, column by column. | [Ch. 1](01-toys.qmd) |
 | [`tribble`](https://tibble.tidyverse.org/reference/tribble.html) *tidyverse* | Makes a small table, typed row by row. | [Ch. 7](07-given-what.qmd) |
 | [`as_tibble`](https://tibble.tidyverse.org/reference/as_tibble.html) *tidyverse* | Turns another kind of table into a tibble. | [Ch. 7](07-given-what.qmd) |
-| [`data.frame`](https://stat.ethz.ch/R-manual/R-devel/library/base/html/data.frame.html) | R's own kind of data table. | [Ch. 20](20-is-the-line-really-there.qmd) |
 | [`expand_grid`](https://tidyr.tidyverse.org/reference/expand_grid.html) *tidyverse* | Makes a row for every combination of values. | [Ch. 6](06-shake-the-bag.qmd) |
 :::
 

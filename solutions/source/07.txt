@@ -111,14 +111,11 @@ ucb |>
     sum(n[Admit == "Admitted"]) / sum(n))
 ucb |>
   group_by(Dept, Gender) |>
-  summarise(applied = sum(n), admitted =
+  summarise(applied = sum(n), rate =
     sum(n[Admit == "Admitted"]) / sum(n),
     .groups = "drop") |>
   pivot_wider(names_from = Gender,
-    values_from = c(applied, admitted)) |>
-  mutate(across(starts_with("admitted"),
-                \(p) round(p, 2))) |>
-  as.data.frame()
+    values_from = c(applied, rate))
 ```
 (a) About 45% of the men and 30% of the women were admitted.
 (b) In four of the six departments (A, B, D, and F) the women were admitted at a slightly or much higher rate than the men.
