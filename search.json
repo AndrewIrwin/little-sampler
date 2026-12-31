@@ -14,7 +14,7 @@
     "href": "index.html#what-you-need-to-know",
     "title": "The Little Sampler",
     "section": "What you need to know",
-    "text": "What you need to know\nYou need arithmetic with fractions, decimals, percentages, and negative numbers, a little algebra, and a calculator with a square root on it. You should be able to read a point off a graph. You do not need calculus, and you do not need to have met statistics or probability before. Each chapter begins with a paragraph that says what it leans on, and ends with one that says what you have learned.",
+    "text": "What you need to know\nYou need arithmetic with fractions, decimals, percentages, and negative numbers, a little algebra, and a calculator with a square root on it. You should be able to read a point off a graph. You do not need calculus, and you do not need to have met statistics or probability before. Each chapter begins with a paragraph that says what it leans on, and ends with one that says what you have learned. If you are taking a course, the preface lists the conventional name of every topic and the chapter where you will find it.",
     "crumbs": [
       "How to read this book"
     ]
@@ -57,6 +57,56 @@
     "text": "License\nThis book is licensed under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). You may share it and adapt it for noncommercial purposes, as long as you give credit.",
     "crumbs": [
       "How to read this book"
+    ]
+  },
+  {
+    "objectID": "preface.html",
+    "href": "preface.html",
+    "title": "Preface: the usual names for things",
+    "section": "",
+    "text": "Chapter by chapter\nThe chapters of this book have names such as Two Bowls and Shake the Bag. A course outline, an examination, or another textbook will use different ones. This preface connects the two. Use it to find the chapter that goes with this week’s lecture, to look up a topic in another book, or to plan a course.\nThe book covers the usual first course in statistics and probability, in roughly the usual order: describing data, collecting data, probability, random variables, inference, and regression. Most of the conventional terms are introduced in the chapters themselves, in italics, once there is something for them to name. Sometimes a chapter teaches an idea and leaves out its usual name. The coin that never pays its debts, in chapter 6, is a lesson on the gambler’s fallacy, and extrapolation is the Law of the Known Road in chapter 19. The list below gives those names too.",
+    "crumbs": [
+      "Preface: the usual names for things"
+    ]
+  },
+  {
+    "objectID": "preface.html#chapter-by-chapter",
+    "href": "preface.html#chapter-by-chapter",
+    "title": "Preface: the usual names for things",
+    "section": "",
+    "text": "Describing data\n\n\n\n1. Toys\n\n\nData and variables. Cases and variables; quantitative and categorical, ordinal, discrete and continuous variables; counts, proportions, and percentages.\n\n\n\n\n2. The Middle of Things\n\n\nMeasures of centre. Mean, median, and mode; weighted mean; summation notation; deviations from the mean; resistance to extreme values.\n\n\n\n\n3. How Far From Home?\n\n\nMeasures of spread and position. Range, variance, and standard deviation; degrees of freedom; quartiles, interquartile range, five-number summary, and box plots; outliers; linear transformations; z-scores; Chebyshev’s inequality.\n\n\n\n\n4. Draw It First\n\n\nGraphical displays. Dot plots, histograms, bar charts, side-by-side box plots, and scatterplots; shape, skewness, and modes; the density scale; misleading graphs.\n\n\n\n\n\nCollecting data\n\n\n\n5. Whom Did You Ask?\n\n\nSampling and experimental design. Populations and samples; parameters and statistics; simple random, stratified, and cluster samples; selection, response, and nonresponse bias; observational studies and randomized experiments; confounding, control groups, placebos, and blinding.\n\n\n\n\n\nProbability\n\n\n\n6. Shake the Bag\n\n\nBasic probability. Sample spaces and events; equally likely outcomes; complement and addition rules; disjoint events; long-run relative frequency; the gambler’s fallacy.\n\n\n\n\n7. Given What?\n\n\nConditional probability and independence. Conditional probability from tables; the multiplication rule; independent events; sampling without replacement; the birthday problem; Simpson’s paradox.\n\n\n\n\n8. Turning It Around\n\n\nBayes’ theorem. Base rates and diagnostic tests; false positives; the law of total probability; prior and posterior probability; the Monty Hall problem.\n\n\n\n\n9. Counting Without Fingers\n\n\nCounting methods, or combinatorics. The multiplication principle; factorials, permutations, and combinations; Pascal’s triangle and binomial coefficients; the lady tasting tea, which is Fisher’s exact test.\n\n\n\n\n\nRandom variables and distributions\n\n\n\n10. Numbers from Chance\n\n\nDiscrete random variables. Probability distributions; expected value, variance, and standard deviation; linear transformations; sums and differences of independent variables.\n\n\n\n\n11. Do It Again, and Again, and Again\n\n\nDiscrete distributions. Bernoulli trials; the binomial, geometric, and Poisson distributions; the memoryless property; the Poisson approximation to the binomial.\n\n\n\n\n12. Between Any Two Numbers\n\n\nContinuous random variables. Probability density; the uniform and exponential distributions; probability as area.\n\n\n\n\n13. The Bell\n\n\nThe normal distribution. The 68–95–99.7 rule; standardizing; the standard normal table; finding a value from a probability; normal quantile (Q–Q) plots.\n\n\n\n\n\nStatistical inference\n\n\n\n14. The Average of Averages\n\n\nSampling distributions. The sampling distribution of a mean and of a proportion; unbiased estimators; standard error; the law of large numbers; the central limit theorem.\n\n\n\n\n15. How Sure Are You?\n\n\nConfidence intervals. Intervals for one mean, with \\sigma known (z) and unknown (t); intervals for one proportion; confidence level and margin of error; choosing a sample size.\n\n\n\n\n16. Suppose Nothing Is Going On\n\n\nHypothesis testing. Null and alternative hypotheses; test statistics and p-values; the one-sample t test; one-sided and two-sided tests; tests and intervals; Type I and Type II errors; power; multiple testing and the Bonferroni correction.\n\n\n\n\n17. Two Bowls\n\n\nComparing two groups. Permutation (randomization) tests; the two-sample (Welch) t test and interval; the paired t test; the two-proportion z test and interval.\n\n\n\n\n18. More Than Two\n\n\nChi-squared tests and analysis of variance. The goodness-of-fit test; the test of independence in a contingency table; one-way ANOVA and the F test.\n\n\n\n\n\nRegression\n\n\n\n19. The Best Straight Line\n\n\nCorrelation and simple linear regression. Pearson correlation; least squares; residuals and residual plots; r^2; influential points and extrapolation; correlation and causation; regression to the mean. The appendix gives the matrix form, with the normal equations, the hat matrix, and leverage.\n\n\n\n\n20. Is the Line Really There?\n\n\nInference for regression, and multiple regression. The regression model and its conditions; t test and interval for the slope; confidence and prediction intervals; multiple regression and adjusting for confounders; overfitting.\n\n\n\n\n\nPutting it together\n\n\n\n21. The Whole Meal\n\n\nReview, and choosing a method. Matching a question to a test; the common form of tests and intervals; the bootstrap; critical reading and reproducible reporting.",
+    "crumbs": [
+      "Preface: the usual names for things"
+    ]
+  },
+  {
+    "objectID": "preface.html#the-calculus-questions",
+    "href": "preface.html#the-calculus-questions",
+    "title": "Preface: the usual names for things",
+    "section": "The calculus questions",
+    "text": "The calculus questions\nA course that requires calculus adds some topics, and the questions marked ∫ give a first look at them: the mean and the median as minimizers (chapter 2), densities as limits of histograms (4), series for the geometric and Poisson distributions (11), expected values and probabilities as integrals and the cumulative distribution function (12), the shape of the normal curve (13), moment generating functions and a sketch of the proof of the central limit theorem (14), maximum likelihood (15), and least squares by derivatives and by matrices (19).",
+    "crumbs": [
+      "Preface: the usual names for things"
+    ]
+  },
+  {
+    "objectID": "preface.html#if-your-course-goes-in-another-order",
+    "href": "preface.html#if-your-course-goes-in-another-order",
+    "title": "Preface: the usual names for things",
+    "section": "If your course goes in another order",
+    "text": "If your course goes in another order\nSome courses teach correlation and the least squares line with the other descriptive statistics. You can read chapter 19 straight after chapter 4, except for its appendix, and leave chapter 20 until after chapter 16.\nSome courses begin inference with randomization and simulation, before any formulas. The first part of chapter 17 does that. It needs the idea of a p-value from the start of chapter 16, and one number from chapter 9.",
+    "crumbs": [
+      "Preface: the usual names for things"
+    ]
+  },
+  {
+    "objectID": "preface.html#what-is-not-here",
+    "href": "preface.html#what-is-not-here",
+    "title": "Preface: the usual names for things",
+    "section": "What is not here",
+    "text": "What is not here\nA first course may also include some topics that this book leaves out or only mentions: percentiles other than the quartiles, the pooled two-sample t test, follow-up comparisons after an analysis of variance, tests based on ranks, two-way analysis of variance, and logistic regression. There are also no exercises without answers, so use your course’s problem sets as well.",
+    "crumbs": [
+      "Preface: the usual names for things"
     ]
   },
   {
