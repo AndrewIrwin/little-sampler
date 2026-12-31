@@ -828,11 +828,11 @@ An advertisement says that a pill doubles your risk of hiccups. What do you ask?
 :::
 
 ::: {.frame}
-From 1 in a million to 2 in a million.
+The pill raises the risk from 1 in a million to 2 in a million. Will you take it?
 
 ---
 
-Then I shall risk it. That is the Law of the Bottom Number again.
+Yes, I shall risk it. That is the Law of the Bottom Number again.
 :::
 
 ::: {.frame}

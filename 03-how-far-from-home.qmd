@@ -596,15 +596,15 @@ What was the mean?
 :::
 
 ::: {.frame}
-70\.
+The class mean was 70. Do you know enough now?
 
 ---
 
-Then I am 10 above the mean. What was the standard deviation?
+No. I am 10 above the mean, but I also need the standard deviation.
 :::
 
 ::: {.frame}
-Why do you want to know?
+Why do you need the standard deviation?
 
 ---
 

@@ -106,11 +106,11 @@ How many heads would we expect?
 :::
 
 ::: {.frame}
-50, with standard deviation 5.
+A fair coin gives 50 heads on average, with standard deviation 5. How far away is 60?
 
 ---
 
-Then 60 is 2 standard deviations away.
+2 standard deviations.
 :::
 
 ::: {.frame}

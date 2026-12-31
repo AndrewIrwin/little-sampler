@@ -535,11 +535,11 @@ How many people get well in ten days without soup?
 :::
 
 ::: {.frame}
-Nearly all of them.
+Nearly everyone with a cold is well in ten days without soup. What does that tell you about ours?
 
 ---
 
-Then the soup is only soup.
+That it is only soup.
 :::
 
 ::: {.frame}
