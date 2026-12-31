@@ -2,7 +2,7 @@
 
 ## Before you begin {.unnumbered}
 
-You need means, standard deviations, and z-scores from chapters 2 and 3, and the scatterplot from the end of chapter 4. You should know that the line $y = a + bx$ has slope $b$ and crosses the $y$-axis at $a$. The shaded questions find the best line with derivatives, one letter at a time.
+You need means, standard deviations, and z-scores from chapters 2 and 3, and the scatterplot from the end of chapter 4. You should know that the line $y = a + bx$ has slope $b$ and crosses the $y$-axis at $a$. The shaded questions find the best line with derivatives, one letter at a time. An appendix after the summary finds it again with linear algebra and calculus together.
 
 ## Let us begin {.unnumbered}
 
@@ -750,3 +750,520 @@ Measure two things about five friends. Draw the dots. Eat the leftover soup.
 ## What you have learned {.unnumbered}
 
 Draw the dots first. *Correlation* $r$, between −1 and 1, says how closely the dots follow a straight line, and nothing about curves or causes. The *least squares* line $\hat{y} = a + bx$ makes the sum of squared residuals as small as possible, passes through the point of means, and has slope $b = r\,s_y/s_x$. The number $r^2$ is the proportion by which the line reduces the squared mistakes. Look at the residuals for patterns, do not follow the line beyond the data, and expect extreme cases to be followed by more ordinary ones.
+
+## Appendix: the line in matrices {.unnumbered .calculus}
+
+This appendix finds the same line again, for readers who know both calculus and linear algebra. You need partial derivatives, matrix products, transposes, inverses, and the dot product. A vector is a column here, $\mathbf{u}^{\mathsf T}\mathbf{v}$ is a dot product, and $\lVert\mathbf{u}\rVert^2 = \mathbf{u}^{\mathsf T}\mathbf{u}$ is a squared length. Nothing later in the book depends on it, and the *Hide calculus* button puts it all away.
+
+### One equation for everybody {.unnumbered}
+
+::: {.frame .calculus}
+If a line $y = a + bx$ went through all five dots, how many equations would hold?
+
+---
+
+Five, one for each student: $2 = a + b$, $4 = a + 2b$, and so on.
+:::
+
+::: {.frame .calculus}
+Write them as one equation, $\mathbf{y} = X\mathbf{b}$, with $\mathbf{b} = \begin{pmatrix} a \\ b \end{pmatrix}$. What are $\mathbf{y}$ and $X$?
+
+---
+
+$\mathbf{y} = \begin{pmatrix} 2 \\ 4 \\ 5 \\ 4 \\ 5 \end{pmatrix}$ and $X = \begin{pmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3 \\ 1 & 4 \\ 1 & 5 \end{pmatrix}$
+:::
+
+::: {.frame .calculus}
+$X$ is called the *design matrix*. What is each row, and what is each column?
+
+---
+
+A row is a case and a column is a variable, as in any table of data.
+:::
+
+::: {.frame .calculus}
+Then why is there a column of 1s?
+
+---
+
+Every student gets the same $a$, so $a$ is multiplied by 1 every time. It is the variable that never varies.
+:::
+
+::: {.frame .calculus}
+Can you solve $X\mathbf{b} = \mathbf{y}$?
+
+---
+
+No. There are five equations and only two unknowns, and the dots are not on a line.
+:::
+
+::: {.frame .calculus}
+So what is the next best thing?
+
+---
+
+To make the residuals $\mathbf{e} = \mathbf{y} - X\mathbf{b}$ as short as possible.
+:::
+
+::: {.frame .calculus}
+Write the sum of the squared residuals, $S$, without a $\sum$.
+
+---
+
+$S(\mathbf{b}) = \mathbf{e}^{\mathsf T}\mathbf{e} = (\mathbf{y} - X\mathbf{b})^{\mathsf T}(\mathbf{y} - X\mathbf{b})$. It is the squared length of $\mathbf{e}$.
+:::
+
+### The calculus way {.unnumbered}
+
+::: {.frame .calculus}
+Multiply out $S(\mathbf{b})$.
+
+---
+
+$S = \mathbf{y}^{\mathsf T}\mathbf{y} - 2\mathbf{b}^{\mathsf T}X^{\mathsf T}\mathbf{y} + \mathbf{b}^{\mathsf T}X^{\mathsf T}X\mathbf{b}$
+
+The two middle terms were the same number, so I added them.
+:::
+
+::: {.frame .calculus}
+The *gradient* $\nabla S$ is the column of partial derivatives, one for each entry of $\mathbf{b}$. What is the gradient of $\mathbf{b}^{\mathsf T}\mathbf{c}$, when $\mathbf{c}$ is constant?
+
+---
+
+$\mathbf{b}^{\mathsf T}\mathbf{c} = b_1c_1 + b_2c_2$, and its partial derivatives are $c_1$ and $c_2$. So it is $\mathbf{c}$.
+:::
+
+::: {.frame .calculus}
+And the gradient of $\mathbf{b}^{\mathsf T}A\mathbf{b}$, when $A$ is symmetric?
+
+---
+
+$2A\mathbf{b}$. It is the derivative of $ax^2$ in its Sunday clothes.
+:::
+
+::: {.frame .calculus}
+Is $X^{\mathsf T}X$ symmetric?
+
+---
+
+Yes. $(X^{\mathsf T}X)^{\mathsf T} = X^{\mathsf T}X$.
+:::
+
+::: {.frame .calculus}
+Then what is $\nabla S$?
+
+---
+
+$\nabla S = -2X^{\mathsf T}\mathbf{y} + 2X^{\mathsf T}X\mathbf{b}$
+:::
+
+::: {.frame .calculus}
+Set it equal to zero.
+
+---
+
+$X^{\mathsf T}X\,\mathbf{b} = X^{\mathsf T}\mathbf{y}$
+
+These are the *normal equations*.
+:::
+
+::: {.frame .calculus}
+How many equations are there now?
+
+---
+
+Two, for two unknowns. $X^{\mathsf T}X$ is only 2 by 2, however many students there are.
+:::
+
+::: {.frame .calculus}
+Find $X^{\mathsf T}X$ and $X^{\mathsf T}\mathbf{y}$ for our five students.
+
+---
+
+$X^{\mathsf T}X = \begin{pmatrix} n & \sum x \\ \sum x & \sum x^2 \end{pmatrix} = \begin{pmatrix} 5 & 15 \\ 15 & 55 \end{pmatrix}$
+
+$X^{\mathsf T}\mathbf{y} = \begin{pmatrix} \sum y \\ \sum xy \end{pmatrix} = \begin{pmatrix} 20 \\ 66 \end{pmatrix}$
+:::
+
+::: {.frame .calculus}
+Solve them.
+
+---
+
+The determinant is $5 \times 55 - 15^2 = 50$, so
+
+$\mathbf{b} = \dfrac{1}{50}\begin{pmatrix} 55 & -15 \\ -15 & 5 \end{pmatrix}\begin{pmatrix} 20 \\ 66 \end{pmatrix} = \begin{pmatrix} 2.2 \\ 0.6 \end{pmatrix}$
+
+The same line!
+:::
+
+::: {.frame .calculus}
+Write the answer for any $X$ and $\mathbf{y}$.
+
+---
+
+$\mathbf{b} = (X^{\mathsf T}X)^{-1}X^{\mathsf T}\mathbf{y}$, if the inverse exists.
+:::
+
+::: {.frame .calculus}
+A zero gradient could be a minimum, a maximum, or a saddle. How do we know which?
+
+---
+
+The matrix of second derivatives is $2X^{\mathsf T}X$. For any vector $\mathbf{v}$, $\mathbf{v}^{\mathsf T}X^{\mathsf T}X\mathbf{v} = \lVert X\mathbf{v}\rVert^2$, which is never negative. So $S$ is a bowl, and we are at the bottom.
+:::
+
+::: {.frame .computing}
+Can R do it the long way?
+
+```{r}
+#| label: r19-8
+#| eval: false
+X <- cbind(1, students$hours)
+y <- students$mark
+t(X) %*% X
+t(X) %*% y
+solve(t(X) %*% X, t(X) %*% y)
+```
+
+---
+
+```{r}
+#| ref-label: r19-8
+#| echo: false
+```
+
+`cbind` puts columns side by side, `t` is the transpose, `%*%` is the matrix product, and `solve(A, c)` solves $A\mathbf{b} = \mathbf{c}$. The last answer is 2.2 and 0.6, as `lm` said.
+:::
+
+### The geometry way {.unnumbered}
+
+::: {.frame .calculus}
+Now forget the calculus. When $\mathbf{b}$ takes every possible value, what does $X\mathbf{b}$ do?
+
+---
+
+It makes every combination of the two columns of $X$. Together they fill a plane, the *column space* of $X$.
+:::
+
+::: {.frame .calculus}
+A plane in what sort of space?
+
+---
+
+In five dimensions, one for each student. I shall draw three and not worry.
+:::
+
+::: {.frame .calculus}
+Is $\mathbf{y}$ in the plane?
+
+![](figures/projection.svg){fig-alt="An arrow y rises above a plane. Its shadow y-hat lies in the plane, and a dashed line e joins the tips at a right angle to the plane."}
+
+---
+
+No. If it were, a line would go through all the dots.
+:::
+
+::: {.frame .calculus}
+Which point of the plane is nearest to $\mathbf{y}$?
+
+---
+
+The one straight below it. That is $\hat{\mathbf{y}}$, the shadow of $\mathbf{y}$ on the plane.
+:::
+
+::: {.frame .calculus}
+What is the angle between the residuals $\mathbf{e}$ and the plane?
+
+---
+
+A right angle. Otherwise we could move along the plane and come nearer.
+:::
+
+::: {.frame .calculus}
+If $\mathbf{e}$ is perpendicular to the plane, what is its dot product with each column of $X$?
+
+---
+
+Zero. So $X^{\mathsf T}\mathbf{e} = \mathbf{0}$.
+:::
+
+::: {.frame .calculus}
+Put $\mathbf{e} = \mathbf{y} - X\mathbf{b}$ into that.
+
+---
+
+$X^{\mathsf T}\mathbf{y} - X^{\mathsf T}X\mathbf{b} = \mathbf{0}$. The normal equations again, and nobody took a derivative!
+:::
+
+::: {.frame .calculus}
+Why are they called "normal"?
+
+---
+
+Because "normal" is an old word for perpendicular. It has nothing to do with the bell.
+:::
+
+::: {.frame .calculus}
+The residuals were (−0.8 0.6 1 −0.6 −0.2). Check them against both columns.
+
+---
+
+With the 1s: their sum is 0. With the hours: $-0.8 + 1.2 + 3 - 2.4 - 1 = 0$.
+:::
+
+::: {.frame .calculus}
+So why do the residuals of a least squares line always add up to 0?
+
+---
+
+Because the column of 1s is in $X$, and the residuals are perpendicular to it.
+:::
+
+::: {.frame .calculus}
+Let us make sure that nothing is nearer. Suppose that somebody uses $\mathbf{b} + \mathbf{d}$ instead of $\mathbf{b}$. What are their residuals?
+
+---
+
+$\mathbf{y} - X\mathbf{b} - X\mathbf{d} = \mathbf{e} - X\mathbf{d}$
+:::
+
+::: {.frame .calculus}
+Now find their squared length.
+
+---
+
+$\lVert\mathbf{e}\rVert^2 - 2\mathbf{d}^{\mathsf T}X^{\mathsf T}\mathbf{e} + \lVert X\mathbf{d}\rVert^2$
+
+The middle term is 0. So it is $\lVert\mathbf{e}\rVert^2 + \lVert X\mathbf{d}\rVert^2$, and that is never less than $\lVert\mathbf{e}\rVert^2$.
+:::
+
+### The hat, and Pythagoras {.unnumbered}
+
+::: {.frame .calculus}
+Write $\hat{\mathbf{y}}$ in terms of $\mathbf{y}$.
+
+---
+
+$\hat{\mathbf{y}} = X\mathbf{b} = X(X^{\mathsf T}X)^{-1}X^{\mathsf T}\mathbf{y}$
+:::
+
+::: {.frame .calculus}
+Call that $H\mathbf{y}$, with $H = X(X^{\mathsf T}X)^{-1}X^{\mathsf T}$. Why do people call $H$ the *hat matrix*?
+
+---
+
+Because it puts the hat on $\mathbf{y}$.
+:::
+
+::: {.frame .calculus}
+What is $H^2$?
+
+---
+
+$X(X^{\mathsf T}X)^{-1}X^{\mathsf T}X(X^{\mathsf T}X)^{-1}X^{\mathsf T} = H$
+
+The shadow of a shadow is the same shadow.
+:::
+
+::: {.frame .calculus}
+The entry $h_{ii}$ on the diagonal of $H$ says how much student $i$ pulls on their own guess. It is called the *leverage*. For a line, it is $\dfrac1n + \dfrac{(x_i - \bar{x})^2}{\sum (x - \bar{x})^2}$. Find all five.
+
+---
+
+(0.6 0.3 0.2 0.3 0.6). Those at the ends pull the hardest, as we suspected.
+:::
+
+::: {.frame .calculus}
+Add them up.
+
+---
+
+2, the number of columns in $X$. It always is.
+:::
+
+::: {.frame .calculus}
+Subtract $\bar{y}$ from every entry of $\mathbf{y}$ and of $\hat{\mathbf{y}}$. The two results and $\mathbf{e}$ make a right triangle. What does Pythagoras say?
+
+---
+
+$\sum (y - \bar{y})^2 = \sum (\hat{y} - \bar{y})^2 + \sum (y - \hat{y})^2$
+
+Here it says $6 = 3.6 + 2.4$.
+:::
+
+::: {.frame .calculus}
+What is $3.6/6$?
+
+---
+
+0.6. That is $r^2$!
+:::
+
+::: {.frame .calculus}
+In that triangle, what is the cosine of the angle between $\mathbf{y} - \bar{y}$ and $\hat{\mathbf{y}} - \bar{y}$?
+
+---
+
+$\sqrt{3.6/6}$, about 0.77. So $r$ is a cosine, give or take a minus sign. No wonder it stays between −1 and 1.
+:::
+
+::: {.frame .computing}
+Ask R for the hat matrix.
+
+```{r}
+#| label: r19-9
+#| eval: false
+H <- X %*% solve(t(X) %*% X) %*% t(X)
+round(diag(H), 2)
+sum(diag(H))
+all.equal(H %*% H, H)
+as.vector(H %*% y)
+```
+
+---
+
+```{r}
+#| ref-label: r19-9
+#| echo: false
+```
+
+The leverages, their sum, a shadow of a shadow, and the five guesses. For real work use `lm`. It never makes the inverse, because there are safer ways to do the arithmetic.
+:::
+
+### More columns {.unnumbered}
+
+::: {.frame .calculus}
+What must we change if we also know how long each student slept?
+
+---
+
+We give $X$ a third column. Then $\mathbf{b}$ has a third entry, and the plane gains a dimension.
+:::
+
+::: {.frame .calculus}
+And the formula?
+
+---
+
+Nothing in it changes. $\mathbf{b} = (X^{\mathsf T}X)^{-1}X^{\mathsf T}\mathbf{y}$. That is why it was worth the trouble.
+:::
+
+::: {.frame .calculus}
+May the third column be $x^2$?
+
+---
+
+Why not? Then $\hat{y} = a + bx + cx^2$ is a parabola.
+:::
+
+::: {.frame .calculus}
+Is that still *linear* regression?
+
+---
+
+Yes. The curve is not straight in $x$, but $X\mathbf{b}$ is linear in $\mathbf{b}$, and that is all we ever used.
+:::
+
+::: {.frame .computing}
+Bend the line.
+
+```{r}
+#| label: r19-10
+#| eval: false
+bent <- lm(mark ~ hours + I(hours^2),
+           data = students)
+round(coef(bent), 3)
+sum(residuals(bent)^2)
+model.matrix(bent)[, 1:3]
+```
+
+---
+
+```{r}
+#| ref-label: r19-10
+#| echo: false
+```
+
+`model.matrix` shows the $X$ that R built, with its three columns. The squared mistakes fell from 2.4 to about 1.26. They can never rise when we add a column, so a fall by itself is no proof that the parabola is better.
+:::
+
+::: {.frame .calculus}
+Suppose the second column is hours and the third is minutes. What goes wrong?
+
+---
+
+The third column is 60 times the second, so it adds nothing to the plane. $X^{\mathsf T}X$ has determinant 0 and no inverse.
+:::
+
+::: {.frame .calculus}
+Is there still a nearest point $\hat{\mathbf{y}}$?
+
+---
+
+Yes. The shadow is as clear as ever, but many different $\mathbf{b}$ give it. Nobody can say how much credit belongs to hours and how much to minutes.
+:::
+
+::: {.frame .calculus}
+And if two columns are *nearly* multiples of each other?
+
+---
+
+Then the inverse exists, but its entries are huge, and the slopes wobble wildly. That is called *collinearity*.
+:::
+
+### How the slopes wobble {.unnumbered}
+
+::: {.frame .calculus}
+Suppose that the truth is $\mathbf{y} = X\boldsymbol\beta + \boldsymbol\varepsilon$, where $\boldsymbol\varepsilon$ is noise with mean $\mathbf{0}$. Put that into the formula for $\mathbf{b}$.
+
+---
+
+$\mathbf{b} = (X^{\mathsf T}X)^{-1}X^{\mathsf T}(X\boldsymbol\beta + \boldsymbol\varepsilon) = \boldsymbol\beta + (X^{\mathsf T}X)^{-1}X^{\mathsf T}\boldsymbol\varepsilon$
+:::
+
+::: {.frame .calculus}
+What is the mean of $\mathbf{b}$, for a fixed $X$?
+
+---
+
+$\boldsymbol\beta$, because the noise has mean $\mathbf{0}$. Least squares is right on average.
+:::
+
+::: {.frame .calculus}
+Let the noises be independent, each with variance $\sigma^2$. If $\mathbf{b} = \boldsymbol\beta + M\boldsymbol\varepsilon$, the variances of the entries of $\mathbf{b}$ are on the diagonal of $\sigma^2MM^{\mathsf T}$. Here $M = (X^{\mathsf T}X)^{-1}X^{\mathsf T}$. Find $MM^{\mathsf T}$.
+
+---
+
+$(X^{\mathsf T}X)^{-1}X^{\mathsf T}X(X^{\mathsf T}X)^{-1} = (X^{\mathsf T}X)^{-1}$
+
+Almost everything cancels.
+:::
+
+::: {.frame .calculus}
+So what is the variance of the slope, for our five students?
+
+---
+
+The last entry of $\sigma^2(X^{\mathsf T}X)^{-1}$, which is $\sigma^2 \times 5/50 = \sigma^2/10$.
+:::
+
+::: {.frame .calculus}
+Where have you seen that 10?
+
+---
+
+It is $\sum (x - \bar{x})^2$. So the standard deviation of the slope is $\sigma/\sqrt{\sum (x - \bar{x})^2}$, and spreading out the $x$'s makes it small.
+:::
+
+::: {.frame .calculus}
+Remember that. The next chapter needs it, and will ask you to take it on trust.
+
+---
+
+I shall not have to.
+:::
+
+### What the appendix added {.unnumbered}
+
+Stack the cases into a vector $\mathbf{y}$ and a *design matrix* $X$, and a line, a parabola, or a model with many variables is all one equation, $\hat{\mathbf{y}} = X\mathbf{b}$. Setting the gradient of $\lVert\mathbf{y} - X\mathbf{b}\rVert^2$ to zero gives the *normal equations*, $X^{\mathsf T}X\mathbf{b} = X^{\mathsf T}\mathbf{y}$. So does asking for residuals perpendicular to the columns of $X$, because the fit is the shadow of $\mathbf{y}$ on the plane that the columns make. The *hat matrix* casts that shadow, its diagonal holds the *leverages*, and Pythagoras turns the triangle into $r^2$. If the columns are multiples of each other the slopes cannot be told apart. If the noise is independent with variance $\sigma^2$, the variances of the coefficients are on the diagonal of $\sigma^2(X^{\mathsf T}X)^{-1}$.
